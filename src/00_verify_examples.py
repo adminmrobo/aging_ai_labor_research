@@ -47,6 +47,21 @@ def labour_demand_textbook(output, wage, rental, sigma, alpha=ALPHA, a=A):
     return (output / a) * alpha ** sigma * wage ** -sigma * bracket ** (sigma / (1 - sigma))
 
 
+WAGE = 20.0      # 사람 한 명을 쓰는 값 (만원)
+RENTAL = 10.0    # 기계 한 대를 쓰는 값 (만원)
+
+
+def labour_needed(capital, target=100.0, lo=0.5, hi=200.0):
+    """기계 대수를 정해 놓고, 목표 생산량을 내려면 사람이 몇 명 필요한지 찾는다."""
+    for _ in range(300):
+        mid = (lo + hi) / 2
+        if ces(mid, capital) < target:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
 def main():
     print(f"대체탄력성 sigma = {SIGMA:.4f}\n")
 
@@ -73,15 +88,44 @@ def main():
         print(f"  sigma={sigma:.3f}: 식(6)={one:.6f}  식(6')={two:.6f}  -> {mark}")
     print()
 
+    print("[6장 · 빵 100개를 만드는 조합과 비용]")
+    print(f"  사람 한 명 {WAGE:.0f}만원, 기계 한 대 {RENTAL:.0f}만원")
+    for capital in (3, 4, 5, 6, 7, 8, 9, 10):
+        labour = labour_needed(capital)
+        cost = WAGE * labour + RENTAL * capital
+        print(f"  사람 {labour:5.2f}명  기계 {capital:4.1f}대  비용 {cost:7.1f}만원")
+
+    # 비용이 가장 적은 조합을 삼분 탐색으로 찾는다
+    lo, hi = 2.0, 20.0
+    cost_of = lambda k: WAGE * labour_needed(k) + RENTAL * k
+    for _ in range(200):
+        m1, m2 = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+        if cost_of(m1) < cost_of(m2):
+            hi = m2
+        else:
+            lo = m1
+    k_opt = (lo + hi) / 2
+    l_opt = labour_needed(k_opt)
+    print(f"  -> 가장 싼 조합: 사람 {l_opt:.2f}명, 기계 {k_opt:.2f}대, 비용 {WAGE * l_opt + RENTAL * k_opt:.1f}만원\n")
+
+    print("[8장 · 최적 투입비율]")
+    ratio = capital_labour_ratio(WAGE / RENTAL, SIGMA)
+    print(f"  식으로 구한 K/L = {ratio:.4f}")
+    print(f"  위에서 찾은 K/L = {k_opt / l_opt:.4f}  -> 두 값이 같아야 한다\n")
+
+    print("[9장 · 노동수요식이 같은 사람 수를 내놓는지]")
+    print(f"  노동수요식: {labour_demand_textbook(100, WAGE, RENTAL, SIGMA):.2f}명")
+    print(f"  비용 비교로 찾은 값: {l_opt:.2f}명\n")
+
     print("[10장 · 임금이 1% 오를 때 노동수요 변화]")
-    wage, rental = 2.0, 1.0
-    before = labour_demand_textbook(100, wage, rental, SIGMA)
-    after = labour_demand_textbook(100, wage * 1.01, rental, SIGMA)
-    print(f"  수치로: {(after / before - 1) * 100:.3f}%")
-    ratio = capital_labour_ratio(wage / rental, SIGMA)
-    capital_share = ratio * rental / (wage + ratio * rental)
+    before = labour_demand_textbook(100, WAGE, RENTAL, SIGMA)
+    after = labour_demand_textbook(100, WAGE * 1.01, RENTAL, SIGMA)
+    print(f"  사람 {before:.3f} -> {after:.3f}명  ({(after / before - 1) * 100:+.3f}%)")
+    capital_share = ratio * RENTAL / (WAGE + ratio * RENTAL)
     print(f"  식으로: -sigma x 자본몫 = -{SIGMA:.3f} x {capital_share:.3f} = {-SIGMA * capital_share:.3f}%")
     print("  (수치는 1% 구간 평균이라 소수 셋째 자리에서 조금 다르다)")
+    ratio_after = capital_labour_ratio(WAGE * 1.01 / RENTAL, SIGMA)
+    print(f"  기계는 {ratio * before:.2f} -> {ratio_after * after:.2f}대")
 
 
 if __name__ == "__main__":

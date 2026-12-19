@@ -26,7 +26,13 @@
 <a href="#s7">3장. 콥-더글러스가 미리 정해 버리는 것</a>
 <a href="#s8">4장. CES 함수 읽기</a>
 <a href="#s9">5장. 대체탄력성 — 숫자 하나가 말하는 것</a>
-<a class="part" href="#s10">여기까지 온 길</a>
+<a class="part" href="#s10">2부. 사람 수는 어떻게 나오나</a>
+<a href="#s11">6장. 기업은 무엇을 정하는가</a>
+<a href="#s12">7장. 제약이 있는 최적화</a>
+<a href="#s13">8장. 최적 투입비율 구하기</a>
+<a href="#s14">9장. 노동수요함수 완성</a>
+<a href="#s15">10장. 임금이 1% 오르면</a>
+<a class="part" href="#s16">여기까지 온 길</a>
 </aside><main>
 
 <figure class="cover"><img src="images/cover.svg" alt="같은 양을 생산하는 사람과 기계의 조합 곡선 세 개. 바꿔 쓰기가 쉬울수록 곡선이 펴지고, 어려울수록 꺾인다." width="1600" height="900"></figure>
@@ -384,9 +390,267 @@
 <p>어떤 산업의 σ가 0.4로 추정되었습니다. 이 산업에서 임금이 오르면 기업은 어떻게 할까요?</p>
 <details class="ans"><summary>답 보기</summary><p>σ가 0.4면 바꿔 쓰기가 어려운 쪽입니다. 임금이 10% 올라도 기계로 바꾸는 정도는 4%쯤에 그칩니다. 기계로 돌리기 어려우니 비용 상승을 상당 부분 그대로 떠안게 됩니다. 제품 가격을 올리거나, 생산량 자체를 줄이거나, 다른 데서 비용을 아끼는 쪽으로 갑니다. 사람을 기계로 바꾸는 선택지는 크게 도움이 되지 않습니다.</p></details>
 
-<h1 id="s10">여기까지 온 길</h1>
+<h1 id="s10">2부. 사람 수는 어떻게 나오나</h1>
+<blockquote><p>개념정리: 0장 문제 제기 → 1부 도구 고르기 → <strong>2부 사람 수 구하기</strong> → 3부 세 가지 넣기 → 4부 숫자 재기</p></blockquote>
 
-<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>1부를 기록으로 정리합니다.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>1부를 끝냈으니 이제 사람을 몇 명 쓰는지 바로 나와요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>아직입니다. 지금까지는 가능한 조합만 알았지, 그중 어느 조합을 고를지는 모릅니다. 2부에서 비용이 들어옵니다. 사람 값과 기계 값을 알면 정해집니다.</p></div></div>
+
+<hr>
+<span id="ch6" class="anc"></span>
+<h2 id="s11">6장. 기업은 무엇을 정하는가 <a class="alt" href="textbook.html#ch6">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>빵 100개를 만드는 조합이 여럿이라고 했잖아요. 공장은 그중에 뭘 골라요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>값을 붙여 봐야 알아. 사람 한 명 한 달에 20만원, 기계 한 대 10만원이라고 하자. 조합마다 비용을 다 계산해 봤어.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>설명용 가상 값입니다.</p></div></div>
+
+<table><thead><tr><th>사람</th><th>기계</th><th>비용</th></tr></thead><tbody>
+<tr><td>19.0명</td><td>3대</td><td>409.8만원</td></tr>
+<tr><td>12.7명</td><td>4대</td><td>293.2만원</td></tr>
+<tr><td>10.0명</td><td>5대</td><td>250.0만원</td></tr>
+<tr><td>8.5명</td><td>6대</td><td>230.8만원</td></tr>
+<tr><td>7.6명</td><td>7대</td><td>222.3만원</td></tr>
+<tr><td><b>6.8명</b></td><td><b>8.3대</b></td><td><b>219.4만원</b> ← 가장 적음</td></tr>
+<tr><td>6.5명</td><td>9대</td><td>220.1만원</td></tr>
+<tr><td>6.1명</td><td>10대</td><td>222.8만원</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>잠깐만요. 셋째 줄에 10명·5대가 있는데, 우리가 1부에서 계속 쓰던 조합이잖아요. 250만원인데 아래에 219.4만원이 있어요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>잘 봤어. 1부에서 쓰던 조합은 빵 100개를 만들기는 하는데, 가장 싼 방법은 아니었어. 1부에서는 "만들 수 있나"만 봤지 "얼마에 만드나"는 안 봤거든.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>그래서 2부가 필요합니다. 같은 빵 100개를 만든다면 비용이 가장 적은 조합을 고릅니다. 이것을 비용최소화라고 합니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>왜 비용만 봐요? 많이 파는 것도 중요하잖아요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>생산량을 정해 놓았기 때문입니다. 빵을 100개 팔기로 했다면 수입은 정해져 있습니다. 그러면 비용을 줄이는 것이 이익을 늘리는 길입니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그런데 비용이 내려가다가 왜 다시 올라가요? 기계가 싸니까 계속 늘리면 좋은 거 아닌가요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>8대까지는 비싼 사람 대신 싼 기계를 쓰는 거라 이득이야. 근데 그쯤 되면 사람이 벌써 7명 아래로 내려가 있어. 한 명 더 줄이려면 기계를 엄청 늘려야 해.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>4장 확인 질문에서 본 성질입니다. 사람이 적어질수록 남은 한 명의 몫이 커집니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>그럼 표를 만들어 보면 되겠네요. 답이 나왔잖아요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>값이 바뀌면? 표를 다시 만들어야지. 3부 가면 요소가 넷이 되는데, 그때도 표로 할래?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>표가 아니라 식으로 구하는 방법이 필요합니다. 7장에서 봅니다.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>기계 값이 10만원에서 5만원으로 싸지면, 가장 싼 조합은 어느 쪽으로 움직일까요?</p>
+<details class="ans"><summary>답 보기</summary><p>기계를 더 많이, 사람을 더 적게 쓰는 쪽으로 움직입니다. 기계가 싸졌으니 기계를 늘리는 것이 유리해집니다. 얼마나 움직이는지는 5장의 σ가 정합니다. σ가 크면 많이 움직이고, 작으면 조금만 움직입니다.</p></details>
+
+<hr>
+<span id="ch7" class="anc"></span>
+<h2 id="s12">7장. 제약이 있는 최적화 <a class="alt" href="textbook.html#ch7">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>비용을 줄이는 쪽으로 간다고 했는데요. 그럼 사람도 0명 기계도 0대가 제일 좋은 거 아니에요? 비용이 0원이잖아요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>빵도 0개지. 그게 바로 이 장의 문제야. 줄여야 할 게 하나(비용), 지켜야 할 게 하나(빵 100개). 둘을 같이 다뤄야 해.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>어떻게 같이 다뤄요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>지켜야 할 것을 식 안에 집어넣습니다. 그러면 줄이는 문제 하나로 바뀝니다. 라그랑주 승수법이라고 합니다. 식에 넣을 때 곱해 주는 숫자를 승수라고 하고 λ, 람다로 적습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>람다는 뭘 뜻하는 숫자예요? 사람도 기계도 아닌 것 같은데요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>빵을 한 개 더 만들려면 비용이 얼마나 더 드는가입니다. 지금은 모르는 채로 두고, 다음 장에서 사라지게 만듭니다.</p></div></div>
+
+<table><thead><tr><th>조각</th><th>읽는 법</th><th>뜻</th></tr></thead><tbody>
+<tr><td>wL</td><td>더블유 엘</td><td>사람에 쓰는 돈 (임금 × 사람 수)</td></tr>
+<tr><td>rK</td><td>아르 케이</td><td>기계에 쓰는 돈 (자본비용 × 기계 대수)</td></tr>
+<tr><td>λ</td><td>람다</td><td>빵 한 개를 더 만드는 데 드는 추가 비용</td></tr>
+<tr><td>ℒ</td><td>엘</td><td>비용과 제약을 합쳐 놓은 식</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>나중에 사라진다니 다행이에요. 그럼 람다 값은 몰라도 되는 거군요.</p></div></div>
+
+<div class="eq">ℒ = wL + rK + λ · [ 100 − (생산함수) ]
+<small>대괄호 안은 "목표 빵 개수 − 실제로 만드는 빵 개수"입니다. 딱 맞으면 0이 됩니다.</small></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>이 식이 가장 작아지는 지점을 어떻게 찾아요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>기울기를 봐. 6장 표에서 비용이 내려갔다 올라갔잖아. 그 꺾이는 자리가 바닥이야.</p></div></div>
+
+<div class="rest"><b>30초 복습 — 접선의 기울기</b>
+<p>어떤 값을 조금 바꿨을 때 결과가 얼마나 바뀌는지를 기울기라고 합니다. 기울기가 양수면 더 올라가고, 음수면 내려갑니다.</p>
+<p>가장 낮은 지점에서는 기울기가 0입니다. 더 가도 올라가고 덜 가도 올라가니, 그 자리가 바닥입니다.</p>
+</div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>사람 수를 조금 바꿔도 ℒ이 변하지 않는 지점, 기계 대수를 조금 바꿔도 변하지 않는 지점. 두 조건을 동시에 만족하는 점이 답입니다. 이 두 조건을 1계조건이라고 합니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그럼 제약은 없어진 건가요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>없앤 게 아니라 식 안으로 옮긴 것입니다. 풀고 나면 제약은 그대로 지켜져 있습니다.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>제약을 넣지 않고 비용만 가장 작게 만들면 답은 무엇일까요?</p>
+<details class="ans"><summary>답 보기</summary><p>사람 0명, 기계 0대입니다. 비용이 0원이니 가장 적습니다. 물론 빵도 0개라 쓸모가 없습니다. 제약이 필요한 이유가 이것입니다.</p></details>
+
+<hr>
+<span id="ch8" class="anc"></span>
+<h2 id="s13">8장. 최적 투입비율 구하기 <a class="alt" href="textbook.html#ch8">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>조건이 두 개 나왔다고 하셨는데, 그걸로 뭘 해요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>두 조건이 이렇게 생겼습니다. 둘 다에 람다가 들어 있습니다.</p></div></div>
+
+<div class="eq">사람 쪽: w = λ × (사람을 한 명 더 넣을 때 늘어나는 빵)<br>
+기계 쪽: r = λ × (기계를 한 대 더 넣을 때 늘어나는 빵)</div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>둘 다 람다가 있으면… 나누면 없어지겠네요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>그거야. 위아래로 약분돼. 7장에서 사라진다고 한 게 여기야.</p></div></div>
+
+<div class="eq">w / r = (사람 한 명이 늘리는 빵) / (기계 한 대가 늘리는 빵)
+<small>값의 비 = 효과의 비. 이것이 최적점의 조건입니다.</small></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>이게 무슨 뜻이에요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>사람이 기계보다 두 배 비싸다면, 사람 한 명은 기계 한 대보다 빵을 두 배 더 늘려 주어야 쓸 값어치가 있다는 뜻입니다. 그렇지 않으면 사람을 줄이고 기계를 늘리는 편이 낫습니다.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>여기에 CES 생산함수를 넣고 정리하면 이렇게 됩니다.</p></div></div>
+
+<div class="eq">w / r = [ α / (1−α) ] · (K/L)<sup>1/σ</sup></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>구하려는 게 K/L이니까 뒤집으면 되겠네요.</p></div></div>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup>
+<small>최적 투입비율. 사람 한 명당 기계를 몇 대 쓰는 것이 가장 싼가.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>어? 여기 σ가 지수에 있어요. 5장에서 σ가 요소가격비에 대한 반응이라고 했던 게 이거였군요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>정확합니다. w/r이 σ제곱 자리에 있어서 그렇게 읽힙니다. 숫자를 넣어 보겠습니다.</p></div></div>
+
+<ol>
+<li>(1−α)/α = 0.4/0.6 = 0.6667</li>
+<li>w/r = 20/10 = 2</li>
+<li>둘을 곱하면 1.3333</li>
+<li>1.3333을 0.667제곱하면 <strong>1.2114</strong></li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>6장 표에서 가장 싼 게 6.83명에 8.28대였어요. 나눠 볼게요… 8.28 ÷ 6.83 = 1.2114. 똑같아요!</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>표를 안 만들고도 나왔지. 값이 바뀌면 식에 다시 넣기만 하면 돼.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그럼 이제 사람이 몇 명인지 나온 거예요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>아직입니다. 이건 비율입니다. 6.83명에 8.28대도 비율이 1.21이고, 68.3명에 82.8대도 비율이 1.21입니다. 크기는 아직 정해지지 않았습니다.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>이 식에서 σ가 0이면 어떻게 될까요?</p>
+<details class="ans"><summary>답 보기</summary><p>어떤 수든 0제곱하면 1이므로, K/L이 항상 1이 됩니다. 값이 아무리 바뀌어도 투입비율이 꿈쩍하지 않는다는 뜻입니다. 사람과 기계를 정해진 비율로만 쓸 수 있는 경우입니다. 2장의 다 공장이 이쪽에 가깝습니다.</p></details>
+
+<hr>
+<span id="ch9" class="anc"></span>
+<h2 id="s14">9장. 노동수요함수 완성 <a class="alt" href="textbook.html#ch9">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>비율만으로는 크기가 안 정해진다면, 뭐가 더 필요해요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>아직 안 쓴 조건이 하나 남아 있습니다. 7장에서 식 안에 넣었던 제약, "빵 100개를 만든다"입니다. 비율과 이 제약을 함께 쓰면 크기가 하나로 정해집니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>식이 길어졌어요. 덩어리로 나눠서 보면 될까요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>세 덩어리의 곱입니다. 얼마나 만드는가, 사람이 얼마나 비싼가, 그리고 두 값을 함께 본 조정값입니다.</p></div></div>
+
+<table><thead><tr><th>덩어리</th><th>뜻</th><th>커지면</th></tr></thead><tbody>
+<tr><td>Y/A</td><td>생산량을 기술로 나눈 것</td><td>사람이 더 필요해진다</td></tr>
+<tr><td>w<sup>−σ</sup></td><td>임금이 비쌀수록 작아지는 값</td><td>사람을 덜 쓴다</td></tr>
+<tr><td>[ … ]<sup>σ/(1−σ)</sup></td><td>두 값을 함께 본 조정값</td><td>전체 크기를 맞춘다</td></tr>
+</tbody></table>
+
+<div class="eq">L = (Y/A) · α<sup>σ</sup> · w<sup>−σ</sup> · [ α<sup>σ</sup>·w<sup>1−σ</sup> + (1−α)<sup>σ</sup>·r<sup>1−σ</sup> ]<sup>σ/(1−σ)</sup>
+<small>조건부 노동수요함수. "조건부"는 생산량을 정해 놓았다는 뜻입니다.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>임금이 지수에 마이너스로 붙어 있으니 비싸지면 줄어드는 거네요. 숫자 넣어 볼게요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>빵 100개, 사람 20만원, 기계 10만원. 넣으면 6.83명이야.</p></div></div>
+
+<table><thead><tr><th>구한 방법</th><th>사람 수</th></tr></thead><tbody>
+<tr><td>6장 — 조합을 하나씩 계산해 비교</td><td>6.83명</td></tr>
+<tr><td>9장 — 식에 값을 넣어 바로 계산</td><td>6.83명</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>같은 답이 나왔어요!</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>기록합니다. 원자료의 식을 바꿨습니다.</p></div></div>
+
+<div class="rest"><b>원자료의 식을 바꿉니다</b>
+<p>이 해설의 바탕이 된 연구 절차서의 2026년 11월 판에는 이 식이 다르게 적혀 있었습니다. 지수 하나와 계수 하나가 틀리고, 뒤에 붙은 항이 중복이었습니다.</p>
+<p>이 해설에서는 다시 도출해 바로잡은 식을 씁니다. 두 가지 방법으로 확인했습니다. ① 라그랑주부터 다시 풀어 같은 식이 나오는지 ② 6장의 표를 하나씩 계산한 값과 식의 값이 같은지. 자세한 내용은 절차서의 주석 N8에 적어 두었습니다.</p>
+</div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>이 식을 보면 사람 수를 정하는 게 뭐뭐예요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>셋입니다. 얼마나 만드는가, 기술 수준이 어떤가, 그리고 사람과 기계의 값이 어떤 관계인가. 고령화·AI·이민이 이 셋 중 어디로 들어오는지가 3부의 이야기입니다.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>빵을 100개가 아니라 200개 만들기로 하면, 사람은 몇 명이 될까요?</p>
+<details class="ans"><summary>답 보기</summary><p>13.66명, 곧 정확히 두 배가 됩니다. 식에서 Y가 맨 앞에 그냥 곱해져 있기 때문입니다. 생산량이 두 배가 되면 사람도 기계도 두 배가 되고, 비율은 그대로 1.21입니다. 다만 이것은 이 생산함수가 "두 배 넣으면 두 배 나온다"는 성질을 가정했기 때문입니다. 실제 공장에서는 규모가 커지면 효율이 달라질 수 있습니다. 여기서는 단순하게 봤습니다.</p></details>
+
+<hr>
+<span id="ch10" class="anc"></span>
+<h2 id="s15">10장. 임금이 1% 오르면 <a class="alt" href="textbook.html#ch10">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>식이 완성됐으니까 물어볼게요. 임금이 1% 오르면 사람은 몇 % 줄어요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>σ가 0.667이니까 0.667% 줄겠지. 넣어 볼게.</p></div></div>
+
+<table><thead><tr><th></th><th>임금 20만원</th><th>임금 20.2만원</th><th>변화</th></tr></thead><tbody>
+<tr><td>사람</td><td>6.831명</td><td>6.814명</td><td>−0.250%</td></tr>
+<tr><td>기계</td><td>8.28대</td><td>8.31대</td><td>+0.4%</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>0.667%가 아니라 0.250%인데요? 절반도 안 돼요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>σ는 투입비율이 얼마나 반응하는지지, 사람 수 자체가 얼마나 반응하는지가 아니야. 5장에서 그렇게 정의했잖아.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>왜 차이가 나는 건데요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>빵 100개는 그대로 만들어야 하기 때문입니다. 사람을 줄인 만큼 기계를 늘려야 하고, 기계를 늘리는 데도 돈이 듭니다. 그래서 사람 수는 비율만큼 크게 움직이지 못합니다.</p></div></div>
+
+<div class="eq">사람 수 변화율 = −σ × (전체 비용에서 기계가 차지하는 몫)
+<small>기계 몫이 클수록 사람을 줄일 여지가 커집니다.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>기계 몫을 계산해 볼게요.</p></div></div>
+
+<ol>
+<li>사람에 쓰는 돈: 20만원 × 6.831명 = 136.6만원</li>
+<li>기계에 쓰는 돈: 10만원 × 8.28대 = 82.8만원</li>
+<li>전체 219.4만원 중 기계 몫: 82.8 ÷ 219.4 = <strong>0.377</strong></li>
+<li>−0.667 × 0.377 = <strong>−0.251%</strong></li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>표의 −0.250%랑 거의 같아요. 셋째 자리만 달라요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>표는 1%라는 폭을 실제로 움직여 본 값이고, 식은 아주 작은 변화를 기준으로 한 값이라 그렇습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>기계 몫이 0이면 어떻게 돼요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>사람 수가 거의 줄지 않습니다. 거의 사람만 쓰는 공장이라 바꿔 탈 데가 없기 때문입니다. 기계 몫이 클수록 사람을 줄이고 기계로 가는 여지가 커집니다.</p></div></div>
+
+<div class="ai"><h4>AI 판단 코너</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>그럼 σ가 0.667이니까, 최저임금이 10% 오르면 고용이 6.7% 줄겠네. 계산 끝.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>방금 그게 아니라고 했잖아요. 기계 몫을 곱해야 한다고요.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>그것도 그렇고, 하나 더 있어. 이 식은 "빵 100개는 그대로 만든다"를 깔고 있어. 임금이 오르면 가격이 올라서 빵이 덜 팔릴 수도 있잖아. 그건 이 식에 안 들어 있어.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>두 분 다 맞습니다. 이 식은 생산량을 정해 놓은 상태의 답이라 "조건부"라는 이름이 붙습니다. 생산량까지 움직이는 경우는 이 책의 범위를 넘습니다. AI가 낸 숫자를 받으면 "무엇을 고정해 놓고 나온 값인가"를 꼭 확인하세요.</p></div></div>
+</div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>회사에서는 이걸 어디에 써요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>인건비가 오를 때 자동화로 얼마나 대응할 수 있는지를 가늠할 수 있습니다. 필요한 것은 두 가지입니다. 그 업무의 σ, 그리고 전체 비용에서 설비가 차지하는 몫. 둘 다 작으면 자동화로 대응할 여지가 적다는 뜻입니다.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>전체 비용의 90%가 인건비인 회사와 50%가 인건비인 회사가 있습니다. 같은 σ라면 임금 상승에 어느 쪽이 더 크게 고용을 줄일까요?</p>
+<details class="ans"><summary>답 보기</summary><p>50%인 회사입니다. 기계 몫이 50%로 커서 사람을 줄이고 기계로 갈 여지가 많습니다. 90%가 인건비인 회사는 기계 몫이 10%뿐이라 바꿔 탈 데가 거의 없습니다. 인건비 비중이 높은 회사가 임금 상승에 더 민감할 것 같지만, 고용을 줄이는 반응만 놓고 보면 반대입니다. 비용 부담은 더 크게 지면서도 사람을 줄이지는 못합니다.</p></details>
+
+<h1 id="s16">여기까지 온 길</h1>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>1부와 2부를 기록으로 정리합니다.</p></div></div>
 
 <ol>
 <li>0장 — 한국은 일할 사람이 모자란 쪽을 걱정한다. 질문의 방향이 서구와 다르다.</li>
@@ -395,13 +659,20 @@
 <li>3장 — 가장 널리 쓰는 콥-더글러스는 그 값을 1로 못박는다.</li>
 <li>4장 — CES는 그 자리를 ρ라는 글자로 비워 둔다.</li>
 <li>5장 — ρ를 읽기 좋게 바꾼 것이 대체탄력성 σ다.</li>
+<li>6장 — 값이 들어오면 공장은 비용이 가장 적은 조합을 고른다.</li>
+<li>7장 — 지켜야 할 것을 식 안에 넣어 하나의 문제로 만든다.</li>
+<li>8장 — 두 조건을 나누면 최적 투입비율이 나온다.</li>
+<li>9장 — 비율에 생산량 제약을 합치면 사람 수가 나온다.</li>
+<li>10장 — 임금이 오를 때 사람 수는 σ에 기계 몫을 곱한 만큼 줄어든다.</li>
 </ol>
 
-<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그럼 이제 사람을 몇 명 쓰는지 바로 나와요?</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>이제 고령화랑 AI는 언제 나와요?</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>아직입니다. 지금까지는 가능한 조합만 알았지, 그중 어느 조합을 고를지는 모릅니다. 2부에서 비용이 들어옵니다. 사람 값과 기계 값을 알면 공장이 어느 조합을 고를지 정해집니다. 1부의 σ가 거기서 다시 나옵니다.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>3부입니다. 지금까지 "사람"은 한 덩어리였습니다. 나이도 하는 일도 구분하지 않았습니다. "기계"도 한 덩어리여서 일반 설비와 AI가 섞여 있었습니다. 그 덩어리를 나누는 일부터 시작합니다.</p></div></div>
 
-<div class="pager"><span></span><span>2부는 작성 중입니다 · <a href="index.html#map">진행 상황 보기</a></span></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>여기까지 오느라 고생하셨습니다. 식은 이제 다 나왔습니다. 3부부터는 새로운 수식보다 "무엇을 무엇과 묶을 것인가"를 정하는 이야기가 많습니다. 그 선택이 결론을 바꿉니다.</p></div></div>
+
+<div class="pager"><span></span><span>3부는 작성 중입니다 · <a href="index.html#map">진행 상황 보기</a></span></div>
 
 </main></div>
 <footer>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표<br><small>캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
