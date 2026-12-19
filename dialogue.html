@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연구소 식구들의 대화 — 일할 사람이 줄어든다</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="시아·모아·하루가 묻고 주판봇·초파리·박사가 답합니다. 생산함수와 대체탄력성을 작은 숫자로 처음부터.">
+<meta property="og:title" content="연구소 식구들의 대화 — 일할 사람이 줄어든다"><meta property="og:image" content="images/cover.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.eq{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:16px;line-height:1.9;text-align:center;max-width:760px;overflow-x:auto}
+.eq small{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.rest{border-left:4px solid #9fd3b5;background:#f6fbf8;margin:16px 0;padding:10px 16px;border-radius:0 8px 8px 0;max-width:760px}
+.rest b{font-size:14px}.rest p{margin:4px 0;font-size:14.5px}
+.ai h4{margin:10px 0 4px;font-size:15px}
+.qline{font-size:15px;color:var(--ink2);margin:18px 0 6px;font-weight:600}
+</style>
+</head><body>
+<header class="top"><div class="in"><b>일할 사람이 줄어든다</b><nav>
+<a href="index.html">처음</a><a href="textbook.html">친절한 기본서</a><a href="dialogue.html" class="on">연구소 식구들의 대화</a>
+<a href="docs/research_protocol.md">연구 절차서</a></nav></div></header>
+
+<div class="wrap"><aside class="toc">
+<a class="part" href="#s1">일할 사람이 줄어든다 — 연구소 식구들의 대화</a>
+<a href="#s2">등장 식구</a>
+<a href="#s3">0장. 일할 사람이 줄어든다</a>
+<a class="part" href="#s4">1부. 생산함수라는 도구</a>
+<a href="#s5">1장. 생산함수가 무엇인가</a>
+<a href="#s6">2장. 사람과 기계를 바꿔 쓸 수 있을까</a>
+<a href="#s7">3장. 콥-더글러스가 미리 정해 버리는 것</a>
+<a href="#s8">4장. CES 함수 읽기</a>
+<a href="#s9">5장. 대체탄력성 — 숫자 하나가 말하는 것</a>
+<a class="part" href="#s10">여기까지 온 길</a>
+</aside><main>
+
+<figure class="cover"><img src="images/cover.svg" alt="같은 양을 생산하는 사람과 기계의 조합 곡선 세 개. 바꿔 쓰기가 쉬울수록 곡선이 펴지고, 어려울수록 꺾인다." width="1600" height="900"></figure>
+
+<section class="hero"><div class="eyebrow">일할 사람이 줄어든다 · 연구소 식구들의 대화</div>
+<h1>연구소 식구들의 대화</h1>
+<p>시아·모아·하루가 묻고, 주판봇·초파리·박사가 답합니다. 기본서와 같은 장 번호, 같은 숫자입니다.</p></section>
+
+<section class="three"><h2>처음 오신 분께 — 이 페이지를 3줄로</h2><ol>
+<li><b>무엇을</b>: 사람이 줄 때 기계와 AI로 얼마나 메울 수 있는지를, 생산함수라는 도구 하나로 따져 봅니다.</li>
+<li><b>왜 중요한가</b>: 서구의 AI 논의는 실업을 걱정하지만, 한국은 일할 사람 자체가 모자랍니다. 질문의 방향이 다릅니다.</li>
+<li><b>업무에서는</b>: "AI를 들였으니 사람을 줄여도 되나"라는 물음에, 느낌이 아니라 숫자 하나로 답하는 방법을 익힙니다.</li></ol>
+<p class="free">코드와 수식을 몰라도 됩니다. 모든 설명은 빵 100개, 사람 10명 같은 작은 숫자로 먼저 보여 줍니다. 영어 약어 풀이: CES = Constant Elasticity of Substitution(바꿔 쓰는 정도가 일정한 생산함수), GDP = 국내총생산.</p></section>
+
+<div class="cast">
+<div><b><img class="av" src="images/chars/sia_E13.webp" alt="시아" width="48" height="48" style="border-color:#D4537E">시아</b>"왜 필요하지?"를 묻는다</div>
+<div><b><img class="av" src="images/chars/moa_E13.webp" alt="모아" width="48" height="48" style="border-color:#7F77DD">모아</b>용어와 정의를 따진다</div>
+<div><b><img class="av" src="images/chars/haru_E13.webp" alt="하루" width="48" height="48" style="border-color:#1D9E75">하루</b>숫자와 과정을 확인한다</div>
+<div><b><img class="av" src="images/chars/jupanbot_E13.webp" alt="주판봇" width="48" height="48" style="border-color:#378ADD">주판봇</b>계산과 표 담당</div>
+<div><b><img class="av" src="images/chars/fruitfly_E13.webp" alt="초파리" width="48" height="48" style="border-color:#D85A30">초파리</b>의심과 반례 담당</div>
+<div><b><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="48" height="48" style="border-color:#444444">박사</b>정리와 용어 기준</div>
+<div><b><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="48" height="48" style="border-color:#878787">X1</b>계산 담당</div>
+<div><b><img class="av" src="images/chars/x2_E13.webp" alt="X2" width="48" height="48" style="border-color:#878787">X2</b>그림 담당</div>
+<div><b><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="48" height="48" style="border-color:#878787">X3</b>기록 담당</div>
+</div>
+
+<h1 id="s1">일할 사람이 줄어든다 — 연구소 식구들의 대화</h1>
+
+<h2 id="s2">등장 식구</h2>
+<table><thead><tr><th>이름</th><th>역할</th></tr></thead><tbody>
+<tr><td>시아</td><td>질문자. "왜 필요하지?"를 묻는다</td></tr>
+<tr><td>모아</td><td>질문자. 용어와 정의를 꼼꼼히 따진다</td></tr>
+<tr><td>하루</td><td>질문자. 숫자와 과정을 직접 확인한다</td></tr>
+<tr><td>주판봇</td><td>답변자. 계산과 표로 답한다. 가끔 성급하게 결론을 낸다</td></tr>
+<tr><td>초파리</td><td>답변자. 의심하고 반례를 든다</td></tr>
+<tr><td>박사</td><td>답변자. 용어 기준을 잡고 해석을 정리한다</td></tr>
+<tr><td>X1·X2·X3</td><td>보조. 계산·그림·기록을 맡는다</td></tr>
+</tbody></table>
+<p>이 대화에 나오는 숫자는 설명을 위해 만든 값입니다. 실제 한국 데이터로 재는 일은 4부에서 다룹니다.</p>
+
+<hr>
+<span id="ch0" class="anc"></span>
+<h2 id="s3">0장. 일할 사람이 줄어든다 <a class="alt" href="textbook.html#ch0">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>박사님, 뉴스에서 "AI가 일자리를 뺏는다"는 말도 나오고 "일할 사람이 없다"는 말도 나와요. 둘 다 맞는 말인가요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>둘 다 나오는 말이지만, 걱정하는 방향이 반대입니다. 한국에서 15세부터 64세까지의 인구를 생산연령인구라고 하는데, 2019년이 가장 많았고 그 뒤로 줄고 있습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>생산연령인구가 정확히 뭐예요? 실제로 일하는 사람 수인가요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>실제로 일하는 사람 수는 아니고, 일할 수 있는 나이대의 인구입니다. 그중에 실제로 일하는 사람은 따로 세고, 그 숫자를 취업자수라고 합니다. 둘을 섞어 쓰지 않는 게 좋습니다.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>표로 보면 이렇게 갈려.</p></div></div>
+
+<table><thead><tr><th></th><th>걱정하는 것</th><th>묻는 것</th></tr></thead><tbody>
+<tr><td>흔한 AI 논의</td><td>사람이 남아돌까 봐</td><td>일자리를 얼마나 뺏기나</td></tr>
+<tr><td>한국의 상황</td><td>사람이 모자랄까 봐</td><td>모자란 만큼 메울 수 있나</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>그러면 외국 연구를 그대로 가져오면 안 되는 거네요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>그대로는 어렵지. 질문이 반대인데 답만 가져오면 엉뚱해져. 우리 데이터로 다시 재야 해.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그런데 "메울 수 있다, 없다"를 어떻게 재요? 사람마다 말이 다를 것 같은데요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>그게 이 책이 하려는 일입니다. 느낌으로 말하면 끝이 안 나니까, 숫자 하나를 구하는 쪽으로 갑니다. 순서는 이렇습니다.</p></div></div>
+
+<ol>
+<li>사람과 기계를 넣으면 생산량이 나오는 식을 세운다 (1~4장)</li>
+<li>그 식에서 "바꿔 쓰는 정도"를 숫자 하나로 뽑는다 (5장)</li>
+<li>기업이 실제로 몇 명을 쓸지 계산한다 (6~10장)</li>
+<li>고령화·AI·이민을 식에 들여놓는다 (11~15장)</li>
+<li>한국 데이터로 그 숫자를 잰다 (16~20장)</li>
+</ol>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>1부가 끝나면 숫자 하나가 손에 들어옵니다. 그 숫자 하나로 "사람을 줄여도 되는가"에 답이 갈립니다. 서두르지 않고 가 보겠습니다.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>AI가 일자리를 없앤다는 걱정과, 일할 사람이 모자란다는 걱정은 같은 정책으로 대응할 수 있을까요?</p>
+<details class="ans"><summary>답 보기</summary><p>같은 정책으로는 어렵습니다. 사람이 남는 상황에서는 일자리를 지키는 쪽이, 사람이 모자란 상황에서는 생산성을 올리는 쪽이 급합니다. 다만 두 걱정이 한 나라 안에서 산업별로 동시에 나타날 수 있습니다. 그래서 전체 평균 하나만 보면 안 되고, 어느 산업·어느 시기의 숫자인지 함께 봐야 합니다.</p></details>
+
+<h1 id="s4">1부. 생산함수라는 도구</h1>
+<blockquote><p>개념정리: <strong>0장 문제 제기</strong> → 1부 도구 고르기 → 2부 사람 수 구하기 → 3부 세 가지 넣기 → 4부 숫자 재기</p></blockquote>
+
+<hr>
+<span id="ch1" class="anc"></span>
+<h2 id="s5">1장. 생산함수가 무엇인가 <a class="alt" href="textbook.html#ch1">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>식을 세운다고 하셨는데, 뭘 적는 식이에요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>빵 공장을 하나 놓고 보자. 사람 10명이랑 기계 5대를 넣으면 하루에 빵 100개가 나오는 공장이야.</p></div></div>
+
+<table><thead><tr><th>넣는 것</th><th>얼마나</th></tr></thead><tbody>
+<tr><td>사람</td><td>10명</td></tr>
+<tr><td>기계</td><td>5대</td></tr>
+<tr><td>나오는 빵</td><td>100개</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>용어를 먼저 맞춰 두겠습니다. 넣는 것을 투입, 나오는 것을 산출이라고 합니다. 사람과 기계처럼 투입하는 항목 하나하나는 생산요소라고 부릅니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>사람을 9명으로 줄이면 빵은 100개보다 적게 나오겠네요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>맞아. 그 "바꾸면 어떻게 되는지"를 식 하나로 적어 둔 게 생산함수야. 사람 수랑 기계 대수를 넣으면 생산량이 나오는 식.</p></div></div>
+
+<div class="eq">생산량 = (사람 수와 기계 대수로 정해지는 어떤 식)
+<small>아직 구체적인 모양은 정하지 않았습니다. 2~4장에서 정합니다.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그런 식을 꼭 세워야 하나요? 그냥 "기계로 메우면 된다"고 하면 안 돼요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>그러면 이런 대화에서 못 빠져나와. "기계로 메우면 됩니다" / "그게 되면 진작 했겠죠." 둘 다 근거가 없잖아.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>식이 있으면 "사람 1명이 빠질 때 기계 몇 대가 필요한가"를 숫자로 답할 수 있습니다. 그 답이 0.5대인지 5대인지에 따라 정책이 달라집니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>기록합니다. 이 단계에서는 재료비·공장 위치 같은 건 뺐습니다.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>맞습니다. 여기서는 단순하게 봤습니다. 생산함수는 공장을 그대로 베낀 게 아니라, 투입과 산출의 관계만 추려 적은 것입니다.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>이 공장에서 사람을 10명 그대로 두고 기계만 5대에서 10대로 늘리면, 빵은 100개에서 200개가 될까요?</p>
+<details class="ans"><summary>답 보기</summary><p>그렇게 되지 않는 것이 보통입니다. 기계가 두 배가 되어도 그 기계를 돌릴 사람은 그대로이기 때문입니다. 한쪽만 늘리면 늘린 만큼 산출이 늘지 않는 경우가 많습니다. 이 성질을 식이 어떻게 담는지는 4장에서 봅니다.</p></details>
+
+<hr>
+<span id="ch2" class="anc"></span>
+<h2 id="s6">2장. 사람과 기계를 바꿔 쓸 수 있을까 <a class="alt" href="textbook.html#ch2">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>식의 모양을 정하기 전에 먼저 답할 게 있다고 하셨잖아요. 그게 뭐예요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>사람과 기계가 서로 바꿔 쓸 수 있는 관계인가입니다. 빵 100개를 그대로 만들면서 사람을 10명에서 9명으로 줄이려면 기계를 몇 대로 늘려야 할까요?</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>한 명 빠진 만큼이니까… 반 대쯤요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>공장마다 달라. 세 군데를 비교해 봤어.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>설명용 가상 숫자입니다.</p></div></div>
+
+<table><thead><tr><th>공장</th><th>사람 9명일 때 필요한 기계</th><th>어떤 상황인가</th></tr></thead><tbody>
+<tr><td>가 공장</td><td>5.2대</td><td>기계를 조금만 늘려도 메워진다</td></tr>
+<tr><td>나 공장</td><td>6.5대</td><td>꽤 많이 늘려야 메워진다</td></tr>
+<tr><td>다 공장</td><td>메워지지 않는다</td><td>기계를 아무리 늘려도 사람이 해야 하는 일이 있다</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>세 공장이 다 다르네요. 이 차이를 어떻게 적어요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>같은 빵 100개를 만드는 조합을 쭉 이어 그리면 곡선이 하나 나옵니다. 표지 그림의 곡선이 그것입니다. 그 곡선이 얼마나 휘어 있는지가 차이를 만듭니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x2_E13.webp" alt="X2" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X2</div><p>표지 그림을 보시면 곡선이 세 개 있습니다. 펴진 것, 중간, 많이 꺾인 것입니다.</p></div></div>
+
+<ul>
+<li>곡선이 <strong>펴져 있으면</strong>: 사람을 조금 줄이고 기계를 조금 늘리면 메워진다. 바꿔 쓰기가 쉽다.</li>
+<li>곡선이 <strong>많이 꺾여 있으면</strong>: 사람을 조금만 줄여도 기계를 많이 늘려야 한다. 바꿔 쓰기가 어렵다.</li>
+</ul>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>이게 왜 그렇게 중요해요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>고령화 대응 정책이 여기서 갈리기 때문입니다.</p></div></div>
+
+<table><thead><tr><th>바꿔 쓰기가</th><th>사람이 줄면</th><th>무엇을 해야 하나</th></tr></thead><tbody>
+<tr><td>쉽다면</td><td>기계·AI 투자로 상당히 메워진다</td><td>투자 지원, 자동화 촉진</td></tr>
+<tr><td>어렵다면</td><td>투자만으로는 메워지지 않는다</td><td>사람을 늘리는 쪽도 함께 (이민, 경력 연장)</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>하나만 짚자. 바꿔 쓰기 어려운 공장이 나쁜 공장은 아니야. 사람 판단이 꼭 필요한 일이 많다는 뜻일 수도 있어.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>병원의 간호 업무와 창고의 짐 나르는 업무 중, 사람과 기계를 바꿔 쓰기 더 쉬운 쪽은 어디일까요?</p>
+<details class="ans"><summary>답 보기</summary><p>일반적으로 창고 쪽이 바꿔 쓰기 쉽습니다. 짐을 옮기는 일은 기계로 옮겨 놓기가 비교적 수월합니다. 간호 업무에는 환자 상태를 살피고 판단하는 일이 섞여 있어 기계로 바꾸기 어려운 부분이 큽니다. 다만 같은 간호 업무 안에서도 기록 정리 같은 일은 바꾸기 쉬운 편입니다. 그래서 산업 단위보다 업무 단위로 봐야 한다는 이야기가 3부에서 나옵니다.</p></details>
+
+<hr>
+<span id="ch3" class="anc"></span>
+<h2 id="s7">3장. 콥-더글러스가 미리 정해 버리는 것 <a class="alt" href="textbook.html#ch3">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그러면 휘어진 정도를 담는 식을 바로 보면 되지 않나요? 왜 다른 식부터 봐요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>가장 널리 쓰는 식이 무엇을 미리 정해 버리는지 먼저 보면, 다음 식이 왜 필요한지가 분명해집니다. 콥-더글러스라는 식입니다.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>이거야. 교과서에도 실무에도 제일 많이 나와. 계산이 깔끔해.</p></div></div>
+
+<div class="eq">Y = A · L<sup>α</sup> · K<sup>1−α</sup>
+<small>콥-더글러스 생산함수. α가 0.6이면 지수는 각각 0.6과 0.4가 됩니다.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>글자가 다섯 개나 있어요. 하나씩 알려 주세요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>학교 수학으로 보면 지수법칙입니다. 2³ = 8 처럼 밑에 있는 수를 지수만큼 곱하는 것이고, 지수가 0.6처럼 소수여도 규칙은 같습니다. 글자는 이렇습니다.</p></div></div>
+
+<table><thead><tr><th>조각</th><th>읽는 법</th><th>뜻</th></tr></thead><tbody>
+<tr><td>Y</td><td>와이</td><td>생산량</td></tr>
+<tr><td>A</td><td>에이</td><td>기술 수준. 같은 투입으로 얼마나 많이 만드는가</td></tr>
+<tr><td>L</td><td>엘</td><td>사람 수</td></tr>
+<tr><td>K</td><td>케이</td><td>기계 대수</td></tr>
+<tr><td>α</td><td>알파</td><td>생산에서 사람이 차지하는 비중. 0과 1 사이</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>알파가 0.6이면 사람 쪽이 6할이라는 거군요. 말로 풀면 사람 수를 0.6제곱하고 기계 대수를 0.4제곱해서 곱한다, 맞죠?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>정확합니다. 거기에 기술 수준 A를 곱하면 생산량입니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그런데 이 식 어디에 "휘어진 정도"가 들어 있어요? 안 보이는데요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>좋은 지점을 짚으셨습니다. 없습니다. 이 식에는 그 자리가 아예 없습니다. α를 바꾸면 사람과 기계의 비중은 바뀌지만, 휘어진 정도는 언제나 같은 값으로 고정됩니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그 고정된 값이 얼마인데요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>이름과 함께 5장에서 말씀드리겠습니다. 지금은 "하나로 고정되어 있다"만 들고 가면 됩니다.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>문제는 2장의 가·나·다 공장이 다 다른 성질인데 이 식으론 그 차이를 적을 수가 없다는 거야. 반도체 공장이랑 요양원을 같은 성질로 놓고 계산하게 돼.</p></div></div>
+
+<div class="ai"><h4>AI 판단 코너</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>그래도 콥-더글러스로 돌려 보니까 잘 맞던데? 이걸로 쓰면 되겠다.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>잘 맞는 거랑 맞게 세운 거랑 달라. 네가 재려던 게 "휘어진 정도"였는데, 그 식은 그걸 재기도 전에 정해 놨잖아.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>프로그램이 내놓는 적합도만 보면 이걸 놓칩니다. 결과를 받았을 때 "이 식이 무엇을 미리 정해 놓았나"를 먼저 물어보세요.</p></div></div>
+</div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>콥-더글러스가 틀린 식은 아닙니다. 휘어진 정도를 따질 필요가 없는 질문에는 지금도 잘 쓰입니다. 다만 우리 질문에는 맞지 않습니다. 재려는 것이 바로 그 고정된 자리이기 때문입니다.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>콥-더글러스 식에서 α를 0.6에서 0.7로 바꾸면 무엇이 달라질까요?</p>
+<details class="ans"><summary>답 보기</summary><p>사람이 차지하는 비중이 커집니다. 사람 수가 바뀔 때 생산량이 더 민감하게 반응합니다. 하지만 "사람 1명을 기계 몇 대로 바꿀 수 있는가"의 성질 자체는 달라지지 않습니다. α는 비중을 조절할 뿐, 바꿔 쓰는 정도를 조절하지 않습니다.</p></details>
+
+<hr>
+<span id="ch4" class="anc"></span>
+<h2 id="s8">4장. CES 함수 읽기 <a class="alt" href="textbook.html#ch4">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그럼 휘어진 정도를 담는 식은 어떻게 생겼어요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>그 정도를 글자 하나로 식 안에 넣어 둡니다. 그 글자에 어떤 수가 들어가느냐에 따라 곡선 모양이 달라지고, 값은 데이터를 보고 정합니다. CES 생산함수라고 합니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>CES가 무슨 뜻이에요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>Constant Elasticity of Substitution, 바꿔 쓰는 정도가 일정한 생산함수라는 뜻입니다. 일정하다는 말은 "산출량이 늘거나 줄어도 그 정도는 변하지 않는다"는 뜻이지, "모든 공장이 같다"는 뜻이 아닙니다.</p></div></div>
+
+<div class="eq">Y = A · [ α · L<sup>−ρ</sup> + (1−α) · K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>CES 생산함수. ρ 자리에 어떤 수가 들어가느냐에 따라 곡선 모양이 달라집니다.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>지수에 빼기가 붙어 있어요. 이건 어떻게 읽어요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>학교 수학으로 보면 음수 지수입니다. 2<sup>−1</sup> = 1/2 처럼, 지수에 빼기가 붙으면 역수가 됩니다. 10<sup>−0.5</sup>는 10의 제곱근으로 나눈 값, 0.316입니다.</p></div></div>
+
+<table><thead><tr><th>조각</th><th>읽는 법</th><th>뜻</th></tr></thead><tbody>
+<tr><td>L<sup>−ρ</sup></td><td>엘의 마이너스 로 제곱</td><td>사람 수를 로만큼 제곱한 값의 역수</td></tr>
+<tr><td>ρ</td><td>로</td><td>바꿔 쓰기가 얼마나 어려운지. 클수록 어렵다</td></tr>
+<tr><td>α</td><td>알파</td><td>사람이 차지하는 비중</td></tr>
+<tr><td>[ ]<sup>−1/ρ</sup></td><td>대괄호의 마이너스 일 나누기 로 제곱</td><td>안에서 더한 값을 원래 단위로 되돌리는 자리</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>로가 세 군데 나오는데 다 같은 로 맞죠? 네, 알겠습니다. 숫자를 직접 넣어 보고 싶어요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>값은 이렇게 정했어. 알파 0.6, 로 0.5, 그리고 A는 사람 10명·기계 5대에서 빵이 꼭 100개가 되도록 맞춘 13.588이야.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>계산 순서를 적습니다.</p></div></div>
+
+<ol>
+<li>10<sup>−0.5</sup> = 0.3162 → 0.6을 곱하면 0.1897</li>
+<li>5<sup>−0.5</sup> = 0.4472 → 0.4를 곱하면 0.1789</li>
+<li>둘을 더하면 0.3686</li>
+<li>0.3686을 −2제곱하면 (−1/0.5 = −2) 7.360</li>
+<li>13.588을 곱하면 <strong>100.0</strong></li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>빵 100개가 나왔어요. 그럼 사람을 한 명 줄여 볼게요.</p></div></div>
+
+<table><thead><tr><th>사람</th><th>기계</th><th>빵</th></tr></thead><tbody>
+<tr><td>10명</td><td>5대</td><td>100.0개</td></tr>
+<tr><td>9명</td><td>5대</td><td>94.7개</td></tr>
+<tr><td>8명</td><td>5대</td><td>88.9개</td></tr>
+<tr><td><b>9명</b></td><td><b>5.63대</b></td><td><b>100.0개</b> ← 기계를 늘려 메움</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>사람 1명이 기계 0.63대랑 맞바뀐 거네요. 그럼 답이 나온 거 아니에요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>아니. 그 0.63은 로를 0.5로 정했으니까 나온 값이야. 로를 다르게 넣으면 다른 값이 나와.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>그래서 다음 질문이 둘입니다. 로에 실제로 어떤 수가 들어가야 하는가. 그리고 그 수를 어떻게 읽어야 하는가. 5장에서 다룹니다.</p></div></div>
+
+<div class="rest"><b>여기서 한 번 멈춰도 괜찮습니다</b>
+<p>지수에 빼기가 붙은 식은 처음 보면 다들 오래 봅니다. 지금 단계에서 필요한 것은 식을 외우는 것이 아니라, <b>ρ라는 글자 하나가 곡선 모양을 정한다</b>는 것만 잡는 것입니다. 그것만 들고 5장으로 가면 됩니다.</p>
+</div>
+
+<div class="qline">확인 질문</div>
+<p>위 표에서 사람이 10명에서 9명으로 줄 때 빵은 5.3개 줄었습니다(100.0 → 94.7). 9명에서 8명으로 줄 때는 5.8개 줄었습니다(94.7 → 88.9). 왜 뒤쪽이 더 많이 줄까요?</p>
+<details class="ans"><summary>답 보기</summary><p>사람이 적어질수록 사람 한 명의 몫이 커지기 때문입니다. 기계는 5대로 그대로인데 사람만 줄면, 남은 사람 한 명이 감당하는 몫이 점점 커집니다. 그래서 같은 1명이 빠져도 뒤로 갈수록 타격이 큽니다. 생산함수가 이 성질을 담고 있습니다.</p></details>
+
+<hr>
+<span id="ch5" class="anc"></span>
+<h2 id="s9">5장. 대체탄력성 — 숫자 하나가 말하는 것 <a class="alt" href="textbook.html#ch5">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>로가 0.5라는 걸 들어도 감이 안 와요. 이게 큰 건가요, 작은 건가요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>바로 읽히지 않는 게 맞습니다. 로는 식을 세우기 편하라고 넣은 자리일 뿐, 뜻을 바로 읽을 수 있는 모양이 아닙니다. 그래서 한 번 변환합니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>변환해서 뭘로 만드는데요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>읽으면 바로 뜻이 나오는 숫자로 만듭니다. "요소가격비가 1% 바뀌면 투입비율이 몇 % 바뀌는가"가 되도록요. 그 숫자를 대체탄력성이라고 하고 σ로 적습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>요소가격비가 뭐예요? 처음 듣는 말인데요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>사람 한 명 쓰는 값이 임금 w, 기계 한 대 쓰는 값이 자본비용 r. 이 둘을 나눈 게 요소가격비야. 기계 한 대 값에 비해 사람 한 명 값이 몇 배인가.</p></div></div>
+
+<table><thead><tr><th>조각</th><th>읽는 법</th><th>뜻</th></tr></thead><tbody>
+<tr><td>w</td><td>더블유</td><td>임금. 사람 한 명을 쓰는 값</td></tr>
+<tr><td>r</td><td>아르</td><td>자본비용. 기계 한 대를 쓰는 값</td></tr>
+<tr><td>w/r</td><td>더블유 나누기 아르</td><td>요소가격비</td></tr>
+<tr><td>K/L</td><td>케이 나누기 엘</td><td>투입비율. 사람 한 명당 기계 몇 대인가</td></tr>
+<tr><td>σ</td><td>시그마</td><td>대체탄력성</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>사람 값이 비싸지면 기계를 늘리는 게 자연스럽네요. 얼마나 늘리는지가 시그마고요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>정확합니다. 로에서 시그마를 구하는 식은 간단합니다.</p></div></div>
+
+<div class="eq">σ = 1 / (1 + ρ)
+<small>ρ = 0.5 이면 σ = 1/1.5 = 0.667 입니다.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>정말 그렇게 읽히는지 확인하고 싶어요. 숫자로 보여 주세요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>요소가격비를 3에서 3.3으로 10% 올려 봤어. 시그마를 셋으로 바꿔 가면서.</p></div></div>
+
+<table><thead><tr><th>σ</th><th>처음 투입비율</th><th>10% 오른 뒤</th><th>변화</th></tr></thead><tbody>
+<tr><td>0.667</td><td>1.587</td><td>1.692</td><td>+6.6%</td></tr>
+<tr><td>1.0</td><td>2.000</td><td>2.200</td><td>+10.0%</td></tr>
+<tr><td>1.5</td><td>2.828</td><td>3.263</td><td>+15.4%</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>10%에 시그마를 곱한 값이랑 거의 같아요. 0.667 곱하면 6.67%, 표에는 6.6%. 1.5 곱하면 15%, 표에는 15.4%.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>그렇게 읽으시면 됩니다. 10%처럼 큰 폭으로 움직이면 소수 첫째 자리에서 조금 벌어지고, 1%처럼 작게 움직이면 거의 정확히 맞습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그럼 시그마가 1보다 크면 좋은 거고 작으면 나쁜 거예요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>좋고 나쁨이 아니라 성질입니다. 세 구간으로 읽습니다.</p></div></div>
+
+<table><thead><tr><th>σ</th><th>뜻</th><th>사람이 줄면</th></tr></thead><tbody>
+<tr><td>σ &gt; 1</td><td>바꿔 쓰기 쉽다 (대체 관계)</td><td>기계·AI 투자로 상당히 메워진다</td></tr>
+<tr><td>σ = 1</td><td>콥-더글러스와 같아진다</td><td>3장의 식과 같은 상황</td></tr>
+<tr><td>σ &lt; 1</td><td>바꿔 쓰기 어렵다 (보완 관계)</td><td>투자만으로는 메워지지 않는다</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>3장에서 콥-더글러스가 하나로 고정한다던 그 값이 시그마였군요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>맞습니다. 콥-더글러스는 σ를 언제나 1로 놓습니다. CES는 그 자리를 비워 두고 데이터에 묻습니다.</p></div></div>
+
+<div class="ai"><h4>AI 판단 코너</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>추정해 보니 시그마가 1.2래. 1보다 크니까 사람을 줄여도 기계로 메워지겠네. 인력 감축해도 되겠다.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그 1.2는 어느 기간, 어느 산업 숫자예요?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>전체 평균 하나로 나온 값이면 산업별 차이가 다 묶여 있어. 네 회사가 평균 쪽인지 바깥쪽인지는 그 숫자로 몰라.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>σ 하나를 받으면 세 가지를 같이 물어보세요. 어느 기간인가, 어느 범위인가, 몇 개 관측치로 구했는가. 세 번째가 왜 중요한지는 19장에서 다룹니다.</p></div></div>
+</div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>회사에서는 이걸 어디에 써요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>"자동화 투자로 인력을 얼마나 줄일 수 있나"를 물을 때, 그 질문이 결국 σ를 묻는 것입니다. 업무 단위로 σ를 짐작해 보면 투자 순서를 정할 수 있습니다. σ가 큰 업무부터 자동화하고, σ가 작은 업무에는 사람을 남기는 식입니다.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>단, 지금까지는 사람이랑 기계 둘만 놓고 얘기했어. 어떤 사람인지, 어떤 기계인지는 아직 안 봤지. 3부에서 요소를 늘려.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>어떤 산업의 σ가 0.4로 추정되었습니다. 이 산업에서 임금이 오르면 기업은 어떻게 할까요?</p>
+<details class="ans"><summary>답 보기</summary><p>σ가 0.4면 바꿔 쓰기가 어려운 쪽입니다. 임금이 10% 올라도 기계로 바꾸는 정도는 4%쯤에 그칩니다. 기계로 돌리기 어려우니 비용 상승을 상당 부분 그대로 떠안게 됩니다. 제품 가격을 올리거나, 생산량 자체를 줄이거나, 다른 데서 비용을 아끼는 쪽으로 갑니다. 사람을 기계로 바꾸는 선택지는 크게 도움이 되지 않습니다.</p></details>
+
+<h1 id="s10">여기까지 온 길</h1>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>1부를 기록으로 정리합니다.</p></div></div>
+
+<ol>
+<li>0장 — 한국은 일할 사람이 모자란 쪽을 걱정한다. 질문의 방향이 서구와 다르다.</li>
+<li>1장 — 느낌으로 말하지 않으려면 투입과 산출을 잇는 식이 필요하다.</li>
+<li>2장 — 핵심은 "같은 산출량을 내는 조합 곡선이 얼마나 휘어 있는가"다.</li>
+<li>3장 — 가장 널리 쓰는 콥-더글러스는 그 값을 1로 못박는다.</li>
+<li>4장 — CES는 그 자리를 ρ라는 글자로 비워 둔다.</li>
+<li>5장 — ρ를 읽기 좋게 바꾼 것이 대체탄력성 σ다.</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그럼 이제 사람을 몇 명 쓰는지 바로 나와요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>아직입니다. 지금까지는 가능한 조합만 알았지, 그중 어느 조합을 고를지는 모릅니다. 2부에서 비용이 들어옵니다. 사람 값과 기계 값을 알면 공장이 어느 조합을 고를지 정해집니다. 1부의 σ가 거기서 다시 나옵니다.</p></div></div>
+
+<div class="pager"><span></span><span>2부는 작성 중입니다 · <a href="index.html#map">진행 상황 보기</a></span></div>
+
+</main></div>
+<footer>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표<br><small>캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<script>(()=>{let moved=false;addEventListener('wheel',()=>moved=true,{once:true});addEventListener('touchmove',()=>moved=true,{once:true});const go=()=>{if(moved||!location.hash)return;const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()};addEventListener('load',()=>{go();setTimeout(go,600)})})();</script>
+</body></html>

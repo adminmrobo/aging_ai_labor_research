@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일할 사람이 줄어든다</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="사람이 줄 때 기계와 AI로 얼마나 메울 수 있을까. 생산함수라는 도구 하나로 고령화·AI·이민의 노동수요 효과를 처음부터 따져 봅니다.">
+<meta property="og:title" content="일할 사람이 줄어든다"><meta property="og:description" content="사람이 줄 때 기계와 AI로 얼마나 메울 수 있을까. 생산함수 하나로 따져 봅니다."><meta property="og:image" content="images/cover.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.pw{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+.sub2{color:var(--ink2);font-size:14px;margin:-4px 0 12px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:6px 0 28px}
+.st{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.st:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.st .no{width:24px;height:24px;border-radius:50%;background:#8b949e;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.st b{font-size:15px}.st p{margin:0;font-size:13px;color:var(--ink2);line-height:1.55}
+.st.sel{border:2px solid var(--blue);background:#f3f8fe}.st.sel .no{background:var(--blue)}
+.st:not(:last-child)::after{content:"›";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:#8b949e;font-size:18px}
+.hd{display:flex;align-items:center;gap:6px}
+.who{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.who img{width:34px;height:34px;border-radius:50%;border:2px solid;background:#fff;flex:none}
+.who .q{font-size:12.5px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:4px 10px 10px 10px;padding:6px 9px;color:var(--ink2);align-self:stretch}
+.nm{display:flex;align-items:center;gap:6px}.nm em{font-style:normal;font-size:12.5px;font-weight:600}
+.go{margin-top:auto;font-size:12.5px;color:var(--blue)}
+.ch{border:1px solid var(--line);border-radius:16px;padding:18px;margin:8px 0 28px;background:#fff}
+.ch>h2{margin:0 0 10px}
+.ask{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.ask .who .q{font-size:13.5px}
+.chg{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.or{align-self:center;font-weight:800;color:#8b949e;font-size:15px}
+.cc{border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.cc:hover{transform:translateY(-2px)}.cc.tb{border-color:#257de0}.cc.dg{border-color:#7F77DD}
+.cc .ty{align-self:flex-start;font-size:12.5px;font-weight:700;color:#fff;border-radius:8px;padding:2px 9px}
+.cc h3{margin:0;font-size:20px}.cc .for{margin:0;font-size:14px;color:var(--ink2);line-height:1.65}
+.cc ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7}
+.smp{background:#f7f9fb;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.65}
+.smp .cap{font-size:11.5px;color:var(--ink2);font-weight:600;margin-bottom:4px}
+.smp b.h{display:block;font-size:13px;margin:4px 0 2px}
+.smp table{border-collapse:collapse;margin-top:4px;display:table}
+.smp td,.smp th{border:1px solid var(--line);padding:1px 8px;font-size:12px;white-space:nowrap}
+.ln{display:flex;gap:6px;align-items:flex-start;margin:3px 0}
+.ln img{width:26px;height:26px;border-radius:50%;border:2px solid;flex:none;background:#fff}
+.ln span{background:#fff;border:1px solid var(--line);border-radius:4px 10px 10px 10px;padding:3px 8px}
+.cc .go2{margin-top:auto;font-weight:700;font-size:14.5px}.cc.tb .go2{color:#257de0}.cc.dg .go2{color:#7F77DD}
+.same{font-size:13.5px;color:var(--ink2);margin:12px 0 0;text-align:center}
+.toc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 24px;margin-bottom:28px}
+.toc2 h3{font-size:15px;margin:14px 0 6px}.toc2 ol{margin:0;padding-left:28px}
+.toc2 li{font-size:14.5px;line-height:1.9}.toc2 a{text-decoration:none}
+.toc2 a.d{white-space:nowrap;font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:0 7px;margin-left:4px}
+.toc2 li.todo{color:var(--ink3)}
+.fold{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0}
+.fold summary{cursor:pointer;font-weight:600;font-size:16px}.fold[open] summary{margin-bottom:8px}
+.stat{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0 28px}
+.stat table{margin:0;width:100%;display:table}
+.cover img{max-height:300px;object-fit:cover;object-position:left center}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}.st::after{display:none}}
+@media(max-width:860px){.ask{grid-template-columns:1fr}.chg{grid-template-columns:1fr}.or{justify-self:center}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="in"><b>일할 사람이 줄어든다</b><nav>
+<a href="index.html" class="on">처음</a><a href="textbook.html">친절한 기본서</a><a href="dialogue.html">연구소 식구들의 대화</a>
+<a href="#map">장 지도</a><a href="docs/research_protocol.md">연구 절차서</a>
+</nav></div></header>
+<div class="pw">
+
+<figure class="cover"><img src="images/cover.svg" alt="같은 양을 생산하는 사람과 기계의 조합 곡선 세 개. 바꿔 쓰기가 쉬울수록 곡선이 펴지고, 어려울수록 꺾인다." width="1600" height="900"></figure>
+
+<section class="hero"><div class="eyebrow">고령화·AI·이민의 노동수요 효과</div>
+<h1>일할 사람이 줄어든다</h1>
+<p>사람이 줄 때 기계와 AI로 얼마나 메울 수 있을까요. 빵 10개, 기계 5대 같은 작은 숫자로 처음부터 따라갑니다. 코드와 수식을 몰라도 됩니다.</p></section>
+
+<section class="three"><h2>처음 오신 분께 — 이 페이지를 3줄로</h2><ol>
+<li><b>무엇을</b>: 사람이 줄 때 기계와 AI로 얼마나 메울 수 있는지를, 생산함수라는 도구 하나로 따져 봅니다.</li>
+<li><b>왜 중요한가</b>: 서구의 AI 논의는 실업을 걱정하지만, 한국은 일할 사람 자체가 모자랍니다. 질문의 방향이 다릅니다.</li>
+<li><b>업무에서는</b>: "AI를 들였으니 사람을 줄여도 되나"라는 물음에, 느낌이 아니라 숫자 하나로 답하는 방법을 익힙니다.</li></ol>
+<p class="free">영어 약어 풀이 — CES = Constant Elasticity of Substitution(바꿔 쓰는 정도가 일정한 생산함수). GDP = 국내총생산. HAC = 자기상관과 이분산에 견디는 표준오차 계산법(19장에서 다룹니다).</p></section>
+
+<section class="flow"><h2>이 책이 따라가는 다섯 걸음</h2>
+<p class="sub2">연구소 식구들이 걸음마다 한마디씩 합니다. 카드를 누르면 해당 장으로 갑니다.</p>
+<div class="steps">
+
+<a class="st" href="textbook.html#ch1"><div class="hd"><span class="no">1</span><b>도구 고르기</b></div>
+<p>투입과 산출의 관계를 적는 식을 고릅니다.</p>
+<div class="who"><span class="nm"><img src="images/chars/jupanbot_E07.webp" alt="주판봇" width="34" height="34" style="border-color:#378ADD"><em style="color:#378ADD">주판봇</em></span><span class="q">사람과 기계를 넣으면 생산량이 나오는 식이야.</span></div>
+<span class="go">1~4장 →</span></a>
+
+<a class="st sel" href="textbook.html#ch5"><div class="hd"><span class="no">2</span><b>숫자 하나 정하기</b></div>
+<p>바꿔 쓰는 정도를 한 숫자로 잽니다. 이 책의 중심입니다.</p>
+<div class="who"><span class="nm"><img src="images/chars/doctor_E16.webp" alt="박사" width="34" height="34" style="border-color:#444444"><em style="color:#444444">박사</em></span><span class="q">이 숫자 하나로 결론이 갈립니다.</span></div>
+<span class="go">5장 →</span></a>
+
+<a class="st" href="textbook.html#ch9"><div class="hd"><span class="no">3</span><b>사람 수 구하기</b></div>
+<p>기업이 실제로 몇 명을 쓸지 계산합니다.</p>
+<div class="who"><span class="nm"><img src="images/chars/haru_E10.webp" alt="하루" width="34" height="34" style="border-color:#1D9E75"><em style="color:#1D9E75">하루</em></span><span class="q">비율만으론 사람 수가 안 나와요.</span></div>
+<span class="go">6~10장 →</span></a>
+
+<a class="st" href="textbook.html#ch11"><div class="hd"><span class="no">4</span><b>세 가지 넣기</b></div>
+<p>고령화·AI·이민을 식에 들여놓습니다.</p>
+<div class="who"><span class="nm"><img src="images/chars/fruitfly_E09.webp" alt="초파리" width="34" height="34" style="border-color:#D85A30"><em style="color:#D85A30">초파리</em></span><span class="q">AI를 자본에 묶으면 두 얼굴이 섞여.</span></div>
+<span class="go">11~15장 →</span></a>
+
+<a class="st" href="textbook.html#ch16"><div class="hd"><span class="no">5</span><b>숫자 재기</b></div>
+<p>한국 데이터로 실제 값을 구합니다.</p>
+<div class="who"><span class="nm"><img src="images/chars/sia_E10.webp" alt="시아" width="34" height="34" style="border-color:#D4537E"><em style="color:#D4537E">시아</em></span><span class="q">통계표 이름과 변수 이름이 다르네요.</span></div>
+<span class="go">16~20장 →</span></a>
+
+</div></section>
+
+<section class="ch" id="choose"><h2>어떻게 읽을까요? 둘 중 하나를 고르세요</h2>
+<div class="ask">
+<div class="who"><span class="nm"><img src="images/chars/sia_E04.webp" alt="시아" width="34" height="34" style="border-color:#D4537E"><em style="color:#D4537E">시아</em></span><span class="q">저는 차례대로 정리된 설명이 좋아요. 표랑 식이 한 줄씩 나오면 편해요.</span></div>
+<div class="who"><span class="nm"><img src="images/chars/moa_E09.webp" alt="모아" width="34" height="34" style="border-color:#7F77DD"><em style="color:#7F77DD">모아</em></span><span class="q">저는 누가 묻고 답하는 걸 보면 더 잘 들어와요. 제가 궁금한 걸 먼저 물어 주니까요.</span></div>
+<div class="who"><span class="nm"><img src="images/chars/haru_E10.webp" alt="하루" width="34" height="34" style="border-color:#1D9E75"><em style="color:#1D9E75">하루</em></span><span class="q">둘 다 같은 장이에요. 읽다가 장마다 다른 쪽으로 건너갈 수도 있어요.</span></div>
+</div>
+<div class="chg">
+
+<a class="cc tb" href="textbook.html"><span class="ty" style="background:#257de0">설명서 방식</span>
+<h3>친절한 기본서</h3>
+<p class="for">이런 분께: 한 장씩 차분히 정리하며 읽고 싶은 분, 수업 자료나 복습용으로 쓰려는 분.</p>
+<ul><li>장마다 질문 → 작은 숫자 → 원리 → 식 → 손계산 → 해석 → 확인 질문</li><li>확인 질문에는 접어 둔 답이 있어요</li></ul>
+<div class="smp"><div class="cap">맛보기 · 4장 「CES 함수 읽기」</div>
+<b class="h">사람 한 명이 빠지면</b>
+<table><tr><th>사람</th><th>기계</th><th>빵</th></tr><tr><td>10명</td><td>5대</td><td>100개</td></tr><tr><td>9명</td><td>5대</td><td>94.7개</td></tr><tr><td>9명</td><td>5.63대</td><td>100개</td></tr></table></div>
+<span class="go2">기본서로 읽기 →</span></a>
+
+<span class="or">또는</span>
+
+<a class="cc dg" href="dialogue.html"><span class="ty" style="background:#7F77DD">대화 방식</span>
+<h3>연구소 식구들의 대화</h3>
+<p class="for">이런 분께: 설명을 읽다 "왜요?"가 먼저 떠오르는 분, 누군가 대신 물어봐 주면 편한 분.</p>
+<ul><li>시아·모아·하루가 묻고, 주판봇·초파리·박사가 답합니다</li><li>기본서와 같은 장 번호, 같은 숫자</li></ul>
+<div class="smp"><div class="cap">맛보기 · 4장 「CES 함수 읽기」</div>
+<div class="ln"><img src="images/chars/moa_E04.webp" alt="모아" width="26" height="26" style="border-color:#7F77DD"><span>ρ는 뭐라고 읽어요?</span></div>
+<div class="ln"><img src="images/chars/doctor_E13.webp" alt="박사" width="26" height="26" style="border-color:#444444"><span>"로"라고 읽습니다. 바꿔 쓰기가 얼마나 어려운지를 담은 숫자예요.</span></div>
+</div>
+<span class="go2">대화로 읽기 →</span></a>
+
+</div>
+<p class="same">두 버전은 내용과 숫자가 같습니다. 장 제목 옆에서 서로 건너뛸 수 있습니다.</p>
+</section>
+
+<section id="map"><h2>지금까지 쓴 곳과 쓰는 중인 곳</h2>
+<p class="sub2">1부까지 올렸습니다. 5부 결과는 데이터를 다 모은 뒤에 채웁니다. 아직 없는 장은 흐리게 두었습니다.</p>
+<div class="stat"><table>
+<thead><tr><th>부</th><th>장</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>출발</td><td>0장</td><td>올림</td></tr>
+<tr><td>1부. 생산함수라는 도구</td><td>1~5장</td><td>올림</td></tr>
+<tr><td>2부. 사람 수는 어떻게 나오나</td><td>6~10장</td><td>쓰는 중</td></tr>
+<tr><td>3부. 고령화·AI·이민을 넣으면</td><td>11~15장</td><td>쓰는 중</td></tr>
+<tr><td>4부. 숫자를 어디서 가져오나</td><td>16~20장</td><td>쓰는 중</td></tr>
+<tr><td>5부. 결과 읽기</td><td>21장</td><td>데이터 확보 후</td></tr>
+<tr><td>마지막</td><td>실전 연습장</td><td>쓰는 중</td></tr>
+</tbody></table></div>
+
+<details class="fold"><summary>본문 목차 펼치기</summary>
+<div class="toc2">
+<div><h3>출발</h3><ol start="0">
+<li><a href="textbook.html#ch0">일할 사람이 줄어든다</a><a class="d" href="dialogue.html#ch0">대화</a></li>
+</ol>
+<h3>1부. 생산함수라는 도구</h3><ol>
+<li><a href="textbook.html#ch1">생산함수가 무엇인가</a><a class="d" href="dialogue.html#ch1">대화</a></li>
+<li><a href="textbook.html#ch2">사람과 기계를 바꿔 쓸 수 있을까</a><a class="d" href="dialogue.html#ch2">대화</a></li>
+<li><a href="textbook.html#ch3">콥-더글러스가 미리 정해 버리는 것</a><a class="d" href="dialogue.html#ch3">대화</a></li>
+<li><a href="textbook.html#ch4">CES 함수 읽기</a><a class="d" href="dialogue.html#ch4">대화</a></li>
+<li><a href="textbook.html#ch5">대체탄력성 — 숫자 하나가 말하는 것</a><a class="d" href="dialogue.html#ch5">대화</a></li>
+</ol></div>
+<div><h3>2부. 사람 수는 어떻게 나오나</h3><ol start="6">
+<li class="todo">기업은 무엇을 정하는가</li>
+<li class="todo">제약이 있는 최적화</li>
+<li class="todo">최적 투입비율 구하기</li>
+<li class="todo">노동수요함수 완성</li>
+<li class="todo">임금이 1% 오르면</li>
+</ol>
+<h3>3부. 고령화·AI·이민을 넣으면</h3><ol start="11">
+<li class="todo">고령화는 왜 생산성을 낮추나</li>
+<li class="todo">AI는 대체인가 보완인가</li>
+<li class="todo">고령화가 오히려 AI를 부른다</li>
+<li class="todo">이민을 같은 노동으로 볼 것인가</li>
+<li class="todo">요소를 넷으로 늘리면 생기는 문제</li>
+</ol></div>
+<div><h3>4부. 숫자를 어디서 가져오나</h3><ol start="16">
+<li class="todo">무엇을 재야 하나</li>
+<li class="todo">한국은행에서 데이터 가져오기</li>
+<li class="todo">주기가 다른 데이터 맞추기</li>
+<li class="todo">195개 행이 195개 정보가 아닌 이유</li>
+<li class="todo">어떻게 추정하나</li>
+</ol>
+<h3>5부. 결과 읽기</h3><ol start="21">
+<li class="todo">추정 결과 읽기 — 데이터 확보 후</li>
+</ol>
+<h3>마지막</h3><ol><li class="todo">실전 연습장</li></ol></div>
+</div></details>
+</section>
+
+<section><h2>이 해설의 바탕</h2>
+<p>해설의 모든 식과 데이터 목록은 연구 절차서에서 가져왔습니다. 절차서에는 가설, 식별 전략, 데이터 출처, 한계가 적혀 있습니다.</p>
+<ul>
+<li><a href="docs/research_protocol.md">연구 절차서</a> — 목적·모델·데이터·전처리·한계·참고문헌</li>
+<li><a href="docs/content_plan.md">해설 제작 기획안</a> — 사실 카드, 개념정리, 대본 계획</li>
+<li><a href="https://github.com/adminmrobo/aging_ai_labor_research">저장소</a> — 코드와 데이터 기록표</li>
+</ul>
+<blockquote><p>이 해설에는 추정 결과 수치가 아직 없습니다. 데이터를 모으는 중이기 때문입니다. 5부는 추정을 마친 뒤에 채웁니다. 지금 들어 있는 숫자는 모두 설명을 위해 만든 작은 예시이며, 그렇다고 본문에 밝혀 두었습니다.</p></blockquote>
+</section>
+
+</div>
+<footer>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표<br><small>캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+</body></html>
