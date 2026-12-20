@@ -38,7 +38,13 @@
 <a href="#s19">13장. 고령화가 오히려 AI를 부른다</a>
 <a href="#s20">14장. 이민을 같은 노동으로 볼 것인가</a>
 <a href="#s21">15장. 요소를 넷으로 늘리면 생기는 문제</a>
-<a class="part" href="#s22">여기까지 온 길</a>
+<a class="part" href="#s22">4부. 숫자를 어디서 가져오나</a>
+<a href="#s23">16장. 무엇을 재야 하나</a>
+<a href="#s24">17장. 한국은행에서 데이터 가져오기</a>
+<a href="#s25">18장. 주기가 다른 데이터 맞추기</a>
+<a href="#s26">19장. 195개 행이 195개 정보가 아닌 이유</a>
+<a href="#s27">20장. 어떻게 추정하나</a>
+<a class="part" href="#s28">여기까지 온 길</a>
 </aside><main>
 
 <figure class="cover"><img src="images/cover.svg" alt="같은 양을 생산하는 사람과 기계의 조합 곡선 세 개. 바꿔 쓰기가 쉬울수록 곡선이 펴지고, 어려울수록 꺾인다." width="1600" height="900"></figure>
@@ -936,9 +942,324 @@
 <p>겹친 CES에서 안쪽 묶음을 (절차 있는 업무, AI)가 아니라 (AI, 설비)로 바꾸면 무엇이 달라질까요?</p>
 <details class="ans"><summary>답 보기</summary><p>AI를 노동을 밀어내는 것이 아니라 설비의 한 종류로 보는 설정이 됩니다. 그러면 AI가 늘 때 먼저 밀려나는 것은 사람이 아니라 기존 설비입니다. 전혀 다른 이야기가 되고, 당연히 결과도 달라집니다. 묶는 방식이 곧 가정이라는 점이 여기서도 드러납니다. 그래서 묶는 방식을 밝히고, 다르게 묶었을 때도 계산해 봐야 합니다.</p></details>
 
-<h1 id="s22">여기까지 온 길</h1>
+<h1 id="s22">4부. 숫자를 어디서 가져오나</h1>
+<blockquote><p>개념정리: 0장 문제 제기 → 1부 도구 고르기 → 2부 사람 수 구하기 → 3부 세 가지 넣기 → <strong>4부 숫자 재기</strong></p></blockquote>
 
-<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>1부부터 3부까지를 기록으로 정리합니다.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>식은 다 섰습니다. 이제 글자 자리에 실제 숫자를 넣어야 합니다. 4부는 그 일을 다룹니다.</p></div></div>
+
+<hr>
+<span id="ch16" class="anc"></span>
+<h2 id="s23">16장. 무엇을 재야 하나 <a class="alt" href="textbook.html#ch16">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>9장 식에 글자가 여덟 개나 있었어요. 이걸 다 어디서 가져와요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>다 가져오는 건 아닙니다. 세 묶음으로 나뉩니다.</p></div></div>
+
+<table><thead><tr><th>글자</th><th>뜻</th><th>어떻게 얻나</th></tr></thead><tbody>
+<tr><td>Y</td><td>생산량</td><td>자료에서 가져온다</td></tr>
+<tr><td>L</td><td>노동 투입</td><td>자료에서 가져온다</td></tr>
+<tr><td>K</td><td>자본 투입</td><td>자료에서 가져온다</td></tr>
+<tr><td>w</td><td>임금</td><td>자료에서 가져온다</td></tr>
+<tr><td>r</td><td>자본비용</td><td><b>직접 만들어야 한다</b></td></tr>
+<tr><td>α</td><td>노동 비중</td><td>추정해서 구한다</td></tr>
+<tr><td>σ</td><td>대체탄력성</td><td><b>추정해서 구한다 — 이 연구의 목표</b></td></tr>
+<tr><td>A</td><td>기술 수준</td><td>나머지로 구한다</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>L은 그냥 취업자수 쓰면 되죠?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>안 돼. 11장에서 머릿수 말고 일한 양으로 세야 한다고 했잖아. 취업자수만 쓰면 근로시간이 줄어든 변화가 통째로 빠져.</p></div></div>
+
+<div class="eq">L = 취업자수 × 월평균 근로시간</div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>r은 왜 직접 만들어요? 통계표에 없어요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>없습니다. "기계 한 대를 한 해 쓰는 값"이라는 항목이 따로 없어서 만들어야 합니다. 세 가지가 들어갑니다. 빌린 돈의 이자, 값이 오른 만큼 뺀 것, 닳는 값.</p></div></div>
+
+<div class="eq">r = 명목금리 − 기대인플레이션 + 감가상각률</div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>금리 5%, 기대인플레 2%, 감가상각 8%로 넣어 볼게. 5 − 2 + 8 = 11%.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그냥 금리 5%를 쓰면 안 되나요? 간단한데.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>실제 11%를 5%로 재는 셈입니다. 절반 이하입니다. 그러면 요소가격비가 어긋납니다.</p></div></div>
+
+<div class="rest"><b>금리만 쓰면 어떻게 되나</b>
+<p>임금이 20만원일 때, 제대로 재면 요소가격비가 1.82인데 금리만 쓰면 4.00이 나옵니다. <b>2.2배 차이</b>입니다.</p>
+<p>8장에서 K/L이 w/r에 σ제곱으로 반응한다고 했습니다. 입력이 2.2배 어긋나면 결과도 그만큼 어긋납니다. r을 대충 만들면 σ 추정치가 통째로 틀립니다.</p>
+</div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>기록합니다. 이 연구에서 실제로 있었던 일입니다.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>처음 자료 목록을 짤 때 r이 빠져 있었습니다. 통계표 10종을 골라 놓고 보니 Y·K·L·w는 있는데 r이 없었습니다. 그 상태로는 기본 CES조차 추정할 수 없었습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>식에는 분명히 있는데 목록에서 빠진 거네요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>흔한 일이야. 꼭 하나씩 빠져. 그래서 식의 글자를 하나하나 짚으면서 목록이랑 대조해야 해.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>감가상각률을 8%가 아니라 4%로 잡으면 r은 어떻게 되고, 요소가격비는 어떻게 될까요?</p>
+<details class="ans"><summary>답 보기</summary><p>r = 5% − 2% + 4% = 7%가 됩니다. 요소가격비는 20 ÷ 7 = 2.86으로, 제대로 잡았을 때의 1.82보다 커집니다. 기계가 실제보다 싸 보이는 셈이니, 자료가 "기계를 더 썼어야 했다"고 말하는 것처럼 보입니다. 감가상각률은 자산 종류마다 다르므로 어느 값을 쓰는지 밝히고, 다른 값으로도 계산해 봐야 합니다.</p></details>
+
+<hr>
+<span id="ch17" class="anc"></span>
+<h2 id="s24">17장. 한국은행에서 데이터 가져오기 <a class="alt" href="textbook.html#ch17">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그 숫자들은 어디에 있어요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>대부분 한국은행 경제통계시스템에 있습니다. 통계표마다 번호가 붙어 있어 그 번호로 찾습니다.</p></div></div>
+
+<table><thead><tr><th>이 책의 글자</th><th>통계표</th><th>번호</th><th>주기</th></tr></thead><tbody>
+<tr><td>Y (생산량)</td><td>경제활동별 GDP (실질)</td><td>200Y106</td><td>분기</td></tr>
+<tr><td>K (자본)</td><td>자산별 순자본스톡 (실질)</td><td>291Y502</td><td>연간</td></tr>
+<tr><td>L (사람 수)</td><td>경제활동인구</td><td>901Y027</td><td>월간</td></tr>
+<tr><td>L (근로시간)</td><td>산업·규모별 임금 및 근로시간</td><td>901Y052</td><td>월간</td></tr>
+<tr><td>w (임금)</td><td>산업·규모별 임금 및 근로시간</td><td>901Y052</td><td>월간</td></tr>
+<tr><td>r의 재료</td><td>예금은행 대출금리</td><td>121Y006</td><td>월간</td></tr>
+<tr><td>고령화율</td><td>추계인구·고령인구비율</td><td>901Y028</td><td>연간</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>번호만 알면 끝이네요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>걸리는 게 넷 있어. 하나씩 보자.</p></div></div>
+
+<p><b>하나. 이름이 다릅니다.</b> 식에는 "노동"이라고 적혀 있지만 통계표에는 "경제활동인구"나 "취업자수"로 되어 있습니다. 어느 항목이 식의 어느 글자인지 표로 적어 두지 않으면 나중에 헷갈립니다.</p>
+
+<p><b>둘. 명목과 실질이 섞여 있습니다.</b> 같은 GDP라도 명목과 실질이 따로 있습니다. 생산량을 재려면 실질을 써야 합니다. 명목을 쓰면 물가 상승이 생산 증가로 잘못 잡힙니다.</p>
+
+<p><b>셋. 기준년도가 섞여 있습니다.</b> 2015년 기준과 2020년 기준이 섞이면 중간에 계열이 끊깁니다.</p>
+
+<p><b>넷. 공표가 늦는 자료가 있습니다.</b> 자본스톡은 보통 2년쯤 늦게 나옵니다. 2024년 이후가 비어 있을 수 있습니다.</p>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>이것만 조심하면 되겠네요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>하나 더 있습니다. 같은 통계표를 다른 날 받으면 값이 다를 수 있습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>네? 같은 번호인데요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>인구 추계는 새 조사 결과가 나오면 과거 수치까지 고쳐 발표합니다. 자본스톡도 기준을 바꾸면 거슬러 고칩니다. 그래서 번호만으로는 어떤 숫자를 썼는지 특정되지 않습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>그래서 받을 때마다 이것을 기록합니다. 받은 날짜, 기준년도, 파일의 지문, 표본의 시작과 끝.</p></div></div>
+
+<div class="ai"><h4>AI 판단 코너</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>자료 받아서 돌렸어. 작년에 돌렸을 때랑 결과가 좀 달라졌는데, 뭐 비슷하니까 됐지.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>코드를 안 고쳤는데 결과가 달라졌으면, 자료가 달라진 거 아니에요?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>받은 날짜를 안 적어 놨으면 어느 쪽이 바뀐 건지도 몰라. 자료가 개정된 건지, 내가 다른 항목을 골랐던 건지.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>"비슷하니까 됐다"가 가장 위험한 말입니다. 왜 달라졌는지 설명할 수 없으면, 두 결과 중 어느 것도 믿을 근거가 없습니다. 날짜를 적는 데는 10초가 걸립니다.</p></div></div>
+</div>
+
+<div class="qline">확인 질문</div>
+<p>실질 GDP 대신 명목 GDP를 쓰면 무엇이 잘못될까요?</p>
+<details class="ans"><summary>답 보기</summary><p>물가가 오른 만큼이 생산이 늘어난 것으로 잡힙니다. 실제로는 같은 양의 빵을 만들었는데 빵값이 올라 금액이 커진 것뿐일 수 있습니다. 그러면 노동이 늘지 않았는데 생산이 늘어난 것처럼 보여, 기술 수준 A가 올라간 것으로 잘못 계산됩니다. 임금도 마찬가지로 물가 상승분을 빼고 봐야 합니다.</p></details>
+
+<hr>
+<span id="ch18" class="anc"></span>
+<h2 id="s25">18장. 주기가 다른 데이터 맞추기 <a class="alt" href="textbook.html#ch18">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>17장 표를 보니까 주기가 다 달라요. 연간, 분기, 월간. 한 표에 어떻게 넣어요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>개수부터 세 보자. 2010년 1월부터 2026년 3월까지.</p></div></div>
+
+<table><thead><tr><th>자료</th><th>주기</th><th>관측치 수</th></tr></thead><tbody>
+<tr><td>고령화율</td><td>연간</td><td>17개</td></tr>
+<tr><td>실질 GDP</td><td>분기</td><td>65개</td></tr>
+<tr><td>취업자수</td><td>월간</td><td>195개</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>17개랑 195개를 나란히 놓을 수가 없네요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>두 방법이 있습니다. 긴 쪽에 맞추거나, 짧은 쪽에 맞추거나.</p></div></div>
+
+<p><b>방법 1. 월로 늘리기</b> — 연간 자료 하나를 그 해 12개월에 똑같이 적습니다. 분기 자료는 그 분기 3개월에 똑같이 적습니다. 모두 195행이 됩니다.</p>
+
+<table><thead><tr><th>연월</th><th>고령화율 (연간)</th><th>GDP (분기)</th><th>취업자수 (월간)</th></tr></thead><tbody>
+<tr><td>2010-01</td><td>11.0</td><td>278</td><td>2,320</td></tr>
+<tr><td>2010-02</td><td>11.0</td><td>278</td><td>2,335</td></tr>
+<tr><td>2010-03</td><td>11.0</td><td>278</td><td>2,380</td></tr>
+<tr><td>2010-04</td><td>11.0</td><td>285</td><td>2,405</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>왼쪽 두 개는 값이 계속 반복되네요. 고령화율은 열두 달 내내 11.0이고요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>방법 2는 반대야. 월간 자료를 석 달씩 평균 내서 분기로 만들어. 65행이 되지.</p></div></div>
+
+<table><thead><tr><th></th><th>월로 늘리기</th><th>분기로 줄이기</th></tr></thead><tbody>
+<tr><td>행 수</td><td>195개</td><td>65개</td></tr>
+<tr><td>월간 자료의 움직임</td><td>살아 있다</td><td>평균으로 뭉개진다</td></tr>
+<tr><td>반복되는 값</td><td>많다</td><td>없다</td></tr>
+<tr><td>표준오차</td><td><b>거짓으로 작아진다</b></td><td>제대로 나온다</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>마지막 줄이 무슨 뜻이에요? 표준오차가 거짓으로 작아진다니요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>행은 195개가 됐지만 고령화율의 진짜 정보는 여전히 17개야. 같은 값을 열두 번 적어 넣었을 뿐이지. 근데 통계 프로그램은 그걸 몰라.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>195행이 들어오면 195개의 서로 다른 관측치로 셉니다. 그러면 무슨 일이 생기는지는 19장에서 직접 해 보겠습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그럼 이 연구는 어느 쪽으로 해요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>월로 늘립니다. 다만 둘을 함께 합니다. 표준오차를 보정하는 방법을 쓰고, 모든 결과표에 행 수와 실제 관측치 수를 함께 적습니다.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>둘째가 중요해. "관측치 195개"라고만 적으면 읽는 사람이 속아. "행 195개, 고령화율 실제 관측치 17개"로 적어야 해.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>분기 GDP를 월로 늘릴 때, 세 달에 같은 값을 적는 것 말고 다른 방법은 없을까요?</p>
+<details class="ans"><summary>답 보기</summary><p>중간값을 부드럽게 이어 만드는 방법도 있습니다. 1분기와 2분기 사이를 완만하게 잇는 식입니다. 다만 그렇게 만든 중간값은 관측한 값이 아니라 만들어 낸 값이므로, 정보가 늘어난 것은 아닙니다. 그리고 만드는 방식에 따라 값이 달라져 또 하나의 선택이 됩니다. 이 연구는 단순하게 같은 값을 적는 쪽을 택하고, 그 사실을 밝혔습니다.</p></details>
+
+<hr>
+<span id="ch19" class="anc"></span>
+<h2 id="s26">19장. 195개 행이 195개 정보가 아닌 이유 <a class="alt" href="textbook.html#ch19">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>표준오차가 뭐예요? 오차랑 다른 건가요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>추정한 값이 얼마나 흔들릴 수 있는지를 나타내는 폭입니다. 자료를 다시 모아 다시 재면 값이 조금씩 달라질 텐데, 그 달라지는 폭입니다.</p></div></div>
+
+<table><thead><tr><th>말</th><th>뜻</th></tr></thead><tbody>
+<tr><td>추정치</td><td>자료에서 구한 값. 예: σ = 0.9</td></tr>
+<tr><td>표준오차</td><td>그 값이 흔들리는 폭. 예: 0.1</td></tr>
+<tr><td>유의하다</td><td>흔들리는 폭을 감안해도 0이 아니라고 말할 수 있다</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>폭이 작을수록 자신 있게 말할 수 있는 거네요. 그럼 폭이 거짓으로 작아지면 큰일이겠어요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>바로 그 일이 일어납니다. 말로만 하면 와닿지 않으니 직접 해 보겠습니다.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>이렇게 할게. 서로 아무 상관없는 숫자 두 줄을 17개씩 만들어. 관계가 전혀 없는 숫자야.</p></div></div>
+
+<ol>
+<li>아무 상관없는 숫자 두 줄을 17개씩 만든다 (연간 자료인 셈)</li>
+<li>한쪽이 다른 쪽을 설명하는지 계산한다 → 당연히 관계가 없어야 한다</li>
+<li>같은 숫자를 열두 번씩 복제해 204개로 만든다 (월로 늘린 셈)</li>
+<li>다시 계산한다</li>
+<li>4,000번 반복해 평균을 본다</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>계산 끝났습니다. 결과입니다.</p></div></div>
+
+<table><thead><tr><th></th><th>연간 17개</th><th>월간 204개</th></tr></thead><tbody>
+<tr><td>표준오차 (흔들리는 폭)</td><td>0.2592</td><td><b>0.0706</b></td></tr>
+<tr><td>처음 대비</td><td>—</td><td>3.67배 작아짐</td></tr>
+<tr><td><b>관계가 없는데 "있다"고 잘못 판정한 비율</b></td><td>6.7%</td><td><b>61.0%</b></td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>61%요? 열 번 중에 여섯 번이나 틀린 거예요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>두 숫자 사이에 아무 관계도 없는데 말이지. 원래는 스무 번에 한 번, 5% 정도여야 정상이야.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>왜 하필 3.67배예요?</p></div></div>
+
+<div class="rest"><b>왜 3.67배인가</b>
+<p>자료를 늘리면 표준오차는 대체로 개수의 제곱근에 반비례해 작아집니다. 12배로 늘렸으니 √12 = 3.46배쯤 작아집니다. 실제로 3.67배가 나왔습니다.</p>
+<p>문제는 이 작아짐이 <b>진짜 정보가 늘어서가 아니라는 것</b>입니다. 같은 값을 열두 번 적었을 뿐인데, 프로그램은 열두 개의 새 관측치로 셉니다.</p>
+</div>
+
+<details class="code"><summary>직접 돌려 보고 싶다면 (몰라도 됩니다)</summary>
+<pre>python src/00b_standard_error_demo.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">저장소의 이 명령을 실행하면 위 표의 숫자가 그대로 나옵니다. 난수 시드를 고정해 두어 몇 번을 돌려도 같은 값이 나옵니다.</p>
+</details>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>어떻게 막아요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>둘입니다. 이웃한 값끼리 닮아 있다는 것을 감안해 폭을 다시 계산하는 방법을 쓰거나, 아예 주기를 분기로 줄이거나. 어느 쪽이든 결과표에 행 수와 실제 관측치 수를 함께 적습니다.</p></div></div>
+
+<div class="ai"><h4>AI 판단 코너</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>돌려 봤는데 유의확률이 0.001이야. 아주 확실해. 관측치도 195개나 되고.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그 195개 중에 서로 다른 값이 몇 개예요?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>고령화율이면 17개야. 나머지 178개는 복사본이고. 그 0.001은 복사본 덕에 나온 숫자일 수 있어.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>통계 프로그램도 AI도 "이 행이 복사본입니다"라고 알려 주지 않습니다. 넣어 준 대로 셉니다. 유의확률이 아주 작게 나왔을 때는 기뻐하기 전에 관측치가 정말 그만큼인지부터 보세요.</p></div></div>
+</div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>이 장의 교훈은 통계 기법 하나가 아닙니다. 결과가 좋아 보일 때 의심하는 습관입니다. 자료를 늘리면 숫자가 예뻐집니다. 그 예뻐짐이 자료에서 온 것인지, 자료를 다루는 방식에서 온 것인지는 따로 확인해야 합니다.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>어떤 논문에서 "관측치 2,400개"라고 적혀 있습니다. 이것만으로 자료가 충분하다고 볼 수 있을까요?</p>
+<details class="ans"><summary>답 보기</summary><p>볼 수 없습니다. 20개 나라의 연간 자료 10년치를 월로 늘리면 20 × 10 × 12 = 2,400이 됩니다. 실제 정보는 200개입니다. 숫자 자체보다 어떤 주기의 자료를 어떻게 맞췄는지를 봐야 합니다. 같은 지역을 여러 번 센 경우에도 비슷한 문제가 생깁니다.</p></details>
+
+<hr>
+<span id="ch20" class="anc"></span>
+<h2 id="s27">20장. 어떻게 추정하나 <a class="alt" href="textbook.html#ch20">기본서로 보기 →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>자료가 준비됐으면 이제 σ를 어떻게 구해요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>8장에서 구한 식으로 돌아갑니다.</p></div></div>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>구하려는 σ가 지수에 있어요. 이러면 꺼내기 어렵지 않아요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>로그를 취하면 돼. 로그는 지수를 앞으로 꺼내 줘.</p></div></div>
+
+<div class="rest"><b>30초 복습 — 로그를 취하면</b>
+<p>로그는 지수를 앞으로 꺼내 줍니다. 3<sup>2</sup>의 로그는 2 × (3의 로그)가 됩니다. 곱셈은 덧셈이 되고, 지수는 곱셈이 됩니다.</p>
+<p>그래서 지수에 숨어 있는 값을 꺼내 쓰고 싶을 때 로그를 취합니다.</p>
+</div>
+
+<div class="eq">ln(K/L) = 상수 + σ · ln(w/r)
+<small>σ가 지수에서 내려와 곱해지는 자리로 왔습니다.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>이거 직선 식 아니에요? y = ax + b 모양인데요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>정확합니다. 그리고 기울기 자리에 σ가 있습니다.</p></div></div>
+
+<table><thead><tr><th>자리</th><th>무엇인가</th></tr></thead><tbody>
+<tr><td>가로축</td><td>ln(w/r) — 사람 값이 기계 값에 비해 얼마나 비싼가</td></tr>
+<tr><td>세로축</td><td>ln(K/L) — 사람 한 명당 기계를 몇 대 쓰는가</td></tr>
+<tr><td>기울기</td><td><b>σ — 이 연구가 구하려는 값</b></td></tr>
+<tr><td>절편</td><td>여기서 α를 거꾸로 구한다</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>매달 두 값을 점으로 찍고, 직선을 긋고, 기울기를 읽으면 되는 거네요. 간단해요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>그대로는 안 돼. 세 가지가 끼어들어.</p></div></div>
+
+<p><b>하나. 추세가 끼어든다.</b> 기술이 발전하면 요소가격비가 그대로여도 기계 쪽으로 갑니다. 그 움직임까지 σ로 잡히면 σ가 부풀려집니다.</p>
+
+<p><b>둘. 임금과 고용이 서로를 정한다.</b> 임금이 올라 사람을 줄이기도 하지만, 사람이 모자라 임금이 오르기도 합니다. 13장의 역인과입니다.</p>
+
+<p><b>셋. 단위에 따라 값이 섞인다.</b> α와 σ가 서로 얽혀서, 어느 단위로 쟀느냐에 따라 둘이 다르게 나뉩니다.</p>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>셋째는 왜 문제예요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>이 연구는 2015년 이후 σ가 올랐는지를 보려고 합니다. 그런데 시기마다 단위가 다르면 두 숫자를 나란히 놓을 수 없습니다. 다른 자를 쓴 셈이니까요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>표본 한가운데 점을 기준으로 삼아 모든 값을 그 점 대비로 바꿔 놓고 재면, α와 σ가 분리되어 비교할 수 있습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그럼 순서가 어떻게 돼요?</p></div></div>
+
+<ol>
+<li><b>단순한 방법으로 먼저</b> — 직선 식으로 σ를 구한다. 표준오차는 19장의 방법으로 보정한다.</li>
+<li><b>기준점을 잡아 다시</b> — 시기끼리 비교할 수 있게 다시 구한다.</li>
+<li><b>역인과를 다룬다</b> — 13장의 도구변수를 쓴다.</li>
+<li><b>시기를 쪼갠다</b> — 2015년 전후, 2022년 전후로 나눠 구한다.</li>
+<li><b>흔들어 본다</b> — 노동을 사람 수로만 재면, 분기로 맞추면, 코로나 구간을 빼면 결과가 바뀌는지 본다.</li>
+</ol>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>다섯째가 제일 중요해. 설정을 조금 바꿨는데 결론이 뒤집히면, 그 결론은 자료가 아니라 설정에서 온 거야.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>그럼 한국의 σ는 얼마예요?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>아직 모릅니다. 이 책을 쓰는 시점에 자료를 다 모으지 못했습니다. 그래서 말씀드릴 수 없습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>그럼 지금까지 본 숫자들은요? 빵 100개랑 6.83명이랑.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>전부 설명을 위해 만든 값입니다. σ = 0.667도 그렇습니다. 실제 한국의 값은 자료를 모아 재 봐야 압니다. 5부가 그 자리이고, 지금은 비어 있습니다.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그럼 결과 나온 다음에 한꺼번에 내놓으면 되지 않아요?</p></div></div>
+
+<div class="rest"><b>왜 비워 두고 공개하나</b>
+<p>결과가 나온 뒤에 한꺼번에 내놓을 수도 있습니다. 그런데 그러면 읽는 분이 식과 결과를 동시에 받게 되어, 결과가 어떤 가정에서 나왔는지 따라가기 어렵습니다.</p>
+<p>식과 가정을 먼저 적어 두면, 나중에 나온 숫자가 그 가정에서 나온 것임을 확인할 수 있습니다. 그리고 결과를 보고 나서 가정을 고치는 일도 막을 수 있습니다.</p>
+</div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>기록합니다. 가정을 먼저, 숫자를 나중에.</p></div></div>
+
+<div class="qline">확인 질문</div>
+<p>직선을 그었더니 기울기가 1.3이 나왔습니다. 바로 "한국의 σ는 1.3"이라고 적어도 될까요?</p>
+<details class="ans"><summary>답 보기</summary><p>아직 이릅니다. 적어도 셋을 확인해야 합니다. 첫째, 표준오차를 보정했는가. 안 했다면 1.3이 0과 다르다는 판정 자체를 믿을 수 없습니다. 둘째, 추세항을 넣었는가. 안 넣었다면 기술 발전 효과가 σ로 잡혔을 수 있습니다. 셋째, 설정을 바꿔도 1.3 근처가 나오는가. 노동 정의를 바꾸면 0.7이 나온다면, 1.3은 자료가 아니라 정의에서 온 값입니다.</p></details>
+
+<h1 id="s28">여기까지 온 길</h1>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>1부부터 4부까지를 기록으로 정리합니다.</p></div></div>
 
 <ol>
 <li>0장 — 한국은 일할 사람이 모자란 쪽을 걱정한다. 질문의 방향이 서구와 다르다.</li>
@@ -957,11 +1278,16 @@
 <li>13장 — 고령화가 자동화의 원인일 수 있다. 화살표 방향을 자료만으로는 못 정한다.</li>
 <li>14장 — 이민 노동을 묶느냐 나누느냐가 결론을 가른다.</li>
 <li>15장 — 요소를 늘리는 것만으로는 부족하고, 식을 겹쳐 쌓아야 한다.</li>
+<li>16장 — Y·L·K·w는 가져오고, r은 만들고, σ는 추정한다.</li>
+<li>17장 — 한국은행 통계표 번호로 가져오되, 받은 날짜를 기록한다.</li>
+<li>18장 — 주기가 다른 자료를 한 표에 맞춘다.</li>
+<li>19장 — 행을 늘려도 정보는 늘지 않는다. 표준오차를 보정해야 한다.</li>
+<li>20장 — 로그를 취하면 직선이 되고, 그 기울기가 σ다.</li>
 </ol>
 
-<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>3부에서는 답을 하나도 안 정한 것 같은데요. 묶을지 나눌지도 안 정하고, 화살표 방향도 안 정하고요.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>3부랑 4부에서는 답을 별로 안 정한 것 같아요. 정해야 할 것만 늘어난 느낌인데요.</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>맞습니다. 대신 무엇을 정해야 하는지를 모았습니다. 다섯 가지입니다.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>맞습니다. 대신 무엇을 정해야 하는지를 모았습니다. 아홉 가지입니다.</p></div></div>
 
 <table><thead><tr><th>정해야 할 것</th><th>어느 장</th><th>안 정하면</th></tr></thead><tbody>
 <tr><td>사람을 머릿수로 셀까 일한 양으로 셀까</td><td>11장</td><td>고령화 효과가 절반만 잡힌다</td></tr>
@@ -969,17 +1295,32 @@
 <tr><td>고령화와 자동화의 화살표 방향</td><td>13장</td><td>상관을 인과로 잘못 읽는다</td></tr>
 <tr><td>이민 노동을 묶을까 나눌까</td><td>14장</td><td>임금 효과의 부호가 뒤집힌다</td></tr>
 <tr><td>어느 업무를 어느 묶음에 넣을까</td><td>15장</td><td>겹친 식을 세울 수 없다</td></tr>
+<tr><td>자본비용 r을 어떻게 만들까</td><td>16장</td><td>요소가격비가 2배 넘게 어긋난다</td></tr>
+<tr><td>주기를 월로 늘릴까 분기로 줄일까</td><td>18장</td><td>표준오차가 거짓으로 작아진다</td></tr>
+<tr><td>표준오차를 보정할까</td><td>19장</td><td>없는 관계가 유의하게 나온다</td></tr>
+<tr><td>기준점을 잡을까</td><td>20장</td><td>시기끼리 비교할 수 없다</td></tr>
 </tbody></table>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>다섯 개 다 자료가 정해 주지 않아. 연구자가 정하는 거야.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>아홉 개 다 자료가 정해 주지 않아. 연구자가 정하는 거야.</p></div></div>
 
 <div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>이게 정리되지 않은 채 숫자부터 재면, 나중에 나온 결론이 자료에서 온 것인지 가정에서 온 것인지 구분할 수 없게 됩니다.</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그럼 4부는 뭘 해요?</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그럼 5부에는 뭐가 들어가요?</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>이 식들을 한국 자료에 대 봅니다. 한국은행에서 무엇을 가져와야 하는지, 주기가 다른 자료를 어떻게 맞추는지, 그리고 자료가 많아 보이는데 실은 적은 함정을 다룹니다.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>추정 결과입니다. 들어갈 내용은 이미 정해 두었습니다.</p></div></div>
 
-<div class="pager"><span></span><span>4부는 작성 중입니다 · <a href="index.html#map">진행 상황 보기</a></span></div>
+<ul>
+<li>σ 추정치와 그 표준오차, 행 수와 실제 관측치 수</li>
+<li>시기별 σ — 2015년 전후, 2022년 전후</li>
+<li>고령화율과 생산성·자본집약도의 관계</li>
+<li>설정을 바꿨을 때 결론이 유지되는지</li>
+</ul>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>표의 항목 이름까지 미리 적어 두었습니다. 추정이 끝나면 숫자만 넣으면 됩니다.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>그리고 19장을 다시 읽어 봐. 결과가 예뻐 보일 때가 제일 위험해.</p></div></div>
+
+<div class="pager"><span></span><span>5부는 자료를 다 모은 뒤에 채웁니다 · <a href="index.html#map">진행 상황 보기</a></span></div>
 
 </main></div>
 <footer>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표<br><small>캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>

@@ -1,0 +1,8 @@
+# 연구 절차서 §2.7 과 같은 환경
+pandas>=2.1
+numpy>=1.26
+statsmodels>=0.14
+scipy>=1.11
+linearmodels>=4.0
+matplotlib>=3.8
+openpyxl>=3.1
