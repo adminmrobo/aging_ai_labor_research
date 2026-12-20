@@ -33,7 +33,7 @@ aging_ai_labor_research/
 ├─ textbook.html              친절한 기본서
 ├─ dialogue.html              연구소 식구들의 대화
 ├─ assets/site.css            공통 디자인
-├─ images/                    표지·캐릭터 그림
+├─ images/                    표지·부 머리그림·캐릭터 그림
 ├─ docs/
 │  ├─ research_protocol.md    연구 절차서 (목적·모델·데이터·전처리·한계)
 │  ├─ content_plan.md         해설 제작 기획안 (사실 카드·개념정리·대본 계획)
