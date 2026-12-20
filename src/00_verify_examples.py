@@ -125,7 +125,35 @@ def main():
     print(f"  식으로: -sigma x 자본몫 = -{SIGMA:.3f} x {capital_share:.3f} = {-SIGMA * capital_share:.3f}%")
     print("  (수치는 1% 구간 평균이라 소수 셋째 자리에서 조금 다르다)")
     ratio_after = capital_labour_ratio(WAGE * 1.01 / RENTAL, SIGMA)
-    print(f"  기계는 {ratio * before:.2f} -> {ratio_after * after:.2f}대")
+    print(f"  기계는 {ratio * before:.2f} -> {ratio_after * after:.2f}대\n")
+
+    print("[11장 · 나이를 반영한 유효 노동]")
+    print("  젊은 사람 1.0, 고령 사람 0.85로 세고, 머릿수는 10명·기계는 5대로 고정")
+    for share in (0.0, 0.2, 0.4, 0.6):
+        old = 10 * share
+        effective = (10 - old) * 1.0 + old * 0.85
+        print(f"  고령 비중 {share:.0%}: 유효 노동 {effective:5.2f}명분 -> 빵 {ces(effective, 5):.1f}개")
+    print()
+
+    print("[13장 · 사람이 귀해져 임금이 오르면 기계 쪽으로 간다]")
+    base_ratio = capital_labour_ratio(WAGE / RENTAL, SIGMA)
+    for rise in (1.0, 1.1, 1.2, 1.3):
+        wage = WAGE * rise
+        now = capital_labour_ratio(wage / RENTAL, SIGMA)
+        print(f"  임금 {wage:.0f}만원: K/L = {now:.4f}  ({(now / base_ratio - 1) * 100:+.1f}%)")
+    print()
+
+    print("[14장 · 이민 노동을 같은 요소로 묶으면]")
+    labour, capital = 6.831, 8.28
+    print(f"  묶기 전: 사람 {labour:.2f}명, 기계 {capital:.2f}대 -> 빵 {ces(labour, capital):.1f}개")
+    joined = labour + 2
+    print(f"  이민 2명을 같은 요소로 더하면: 사람 {joined:.2f}명 -> 빵 {ces(joined, capital):.1f}개")
+    step = 1e-5
+    mp_before = (ces(labour + step, capital) - ces(labour - step, capital)) / (2 * step)
+    mp_after = (ces(joined + step, capital) - ces(joined - step, capital)) / (2 * step)
+    print(f"  사람 한 명이 더 늘리는 빵: {mp_before:.3f}개 -> {mp_after:.3f}개"
+          f"  ({(mp_after / mp_before - 1) * 100:+.1f}%)")
+    print("  -> 한 명이 더 늘리는 빵이 줄면 임금도 내려간다. 이것이 Borjas 가 말한 경로다.")
 
 
 if __name__ == "__main__":
