@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실전 연습장 — 일할 사람이 줄어든다</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="빵 공장·비용 담당·인구 통계실·자료실 네 곳을 직접 운영해 보며 대체탄력성과 표준오차의 함정을 몸으로 익힙니다.">
+<meta property="og:title" content="실전 연습장 — 일할 사람이 줄어든다"><meta property="og:image" content="../images/og.jpg">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.pw{max-width:1040px;margin:0 auto;padding:24px 20px 60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0;border-bottom:2px solid var(--line)}
+.tabs button{appearance:none;border:1px solid var(--line);border-bottom:none;background:#f6f8fa;
+  border-radius:10px 10px 0 0;padding:9px 15px;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);border-color:var(--line);
+  box-shadow:inset 0 3px 0 var(--blue);margin-bottom:-2px;padding-bottom:11px}
+.panel[hidden]{display:none}
+.panel{padding-top:20px}
+.sit{border-left:4px solid var(--blue);background:#f3f8fe;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 20px}
+.sit p{margin:4px 0;font-size:15px;line-height:1.7;max-width:none}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.ctl{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.ctl h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:7px}
+.ctl h4 i{width:11px;height:11px;border-radius:3px;display:inline-block;font-style:normal}
+.ctl.env h4 i{background:#1D9E75}.ctl.mine h4 i{background:#257de0}
+.ctl .note{margin:0 0 10px;font-size:12.5px;color:var(--ink3)}
+.row{margin:11px 0}
+.row label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:3px}
+.row label b{font-variant-numeric:tabular-nums;font-size:14.5px}
+.row input[type=range]{width:100%;accent-color:#257de0}
+.ctl.env .row input[type=range]{accent-color:#1D9E75}
+.seg{display:flex;gap:5px;margin-top:4px}
+.seg button{flex:1;appearance:none;border:1px solid var(--line);background:#fff;border-radius:8px;
+  padding:6px 4px;font-size:13px;cursor:pointer;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:#257de0;border-color:#257de0;color:#fff;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff}
+.card .k{font-size:12.5px;color:var(--ink2);margin-bottom:3px}
+.card .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.card .s{font-size:12px;color:var(--ink3);margin-top:2px}
+.card.good .v{color:#1D9E75}.card.bad .v{color:#D85A30}.card.warn .v{color:#C77700}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.chart{border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px;background:#fff}
+.chart h4{margin:0 0 2px;font-size:14px}
+.chart .cap{margin:0 0 6px;font-size:12.5px;color:var(--ink3)}
+.chart svg{display:block;width:100%;height:auto}
+.crew{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.crew .c{display:flex;gap:8px;align-items:flex-start}
+.crew img{width:36px;height:36px;border-radius:50%;border:2px solid;background:#fff;flex:none}
+.crew .t{font-size:12.5px;line-height:1.55;background:#fff;border:1px solid var(--line);
+  border-radius:4px 10px 10px 10px;padding:6px 9px;color:var(--ink2);flex:1}
+.crew .t b{display:block;font-size:12px;margin-bottom:1px}
+.miss{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;margin-bottom:16px}
+.miss h4{margin:0 0 10px;font-size:15px}
+.miss ol{margin:0;padding-left:0;list-style:none}
+.miss li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.65}
+.miss li:first-of-type{border-top:none}
+.badge{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:700;background:#e6e9ec;color:#8b949e;margin-top:1px}
+.badge.on{background:#1D9E75;color:#fff}
+.miss li.done{color:var(--ink)}
+.back{font-size:13.5px;color:var(--ink2)}
+.back a{margin-right:4px}
+.wrapup{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#f8fafb;margin-top:30px}
+.wrapup h3{margin:0 0 8px;font-size:17px}
+.wrapup p{font-size:14.5px;line-height:1.75;max-width:none}
+.wrapup .lim{font-size:13px;color:var(--ink2);border-top:1px solid var(--line);margin-top:12px;padding-top:11px}
+@media(max-width:900px){.board,.charts{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.crew{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.crew{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="in"><b>일할 사람이 줄어든다</b><nav>
+<a href="../index.html">처음</a><a href="../textbook.html">친절한 기본서</a><a href="../dialogue.html">연구소 식구들의 대화</a>
+<a href="index.html" class="on">실전 연습장</a></nav></div></header>
+<div class="pw">
+
+<section class="hero"><div class="eyebrow">마지막 장</div>
+<h1>실전 연습장</h1>
+<p>읽은 것을 직접 움직여 봅니다. 네 곳을 운영하며 각 부에서 배운 것을 손으로 확인합니다.</p></section>
+
+<section class="three"><h2>처음 오신 분께 — 이 페이지를 3줄로</h2><ol>
+<li><b>무엇을</b>: 막대를 움직이면 숫자와 그림이 함께 바뀝니다. 읽기만 했던 것을 직접 만들어 봅니다.</li>
+<li><b>어떻게</b>: 초록 막대는 바꿀 수 없는 환경, 파란 막대는 내가 내리는 결정입니다.</li>
+<li><b>목표</b>: 각 곳마다 미션이 셋 있습니다. 조건을 맞추면 자동으로 표시됩니다.</li></ol>
+<p class="free">여기 숫자는 전부 교육용 예시입니다. 실제 한국 자료로 잰 값이 아니며, 경영이나 투자 판단의 근거로 쓸 수 없습니다.</p></section>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="t-bakery" aria-controls="p-bakery" aria-selected="true">① 빵 공장</button>
+  <button role="tab" id="t-cost" aria-controls="p-cost" aria-selected="false">② 비용 담당</button>
+  <button role="tab" id="t-demo" aria-controls="p-demo" aria-selected="false">③ 인구 통계실</button>
+  <button role="tab" id="t-data" aria-controls="p-data" aria-selected="false">④ 자료실</button>
+</div>
+
+<!-- ===================================================== ① 빵 공장 -->
+<section class="panel" id="p-bakery" role="tabpanel" aria-labelledby="t-bakery">
+<div class="sit"><p><b>상황</b> — 빵 100개를 만들어야 합니다. 사람을 줄이면 기계를 늘려 메워야 합니다.</p>
+<p>얼마나 늘려야 하는지는 공장의 성질, 곧 <b>대체탄력성 σ</b>가 정합니다. σ를 바꿔 가며 같은 감원에 기계가 몇 대 필요한지 보십시오.</p></div>
+
+<div class="board">
+  <div class="ctl env"><h4><i></i>바꿀 수 없는 환경</h4><p class="note">공장의 성질입니다. 경영자가 정하는 것이 아닙니다.</p>
+    <div class="row"><label>대체탄력성 σ <b id="b-sig-v">0.67</b></label>
+      <input type="range" id="b-sig" min="0.25" max="2" step="0.01" value="0.67"></div>
+    <div class="row"><label>노동 비중 α <b id="b-alp-v">0.60</b></label>
+      <input type="range" id="b-alp" min="0.35" max="0.80" step="0.01" value="0.60"></div>
+  </div>
+  <div class="ctl mine"><h4><i></i>내 결정</h4><p class="note">사람을 몇 명 둘지 정합니다. 기계는 빵 100개를 맞추도록 따라옵니다.</p>
+    <div class="row"><label>사람 수 <b id="b-lab-v">10.0명</b></label>
+      <input type="range" id="b-lab" min="5" max="12" step="0.1" value="10"></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card" id="b-c1"><div class="k">필요한 기계</div><div class="v">—</div><div class="s">빵 100개를 맞추려면</div></div>
+  <div class="card" id="b-c2"><div class="k">사람 1명당 기계</div><div class="v">—</div><div class="s">투입비율</div></div>
+  <div class="card" id="b-c3"><div class="k">기준보다 늘린 기계</div><div class="v">—</div><div class="s">10명·5대에서 출발</div></div>
+  <div class="card" id="b-c4"><div class="k">1명 더 줄이면</div><div class="v">—</div><div class="s">추가로 필요한 기계</div></div>
+</div>
+
+<div class="charts">
+  <div class="chart"><h4>같은 양을 만드는 조합</h4><p class="cap">곡선 위 어디든 빵 100개입니다. 점이 지금 내 선택입니다.</p><svg id="b-g1" viewBox="0 0 440 280"></svg></div>
+  <div class="chart"><h4>σ에 따라 달라지는 부담</h4><p class="cap">사람을 지금 수만큼 줄였을 때 필요한 기계입니다.</p><svg id="b-g2" viewBox="0 0 440 280"></svg></div>
+</div>
+
+<div class="crew" id="b-crew"></div>
+
+<div class="miss"><h4>미션</h4><ol>
+  <li id="b-m1"><span class="badge">1</span><span>σ를 1.4 이상으로 올리고 사람을 7명 이하로 줄여 보십시오. 바꿔 쓰기 쉬운 공장에서는 기계가 얼마 안 듭니다.</span></li>
+  <li id="b-m2"><span class="badge">2</span><span>σ를 0.4 이하로 내리고 사람을 줄여 보십시오. <b>기계를 아무리 늘려도 메울 수 없는 지점</b>이 나옵니다. 그 자리를 찾아보십시오.</span></li>
+  <li id="b-m3"><span class="badge">3</span><span>α를 0.45 아래와 0.75 위로 바꿔 보십시오. 그래도 "σ가 클수록 기계가 덜 든다"가 유지되는지 확인하십시오.</span></li>
+</ol></div>
+<p class="back">배운 곳 다시 보기 — <a href="../textbook.html#ch4">4장 CES 함수 읽기</a> · <a href="../textbook.html#ch5">5장 대체탄력성</a></p>
+</section>
+
+<!-- ===================================================== ② 비용 담당 -->
+<section class="panel" id="p-cost" role="tabpanel" aria-labelledby="t-cost" hidden>
+<div class="sit"><p><b>상황</b> — 빵 100개는 그대로 만들되, 비용을 가장 적게 쓰고 싶습니다.</p>
+<p>기계를 몇 대 둘지 정하면 사람 수가 따라옵니다. 비용이 가장 적은 지점을 찾아보십시오.</p></div>
+
+<div class="board">
+  <div class="ctl env"><h4><i></i>바꿀 수 없는 환경</h4><p class="note">시장에서 정해지는 값입니다.</p>
+    <div class="row"><label>사람 한 명 값 <b id="c-w-v">20만원</b></label>
+      <input type="range" id="c-w" min="10" max="45" step="0.5" value="20"></div>
+    <div class="row"><label>기계 한 대 값 <b id="c-r-v">10만원</b></label>
+      <input type="range" id="c-r" min="5" max="25" step="0.5" value="10"></div>
+    <div class="row"><label>대체탄력성 σ <b id="c-sig-v">0.67</b></label>
+      <input type="range" id="c-sig" min="0.3" max="1.8" step="0.01" value="0.67"></div>
+  </div>
+  <div class="ctl mine"><h4><i></i>내 결정</h4><p class="note">기계 대수를 정합니다. 사람은 빵 100개를 맞추도록 따라옵니다.</p>
+    <div class="row"><label>기계 대수 <b id="c-k-v">5.0대</b></label>
+      <input type="range" id="c-k" min="2" max="24" step="0.1" value="5"></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card" id="c-c1"><div class="k">사람 수</div><div class="v">—</div><div class="s">빵 100개를 맞추려면</div></div>
+  <div class="card" id="c-c2"><div class="k">총비용</div><div class="v">—</div><div class="s">사람값 + 기계값</div></div>
+  <div class="card" id="c-c3"><div class="k">가장 싼 조합보다</div><div class="v">—</div><div class="s">더 쓰고 있는 돈</div></div>
+  <div class="card" id="c-c4"><div class="k">기계 몫</div><div class="v">—</div><div class="s">전체 비용에서</div></div>
+</div>
+
+<div class="charts">
+  <div class="chart"><h4>기계 대수와 총비용</h4><p class="cap">내려갔다 올라옵니다. 바닥이 가장 싼 조합입니다.</p><svg id="c-g1" viewBox="0 0 440 280"></svg></div>
+  <div class="chart"><h4>사람 값이 오르면 고용은</h4><p class="cap">값마다 가장 싼 조합에서의 사람 수입니다.</p><svg id="c-g2" viewBox="0 0 440 280"></svg></div>
+</div>
+
+<div class="crew" id="c-crew"></div>
+
+<div class="miss"><h4>미션</h4><ol>
+  <li id="c-m1"><span class="badge">1</span><span>지금 값에서 가장 싼 조합을 찾아보십시오. 더 쓰고 있는 돈이 <b>1만원 아래</b>로 내려가면 됩니다.</span></li>
+  <li id="c-m2"><span class="badge">2</span><span>사람 값을 40만원까지 올리고 다시 가장 싼 조합을 맞춰 보십시오. 사람 값이 2배가 되었는데 고용은 2배로 줄지 않습니다. <b>얼마나 줄었는지</b> 확인하십시오.</span></li>
+  <li id="c-m3"><span class="badge">3</span><span>기계 값을 5만원과 25만원으로 바꿔 보십시오. 그래도 "사람 값이 오르면 고용이 준다"가 유지되는지 확인하십시오.</span></li>
+</ol></div>
+<p class="back">배운 곳 다시 보기 — <a href="../textbook.html#ch6">6장 기업은 무엇을 정하는가</a> · <a href="../textbook.html#ch10">10장 임금이 1% 오르면</a></p>
+</section>
+
+<!-- ===================================================== ③ 인구 통계실 -->
+<section class="panel" id="p-demo" role="tabpanel" aria-labelledby="t-demo" hidden>
+<div class="sit"><p><b>상황</b> — 일하는 사람은 10명 그대로인데 나이대가 올라가고 있습니다. 빵이 줄기 시작했습니다.</p>
+<p>두 가지 대책이 있습니다. <b>AI</b>로 지금 있는 분들이 해내는 양을 늘리거나, <b>이민</b>으로 사람을 더 들이거나. 총산출만 보지 말고 <b>1인당 산출</b>도 함께 보십시오.</p></div>
+
+<div class="board">
+  <div class="ctl env"><h4><i></i>바꿀 수 없는 환경</h4><p class="note">인구 구조는 정책으로 금방 바뀌지 않습니다.</p>
+    <div class="row"><label>고령 비중 <b id="d-sh-v">50%</b></label>
+      <input type="range" id="d-sh" min="0" max="70" step="1" value="50"></div>
+    <div class="row"><label>고령인 분의 기본 몫 <b id="d-ef-v">0.85</b></label>
+      <input type="range" id="d-ef" min="0.70" max="1.00" step="0.01" value="0.85"></div>
+  </div>
+  <div class="ctl mine"><h4><i></i>내 결정</h4><p class="note">두 대책을 얼마나 쓸지 정합니다.</p>
+    <div class="row"><label>AI 투자 <b id="d-ai-v">0</b></label>
+      <input type="range" id="d-ai" min="0" max="100" step="1" value="0"></div>
+    <div class="row"><label>이민 유입 <b id="d-im-v">0.0명</b></label>
+      <input type="range" id="d-im" min="0" max="5" step="0.1" value="0"></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card" id="d-c1"><div class="k">유효노동</div><div class="v">—</div><div class="s">머릿수가 아니라 일한 양</div></div>
+  <div class="card" id="d-c2"><div class="k">총산출</div><div class="v">—</div><div class="s">목표 100개</div></div>
+  <div class="card" id="d-c3"><div class="k">머릿수</div><div class="v">—</div><div class="s">내국인 + 이민</div></div>
+  <div class="card" id="d-c4"><div class="k">1인당 산출</div><div class="v">—</div><div class="s">출발점 10.00</div></div>
+</div>
+
+<div class="charts">
+  <div class="chart"><h4>고령 비중과 유효노동</h4><p class="cap">머릿수는 그대로인데 일한 양이 줄어듭니다.</p><svg id="d-g1" viewBox="0 0 440 280"></svg></div>
+  <div class="chart"><h4>대책을 올리면 어떻게 되나</h4><p class="cap">총산출과 1인당 산출이 같은 방향으로 가지 않습니다.</p><svg id="d-g2" viewBox="0 0 440 280"></svg></div>
+</div>
+
+<div class="crew" id="d-crew"></div>
+
+<div class="miss"><h4>미션</h4><ol>
+  <li id="d-m1"><span class="badge">1</span><span>이민만 써서 총산출을 100개로 되돌려 보십시오. AI는 0에 둡니다. 되돌아갑니다.</span></li>
+  <li id="d-m2"><span class="badge">2</span><span>그 상태에서 <b>1인당 산출</b>을 보십시오. 출발점 10.00보다 낮습니다. 총산출은 채웠는데 1인당은 내려간 상태입니다.</span></li>
+  <li id="d-m3"><span class="badge">3</span><span>이민을 0으로 되돌리고 AI만 올려 보십시오. 총산출과 1인당 산출이 <b>함께</b> 오릅니다. 1인당 9.85를 넘겨 보십시오.</span></li>
+</ol></div>
+<p class="back">배운 곳 다시 보기 — <a href="../textbook.html#ch11">11장 고령화는 왜 생산성을 낮추나</a> · <a href="../textbook.html#ch14">14장 이민을 같은 노동으로 볼 것인가</a></p>
+</section>
+
+<!-- ===================================================== ④ 자료실 -->
+<section class="panel" id="p-data" role="tabpanel" aria-labelledby="t-data" hidden>
+<div class="sit"><p><b>상황</b> — 자료를 한 표로 합쳐야 합니다. 고령화율은 1년에 한 번 나오고, 취업자수는 한 달에 한 번 나옵니다.</p>
+<p>주기를 어디에 맞출지 고르십시오. 그리고 <b>두 변수 사이에 아무 관계도 없을 때</b> 프로그램이 "관계가 있다"고 잘못 말하는 비율을 보십시오.</p></div>
+
+<div class="board">
+  <div class="ctl env"><h4><i></i>바꿀 수 없는 환경</h4><p class="note">자료가 원래 몇 개인지는 내가 정할 수 없습니다.</p>
+    <div class="row"><label>연간 관측치 수 <b id="x-n-v">17개</b></label>
+      <input type="range" id="x-n" min="8" max="40" step="1" value="17"></div>
+  </div>
+  <div class="ctl mine"><h4><i></i>내 결정</h4><p class="note">주기를 어디에 맞출지, 표준오차를 보정할지 정합니다.</p>
+    <div class="row"><label>주기 맞추기</label>
+      <div class="seg" id="x-freq">
+        <button data-m="1" aria-pressed="true">연간 그대로</button>
+        <button data-m="4" aria-pressed="false">분기로 늘림</button>
+        <button data-m="12" aria-pressed="false">월로 늘림</button>
+      </div></div>
+    <div class="row"><label>표준오차 보정</label>
+      <div class="seg" id="x-hac">
+        <button data-h="0" aria-pressed="true">끔</button>
+        <button data-h="1" aria-pressed="false">켬</button>
+      </div></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card" id="x-c1"><div class="k">표에 들어간 행</div><div class="v">—</div><div class="s">프로그램이 세는 수</div></div>
+  <div class="card" id="x-c2"><div class="k">실제 관측치</div><div class="v">—</div><div class="s">서로 다른 값의 수</div></div>
+  <div class="card" id="x-c3"><div class="k">표준오차</div><div class="v">—</div><div class="s">연간 그대로일 때 대비</div></div>
+  <div class="card" id="x-c4"><div class="k">거짓 양성률</div><div class="v">—</div><div class="s">관계가 없는데 있다고 함</div></div>
+</div>
+
+<div class="charts">
+  <div class="chart"><h4>행을 늘리면 표준오차가</h4><p class="cap">정보는 그대로인데 폭만 좁아집니다.</p><svg id="x-g1" viewBox="0 0 440 280"></svg></div>
+  <div class="chart"><h4>거짓 양성률</h4><p class="cap">관계가 전혀 없는 두 숫자로 재 본 값입니다. 5%가 정상입니다.</p><svg id="x-g2" viewBox="0 0 440 280"></svg></div>
+</div>
+
+<div class="crew" id="x-crew"></div>
+
+<div class="miss"><h4>미션</h4><ol>
+  <li id="x-m1"><span class="badge">1</span><span>보정을 끈 채 월로 늘려 보십시오. 거짓 양성률이 <b>50%를 넘습니다.</b> 관계가 전혀 없는 두 숫자인데도 그렇습니다.</span></li>
+  <li id="x-m2"><span class="badge">2</span><span>그 상태에서 보정을 켜 보십시오. 5% 근처로 돌아옵니다.</span></li>
+  <li id="x-m3"><span class="badge">3</span><span>보정을 다시 끄고 연간 관측치를 35개 이상으로 늘려 보십시오. 자료가 두 배가 되어도 <b>거짓 양성률은 거의 그대로</b>입니다. 관측치를 늘리는 것으로는 안 풀립니다.</span></li>
+</ol></div>
+<p class="back">배운 곳 다시 보기 — <a href="../textbook.html#ch18">18장 주기가 다른 데이터 맞추기</a> · <a href="../textbook.html#ch19">19장 195개 행이 195개 정보가 아닌 이유</a></p>
+</section>
+
+<section class="wrapup"><h3>네 곳이 함께 묻는 것</h3>
+<p>네 곳을 다 돌아보셨다면 한 가지가 겹쳐 보일 것입니다. <b>숫자를 바꾼 것은 내가 아니라 설정이었다</b>는 점입니다.</p>
+<p>빵 공장에서는 σ를, 비용 담당에서는 요소가격을, 인구 통계실에서는 무엇을 성과로 볼지를, 자료실에서는 주기를 골랐습니다. 네 번 모두 자료가 정해 준 것이 아니라 내가 고른 것이었고, 고른 것에 따라 결론이 달라졌습니다.</p>
+<p>그래서 연구에서는 숫자보다 먼저 <b>무엇을 어떻게 골랐는지</b>를 적습니다. 본문 3·4부 끝의 "정해야 할 것" 표가 그 목록입니다.</p>
+<p class="lim"><b>이 연습장의 한계</b> — 생산량을 100개로 고정해 두었고, 값이 바뀌어도 팔리는 양은 그대로라고 보았습니다. 실제로는 값이 오르면 덜 팔립니다. 고령인 분의 몫을 하나의 숫자로 뭉뚱그렸고, 하는 일에 따라 다르다는 점은 담지 않았습니다. 이민 노동을 내국인과 같은 요소로 묶어 두었는데, 14장에서 본 대로 이것 자체가 하나의 선택입니다. 여기 숫자는 전부 교육용 예시이며 실제 한국 자료로 잰 값이 아닙니다. 경영이나 투자 판단의 근거로 쓸 수 없습니다.</p>
+</section>
+
+<div class="pager"><span><a href="../textbook.html#s28">← 기본서 4부 끝으로</a></span><span><a href="../index.html#map">진행 상황 보기 →</a></span></div>
+
+</div>
+<footer>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표<br><small>캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+
+<script>
+"use strict";
+/* ===================== 공통 ===================== */
+const L0 = 10, K0 = 5, Y0 = 100;              // 기준점: 사람 10명·기계 5대에서 빵 100개
+const C = {  // 캐릭터 (테두리 색과 그림)
+  doc:["박사","#444444","doctor_E16"], docC:["박사","#444444","doctor_E13"],
+  fly:["초파리","#D85A30","fruitfly_E09"], bot:["주판봇","#378ADD","jupanbot_E07"],
+  haru:["하루","#1D9E75","haru_E10"], sia:["시아","#D4537E","sia_E04"], moa:["모아","#7F77DD","moa_E09"]
+};
+const fmt = (x,d=2)=> (Math.round(x*10**d)/10**d).toFixed(d);
+
+/* 정규화 CES — 투입을 기준점 대비로 재고 섞는다(20장의 기준점 잡기).
+   그래서 sigma 를 바꿔도 기준점은 늘 빵 100개로 고정된다. */
+function ces(L,K,a,sig){
+  const l=L/L0, k=K/K0;
+  if(Math.abs(sig-1)<1e-9) return Y0*Math.pow(l,a)*Math.pow(k,1-a);
+  const rho=1/sig-1;
+  return Y0*Math.pow(a*Math.pow(l,-rho)+(1-a)*Math.pow(k,-rho), -1/rho);
+}
+/* sigma<1 이면 기계를 아무리 늘려도 넘을 수 없는 천장이 있다. */
+function ceiling(L,a,sig){
+  if(sig>=1) return Infinity;
+  const rho=1/sig-1;
+  return Y0*Math.pow(a,-1/rho)*(L/L0);
+}
+function solveK(L,target,a,sig){
+  if(ceiling(L,a,sig)<=target) return null;           // 메울 수 없음
+  let lo=1e-4, hi=4000;
+  for(let i=0;i<200;i++){ const m=(lo+hi)/2; if(ces(L,m,a,sig)<target) lo=m; else hi=m; }
+  return lo;
+}
+function solveL(K,target,a,sig){
+  let lo=1e-4, hi=4000;
+  for(let i=0;i<200;i++){ const m=(lo+hi)/2; if(ces(m,K,a,sig)<target) lo=m; else hi=m; }
+  return lo;
+}
+function crew(host, lines){
+  host.innerHTML = lines.map(([who,txt])=>{
+    const [nm,col,img]=C[who];
+    return `<div class="c"><img src="../images/chars/${img}.webp" alt="${nm}" width="36" height="36" style="border-color:${col}">`+
+           `<div class="t"><b style="color:${col}">${nm}</b>${txt}</div></div>`;
+  }).join("");
+}
+function mark(id, ok){
+  const li=document.getElementById(id); if(!li) return;
+  li.classList.toggle("done", ok);
+  li.querySelector(".badge").classList.toggle("on", ok);
+}
+function card(id, val, sub, cls){
+  const el=document.getElementById(id);
+  el.querySelector(".v").textContent=val;
+  if(sub!==undefined) el.querySelector(".s").textContent=sub;
+  el.className="card"+(cls?" "+cls:"");
+}
+
+/* ---- 아주 작은 SVG 그리개 (외부 라이브러리 없음) ---- */
+function plot(svg, opt){
+  const W=440,H=280, m={l:46,r:14,t:22,b:34};
+  const xs=v=>m.l+(v-opt.x0)/(opt.x1-opt.x0)*(W-m.l-m.r);
+  const ys=v=>H-m.b-(v-opt.y0)/(opt.y1-opt.y0)*(H-m.t-m.b);
+  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  const tick=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+  tick(opt.y0,opt.y1,4).forEach(v=>{
+    s+=`<line x1="${m.l}" y1="${ys(v)}" x2="${W-m.r}" y2="${ys(v)}" stroke="#eceff1"/>`;
+    s+=`<text x="${m.l-6}" y="${ys(v)+4}" font-size="10" fill="#8b949e" text-anchor="end">${opt.yf?opt.yf(v):fmt(v,1)}</text>`;});
+  (opt.xticks||tick(opt.x0,opt.x1,4)).forEach(v=>{
+    s+=`<text x="${xs(v)}" y="${H-m.b+15}" font-size="10" fill="#8b949e" text-anchor="middle">${opt.xf?opt.xf(v):fmt(v,1)}</text>`;});
+  s+=`<line x1="${m.l}" y1="${H-m.b}" x2="${W-m.r}" y2="${H-m.b}" stroke="#8c959f"/>`;
+  s+=`<line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H-m.b}" stroke="#8c959f"/>`;
+  (opt.bars||[]).forEach(b=>{
+    const w=(W-m.l-m.r)/((opt.x1-opt.x0)+1)*0.56;
+    s+=`<rect x="${xs(b.x)-w/2}" y="${ys(b.y)}" width="${w}" height="${H-m.b-ys(b.y)}" fill="${b.c}" rx="3"/>`;
+    s+=`<text x="${xs(b.x)}" y="${ys(b.y)-5}" font-size="10.5" fill="${b.c}" text-anchor="middle" font-weight="600">${b.t}</text>`;});
+  (opt.lines||[]).forEach(L=>{
+    const pts=L.p.filter(p=>isFinite(p[1])).map(p=>`${xs(p[0]).toFixed(1)} ${ys(Math.max(opt.y0,Math.min(opt.y1,p[1]))).toFixed(1)}`);
+    if(pts.length>1) s+=`<path d="M${pts.join(" L")}" fill="none" stroke="${L.c}" stroke-width="${L.w||2.5}" stroke-dasharray="${L.d||""}" stroke-linecap="round"/>`;});
+  (opt.marks||[]).forEach(k=>{
+    s+=`<circle cx="${xs(k.x)}" cy="${ys(Math.max(opt.y0,Math.min(opt.y1,k.y)))}" r="${k.r||5}" fill="${k.c}" stroke="#fff" stroke-width="2"/>`;
+    if(k.t) s+=`<text x="${xs(k.x)}" y="${ys(k.y)-11}" font-size="10.5" fill="${k.c}" text-anchor="middle" font-weight="600">${k.t}</text>`;});
+  (opt.notes||[]).forEach(n=>{ s+=`<text x="${n.px||xs(n.x)}" y="${n.py||ys(n.y)}" font-size="10.5" fill="${n.c||"#8b949e"}" text-anchor="${n.a||"middle"}">${n.t}</text>`;});
+  svg.innerHTML=s;
+}
+
+/* ===================== ① 빵 공장 ===================== */
+const B={touched:false, m1:false, m2:false, aLo:false, aHi:false};
+function bakery(){
+  const sig=+bSig.value, a=+bAlp.value, L=+bLab.value;
+  bSigV.textContent=fmt(sig); bAlpV.textContent=fmt(a); bLabV.textContent=fmt(L,1)+"명";
+  const K=solveK(L,Y0,a,sig);
+  const Knext=solveK(L-1,Y0,a,sig);
+  if(K===null){
+    card("b-c1","메울 수 없음","기계를 늘려도 100개에 못 미침","bad");
+    card("b-c2","—",""); card("b-c3","—",""); card("b-c4","—","");
+  }else{
+    card("b-c1",fmt(K,2)+"대","빵 100개를 맞추려면", K>12?"warn":"");
+    card("b-c2",fmt(K/L,3),"투입비율");
+    card("b-c3","+"+fmt(K-K0,2)+"대","10명·5대에서 출발", K-K0>6?"warn":"");
+    card("b-c4", Knext===null?"메울 수 없음":"+"+fmt(Knext-K,2)+"대","추가로 필요한 기계", Knext===null?"bad":"");
+  }
+  // 그림 1 — 등량곡선
+  const pts=[]; for(let x=5;x<=16;x+=0.1){ const k=solveK(x,Y0,a,sig); if(k!==null&&k<=30) pts.push([x,k]); }
+  plot(bG1,{x0:5,x1:16,y0:0,y1:30,xf:v=>fmt(v,0),yf:v=>fmt(v,0),
+    lines:[{p:pts,c:"#257de0"}],
+    marks:[{x:L0,y:K0,c:"#8b949e",r:4,t:"기준"}].concat(K!==null&&K<=30?[{x:L,y:K,c:"#D85A30",t:"지금"}]:[]),
+    notes:[{px:240,py:272,t:"사람 수 (명)"},{px:6,py:12,t:"기계",a:"start"}]});
+  // 그림 2 — sigma 별 필요한 기계
+  const cur=[]; for(let s2=0.25;s2<=2.001;s2+=0.01){ const k=solveK(L,Y0,a,s2); cur.push([s2,k===null?NaN:k]); }
+  const here=K===null?NaN:K;
+  plot(bG2,{x0:0.25,x1:2,y0:0,y1:30,xf:v=>fmt(v,1),yf:v=>fmt(v,0),
+    lines:[{p:cur,c:"#1D9E75"}],
+    marks:isFinite(here)&&here<=30?[{x:sig,y:here,c:"#D85A30",t:fmt(here,1)+"대"}]:[],
+    notes:[{px:240,py:272,t:"대체탄력성 σ"},{px:6,py:12,t:"기계",a:"start"},
+           {px:434,py:12,t:K===null?"지금 설정은 메울 수 없음":"",c:"#D85A30",a:"end"}]});
+  // 대사
+  const lines=[];
+  if(K===null){
+    lines.push(["fly","기계를 아무리 늘려도 100개가 안 나와. 이 공장은 사람이 꼭 해야 하는 일이 있는 거야."]);
+    lines.push(["docC","σ가 작으면 이런 구간이 생깁니다. 자동화로 메울 수 없는 자리입니다."]);
+    lines.push(["bot","계산이 안 끝나. 천장에 막혔어."]);
+    lines.push(["haru","그럼 사람을 다시 늘려야겠네요."]);
+  }else if(sig>=1.3){
+    lines.push(["bot","사람 한 명 줄이는 데 기계 "+fmt(Knext===null?0:Knext-K,2)+"대면 돼. 쉽네."]);
+    lines.push(["fly","σ가 크니까 그렇지. 네 공장이 정말 이 값인지는 따로 재 봐야 해."]);
+    lines.push(["doc","바꿔 쓰기 쉬운 쪽입니다. 자동화 투자가 잘 듣는 공장입니다."]);
+    lines.push(["haru","같은 감원인데 아까보다 훨씬 적게 드네요."]);
+  }else if(sig<=0.6){
+    lines.push(["haru","기계가 "+fmt(K,1)+"대나 필요해요. 아까보다 훨씬 많아요."]);
+    lines.push(["fly","바꿔 쓰기 어려운 공장이야. 나쁜 공장이라는 뜻은 아니고."]);
+    lines.push(["doc","사람 판단이 필요한 일이 많다는 뜻일 수 있습니다."]);
+    lines.push(["bot","이쯤 되면 기계값이 더 들겠는데."]);
+  }else{
+    lines.push(["haru","사람 "+fmt(L,1)+"명에 기계 "+fmt(K,2)+"대예요."]);
+    lines.push(["bot","기준보다 기계가 "+fmt(K-K0,2)+"대 늘었어."]);
+    lines.push(["doc","σ를 양쪽 끝으로 밀어 보면 차이가 더 잘 보입니다."]);
+    lines.push(["fly","α도 바꿔 봐. 결론이 유지되는지가 중요해."]);
+  }
+  crew(bCrew, lines);
+  // 미션
+  if(B.touched){
+    if(sig>=1.4 && L<=7 && K!==null) B.m1=true;
+    if(sig<=0.4 && K===null) B.m2=true;
+    if(a<=0.45) B.aLo=true; if(a>=0.75) B.aHi=true;
+  }
+  mark("b-m1",B.m1); mark("b-m2",B.m2); mark("b-m3",B.aLo&&B.aHi);
+}
+
+/* ===================== ② 비용 담당 ===================== */
+const Cs={touched:false, m1:false, m2:false, rLo:false, rHi:false};
+function bestK(w,r,a,sig){
+  let lo=0.3, hi=120;
+  const cost=K=>w*solveL(K,Y0,a,sig)+r*K;
+  for(let i=0;i<160;i++){ const m1=lo+(hi-lo)/3, m2=hi-(hi-lo)/3;
+    if(cost(m1)<cost(m2)) hi=m2; else lo=m1; }
+  return (lo+hi)/2;
+}
+function costTab(){
+  const w=+cW.value, r=+cR.value, sig=+cSig.value, K=+cK.value, a=0.6;
+  cWV.textContent=fmt(w,1)+"만원"; cRV.textContent=fmt(r,1)+"만원";
+  cSigV.textContent=fmt(sig); cKV.textContent=fmt(K,1)+"대";
+  const L=solveL(K,Y0,a,sig), total=w*L+r*K;
+  const Kb=bestK(w,r,a,sig), Lb=solveL(Kb,Y0,a,sig), best=w*Lb+r*Kb;
+  const waste=total-best, share=r*K/total;
+  card("c-c1",fmt(L,2)+"명","빵 100개를 맞추려면");
+  card("c-c2",fmt(total,1)+"만원","사람값 + 기계값");
+  card("c-c3",waste<0.05?"가장 쌈":"+"+fmt(waste,1)+"만원", waste<0.05?"더 줄일 데가 없습니다":"더 쓰고 있는 돈",
+       waste<1?"good":(waste>20?"bad":"warn"));
+  card("c-c4",fmt(share*100,1)+"%","전체 비용에서");
+  // 그림 1 — 비용 곡선
+  const cur=[]; for(let k=2;k<=24;k+=0.2) cur.push([k, w*solveL(k,Y0,a,sig)+r*k]);
+  const lo=Math.min(...cur.map(p=>p[1])), hi=Math.max(...cur.map(p=>p[1]));
+  plot(cG1,{x0:2,x1:24,y0:Math.max(0,lo-30),y1:hi+20,xf:v=>fmt(v,0),yf:v=>fmt(v,0),
+    lines:[{p:cur,c:"#257de0"}],
+    marks:[{x:Kb,y:best,c:"#1D9E75",r:5,t:"가장 쌈"},{x:K,y:total,c:"#D85A30",t:"지금"}],
+    notes:[{px:240,py:272,t:"기계 대수"},{px:6,py:12,t:"만원",a:"start"}]});
+  // 그림 2 — 임금별 최적 고용
+  const dem=[]; for(let ww=10;ww<=45;ww+=1){ dem.push([ww, solveL(bestK(ww,r,a,sig),Y0,a,sig)]); }
+  const dlo=Math.min(...dem.map(p=>p[1])), dhi=Math.max(...dem.map(p=>p[1]));
+  plot(cG2,{x0:10,x1:45,y0:Math.max(0,dlo-1),y1:dhi+1,xf:v=>fmt(v,0),yf:v=>fmt(v,1),
+    lines:[{p:dem,c:"#1D9E75"}],
+    marks:[{x:w,y:Lb,c:"#D85A30",t:fmt(Lb,2)+"명"}],
+    notes:[{px:240,py:272,t:"사람 한 명 값 (만원)"},{px:6,py:12,t:"사람",a:"start"}]});
+  // 대사
+  const lines=[];
+  if(waste<1){
+    lines.push(["doc","가장 싼 조합입니다. 여기서는 더 줄일 데가 없습니다."]);
+    lines.push(["bot","기계 "+fmt(Kb,2)+"대, 사람 "+fmt(Lb,2)+"명. 비용 "+fmt(best,1)+"만원."]);
+    lines.push(["sia","이 조합이 왜 가장 싼 거예요?"]);
+    lines.push(["fly","값의 비와 효과의 비가 맞아떨어지는 자리야. 8장에서 본 조건."]);
+  }else if(K<Kb){
+    lines.push(["moa","기계가 모자란 것 같아요. 사람을 "+fmt(L,1)+"명이나 쓰고 있어요."]);
+    lines.push(["bot","기계를 늘리면 비용이 "+fmt(waste,1)+"만원 줄어."]);
+    lines.push(["doc","사람 값이 기계 값보다 비싸면 기계 쪽으로 가는 것이 유리합니다."]);
+    lines.push(["sia","어디까지 늘려야 해요?"]);
+  }else{
+    lines.push(["sia","기계를 너무 많이 들인 것 같아요."]);
+    lines.push(["fly","사람이 이미 적어서, 한 명 더 줄이려면 기계가 엄청 들어. 그래서 다시 비싸져."]);
+    lines.push(["doc","비용 곡선이 내려갔다 올라오는 이유입니다."]);
+    lines.push(["bot","지금 "+fmt(waste,1)+"만원 더 쓰고 있어."]);
+  }
+  crew(cCrew, lines);
+  if(Cs.touched){
+    if(waste<1) Cs.m1=true;
+    if(w>=39 && waste<1) Cs.m2=true;
+    if(r<=6) Cs.rLo=true; if(r>=24) Cs.rHi=true;
+  }
+  mark("c-m1",Cs.m1); mark("c-m2",Cs.m2); mark("c-m3",Cs.rLo&&Cs.rHi);
+}
+
+/* ===================== ③ 인구 통계실 ===================== */
+const D={touched:false, m1:false, m2:false, m3:false};
+const HEAD=10, AI_MAX=0.97, IMM_EFF=0.75;
+function demoCalc(share, baseEff, ai, imm){
+  const old=HEAD*share, young=HEAD-old;
+  const eff=baseEff+(AI_MAX-baseEff)*(ai/100);
+  const L=young+old*eff+imm*IMM_EFF;
+  const heads=HEAD+imm, Y=ces(L,K0,0.6,2/3);
+  return {L,Y,heads,pp:Y/heads};
+}
+function demoTab(){
+  const share=+dSh.value/100, baseEff=+dEf.value, ai=+dAi.value, imm=+dIm.value;
+  dShV.textContent=(+dSh.value)+"%"; dEfV.textContent=fmt(baseEff);
+  dAiV.textContent=ai; dImV.textContent=fmt(imm,1)+"명";
+  const o=demoCalc(share,baseEff,ai,imm);
+  card("d-c1",fmt(o.L,2)+"명분","머릿수가 아니라 일한 양");
+  card("d-c2",fmt(o.Y,1)+"개","목표 100개", o.Y>=99.95?"good":(o.Y<96?"bad":"warn"));
+  card("d-c3",fmt(o.heads,1)+"명","내국인 "+HEAD+" + 이민 "+fmt(imm,1));
+  card("d-c4",fmt(o.pp,2),"출발점 10.00", o.pp>=9.85?"good":(o.pp<9.2?"bad":"warn"));
+  // 그림 1 — 고령 비중과 유효노동
+  const c1=[],c2=[];
+  for(let s=0;s<=0.70001;s+=0.01){ c1.push([s*100, demoCalc(s,baseEff,0,0).L]); c2.push([s*100, demoCalc(s,baseEff,ai,imm).L]); }
+  plot(dG1,{x0:0,x1:70,y0:6,y1:14,xf:v=>fmt(v,0),yf:v=>fmt(v,0),
+    lines:[{p:c1,c:"#D85A30",d:"5 4",w:2},{p:c2,c:"#257de0"}],
+    marks:[{x:share*100,y:o.L,c:"#257de0",t:fmt(o.L,1)}],
+    notes:[{px:240,py:272,t:"고령 비중 (%)"},{px:6,py:12,t:"유효노동",a:"start"},
+           {px:434,py:12,t:"점선 = 대책 없음",c:"#D85A30",a:"end"}]});
+  // 그림 2 — 대책별 총산출과 1인당
+  const tot=[],per=[];
+  for(let v=0;v<=100;v+=2){
+    const useAi=imm<=0.05;                         // 이민이 0이면 AI 축, 아니면 이민 축
+    const q = useAi ? demoCalc(share,baseEff,v,0) : demoCalc(share,baseEff,ai,v/100*5);
+    tot.push([v,q.Y]); per.push([v,q.pp*10]);      // 1인당은 10배로 겹쳐 그린다
+  }
+  const axisName = imm<=0.05 ? "AI 투자" : "이민 유입 (최대 5명까지)";
+  plot(dG2,{x0:0,x1:100,y0:80,y1:120,xf:v=>fmt(v,0),yf:v=>fmt(v,0),
+    lines:[{p:tot,c:"#257de0"},{p:per,c:"#7F77DD",d:"5 4"}],
+    marks:[{x:imm<=0.05?ai:imm/5*100,y:o.Y,c:"#257de0",r:4},
+           {x:imm<=0.05?ai:imm/5*100,y:o.pp*10,c:"#7F77DD",r:4}],
+    notes:[{px:240,py:272,t:axisName},{px:6,py:12,t:"산출",a:"start"},
+           {px:434,py:12,t:"실선 총산출 · 점선 1인당(×10)",c:"#8b949e",a:"end"}]});
+  // 대사
+  const lines=[];
+  if(o.Y>=99.95 && o.pp<9.6){
+    lines.push(["bot","총산출 100 넘겼어! 목표 달성."]);
+    lines.push(["sia","그런데 1인당은 "+fmt(o.pp,2)+"예요. 출발점 10.00보다 낮은데요."]);
+    lines.push(["fly","사람을 더 들여서 총량을 채운 거니까. 한 사람이 만드는 양은 오히려 줄었지."]);
+    lines.push(["doc","부양비로 보면 이쪽이 중요합니다. 총량과 1인당을 함께 보셔야 합니다."]);
+  }else if(ai>=70 && imm<=0.05){
+    lines.push(["doc","AI는 지금 계신 분들이 해내는 양을 늘립니다. 그래서 1인당도 함께 오릅니다."]);
+    lines.push(["haru","1인당이 "+fmt(o.pp,2)+"까지 왔어요."]);
+    lines.push(["fly","대신 총산출은 100을 겨우 못 넘기지. 머릿수 자체가 안 늘었으니까."]);
+    lines.push(["bot","둘을 같이 쓰면 어떻게 되는지 해 봐."]);
+  }else if(share>=0.4 && ai<10 && imm<0.5){
+    lines.push(["haru","사람은 10명 그대로인데 빵이 "+fmt(o.Y,1)+"개로 줄었어요."]);
+    lines.push(["doc","머릿수는 그대로여도 일한 양이 줄어든 것입니다. 이것이 11장의 둘째 경로입니다."]);
+    lines.push(["fly","이민으로 머릿수만 채우면 이 부분은 안 풀려."]);
+    lines.push(["bot","두 막대를 움직여 봐."]);
+  }else{
+    lines.push(["haru","유효노동 "+fmt(o.L,2)+"명분, 총산출 "+fmt(o.Y,1)+"개예요."]);
+    lines.push(["sia","1인당은 "+fmt(o.pp,2)+"이고요."]);
+    lines.push(["doc","두 숫자가 같은 방향으로 가는지 보십시오. 늘 그렇지는 않습니다."]);
+    lines.push(["fly","이민만 올려 보고, 다음엔 AI만 올려 봐. 다르게 움직여."]);
+  }
+  crew(dCrew, lines);
+  if(D.touched){
+    if(ai<=2 && imm>0.05 && o.Y>=99.95) D.m1=true;
+    if(D.m1 && ai<=2 && o.Y>=99.95 && o.pp<10) D.m2=true;
+    if(imm<=0.05 && o.pp>=9.85) D.m3=true;
+  }
+  mark("d-m1",D.m1); mark("d-m2",D.m2); mark("d-m3",D.m3);
+}
+
+/* ===================== ④ 자료실 ===================== */
+const X={touched:false, m1:false, m2:false, m3:false, m:1, hac:0};
+/* 불완전 베타 — t 분포 꼬리 확률을 구하는 데 쓴다 (Numerical Recipes 방식) */
+function lgamma(x){
+  const c=[76.18009172947146,-86.50532032941677,24.01409824083091,
+           -1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+  let y=x, t=x+5.5; t-=(x+0.5)*Math.log(t);
+  let s=1.000000000190015;
+  for(let j=0;j<6;j++) s+=c[j]/++y;
+  return -t+Math.log(2.5066282746310005*s/x);
+}
+function betacf(a,b,x){
+  const EPS=3e-12, FPMIN=1e-300;
+  let qab=a+b, qap=a+1, qam=a-1, c=1, d=1-qab*x/qap;
+  if(Math.abs(d)<FPMIN) d=FPMIN; d=1/d; let h=d;
+  for(let m=1;m<=300;m++){
+    const m2=2*m;
+    let aa=m*(b-m)*x/((qam+m2)*(a+m2));
+    d=1+aa*d; if(Math.abs(d)<FPMIN) d=FPMIN;
+    c=1+aa/c; if(Math.abs(c)<FPMIN) c=FPMIN;
+    d=1/d; h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));
+    d=1+aa*d; if(Math.abs(d)<FPMIN) d=FPMIN;
+    c=1+aa/c; if(Math.abs(c)<FPMIN) c=FPMIN;
+    d=1/d; const del=d*c; h*=del;
+    if(Math.abs(del-1)<EPS) break;
+  }
+  return h;
+}
+function betai(a,b,x){
+  if(x<=0) return 0; if(x>=1) return 1;
+  const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));
+  return x<(a+1)/(a+b+2) ? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b;
+}
+/* 자유도 df 인 t 분포에서 |T| > t 일 확률 */
+const tTail=(t,df)=> betai(df/2, 0.5, df/(df+t*t));
+/* 같은 값을 m 번 복제했을 때 표준오차가 줄어드는 비율 */
+const seRatio=(n,m)=> Math.sqrt((n-2)/(n*m-2));
+/* 참 관계가 0인데 '유의하다'고 할 확률. 보정하면 제자리로 돌아온다. */
+function falsePos(n,m,hac){ return hac ? tTail(1.96,n-2) : tTail(1.96*seRatio(n,m), n-2); }
+
+function dataTab(){
+  const n=+xN.value, m=X.m, hac=X.hac;
+  xNV.textContent=n+"개";
+  const rows=n*m, ratio=seRatio(n,m), fp=falsePos(n,m,hac);
+  card("x-c1",rows+"행","프로그램이 세는 수", m>1?"warn":"");
+  card("x-c2",n+"개","서로 다른 값의 수", m>1?"bad":"good");
+  card("x-c3",hac?"보정함":"×"+fmt(ratio,3), hac?"이웃한 값이 닮은 것을 감안함":fmt(1/ratio,2)+"배 좁아짐",
+       hac?"good":(m>1?"bad":""));
+  card("x-c4",fmt(fp*100,1)+"%","관계가 없는데 있다고 함",
+       fp>0.3?"bad":(fp>0.12?"warn":"good"));
+  // 그림 1 — 복제 배수와 표준오차
+  const cur=[]; for(let mm=1;mm<=12;mm+=0.25) cur.push([mm, hac?1:seRatio(n,mm)]);
+  plot(xG1,{x0:1,x1:12,y0:0,y1:1.1,xf:v=>fmt(v,0),yf:v=>fmt(v,1),
+    lines:[{p:cur,c:hac?"#1D9E75":"#D85A30"}],
+    marks:[{x:m,y:hac?1:ratio,c:"#257de0",t:hac?"보정함":"×"+fmt(ratio,2)}],
+    notes:[{px:240,py:272,t:"한 값을 몇 번 복제했나"},{px:6,py:12,t:"표준오차",a:"start"}]});
+  // 그림 2 — 주기별 거짓 양성률
+  plot(xG2,{x0:-0.5,x1:2.5,y0:0,y1:70,xticks:[0,1,2],xf:v=>["연간","분기","월간"][v],yf:v=>fmt(v,0),
+    bars:[1,4,12].map((mm,i)=>({x:i,y:falsePos(n,mm,hac)*100,
+      c:(mm===m)?"#257de0":"#c9d1d9", t:fmt(falsePos(n,mm,hac)*100,0)+"%"})),
+    lines:[{p:[[-0.5,5],[2.5,5]],c:"#1D9E75",d:"5 4",w:2}],
+    notes:[{px:240,py:272,t:"주기를 어디에 맞췄나"},{px:6,py:12,t:"%",a:"start"},
+           {px:434,py:12,t:"초록 점선 = 정상인 5%",c:"#1D9E75",a:"end"}]});
+  // 대사
+  const lines=[];
+  if(!hac && m>=12){
+    lines.push(["bot","행이 "+rows+"개나 돼! 유의확률도 아주 작아. 확실하네."]);
+    lines.push(["sia","그 "+rows+"개 중에 서로 다른 값이 몇 개예요?"]);
+    lines.push(["fly",n+"개야. 나머지 "+(rows-n)+"개는 복사본이고. 관계가 없는데도 "+fmt(fp*100,0)+"%나 '있다'고 해."]);
+    lines.push(["docC","여기서 기뻐하면 안 됩니다. 관측치가 정말 그만큼인지부터 보십시오."]);
+  }else if(hac){
+    lines.push(["docC","보정을 켜면 이웃한 값이 닮아 있다는 것을 감안해 폭을 다시 잡습니다."]);
+    lines.push(["haru",fmt(fp*100,1)+"%로 돌아왔어요. 정상 범위네요."]);
+    lines.push(["fly","복제본이 몇 개든 판정이 흔들리지 않지."]);
+    lines.push(["bot","아까 그 작은 유의확률은 뭐였던 거야..."]);
+  }else if(m===1){
+    lines.push(["docC","연간 자료를 그대로 쓰면 행과 관측치가 같습니다. 거짓 양성률도 정상입니다."]);
+    lines.push(["haru","대신 행이 "+rows+"개뿐이에요."]);
+    lines.push(["fly","적어도 거짓말은 안 하지. 주기를 늘려 보고 뭐가 달라지나 봐."]);
+    lines.push(["sia","늘리면 좋아 보이는데 왜 안 되는 거죠?"]);
+  }else{
+    lines.push(["haru","분기로 늘리니까 거짓 양성률이 "+fmt(fp*100,0)+"%가 됐어요."]);
+    lines.push(["fly","월로 늘리면 더 심해져. 해 봐."]);
+    lines.push(["docC","늘릴수록 나빠집니다. 늘린 만큼 정보가 는 것이 아니기 때문입니다."]);
+    lines.push(["bot","보정 단추도 눌러 봐."]);
+  }
+  crew(xCrew, lines);
+  if(X.touched){
+    if(!hac && m>=12 && fp>0.5) X.m1=true;
+    if(X.m1 && hac && fp<0.08) X.m2=true;
+    if(!hac && n>=35 && m>=12 && fp>0.4) X.m3=true;
+  }
+  mark("x-m1",X.m1); mark("x-m2",X.m2); mark("x-m3",X.m3);
+}
+
+/* ===================== 묶기 ===================== */
+const $=id=>document.getElementById(id);
+const bSig=$("b-sig"),bAlp=$("b-alp"),bLab=$("b-lab"),bSigV=$("b-sig-v"),bAlpV=$("b-alp-v"),
+      bLabV=$("b-lab-v"),bG1=$("b-g1"),bG2=$("b-g2"),bCrew=$("b-crew");
+const cW=$("c-w"),cR=$("c-r"),cSig=$("c-sig"),cK=$("c-k"),cWV=$("c-w-v"),cRV=$("c-r-v"),
+      cSigV=$("c-sig-v"),cKV=$("c-k-v"),cG1=$("c-g1"),cG2=$("c-g2"),cCrew=$("c-crew");
+const dSh=$("d-sh"),dEf=$("d-ef"),dAi=$("d-ai"),dIm=$("d-im"),dShV=$("d-sh-v"),dEfV=$("d-ef-v"),
+      dAiV=$("d-ai-v"),dImV=$("d-im-v"),dG1=$("d-g1"),dG2=$("d-g2"),dCrew=$("d-crew");
+const xN=$("x-n"),xNV=$("x-n-v"),xG1=$("x-g1"),xG2=$("x-g2"),xCrew=$("x-crew");
+
+[[bSig,B],[bAlp,B],[bLab,B]].forEach(([el,st])=>el.addEventListener("input",()=>{st.touched=true;bakery();}));
+[[cW,Cs],[cR,Cs],[cSig,Cs],[cK,Cs]].forEach(([el,st])=>el.addEventListener("input",()=>{st.touched=true;costTab();}));
+[[dSh,D],[dEf,D],[dAi,D],[dIm,D]].forEach(([el,st])=>el.addEventListener("input",()=>{st.touched=true;demoTab();}));
+xN.addEventListener("input",()=>{X.touched=true;dataTab();});
+$("x-freq").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return;
+  X.m=+b.dataset.m; X.touched=true;
+  [...e.currentTarget.children].forEach(c=>c.setAttribute("aria-pressed", c===b));
+  dataTab();});
+$("x-hac").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return;
+  X.hac=+b.dataset.h; X.touched=true;
+  [...e.currentTarget.children].forEach(c=>c.setAttribute("aria-pressed", c===b));
+  dataTab();});
+
+const TABS=[["t-bakery","p-bakery","bakery"],["t-cost","p-cost","cost"],
+            ["t-demo","p-demo","demo"],["t-data","p-data","data"]];
+function show(name, push){
+  const hit=TABS.find(t=>t[2]===name)||TABS[0];
+  TABS.forEach(([tid,pid])=>{
+    const on = tid===hit[0];
+    $(tid).setAttribute("aria-selected", on);
+    $(pid).hidden = !on;
+  });
+  if(push && location.hash.slice(1)!==hit[2]) history.replaceState(null,"","#"+hit[2]);
+}
+TABS.forEach(([tid,,name])=>$(tid).addEventListener("click",()=>show(name,true)));
+addEventListener("hashchange",()=>show(location.hash.slice(1),false));
+
+bakery(); costTab(); demoTab(); dataTab();
+show(location.hash.slice(1)||"bakery", false);
+</script>
+</body></html>
