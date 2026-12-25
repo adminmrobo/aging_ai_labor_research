@@ -64,6 +64,7 @@ aging_ai_labor_research/
 ├─ images/                    표지·부 머리그림·캐릭터 그림
 ├─ docs/
 │  ├─ research_protocol.md    연구 절차서 (목적·모델·데이터·전처리·한계)
+│  ├─ data_download_list.md   데이터 수집 목록 (ECOS 11종, 순위·세부 항목)
 │  ├─ content_plan.md         해설 제작 기획안 (사실 카드·개념정리·대본 계획)
 │  └─ image_spec.md           그림 요청 명세서
 ├─ src/                       데이터 수집·추정 코드
