@@ -36,9 +36,9 @@ function mount(){if(document.getElementById('i18nSel'))return;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
   b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fewer people are available for work</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<meta name="description" content="How much can machines and AI fill in when people decline? We work through the labor-demand effects of aging, AI, and immigration from the start, using a single production function.">
-<meta property="og:title" content="Fewer people are available for work"><meta property="og:description" content="How much can machines and AI fill in when people decline? We work it out with one production function."><meta property="og:image" content="images/og.jpg">
+<title>Người làm việc đang giảm đi</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="Khi người giảm, có thể bù bằng máy móc và AI đến đâu? Dùng một công cụ là hàm sản xuất để tính từ đầu hiệu ứng già hóa, AI và nhập cư lên nhu cầu lao động.">
+<meta property="og:title" content="Người làm việc đang giảm đi"><meta property="og:description" content="Khi người giảm, có thể bù bằng máy móc và AI đến đâu? Tính bằng một hàm sản xuất."><meta property="og:image" content="images/og.jpg">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .pw{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
@@ -89,80 +89,81 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:960px){.steps{grid-template-columns:1fr 1fr}.st::after{display:none}}
 @media(max-width:860px){.ask{grid-template-columns:1fr}.chg{grid-template-columns:1fr}.or{justify-self:center}}
 @media(max-width:420px){.steps{grid-template-columns:1fr}}
-</style><!-- lab-kg:head -->
-<meta name="citation_title" content="Fewer people are available for work">
-<meta name="dc.title" content="Fewer people are available for work">
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Người làm việc đang giảm đi">
+<meta name="dc.title" content="Người làm việc đang giảm đi">
 <meta name="dc.date" content="2026-12-25">
 <meta name="dc.language" content="ko">
 <meta name="dc.type" content="InteractiveResource">
 <meta name="citation_author" content="Ahn Sangsun">
-<meta name="dcterms.isPartOf" content="Fewer people are available for work">
+<meta name="dcterms.isPartOf" content="Người làm việc đang giảm đi">
 <!-- /lab-kg:head -->
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <header class="top"><div class="in"><b>Số người lao động giảm dần</b><nav>
-<a href="index.html" class="on">Home</a><a href="textbook.html">Friendly textbook</a><a href="dialogue.html">Lab members' conversations</a>
-<a href="practice/index.html">Practice workbook</a><a href="#map">Chapter map</a><a href="docs/research_protocol.md">Research protocol</a>
+<a href="index.html" class="on">Trang chủ</a><a href="textbook.html">Sách gốc dễ hiểu</a><a href="dialogue.html">Đối thoại của mọi người trong phòng</a>
+<a href="practice/index.html">Sân tập thực hành</a><a href="#map">Bản đồ chương</a><a href="docs/research_protocol.md">Quy trình nghiên cứu</a>
 </nav></div></header>
 <div class="pw">
 
 <figure class="cover"><img src="images/cover.webp" alt="Phòng nghiên cứu sáng sủa. Trên bảng trắng có các biểu tượng người từ góc trên bên trái đi xuống, nối với các biểu tượng cánh tay máy theo một đường cong thoải. AbaBot nhấc một biểu tượng người lên, Nhà nghiên cứu Ruồi giấm chỉ vào chỗ cong của đường, Haru đặt thêm một biểu tượng máy, Tiến sĩ khoanh tay quan sát." width="1600" height="900"></figure>
 
-<section class="hero"><div class="eyebrow">Labor-demand effects of aging, AI, and immigration</div>
-<h1>Fewer people are available for work</h1>
-<p>How much can machines and AI fill in when people decline? We follow along from the start with small numbers like 10 loaves and 5 machines. No code or equations needed.</p></section>
+<section class="hero"><div class="eyebrow">Hiệu ứng già hóa·AI·nhập cư lên nhu cầu lao động</div>
+<h1>Người làm việc đang giảm đi</h1>
+<p>Khi người giảm, có thể bù bằng máy móc và AI đến đâu? Theo từng bước với các con số nhỏ như 10 bánh, 5 máy. Không cần biết code hay công thức.</p></section>
 
 <section class="three"><h2>Gửi bạn mới đến — trang này trong 3 dòng</h2><ol>
 <li><b>Nội dung</b>: Khi người lao động giảm, có thể bù đắp bằng máy móc và AI đến mức nào — đo bằng một công cụ duy nhất là hàm sản xuất.</li>
 <li><b>Vì sao quan trọng</b>: Thảo luận về AI ở phương Tây lo thất nghiệp, còn Hàn Quốc thiếu chính người lao động. Câu hỏi đi theo hướng ngược lại.</li>
 <li><b>Trong công việc</b>: Với câu hỏi "đã đưa AI vào rồi thì có thể giảm người không?", bạn sẽ học cách trả lời bằng một con số thay vì cảm tính.</li></ol>
-<p class="free">Acronym key — CES = Constant Elasticity of Substitution (production function with a constant elasticity of substitution). GDP = Gross Domestic Product. HAC = heteroskedasticity- and autocorrelation-consistent standard errors (covered in Ch.19).</p></section>
+<p class="free">Giải thích viết tắt — CES = Constant Elasticity of Substitution (hàm sản xuất có độ co giãn thay thế không đổi). GDP = tổng sản phẩm quốc nội. HAC = phương pháp sai số chuẩn chịu được tự tương quan và phương sai thay đổi (được bàn ở chương 19).</p></section>
 
-<section class="flow"><h2>The five steps this book follows</h2>
-<p class="sub2">Each step, a lab member says a line. Tap a card to go to that chapter.</p>
+<section class="flow"><h2>Năm bước mà cuốn này đi theo</h2>
+<p class="sub2">Mọi người trong phòng nói một câu ở mỗi bước. Nhấn vào thẻ để sang chương tương ứng.</p>
 <div class="steps">
 
 <a class="st" href="textbook.html#ch1"><div class="hd"><span class="no">1</span><b>Choosing a tool</b></div>
-<p>Pick the equation that links inputs and outputs.</p>
-<div class="who"><span class="nm"><img src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="34" height="34" style="border-color:#378ADD"><em style="color:#378ADD">AbaBot</em></span><span class="q">It's the equation where people and machines go in and output comes out.</span></div>
+<p>Chọn công thức mô tả quan hệ giữa đầu vào và đầu ra.</p>
+<div class="who"><span class="nm"><img src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="34" height="34" style="border-color:#378ADD"><em style="color:#378ADD">AbaBot</em></span><span class="q">Đây là công thức mà đưa người và máy vào thì ra sản lượng.</span></div>
 <span class="go">Ch.1–4 →</span></a>
 
 <a class="st sel" href="textbook.html#ch5"><div class="hd"><span class="no">2</span><b>Setting one number</b></div>
-<p>Measure how easily one thing can be swapped for another with a single number. This is the core of the book.</p>
-<div class="who"><span class="nm"><img src="images/chars/doctor_E16.webp" alt="Tiến sĩ" width="34" height="34" style="border-color:#444444"><em style="color:#444444">Doctor</em></span><span class="q">The conclusion turns on this one number.</span></div>
+<p>Đo mức độ thay thế bằng một con số. Đây là trung tâm của cuốn này.</p>
+<div class="who"><span class="nm"><img src="images/chars/doctor_E16.webp" alt="Tiến sĩ" width="34" height="34" style="border-color:#444444"><em style="color:#444444">Tiến sĩ</em></span><span class="q">Chỉ một con số này là kết luận đổi hướng.</span></div>
 <span class="go">Ch.5 →</span></a>
 
 <a class="st" href="textbook.html#ch9"><div class="hd"><span class="no">3</span><b>Finding headcount</b></div>
-<p>Compute how many people a firm actually hires.</p>
-<div class="who"><span class="nm"><img src="images/chars/haru_E10.webp" alt="Haru" width="34" height="34" style="border-color:#1D9E75"><em style="color:#1D9E75">Haru</em></span><span class="q">A ratio alone doesn't give me the headcount.</span></div>
+<p>Tính xem doanh nghiệp thực sự thuê bao nhiêu người.</p>
+<div class="who"><span class="nm"><img src="images/chars/haru_E10.webp" alt="Haru" width="34" height="34" style="border-color:#1D9E75"><em style="color:#1D9E75">Haru</em></span><span class="q">Chỉ có tỷ lệ thì không ra số người.</span></div>
 <span class="go">Ch.6–10 →</span></a>
 
 <a class="st" href="textbook.html#ch11"><div class="hd"><span class="no">4</span><b>Adding three factors</b></div>
-<p>Put aging, AI, and immigration into the equation.</p>
-<div class="who"><span class="nm"><img src="images/chars/fruitfly_E09.webp" alt="Ruồi giấm" width="34" height="34" style="border-color:#D85A30"><em style="color:#D85A30">Fruit Fly</em></span><span class="q">Bundle AI with capital and it has two faces mixed together.</span></div>
+<p>Đưa già hóa, AI và nhập cư vào công thức.</p>
+<div class="who"><span class="nm"><img src="images/chars/fruitfly_E09.webp" alt="Ruồi giấm" width="34" height="34" style="border-color:#D85A30"><em style="color:#D85A30">Ruồi giấm</em></span><span class="q">Gộp AI vào vốn thì nó có hai mặt đấy.</span></div>
 <span class="go">Ch.11–15 →</span></a>
 
 <a class="st" href="textbook.html#ch16"><div class="hd"><span class="no">5</span><b>Measuring numbers</b></div>
-<p>Get the real values from Korean data.</p>
-<div class="who"><span class="nm"><img src="images/chars/sia_E10.webp" alt="Sia" width="34" height="34" style="border-color:#D4537E"><em style="color:#D4537E">Sia</em></span><span class="q">The table names and the variable names don't match.</span></div>
+<p>Dùng dữ liệu Hàn Quốc để tìm giá trị thực.</p>
+<div class="who"><span class="nm"><img src="images/chars/sia_E10.webp" alt="Sia" width="34" height="34" style="border-color:#D4537E"><em style="color:#D4537E">Sia</em></span><span class="q">Tên bảng thống kê và tên biến khác nhau nhỉ.</span></div>
 <span class="go">Ch.16–20 →</span></a>
 
 </div></section>
 
-<section class="ch" id="choose"><h2>How would you like to read it? Pick one.</h2>
+<section class="ch" id="choose"><h2>Đọc theo cách nào? Chọn một trong hai</h2>
 <div class="ask">
-<div class="who"><span class="nm"><img src="images/chars/sia_E04.webp" alt="Sia" width="34" height="34" style="border-color:#D4537E"><em style="color:#D4537E">Sia</em></span><span class="q">I like explanations that go step by step. It's easier when a table and an equation come one line at a time.</span></div>
-<div class="who"><span class="nm"><img src="images/chars/moa_E09.webp" alt="Moa" width="34" height="34" style="border-color:#7F77DD"><em style="color:#7F77DD">Moa</em></span><span class="q">I take things in better when someone asks and answers. It helps when they ask what I'm wondering first.</span></div>
-<div class="who"><span class="nm"><img src="images/chars/haru_E10.webp" alt="Haru" width="34" height="34" style="border-color:#1D9E75"><em style="color:#1D9E75">Haru</em></span><span class="q">Both cover the same chapters. You can also switch between them from chapter to chapter as you read.</span></div>
+<div class="who"><span class="nm"><img src="images/chars/sia_E04.webp" alt="Sia" width="34" height="34" style="border-color:#D4537E"><em style="color:#D4537E">Sia</em></span><span class="q">Em thích giải thích được sắp xếp theo thứ tự. Có bảng và công thức từng dòng một thì dễ theo dõi.</span></div>
+<div class="who"><span class="nm"><img src="images/chars/moa_E09.webp" alt="Moa" width="34" height="34" style="border-color:#7F77DD"><em style="color:#7F77DD">Moa</em></span><span class="q">Em hiểu sâu hơn khi thấy có người hỏi và đáp. Vì họ hỏi trước điều em đang thắc mắc.</span></div>
+<div class="who"><span class="nm"><img src="images/chars/haru_E10.webp" alt="Haru" width="34" height="34" style="border-color:#1D9E75"><em style="color:#1D9E75">Haru</em></span><span class="q">Hai cách đều là cùng một chương. Đọc có thể chuyển sang cách khác ở từng chương.</span></div>
 </div>
 <div class="chg">
 
 <a class="cc tb" href="textbook.html"><span class="ty" style="background:#257de0">Textbook style</span>
 <h3>Friendly textbook</h3>
-<p class="for">For: readers who want to go through one chapter at a time, calmly; anyone using it as class material or for review.</p>
-<ul><li>Each chapter: question → small numbers → principle → equation → hand calculation → interpretation → check questions</li><li>Check questions have hidden answers</li></ul>
-<div class="smp"><div class="cap">Preview · Chapter 4 "Reading the CES function"</div>
-<b class="h">When one person leaves</b>
+<p class="for">Dành cho: người muốn đọc chắc từng chương, hoặc dùng làm tài liệu học và ôn tập.</p>
+<ul><li>Mỗi chương: câu hỏi → ví dụ nhỏ → nguyên lý → công thức → tính tay → diễn giải → câu hỏi kiểm tra</li><li>Câu hỏi kiểm tra có đáp án được gấp lại</li></ul>
+<div class="smp"><div class="cap">Nếm thử · Chương 4 「Đọc hàm CES」</div>
+<b class="h">Khi mất đi một người</b>
 <table><tr><th>Người</th><th>Máy</th><th>Bánh</th></tr><tr><td>10 người</td><td>5 máy</td><td>100 chiếc</td></tr><tr><td>9 người</td><td>5 máy</td><td>94,7 chiếc</td></tr><tr><td>9 người</td><td>5.63 machines</td><td>100 chiếc</td></tr></table></div>
 <span class="go2">Đọc bản cơ bản →</span></a>
 
@@ -172,7 +173,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3>Đối thoại trong phòng nghiên cứu</h3>
 <p class="for">Dành cho ai: người đọc phần giải thích mà thấy "Tại sao vậy?" nổi lên trước tiên, người thích có ai đó hỏi hộ.</p>
 <ul><li>Sia, Moa và Haru đặt câu hỏi, AbaBot, Ruồi giấm và Tiến sĩ trả lời</li><li>Cùng số chương và cùng con số với bản cơ bản</li></ul>
-<div class="smp"><div class="cap">Preview · Chapter 4 "Reading the CES function"</div>
+<div class="smp"><div class="cap">Nếm thử · Chương 4 「Đọc hàm CES」</div>
 <div class="ln"><img src="images/chars/moa_E04.webp" alt="Moa" width="26" height="26" style="border-color:#7F77DD"><span>ρ đọc là gì?</span></div>
 <div class="ln"><img src="images/chars/doctor_E13.webp" alt="Tiến sĩ" width="26" height="26" style="border-color:#444444"><span>Đọc là "rô". Đó là con số cho biết việc thay thế nhau khó đến mức nào.</span></div>
 </div>
@@ -191,7 +192,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <tr><td>Phần 1. Hàm sản xuất như một công cụ</td><td>Chương 1~5</td><td>Đã lên</td></tr>
 <tr><td>Phần 2. Số người được tính thế nào</td><td>Chương 6~10</td><td>Đã lên</td></tr>
 <tr><td>Phần 3. Khi đưa già hóa, AI và nhập cư vào</td><td>Chương 11~15</td><td>Đã lên</td></tr>
-<tr><td>Part 4. Where to get the numbers</td><td>Chương 16~20</td><td>Đã lên</td></tr>
+<tr><td>Phần 4. Lấy các con số từ đâu</td><td>Chương 16~20</td><td>Đã lên</td></tr>
 <tr><td>Phần 5. Đọc kết quả</td><td>Chương 21</td><td>Sau khi có dữ liệu</td></tr>
 <tr><td>Cuối cùng</td><td><a href="practice/index.html">Sân luyện thực hành</a></td><td>Đã lên</td></tr>
 </tbody></table></div>
@@ -222,7 +223,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><a href="textbook.html#ch14">Có nên coi nhập cư là cùng loại lao động không</a><a class="d" href="dialogue.html#ch14">Đối thoại</a></li>
 <li><a href="textbook.html#ch15">Vấn đề khi tăng lên bốn yếu tố</a><a class="d" href="dialogue.html#ch15">Đối thoại</a></li>
 </ol></div>
-<div><h3>Part 4. Where to get the numbers</h3><ol start="16">
+<div><h3>Phần 4. Lấy các con số từ đâu</h3><ol start="16">
 <li><a href="textbook.html#ch16">Cần đo cái gì</a><a class="d" href="dialogue.html#ch16">Đối thoại</a></li>
 <li><a href="textbook.html#ch17">Lấy dữ liệu từ Ngân hàng Trung ương</a><a class="d" href="dialogue.html#ch17">Đối thoại</a></li>
 <li><a href="textbook.html#ch18">Ghép dữ liệu khác chu kỳ</a><a class="d" href="dialogue.html#ch18">Đối thoại</a></li>
@@ -261,9 +262,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/production-function", "type": "Concept", "label": {"ko": "생산함수", "en": "production function"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수."}}, {"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "Practice room", "vi": "Sân tập thực hành"}, "page": "index", "anchor": "#choose", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "vi": "Trạng thái"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "demand"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계."}}, {"id": "lab:topic/production-function", "type": "Topic", "label": {"ko": "생산함수", "en": "Production function"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "vi": "mạng nơ-ron hồi quy"}, "page": "index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/demand-supply-curves", "type": "Topic", "label": {"ko": "수요·공급 곡선", "en": "Demand and supply curves"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}], "edges": [{"s": "lab:concept/production-function", "p": "lab:broader", "o": "lab:topic/production-function", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/practice-room", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#choose", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/demand-supply-curves", "anchor": "#map", "confidence": "medium"}]}</script>
 <script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"일할 사람이 줄어든다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"일할 사람이 줄어든다","schema:about":[{"@id":"lab:concept/production-function"},{"@id":"lab:concept/practice-room"},{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/demand"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/production-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"production function","@language":"en"}],"skos:definition":[{"@value":"투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/production-function"}],"skos:broader":[{"@id":"lab:topic/production-function"}]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"Practice room","@language":"en"}],"skos:definition":[{"@value":"드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#choose","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"demand","@language":"en"}],"skos:definition":[{"@value":"일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/demand-supply-curves"}],"skos:broader":[{"@id":"lab:topic/demand-supply-curves"}]},{"@id":"lab:topic/production-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"Production function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/demand-supply-curves","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"수요·공급 곡선","@language":"ko"},{"@value":"Demand and supply curves","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
 <script type="application/json" id="refs-csl">[]</script>
-<script type="application/json" id="page-meta">{"title": "Fewer people are available for work", "number": "02", "series": "Fewer people are available for work", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:concept/practice-room", "lab:concept/hidden-state", "lab:concept/demand"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<script type="application/json" id="page-meta">{"title": "Người làm việc đang giảm đi", "number": "02", "series": "Người làm việc đang giảm đi", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:concept/practice-room", "lab:concept/hidden-state", "lab:concept/demand"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
 <!-- /lab-kg:body -->
-<footer>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo<br><small>Character illustrations: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<footer>Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo<br><small>Hình nhân vật: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
 <!-- lab-kg:script -->
 <script src="kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->

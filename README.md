@@ -174,6 +174,7 @@ aging_ai_labor_research/
 ├─ images/                    표지·부 머리그림·캐릭터 그림
 ├─ docs/
 │  ├─ research_protocol.md    연구 절차서 (목적·모델·데이터·전처리·한계)
+│  ├─ data_download_list.md   데이터 수집 목록 (ECOS 11종, 순위·세부 항목)
 │  ├─ content_plan.md         해설 제작 기획안 (사실 카드·개념정리·대본 계획)
 │  └─ image_spec.md           그림 요청 명세서
 ├─ src/                       데이터 수집·추정 코드
@@ -283,6 +284,7 @@ aging_ai_labor_research/
 ├─ images/                    표지·부 머리그림·캐릭터 그림
 ├─ docs/
 │  ├─ research_protocol.md    연구 절차서 (목적·모델·데이터·전처리·한계)
+│  ├─ data_download_list.md   데이터 수집 목록 (ECOS 11종, 순위·세부 항목)
 │  ├─ content_plan.md         해설 제작 기획안 (사실 카드·개념정리·대본 계획)
 │  └─ image_spec.md           그림 요청 명세서
 ├─ src/                       데이터 수집·추정 코드
@@ -307,7 +309,7 @@ aging_ai_labor_research/
 | 实战练习台 | 完成 |
 | 解说第5部（结果） | 数据获取后 |
 
-> **注意** 本仓库的任何文档中都没有估计结果的数值。过去工作笔记中出现的数字（如替代弹性 1.034 等）是为了确认模型结构能否运行而用随机数跑出的数值，属于应当废弃的内容。详细清单见 `docs/research_protocol.md` 的注释 [N1]。
+> **注意** 本仓库的任何文档中都不包含估计结果的数值。过去工作备忘中出现的数字（替代弹性 1.034 等）只是为了确认模型结构能否运转而用随机数跑出来的值，属于应废弃之列。详细清单见 `docs/research_protocol.md` 中的注释 [N1]。
 
 ---
 
@@ -392,6 +394,7 @@ aging_ai_labor_research/
 ├─ images/                    표지·부 머리그림·캐릭터 그림
 ├─ docs/
 │  ├─ research_protocol.md    연구 절차서 (목적·모델·데이터·전처리·한계)
+│  ├─ data_download_list.md   데이터 수집 목록 (ECOS 11종, 순위·세부 항목)
 │  ├─ content_plan.md         해설 제작 기획안 (사실 카드·개념정리·대본 계획)
 │  └─ image_spec.md           그림 요청 명세서
 ├─ src/                       데이터 수집·추정 코드
@@ -501,6 +504,7 @@ aging_ai_labor_research/
 ├─ images/                    표지·부 머리그림·캐릭터 그림
 ├─ docs/
 │  ├─ research_protocol.md    연구 절차서 (목적·모델·데이터·전처리·한계)
+│  ├─ data_download_list.md   데이터 수집 목록 (ECOS 11종, 순위·세부 항목)
 │  ├─ content_plan.md         해설 제작 기획안 (사실 카드·개념정리·대본 계획)
 │  └─ image_spec.md           그림 요청 명세서
 ├─ src/                       데이터 수집·추정 코드
@@ -525,7 +529,7 @@ aging_ai_labor_research/
 | Amaliy mashq daftari | Tugallangan |
 | Izoh 5-qism (natijalar) | Ma'lumot olingach |
 
-> **Diqqat** Ushbu omborning hech bir hujjatida baholangan natija raqamlari yo'q. Eski ish eslatmalarida keltirilgan raqamlar (masalan, almashtirish elastikligi 1.034) modelning tuzilishi ishlashini tekshirish uchun tasodifiy sonlar bilan olingan qiymatlar bo'lib, ularni bekor qilish kerak. Batafsil ro'yxat `docs/research_protocol.md` faylidagi [N1] izohida berilgan.
+> **Diqqat** Bu repozitoriydagi hech bir hujjatda baholash natijalari raqamlari yoʻq. Oldingi ish yozuvlarida uchraydigan raqamlar (almashtirish elastikligi 1.034 va boshqalar) modelning tuzilmasi ishlayotganini tekshirish uchun tasodifiy sonlar bilan yurgizilgan qiymatlar boʻlib, bekor qilinadi. Batafsil roʻyxat `docs/research_protocol.md` faylidagi [N1] izohida keltirilgan.
 
 ---
 
@@ -610,6 +614,7 @@ aging_ai_labor_research/
 ├─ images/                    표지·부 머리그림·캐릭터 그림
 ├─ docs/
 │  ├─ research_protocol.md    연구 절차서 (목적·모델·데이터·전처리·한계)
+│  ├─ data_download_list.md   데이터 수집 목록 (ECOS 11종, 순위·세부 항목)
 │  ├─ content_plan.md         해설 제작 기획안 (사실 카드·개념정리·대본 계획)
 │  └─ image_spec.md           그림 요청 명세서
 ├─ src/                       데이터 수집·추정 코드
@@ -634,7 +639,7 @@ aging_ai_labor_research/
 | Практикум | Завершено |
 | Разбор, часть 5 (результаты) | После получения данных |
 
-> **Внимание.** Ни в одном документе этого репозитория нет оценочных числовых результатов. Цифры из прежних рабочих заметок (например, эластичность замещения 1.034) получены прогоном со случайными числами, чтобы проверить работоспособность структуры модели, и подлежат отбрасыванию. Подробный перечень приведён в примечании [N1] файла `docs/research_protocol.md`.
+> **Внимание** Ни в одном документе этого репозитория нет числовых результатов оценки. Числа из прежних рабочих заметок (эластичность замещения 1.034 и т. д.) получены на случайных числах, чтобы проверить, работает ли структура модели, и подлежат удалению. Подробный список приведён в примечании [N1] в `docs/research_protocol.md`.
 
 ---
 
@@ -719,6 +724,7 @@ aging_ai_labor_research/
 ├─ images/                    표지·부 머리그림·캐릭터 그림
 ├─ docs/
 │  ├─ research_protocol.md    연구 절차서 (목적·모델·데이터·전처리·한계)
+│  ├─ data_download_list.md   데이터 수집 목록 (ECOS 11종, 순위·세부 항목)
 │  ├─ content_plan.md         해설 제작 기획안 (사실 카드·개념정리·대본 계획)
 │  └─ image_spec.md           그림 요청 명세서
 ├─ src/                       데이터 수집·추정 코드
@@ -743,7 +749,7 @@ aging_ai_labor_research/
 | Sân tập thực hành | Hoàn thành |
 | Giải thích Phần 5 (kết quả) | Sau khi có dữ liệu |
 
-> **Lưu ý** Không tài liệu nào trong kho lưu trữ này chứa kết quả ước lượng bằng số. Các con số trong ghi chú làm việc trước đây (như độ co giãn thay thế 1.034) là giá trị thu được khi chạy mô hình bằng số ngẫu nhiên để kiểm tra cấu trúc mô hình có hoạt động hay không, và chúng cần được loại bỏ. Danh sách chi tiết nằm trong chú thích [N1] của `docs/research_protocol.md`.
+> **Lưu ý** Không có tài liệu nào trong kho lưu trữ này chứa số liệu kết quả ước lượng. Các con số xuất hiện trong ghi chú công việc trước đây (độ co giãn thay thế 1.034, v.v.) là giá trị chạy bằng số ngẫu nhiên để kiểm tra xem cấu trúc mô hình có hoạt động hay không, và sẽ bị loại bỏ. Danh sách chi tiết nằm ở chú thích [N1] trong `docs/research_protocol.md`.
 
 ---
 

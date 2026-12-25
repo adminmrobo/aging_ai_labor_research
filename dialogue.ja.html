@@ -48,6 +48,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ai h4{margin:10px 0 4px;font-size:15px}
 .qline{font-size:15px;color:var(--ink2);margin:18px 0 6px;font-weight:600}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="研究所のみんなの会話 — 働く人が減っていく">
 <meta name="dc.title" content="研究所のみんなの会話 — 働く人が減っていく">
@@ -55,7 +56,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="dc.language" content="ko">
 <meta name="dc.type" content="InteractiveResource">
 <meta name="citation_author" content="Ahn Sangsun">
-<meta name="dcterms.isPartOf" content="Fewer people to do the work">
+<meta name="dcterms.isPartOf" content="働き手が減っていく">
 <!-- /lab-kg:head -->
 <link rel="alternate" hreflang="ko" href="dialogue.html"><link rel="alternate" hreflang="en" href="dialogue.en.html"><link rel="alternate" hreflang="zh-CN" href="dialogue.zh.html"><link rel="alternate" hreflang="ja" href="dialogue.ja.html"><link rel="alternate" hreflang="uz" href="dialogue.uz.html"><link rel="alternate" hreflang="ru" href="dialogue.ru.html"><link rel="alternate" hreflang="vi" href="dialogue.vi.html"><link rel="alternate" hreflang="x-default" href="dialogue.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
@@ -852,7 +853,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>その通り。このように使う変数を操作変数と呼びます。</p></div></div>
 
 <div class="rest"><b>ここで一度止まっても大丈夫です</b>
-<p>When you first see instrumental variables, it's hard to grasp why they work. For now, just hold onto the idea that you <b>"find a change that affects the cause but has no direct effect on the outcome, and use it"</b>. The practical method comes up again in Part 4.</p>
+<p>道具変数は、初めて見ると「なぜそれでいいのか」がつかみにくいものです。今は<b>「原因の側にだけ影響し、結果の側へは直接影響しない変化を探して使う」</b>という考えだけ持っていけば十分です。実際の使い方は第4部でもう一度出てきます。</p>
 </div>
 
 <div class="ai"><h4>AI判断コーナー</h4>
@@ -990,389 +991,389 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>記録します。できることより大きく言わないこと。</p></div></div>
 
 <div class="qline">確認の質問</div>
-<p>What changes when the inner nest in CES is (procedural tasks, AI) but instead we make it (AI, equipment)?</p>
-<details class="ans"><summary>答えを見る</summary><p>Instead of AI pushing labor out, this setting treats AI as a kind of equipment. Then when AI grows, what gets displaced first is not people but existing equipment. That's a completely different story, and the results naturally change too. How you group things is itself an assumption, and that shows up here as well. So you need to state the grouping and also compute the results under other groupings.</p></details>
+<p>入れ子のCESで内側の組（手順のある業務, AI）を（AI, 設備）に変えると、何が変わるでしょうか？</p>
+<details class="ans"><summary>答えを見る</summary><p>AIを労働を押し出すものではなく、設備の一種として見る設定になります。すると、AIが増えたとき先に押し出されるのは人ではなく既存の設備です。まったく別の話になり、当然結果も変わります。組み方そのものが仮定になるという点が、ここでも表れています。だから組み方を明示し、別の組み方でも計算してみる必要があります。</p></details>
 
-<h1 id="s22">Part 4. Where do the numbers come from</h1>
-<blockquote><p>Overview: Ch 0 framing → Part 1 choosing a tool → Part 2 finding the number of workers → Part 3 putting in three inputs → <strong>Part 4 measuring the numbers</strong></p></blockquote>
-<figure class="scene"><img src="images/part4_data.webp" alt="Three bundles of record sheets of different thickness hang on the wall. Abavot is feeding a single sheet from the thin bundle into a copier and stacking identical copies high, while the fruit fly researcher eyes the pile with suspicion. Sia counts the originals with her finger, and Dr. stands by with arms crossed." width="1200" height="675" loading="lazy"></figure>
+<h1 id="s22">4部．数字はどこから取るか</h1>
+<blockquote><p>概念整理：0章 問題提起 → 1部 道具を選ぶ → 2部 人の数を求める → 3部 三つを入れる → <strong>4部 数字を測る</strong></p></blockquote>
+<figure class="scene"><img src="images/part4_data.webp" alt="壁には厚さの違う記録用紙の束が三つ掛かっている。アバボットが薄い束から一枚を複写機に入れ、同じ紙を高く積み上げている。ショウジョウバエ研究員はその山を指さし、疑わしげな顔をしている。シアは指で原本の枚数を数え、博士は腕を組んで見守っている。" width="1200" height="675" loading="lazy"></figure>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>The equations are all set. Now we need to put real numbers into the letter slots. Part 4 handles that.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>式はすべて立ちました。次は文字の場所に実際の数字を入れる段階です。4部はその作業を扱います。</p></div></div>
 
 <hr>
 <span id="ch16" class="anc"></span>
-<h2 id="s23">Ch 16. What should we measure? <a class="alt" href="textbook.html#ch16">View in the textbook →</a></h2>
+<h2 id="s23">16章．何を測るのか <a class="alt" href="textbook.html#ch16">基本書で見る →</a></h2>
 
-<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>Ch 9's equation had eight letters. Where am I supposed to get all of them?</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>9章の式には文字が八つもありました。それらはどこから持ってくればいいんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>Not all of them come from data. They fall into three groups.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>全部を外から持ってくるわけではありません。三つのグループに分かれます。</p></div></div>
 
-<table><thead><tr><th>Letter</th><th>意味</th><th>How to obtain it</th></tr></thead><tbody>
-<tr><td>Y</td><td>生産量</td><td>Taken from data</td></tr>
-<tr><td>L</td><td>Labor input</td><td>Taken from data</td></tr>
-<tr><td>K</td><td>Capital input</td><td>Taken from data</td></tr>
-<tr><td>w</td><td>賃金</td><td>Taken from data</td></tr>
-<tr><td>r</td><td>Cost of capital</td><td><b>Must be constructed</b></td></tr>
+<table><thead><tr><th>Letter</th><th>意味</th><th>どう得るか</th></tr></thead><tbody>
+<tr><td>Y</td><td>生産量</td><td>データから取る</td></tr>
+<tr><td>L</td><td>Labor input</td><td>データから取る</td></tr>
+<tr><td>K</td><td>Capital input</td><td>データから取る</td></tr>
+<tr><td>w</td><td>賃金</td><td>データから取る</td></tr>
+<tr><td>r</td><td>資本コスト</td><td><b>自分で作る必要がある</b></td></tr>
 <tr><td>α</td><td>Labor share</td><td>Estimated</td></tr>
-<tr><td>σ</td><td>代替弾力性</td><td><b>Estimated — the goal of this study</b></td></tr>
-<tr><td>A</td><td>Technology level</td><td>Solved from the remainder</td></tr>
+<tr><td>σ</td><td>代替弾力性</td><td><b>推定で求める——この研究の目標</b></td></tr>
+<tr><td>A</td><td>Technology level</td><td>残りから求める</td></tr>
 </tbody></table>
 
-<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>For L, can't I just use the number employed?</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>Lはただ就業者数を使えばいいですよね？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>No. In Ch 11 we said to count hours worked, not heads. Using only the number employed would completely miss the change from shorter working hours.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>だめだ。11章で頭数ではなく仕事量で数えると言っただろう。就業者数だけだと、労働時間が減った変化がまるごと抜け落ちる。</p></div></div>
 
-<div class="eq">L = number employed × average monthly hours worked</div>
+<div class="eq">L = 就業者数 × 月平均労働時間</div>
 
-<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>Why do I have to construct r directly? Isn't it in a statistics table?</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>rはなぜ自分で作るんですか？統計表にないんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>It isn't. There's no separate item for "the annual cost of using one machine," so you have to build it. Three components go into it: interest on borrowed money, minus the price rise, plus depreciation.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>ありません。「機械一台を一年使う値段」という項目がないので作る必要があります。三つの要素が入ります。借りた金の利子、値が上がった分を引いたもの、すり減る分の価値。</p></div></div>
 
-<div class="eq">r = nominal interest rate − expected inflation + depreciation rate</div>
+<div class="eq">r = 名目金利 − 期待インフレ率 + 減価償却率</div>
 
-<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>Let's plug in a 5% rate, 2% expected inflation, and 8% depreciation. 5 − 2 + 8 = 11%.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>金利5%、期待インフレ2%、減価償却8%で入れてみよう。5 − 2 + 8 = 11%。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>Can't I just use the 5% interest rate? It's simpler.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>ただ金利5%を使ってはだめなんですか？簡単なのに。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>You'd be measuring the true 11% as 5%. That's less than half. Then the factor price ratio is off.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>実際の11%を5%で測ることになります。半分以下です。すると要素価格比がずれます。</p></div></div>
 
-<div class="rest"><b>What happens if you use only the interest rate</b>
-<p>With a wage of 200,000 won, correct measurement gives a factor price ratio of 1.82, but using only the interest rate gives 4.00. That's a <b>2.2× difference</b>.</p>
-<p>In Ch 8 we said K/L responds to w/r raised to the power σ. If the input is off by 2.2×, the output is off by that much too. If you build r carelessly, the σ estimate is entirely wrong.</p>
+<div class="rest"><b>金利だけ使うとどうなるか</b>
+<p>賃金が20万円のとき、きちんと測れば要素価格比は1.82ですが、金利だけだと4.00になります。<b>2.2倍の差</b>です。</p>
+<p>8章でK/LがW/rにσ乗で反応すると言いました。入力が2.2倍ずれれば結果もそれだけずれます。rを適当に作ればσの推定値は丸ごと狂います。</p>
 </div>
 
-<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Let me record this. It's something that actually happened in this study.</p></div></div>
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>記録しておきます。この研究で実際にあったことです。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>When we first drew up the data list, r was missing. We had picked 10 statistical tables, and Y, K, L and w were there, but r wasn't. With that list alone, we couldn't even estimate the basic CES.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>最初の資料リストを作ったとき、rが抜けていました。統計表を10種選んでみると、Y・K・L・wはあるのにrがありませんでした。その状態では基本のCESさえ推定できませんでした。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>So it's in the equation but got dropped from the list.</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>式にははっきりあるのに、リストからだけ抜けていたということですね。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>Happens a lot. One always goes missing. That's why you have to go through the equation's letters one by one and check them against the list.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>よくあることだよ。必ず一つずつ抜ける。だから式の文字を一つずつ指で追って、リストと突き合わせる必要があるんだ。</p></div></div>
 
 <div class="qline">確認の質問</div>
-<p>If you set the depreciation rate at 4% instead of 8%, what happens to r, and to the factor price ratio?</p>
-<details class="ans"><summary>答えを見る</summary><p>r = 5% − 2% + 4% = 7%. The factor price ratio becomes 20 ÷ 7 = 2.86, larger than the 1.82 you get with the correct setup. Machines look cheaper than they really are, so the data appear to say "more machines should have been used." Depreciation rates differ by asset type, so state which value you used and compute with other values too.</p></details>
+<p>減価償却率を8%ではなく4%にすると、rはどうなり、要素価格比はどうなりますか？</p>
+<details class="ans"><summary>答えを見る</summary><p>r = 5% − 2% + 4% = 7%になります。要素価格比は20 ÷ 7 = 2.86となり、きちんと測った1.82より大きくなります。機械が実際より安く見えるということで、データは「もっと機械を使っていたはずだ」と言っているように見えてしまいます。減価償却率は資産の種類ごとに違うので、どの値を使ったかを明記し、別の値でも計算してみる必要があります。</p></details>
 
 <hr>
 <span id="ch17" class="anc"></span>
-<h2 id="s24">Ch 17. Getting data from the Bank of Korea <a class="alt" href="textbook.html#ch17">View in the textbook →</a></h2>
+<h2 id="s24">17章．日本銀行からデータを取る <a class="alt" href="textbook.html#ch17">基本書で見る →</a></h2>
 
-<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>Where are those numbers?</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>その数字はどこにあるんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>Mostly in the Bank of Korea's economic statistics system. Each statistical table has a number, and you look it up by that number.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>ほとんどは韓国銀行の経済統計システムにあります。統計表ごとに番号が付いていて、その番号で探します。</p></div></div>
 
-<table><thead><tr><th>Letter in this book</th><th>Table</th><th>Code</th><th>Frequency</th></tr></thead><tbody>
-<tr><td>Y (output)</td><td>GDP by economic activity (real)</td><td>200Y106</td><td>年</td></tr>
-<tr><td>K (capital)</td><td>Net capital stock by asset (real)</td><td>291Y502</td><td>四半期</td></tr>
-<tr><td>L (number of people)</td><td>Economically active population</td><td>901Y027</td><td>月</td></tr>
-<tr><td>L (hours worked)</td><td>Wages and hours worked by industry and firm size</td><td>901Y052</td><td>月</td></tr>
-<tr><td>w (wage)</td><td>Wages and hours worked by industry and firm size</td><td>901Y052</td><td>月</td></tr>
-<tr><td>Inputs for r</td><td>Bank loan interest rate</td><td>121Y006</td><td>月</td></tr>
-<tr><td>Aging rate</td><td>Projected population and elderly share</td><td>901Y028</td><td>四半期</td></tr>
+<table><thead><tr><th>この本の文字</th><th>Table</th><th>Code</th><th>Frequency</th></tr></thead><tbody>
+<tr><td>Y (output)</td><td>産業別GDP（実質）</td><td>200Y106</td><td>年</td></tr>
+<tr><td>K (capital)</td><td>資産別純資本ストック（実質）</td><td>291Y502</td><td>四半期</td></tr>
+<tr><td>L（人数）</td><td>経済活動人口</td><td>901Y027</td><td>月</td></tr>
+<tr><td>L (hours worked)</td><td>産業・規模別賃金および労働時間</td><td>901Y052</td><td>月</td></tr>
+<tr><td>w (wage)</td><td>産業・規模別賃金および労働時間</td><td>901Y052</td><td>月</td></tr>
+<tr><td>Inputs for r</td><td>預金銀行の貸出金利</td><td>121Y006</td><td>月</td></tr>
+<tr><td>Aging rate</td><td>推計人口・高齢人口比率</td><td>901Y028</td><td>四半期</td></tr>
 </tbody></table>
 
-<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>So once I have the codes, that's it?</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>番号さえわかればいいんですね？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>There are four traps. Let's go through them one by one.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>引っかかるところが四つあります。一つずつ見ましょう。</p></div></div>
 
-<p><b>One. The names differ.</b> The equation says "labor," but the tables say "economically active population" or "number employed." If you don't write down a table showing which item maps to which letter in the equation, you'll get confused later.</p>
+<p><b>一つ目。名前が違う。</b>式には「労働」と書かれていますが、統計表では「経済活動人口」や「就業者数」になっています。どの項目が式のどの文字なのかを表にしておかないと、後で混乱します。</p>
 
-<p><b>Two. Nominal and real are mixed.</b> The same GDP exists in both nominal and real versions. To measure output you need the real one. Using nominal makes price increases look like output growth.</p>
+<p><b>二つ目。名目と実質が混ざっている。</b>同じGDPでも名目と実質があります。生産量を測るには実質を使う必要があります。名目を使うと物価上昇が生産増加として誤って数えられます。</p>
 
-<p><b>Three. Base years are mixed.</b> If a 2015-base series and a 2020-base series are combined, the series breaks in the middle.</p>
+<p><b>三つ目。基準年が混ざっている。</b>2015年基準と2020年基準が混ざると、途中で系列が途切れます。</p>
 
-<p><b>Four. Some data are published late.</b> Capital stock is usually released about two years late, so data from 2024 onward may be empty.</p>
+<p><b>四つ目。公表が遅いデータがある。</b>資本ストックは通常2年ほど遅れて出ます。2024年以降が空欄のことがあります。</p>
 
-<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>If I just watch these, I should be fine.</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>これだけ気をつければいいんですね。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>There's one more. The same table downloaded on a different day can have different values.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>もう一つあります。同じ統計表でも、別の日に受け取ると値が違うことがあります。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>What? Same code, though?</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>えっ？同じ番号なのに？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>When population projections are updated with new survey results, they revise past figures too. Capital stock is also restated when the base changes. So a code alone doesn't pin down exactly which numbers you used.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>人口推計は新しい調査結果が出ると、過去の数字まで直して発表します。資本ストックも基準を変えると遡って修正されます。だから番号だけでは、どの数字を使ったかは特定できません。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>So every time you download, record this: the download date, the base year, a fingerprint of the file, and the start and end of the sample.</p></div></div>
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>だから受け取るたびに次のことを記録します。受け取った日付、基準年、ファイルの指紋、標本の始まりと終わり。</p></div></div>
 
 <div class="ai"><h4>AI判断コーナー</h4>
-<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>I pulled the data and ran it. Compared to last year's run the results changed a bit, but they're similar, so it's fine.</p></div></div>
-<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>If you didn't change the code and the results changed, doesn't that mean the data changed?</p></div></div>
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>If you didn't write down the download date, you don't even know which side changed. Maybe the data was revised, or maybe you picked a different item.</p></div></div>
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>"Similar, so it's fine" is the most dangerous phrase. If you can't explain why it changed, you have no basis for trusting either result. Writing the date takes ten seconds.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>データを受け取って回したよ。去年回したときと結果が少し違ったけど、まあ似てるからいいや。</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>コードを直していないのに結果が変わったなら、データが変わったということではありませんか？</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>受け取った日付を記録していなければ、どちらが変わったのかもわからない。データが改訂されたのか、自分が別の項目を選んでいたのか。</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>「似てるからいい」が一番危険な言葉です。なぜ変わったか説明できなければ、どちらの結果も信じる根拠がありません。日付を書くのに10秒しかかかりません。</p></div></div>
 </div>
 
 <div class="qline">確認の質問</div>
-<p>What goes wrong if you use nominal GDP instead of real GDP?</p>
-<details class="ans"><summary>答えを見る</summary><p>The part due to price increases gets counted as output growth. In reality you might have made the same amount of bread, but the price went up so the monetary amount grew. Then output looks like it grew without labor growing, and the technology level A gets wrongly computed as rising. Wages must likewise be adjusted for inflation.</p></details>
+<p>実質GDPの代わりに名目GDPを使うと、何が間違ってしまうのでしょうか？</p>
+<details class="ans"><summary>答えを見る</summary><p>物価が上がった分まで生産が増えたことになってしまいます。実際には同じ量のパンを作ったのに、パン代が上がって金額が大きくなっただけかもしれません。すると労働が増えていないのに生産が増えたように見え、技術水準Aが上がったと誤って計算されます。賃金も同様に、物価上昇分を引いて見る必要があります。</p></details>
 
 <hr>
 <span id="ch18" class="anc"></span>
-<h2 id="s25">Ch 18. Aligning data with different frequencies <a class="alt" href="textbook.html#ch18">View in the textbook →</a></h2>
+<h2 id="s25">18章．周期の違うデータを合わせる <a class="alt" href="textbook.html#ch18">基本書で見る →</a></h2>
 
-<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>In the Ch 17 table the frequencies are all different: annual, quarterly, monthly. How do I put them in one table?</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>17章の表を見ると、周期がみんな違います。年次、四半期、月次。一つの表にどう入れるんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>Let's count first. From January 2010 to March 2026.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>まず個数を数えてみよう。2010年1月から2026年3月まで。</p></div></div>
 
-<table><thead><tr><th>Data</th><th>Frequency</th><th>Number of observations</th></tr></thead><tbody>
+<table><thead><tr><th>Data</th><th>Frequency</th><th>観測値の数</th></tr></thead><tbody>
 <tr><td>Aging rate</td><td>四半期</td><td>17</td></tr>
 <tr><td>Real GDP</td><td>年</td><td>65</td></tr>
 <tr><td>Number employed</td><td>月</td><td>195</td></tr>
 </tbody></table>
 
-<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>How can I put 17 next to 195?</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>17個と195個は並べられませんね。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>There are two ways: match to the longer one, or match to the shorter one.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>方法は二つあります。長い方に合わせるか、短い方に合わせるか。</p></div></div>
 
 <p><b>方法1. 月次に広げる</b> — 年次データ1件を、その年の12か月すべてに同じ値で入れます。四半期データは、その四半期の3か月に同じ値で入れます。すべて合わせて195行になります。</p>
 
-<table><thead><tr><th>Year-month</th><th>Aging rate (annual)</th><th>GDP (quarterly)</th><th>Number employed (monthly)</th></tr></thead><tbody>
+<table><thead><tr><th>Year-month</th><th>高齢化率（年次）</th><th>GDP (quarterly)</th><th>就業者数（月次）</th></tr></thead><tbody>
 <tr><td>2010-01</td><td>11.0</td><td>278</td><td>2,320</td></tr>
 <tr><td>2010-02</td><td>11.0</td><td>278</td><td>2,335</td></tr>
 <tr><td>2010-03</td><td>11.0</td><td>278</td><td>2,380</td></tr>
 <tr><td>2010-04</td><td>11.0</td><td>285</td><td>2,405</td></tr>
 </tbody></table>
 
-<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>The first two columns just repeat values. The aging rate is 11.0 all twelve months.</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>왼쪽 두 개는 값이 계속 반복되네요. 고령화율은 열두 달 내내 11.0이고요.</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>Method 2 is the reverse. Average the monthly data over every three months to make it quarterly. That gives 65 rows.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>方法2は逆だよ。月次データを三か月ずつ平均して四半期にする。65行になるんだ。</p></div></div>
 
-<table><thead><tr><th></th><th>Expand to monthly</th><th>Compress to quarterly</th></tr></thead><tbody>
+<table><thead><tr><th></th><th>月に引き伸ばす</th><th>四半期に縮める</th></tr></thead><tbody>
 <tr><td>Rows</td><td>195</td><td>65</td></tr>
-<tr><td>Monthly movements</td><td>Preserved</td><td>Smoothed out by averaging</td></tr>
+<tr><td>Monthly movements</td><td>Preserved</td><td>平均でならされる</td></tr>
 <tr><td>Repeated values</td><td>Many</td><td>None</td></tr>
-<tr><td>標準誤差</td><td><b>Falsely shrink</b></td><td>Come out correct</td></tr>
+<tr><td>標準誤差</td><td><b>Falsely shrink</b></td><td>きちんと出る</td></tr>
 </tbody></table>
 
-<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>What does the last line mean? "Standard errors falsely shrink"?</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>最後の行はどういう意味ですか？標準誤差が偽って小さくなるというのは。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>You now have 195 rows, but the real information in the aging rate is still just 17 values. You just wrote the same value twelve times. The statistics software doesn't know that.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>행은 195개가 됐지만 고령화율의 진짜 정보는 여전히 17개야. 같은 값을 열두 번 적어 넣었을 뿐이지. 근데 통계 프로그램은 그걸 몰라.</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>When 195 rows go in, it counts them as 195 distinct observations. I'll show you what happens in Ch 19.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>195行入ると、195個の異なる観測値として数えます。そのとき何が起きるかは、19章で実際にやってみます。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>So which way does this study go?</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>では、この研究はどちらの方向でやるんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>We expand to monthly. But we do two things together: we use a method that corrects the standard errors, and we report both the row count and the actual number of observations in every results table.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>月に引き伸ばします。ただし両方を組み合わせます。標準誤差を補正する方法を使い、すべての結果表に行数と実際の観測値数を併記します。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>The second part matters most. If you only write "195 observations," the reader gets misled. Write "195 rows; aging rate has 17 actual observations."</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>二つ目が大事だよ。「観測値195個」とだけ書くと、読む人はだまされる。「行195、高齢化率の実際の観測値17」と書かないといけない。</p></div></div>
 
 <div class="qline">確認の質問</div>
-<p>When expanding quarterly GDP to monthly, is there any method other than writing the same value three times?</p>
-<details class="ans"><summary>答えを見る</summary><p>You can smoothly interpolate between values. For example, connect the first and second quarters with a gentle curve. But the interpolated values are created, not observed, so you haven't gained information. And the chosen method changes the values, which is another choice. This study took the simple route of repeating the same value and disclosed that fact.</p></details>
+<p>四半期GDPを月に引き伸ばすとき、同じ値を三か月に書き込む以外に方法はないんですか？</p>
+<details class="ans"><summary>答えを見る</summary><p>中間値を滑らかにつないで作る方法もあります。一・二四半期の間を緩やかにつなぐやり方です。ただし、そうして作った中間値は観測された値ではなく作り出された値なので、情報が増えたわけではありません。さらに作り方によって値が変わり、それ自体が一つの選択になります。この研究は単純に同じ値を書く方を選び、その事実を明記しました。</p></details>
 
 <hr>
 <span id="ch19" class="anc"></span>
-<h2 id="s26">Ch 19. Why 195 rows are not 195 pieces of information <a class="alt" href="textbook.html#ch19">View in the textbook →</a></h2>
+<h2 id="s26">19章．195行が195の情報ではない理由 <a class="alt" href="textbook.html#ch19">基本書で見る →</a></h2>
 
-<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>What is a standard error? Is it the same as an error?</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>標準誤差とは何ですか？誤差と違うんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>It's a measure of how much the estimated value could wobble. If you re-collect the data and measure again, the value will shift a little. That shift is the width we're talking about.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>推定した値がどの程度揺れうるかを示す幅です。データを集め直して測り直すと値は少しずつ変わるでしょう。その変わる幅のことです。</p></div></div>
 
 <table><thead><tr><th>Term</th><th>意味</th></tr></thead><tbody>
-<tr><td>Estimate</td><td>Value from the data, e.g. σ = 0.9</td></tr>
-<tr><td>標準誤差</td><td>The wobble in that value, e.g. 0.1</td></tr>
-<tr><td>Significant</td><td>Even allowing for the wobble, you can say it isn't zero</td></tr>
+<tr><td>Estimate</td><td>データから求めた値。例：σ = 0.9</td></tr>
+<tr><td>標準誤差</td><td>その値が揺れる幅。例：0.1</td></tr>
+<tr><td>Significant</td><td>揺れの幅を考えても0ではないと言える</td></tr>
 </tbody></table>
 
-<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>So the smaller the wobble, the more confident you can be. Then if the wobble falsely shrinks, that'd be a big problem.</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>幅が小さいほど自信を持って言えるわけですね。では幅が偽って小さくなったら大変ですね。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>That exact thing happens. Words alone won't land, so I'll show you by doing it.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>まさにそれが起きるのです。言葉だけでは実感しにくいので、実際にやってみます。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>Here's what I'll do. I'll make two lines of numbers, 17 each, with no relationship to each other at all.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>こうしよう。互いに何の関係もない数字の列を二本、それぞれ17個ずつ作る。まったく無関係な数字だ。</p></div></div>
 
 <ol>
-<li>Make two lines of unrelated numbers, 17 each (like annual data)</li>
-<li>Compute whether one explains the other → obviously there should be no relationship</li>
-<li>Repeat each number twelve times to make 204 (like expanding to monthly)</li>
+<li>互いに無関係な数字の列を二本、それぞれ17個作る（年次データの体）</li>
+<li>一方がもう一方を説明するかを計算する → 当然、関係はないはず</li>
+<li>같은 숫자를 열두 번씩 복제해 204개로 만든다 (월로 늘린 셈)</li>
 <li>Compute again</li>
-<li>Repeat 4,000 times and take the average</li>
+<li>4,000回繰り返して平均を見る</li>
 </ol>
 
-<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>The calculation is done. Here are the results.</p></div></div>
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>計算が終わりました。結果です。</p></div></div>
 
 <table><thead><tr><th></th><th>Annual, 17</th><th>Monthly, 204</th></tr></thead><tbody>
-<tr><td>Standard error (wobble)</td><td>0.2592</td><td><b>0.0706</b></td></tr>
+<tr><td>標準誤差（揺れの幅）</td><td>0.2592</td><td><b>0.0706</b></td></tr>
 <tr><td>最初との比較</td><td>—</td><td>Shrinks to 1/3.67</td></tr>
-<tr><td><b>Rate of wrongly declaring a relationship exists when none does</b></td><td>6.7%</td><td><b>61.0%</b></td></tr>
+<tr><td><b>関係がないのに「ある」と誤って判定した割合</b></td><td>6.7%</td><td><b>61.0%</b></td></tr>
 </tbody></table>
 
-<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>61%? Wrong six times out of ten?</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>61%ですか？十回のうち六回も間違えているんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>Even though there's no relationship between the two numbers at all. Normally it should be about one in twenty, around 5%.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>二つの数字の間にまったく関係がないのにね。本来なら二十回に一回、5%程度であるべきなんだ。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>Why exactly 3.67 times?</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>なぜ3.67倍なんですか？</p></div></div>
 
 <div class="rest"><b>Why 3.67×</b>
-<p>When you increase the data, the standard error generally shrinks in proportion to the inverse square root of the count. Going 12× gives roughly √12 = 3.46× smaller. The actual result was 3.67×.</p>
-<p>The problem is that this shrinkage is <b>not because real information increased</b>. You just wrote the same value twelve times, but the software counts them as twelve new observations.</p>
+<p>データを増やすと、標準誤差はおおむね個数の平方根に反比例して小さくなります。12倍に増やしたので、√12 = 3.46倍ほど小さくなります。実際には3.67倍が出ました。</p>
+<p>문제는 이 작아짐이 <b>진짜 정보가 늘어서가 아니라는 것</b>입니다. 같은 값을 열두 번 적었을 뿐인데, 프로그램은 열두 개의 새 관측치로 셉니다.</p>
 </div>
 
-<details class="code"><summary>If you want to run it yourself (you don't need to)</summary>
+<details class="code"><summary>自分で動かしてみたい場合（知らなくても構いません）</summary>
 <pre>python src/00b_standard_error_demo.py</pre>
-<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Running this command in the repository reproduces the numbers in the table above. The random seed is fixed, so you get the same values no matter how many times you run it.</p>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">リポジトリのこのコマンドを実行すると、上の表の数字がそのまま出ます。乱数の種を固定してあるので、何度回しても同じ値になります。</p>
 </details>
 
-<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>How do you prevent it?</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>どう防げばいいですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>Two ways. Either use a method that recalculates the width accounting for the fact that neighboring values resemble each other, or reduce the frequency to quarterly altogether. Either way, report the row count and actual observation count together in the results table.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>二つあります。隣り合う値が似ていることを考慮して幅を計算し直す方法を使うか、そもそも周期を四半期に縮めるか。どちらにしても、結果表に行数と実際の観測値数を併記します。</p></div></div>
 
 <div class="ai"><h4>AI判断コーナー</h4>
-<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>I ran it and the p-value is 0.001. Very certain. And there are 195 observations.</p></div></div>
-<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>Out of those 195, how many are distinct values?</p></div></div>
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>For the aging rate, 17. The other 178 are copies. That 0.001 might be a number that came out only because of the copies.</p></div></div>
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>Neither the statistics program nor AI will tell you "this row is a copy." It counts whatever you feed it. When a p-value comes out very small, before you get excited, check whether the observation count is really that large.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>回してみたら、有意確率が0.001だった。すごく確実だよ。観測値も195個もあるし。</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>その195個のうち、異なる値はいくつですか？</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>高齢化率なら17個だよ。残りの178個はコピーで。あの0.001はコピーのおかげで出た数字かもしれない。</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>統計ソフトもAIも「この行はコピーです」とは教えてくれません。与えられたとおりに数えるだけです。有意確率が非常に小さく出たときは、喜ぶ前に観測値が本当にその数だけあるのかを確かめてください。</p></div></div>
 </div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>The lesson of this chapter isn't one statistical technique. It's the habit of doubting when results look good. Expanding the data makes the numbers look prettier. You have to separately check whether that prettiness comes from the data or from how you handled it.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>この章の教訓は統計の手法の一つではありません。結果がよさそうに見えるときに疑う習慣です。データを増やすと数字はきれいになります。そのきれいさがデータ由来なのか、データの扱い方由来なのかは、別に確かめる必要があります。</p></div></div>
 
 <div class="qline">確認の質問</div>
-<p>A paper says "2,400 observations." Can we conclude the data is sufficient from that alone?</p>
-<details class="ans"><summary>答えを見る</summary><p>We can't. Expanding 10 years of annual data for 20 countries to monthly gives 20 × 10 × 12 = 2,400. The real information is 200. You have to look at what frequency of data was used and how it was aligned, not just the number. A similar problem arises when the same region is counted several times.</p></details>
+<p>ある論文に「観測値2,400個」と書かれています。これだけでデータが十分だと言えるでしょうか？</p>
+<details class="ans"><summary>答えを見る</summary><p>言えません。20か国の年次データ10年分を月次に引き伸ばすと、20 × 10 × 12 = 2,400になります。実際の情報は200個です。数字そのものより、どの周期のデータをどう合わせたかを見る必要があります。同じ地域を何度も数えた場合にも、似た問題が起きます。</p></details>
 
 <hr>
 <span id="ch20" class="anc"></span>
-<h2 id="s27">Ch 20. How to estimate <a class="alt" href="textbook.html#ch20">View in the textbook →</a></h2>
+<h2 id="s27">20章．どう推定するか <a class="alt" href="textbook.html#ch20">基本書で見る →</a></h2>
 
-<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>Now that the data is ready, how do I estimate σ?</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>データが揃ったら、σはどうやって求めるんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>We go back to the formula we derived in Ch 8.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>8章で求めた式に戻ります。</p></div></div>
 
 <div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup></div>
 
-<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>σ is in the exponent. Isn't that hard to pull out?</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>求めたいσが指数の中にあります。これでは取り出しにくくないですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>Take the logarithm. Logs bring exponents forward.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="アバボット" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">アバボット</div><p>対数をとればいい。対数は指数を前に出してくれる。</p></div></div>
 
-<div class="rest"><b>30-second review — taking logs</b>
-<p>A logarithm brings the exponent to the front. The log of 3<sup>2</sup> is 2 × (log of 3). Multiplication becomes addition, and exponents become multiplication.</p>
-<p>So when you want the hidden value in an exponent, you take logs.</p>
+<div class="rest"><b>30秒の復習——対数をとると</b>
+<p>対数は指数を前に出します。3<sup>2</sup>の対数は2 ×（3の対数）になります。掛け算は足し算になり、指数は掛け算になります。</p>
+<p>だから指数の中に隠れている値を取り出して使いたいとき、対数をとります。</p>
 </div>
 
-<div class="eq">ln(K/L) = constant + σ · ln(w/r)
-<small>σ has come down out of the exponent and into a multiplying position.</small></div>
+<div class="eq">ln(K/L) = 定数 + σ · ln(w/r)
+<small>σが指数から下りてきて掛けられる位置に来ました。</small></div>
 
-<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>Isn't this a straight-line equation? It looks like y = ax + b.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>これって一次式ではないですか？y = ax + b のような形ですよね。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>Exactly. And σ sits in the slope position.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>正確です。そして傾きの位置にσがあります。</p></div></div>
 
-<table><thead><tr><th>位置</th><th>What is it?</th></tr></thead><tbody>
-<tr><td>Horizontal axis</td><td>ln(w/r) — how expensive labor is relative to machines</td></tr>
-<tr><td>Vertical axis</td><td>ln(K/L) — how many machines are used per worker</td></tr>
-<tr><td>Slope</td><td><b>σ — the value this study is trying to find</b></td></tr>
-<tr><td>Intercept</td><td>Here we back out α</td></tr>
+<table><thead><tr><th>位置</th><th>何か</th></tr></thead><tbody>
+<tr><td>Horizontal axis</td><td>ln(w/r) — 人の値が機械の値に比べてどれだけ高いか</td></tr>
+<tr><td>Vertical axis</td><td>ln(K/L) — 人一人あたりに機械をいくつ使っているか</td></tr>
+<tr><td>Slope</td><td><b>σ — この研究が求めようとしている値</b></td></tr>
+<tr><td>Intercept</td><td>ここからαを逆算する</td></tr>
 </tbody></table>
 
-<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>So each month I just plot the two values as points, draw a line, and read the slope. That's simple.</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>毎月二つの値を点で打って、直線を引き、傾きを読めばいいんですね。簡単です。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>Not quite. Three things get in the way.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>そのままではだめだ。三つのものが割り込んでくる。</p></div></div>
 
-<p><b>One. Trends interfere.</b> As technology advances, the mix shifts toward machines even when the factor price ratio is unchanged. If that movement gets captured as σ, σ is inflated.</p>
+<p><b>一つ目。トレンドが割り込む。</b>技術が進むと、要素価格比が同じでも機械の方へ動く。その動きまでσとして捉えてしまうとσが膨らむ。</p>
 
-<p><b>Two. Wages and employment determine each other.</b> Wages rise and firms cut people, but also people become scarce and wages rise. That's the reverse causation from Ch 13.</p>
+<p><b>二つ目。賃金と雇用が互いを決める。</b>賃金が上がって人を減らすこともあれば、人が足りなくて賃金が上がることもある。13章の逆因果だ。</p>
 
-<p><b>Three. Values mix depending on units.</b> α and σ are entangled, so depending on the unit of measurement they split differently.</p>
+<p><b>三つ目。単位によって値が混ざる。</b>αとσが互いに絡み合っていて、どの単位で測ったかによって二つの値の分かれ方が変わる。</p>
 
-<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>Why is the third one a problem?</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>三つ目はなぜ問題なんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>This study wants to see whether σ rose after 2015. But if units differ across periods, you can't put the two numbers side by side. It's like using different rulers.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>この研究は、2015年以降σが上がったかを見ようとしています。ところが時期ごとに単位が違うと、二つの数字を並べられません。違う物差しを使ったことになるからです。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>If you take the midpoint of the sample as a reference and rescale all values relative to that point, then α and σ separate and become comparable.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>標本の真ん中の点を基準にして、すべての値をその点との比で変換して測れば、αとσが分離され、比較できるようになります。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>So what's the order?</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>では手順はどうなるんですか？</p></div></div>
 
 <ol>
-<li><b>First, the simple method</b> — estimate σ from the straight-line equation. Correct the standard errors with the method from Ch 19.</li>
-<li><b>Then, reset with a reference point</b> — re-estimate so periods can be compared.</li>
-<li><b>Handle reverse causation</b> — use the instrumental variables from Ch 13.</li>
-<li><b>Split the periods</b> — estimate separately around 2015 and around 2022.</li>
-<li><b>Shake it</b> — check whether results change if labor is measured only by headcount, if you align to quarterly, or if you drop the COVID period.</li>
+<li><b>簡単な方法から先に</b>——一次式でσを求める。標準誤差は19章の方法で補正する。</li>
+<li><b>基準点をとってやり直す</b>——時期同士を比較できるように求め直す。</li>
+<li><b>逆因果を扱う</b>——13章の操作変数を使う。</li>
+<li><b>時期を分けて見る</b>——2015年前後、2022年前後に分けて求める。</li>
+<li><b>揺さぶってみる</b>——労働を人数だけで測った場合、四半期に合わせた場合、コロナ期間を外した場合で結果が変わるかを見る。</li>
 </ol>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>The fifth one matters most. If the conclusion flips after you change the setup slightly, then the conclusion came from the setup, not from the data.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>五つ目が一番大事だよ。設定を少し変えただけで結論がひっくり返るなら、その結論はデータではなく設定から来ている。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>So what's Korea's σ?</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>では韓国のσはいくつなんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>I don't know yet. By the time I was writing this book, I hadn't finished collecting all the data. So I can't say.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>まだわかりません。この本を書いている時点ではデータをすべて集め切れていません。だから申し上げられません。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>Then what about the numbers we've seen so far? 100 loaves of bread and 6.83 people?</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="ハル" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">ハル</div><p>では、ここまで見てきた数字は？パン100個とか6.83人とか。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>All of them are values made for illustration. σ = 0.667 too. The real Korean value has to be measured from data. Part 5 is that place, and right now it's empty.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>すべて説明のために作った値です。σ = 0.667もそうです。韓国の実際の値はデータを集めて測って初めてわかります。5部がその場所で、今は空欄です。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>Then couldn't we just wait and publish everything at once once the results are in?</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>結果が出てから、まとめて出せばいいんじゃないですか？</p></div></div>
 
-<div class="rest"><b>Why leave it blank and disclose it that way</b>
-<p>You could publish after the results come out, all at once. But then readers receive the equations and results together, and it's hard for them to trace what assumptions the results came from.</p>
-<p>If you write the equations and assumptions first, you can later verify that the number that came out really came from those assumptions. It also prevents changing the assumptions after seeing the results.</p>
+<div class="rest"><b>なぜ空欄のまま公開するのか</b>
+<p>結果が出た後にまとめて出すこともできます。ただそうすると、読む人は式と結果を同時に受け取ることになり、結果がどの仮定から出たのかをたどりにくくなります。</p>
+<p>式と仮定を先に書いておけば、後から出た数字がその仮定から出たものだと確認できます。そして結果を見てから仮定を直すことも防げます。</p>
 </div>
 
-<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>I'll record it. Assumptions first, numbers later.</p></div></div>
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>記録しておきます。仮定を先に、数字は後に。</p></div></div>
 
 <div class="qline">確認の質問</div>
-<p>I drew the line and the slope came out 1.3. Can I just write "Korea's σ is 1.3"?</p>
-<details class="ans"><summary>答えを見る</summary><p>It's too early. You need to check at least three things. First, did you correct the standard errors? If not, you can't trust the judgment that 1.3 differs from zero. Second, did you include a trend term? If not, the effect of technological progress may have been captured as σ. Third, do you still get something near 1.3 when you change the setup? If changing the labor definition gives 0.7, then 1.3 came from the definition, not the data.</p></details>
+<p>直線を引いたら傾きが1.3になりました。すぐに「韓国のσは1.3」と書いてもいいですか？</p>
+<details class="ans"><summary>答えを見る</summary><p>まだ早いです。少なくとも三つ確かめる必要があります。一つ目、標準誤差を補正したか。していなければ、1.3が0と違うという判定そのものを信じられません。二つ目、トレンドの項を入れたか。入れていなければ技術進歩の効果がσとして出ているかもしれません。三つ目、設定を変えても1.3の近くが出るか。労働の定義を変えると0.7が出るなら、1.3はデータではなく定義から来た値です。</p></details>
 
-<h1 id="s28">The path so far</h1>
+<h1 id="s28">ここまでの道のり</h1>
 
-<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Here's a record of Parts 1 through 4.</p></div></div>
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>1部から4部までを記録として整理します。</p></div></div>
 
 <ol>
-<li>Ch 0 — Korea worries about a shortage of workers. The question's direction differs from the West's.</li>
-<li>Ch 1 — To avoid talking by feel, we need an equation linking inputs and outputs.</li>
-<li>Ch 2 — The key is "how curved is the isoquant, the curve of combinations producing the same output?"</li>
-<li>Ch 3 — The widely used Cobb-Douglas fixes that value at 1.</li>
-<li>Ch 4 — CES leaves that spot open with a letter called ρ.</li>
-<li>Ch 5 — Rewriting ρ to be easier to read gives the elasticity of substitution σ.</li>
-<li>Ch 6 — Once values come in, the plant picks the least-cost combination.</li>
-<li>Ch 7 — Put the constraint you must respect into the equation and make it one problem.</li>
-<li>Ch 8 — Separating the two conditions gives the optimal input ratio.</li>
-<li>Ch 9 — Combine the ratio with the output constraint and the number of people comes out.</li>
-<li>Ch 10 — When wages rise, the number of people falls by the machine share times σ.</li>
-<li>Ch 11 — Aging enters through headcount and effective labor, two routes.</li>
-<li>Ch 12 — AI sometimes pushes people out and sometimes adds to their productivity, depending on the task.</li>
-<li>Ch 13 — Aging may cause automation. The direction of the arrow can't be settled from data alone.</li>
-<li>Ch 14 — Whether immigrant labor is grouped together or separated decides the conclusion.</li>
-<li>Ch 15 — Adding more inputs isn't enough; the equations have to be stacked.</li>
-<li>Ch 16 — Take Y, L, K and w, construct r, and estimate σ.</li>
-<li>Ch 17 — Pull from Bank of Korea table codes, and record the download date.</li>
-<li>Ch 18 — Align data with different frequencies in one table.</li>
-<li>Ch 19 — Adding rows doesn't add information. You have to correct the standard errors.</li>
-<li>Ch 20 — Take logs and the relationship becomes a line, whose slope is σ.</li>
+<li>0章——韓国は働き手が足りない方を心配している。問いの向きが欧米とは違う。</li>
+<li>1章——感覚で言わないためには、投入と産出をつなぐ式が必要だ。</li>
+<li>2章——核心は「同じ産出量を生む組み合わせの曲線がどれだけ曲がっているか」だ。</li>
+<li>3章——最も広く使われるコブ＝ダグラスは、その値を1に固定してしまう。</li>
+<li>4章——CESは、その位置をρという文字で空けておく。</li>
+<li>5章——ρを読みやすく変えたものが代替弾力性σだ。</li>
+<li>6章——値が入ると、工場はコストが最も小さい組み合わせを選ぶ。</li>
+<li>7章——守るべきものを式の中に入れて、一つの問題にする。</li>
+<li>8章——二つの条件に分けると、最適な投入比率が出る。</li>
+<li>9章——比率に生産量の制約を組み合わせると、人の数が出る。</li>
+<li>10章——賃金が上がるとき、人の数はσに機械の取り分を掛けた分だけ減る。</li>
+<li>11章——高齢化は頭数と有効労働の二つの経路で入ってくる。</li>
+<li>12章——AIは業務によって押し出すこともあれば、増やすこともある。</li>
+<li>13章——高齢化が自動化の原因である可能性がある。矢印の向きはデータだけでは決められない。</li>
+<li>14章——移民労働をまとめるか分けるかで結論が変わる。</li>
+<li>15章——要素を増やすだけでは足りず、式を重ねて組む必要がある。</li>
+<li>16章——Y・L・K・wは取ってくる、rは作る、σは推定する。</li>
+<li>17章——日本銀行の統計表番号で取ってくるが、受け取った日付を記録する。</li>
+<li>18章——周期の違うデータを一つの表に合わせる。</li>
+<li>19章——行を増やしても情報は増えない。標準誤差を補正する必要がある。</li>
+<li>20章——対数をとると直線になり、その傾きがσだ。</li>
 </ol>
 
-<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>In Parts 3 and 4 it feels like we didn't settle much. It seems like we just piled up things to decide.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="シア" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">シア</div><p>3部と4部では答えをあまり決めていない気がします。決めることだけ増えた感じですが。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>Right. Instead, I've collected what has to be decided. There are nine items.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>その通りです。代わりに、何を決めるべきかを集めました。九つあります。</p></div></div>
 
-<table><thead><tr><th>決めるべきこと</th><th>Chapter</th><th>If not decided</th></tr></thead><tbody>
-<tr><td>Count people by headcount or by work done?</td><td>Ch 11</td><td>Only half the aging effect gets captured</td></tr>
-<tr><td>Bundle AI with equipment or keep it separate?</td><td>Ch 12</td><td>The displacing and augmenting effects cancel out</td></tr>
-<tr><td>Direction of the arrow between aging and automation</td><td>Ch 13</td><td>Reading correlation as causation</td></tr>
-<tr><td>Group immigrant labor together or separate it?</td><td>Ch 14</td><td>The sign of the wage effect flips</td></tr>
-<tr><td>Which tasks go into which group?</td><td>Ch 15</td><td>Can't write the stacked equation</td></tr>
-<tr><td>How do we construct the cost of capital r?</td><td>Ch 16</td><td>The factor price ratio is off by more than 2×</td></tr>
-<tr><td>Expand to monthly or compress to quarterly?</td><td>Ch 18</td><td>Standard errors falsely shrink</td></tr>
-<tr><td>Do we correct the standard errors?</td><td>Ch 19</td><td>A relationship that doesn't exist comes out significant</td></tr>
-<tr><td>Do we set a reference point?</td><td>Ch 20</td><td>Periods can't be compared</td></tr>
+<table><thead><tr><th>決めるべきこと</th><th>Chapter</th><th>決めないと</th></tr></thead><tbody>
+<tr><td>人を頭数で数えるか、仕事量で数えるか</td><td>Ch 11</td><td>高齢化の効果が半分しか捉えられない</td></tr>
+<tr><td>AIを設備とまとめるか、別にするか</td><td>Ch 12</td><td>押し出す効果と増やす効果が打ち消し合う</td></tr>
+<tr><td>高齢化と自動化の矢印の向き</td><td>Ch 13</td><td>相関を因果と誤って読む</td></tr>
+<tr><td>移民労働をまとめるか分けるか</td><td>Ch 14</td><td>賃金効果の符号が逆転する</td></tr>
+<tr><td>どの業務をどの組に入れるか</td><td>Ch 15</td><td>入れ子の式が組めない</td></tr>
+<tr><td>資本コストrをどう作るか</td><td>Ch 16</td><td>要素価格比が2倍以上ずれる</td></tr>
+<tr><td>周期を月に伸ばすか、四半期に縮めるか</td><td>Ch 18</td><td>標準誤差が偽って小さくなる</td></tr>
+<tr><td>標準誤差を補正するか</td><td>Ch 19</td><td>ないはずの関係が有意に出る</td></tr>
+<tr><td>基準点をとるか</td><td>Ch 20</td><td>時期同士を比べられない</td></tr>
 </tbody></table>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>The data doesn't decide any of these nine for you. The researcher has to decide.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>九つともデータが決めてくれるわけではない。研究者が決めるんだ。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>If you measure numbers without settling these, you won't be able to tell later whether the conclusion came from the data or from the assumptions.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>これを整理しないまま数字を測り始めると、後で出た結論がデータから来たのか、仮定から来たのか区別できなくなります。</p></div></div>
 
-<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>So what goes into Part 5?</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="モア" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">モア</div><p>では5部には何が入るんですか？</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>The estimation results. What goes in has already been decided.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>推定結果です。入る内容はすでに決めてあります。</p></div></div>
 
 <ul>
-<li>The σ estimate and its standard error, row count and actual observation count</li>
-<li>σ by period — around 2015, around 2022</li>
-<li>Relationship between the aging rate and productivity / capital intensity</li>
-<li>Whether the conclusion holds when the setup is changed</li>
+<li>σの推定値とその標準誤差、行数と実際の観測値数</li>
+<li>時期別σ——2015年前後、2022年前後</li>
+<li>高齢化率と生産性・資本集約度の関係</li>
+<li>設定を変えたとき結論が維持されるか</li>
 </ul>
 
-<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>I've already written the table item names in advance. Once estimation is done, you just fill in the numbers.</p></div></div>
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>表の項目名まで先に書いてあります。推定が終われば数字を入れるだけです。</p></div></div>
 
-<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>And reread Ch 19. The moment results look prettiest is the most dangerous.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">ショウジョウバエ</div><p>それと19章をもう一度読み直してください。結果がきれいに見えるときが一番危ないんです。</p></div></div>
 
-<div class="pager"><span><a href="practice/index.html">Final chapter · Practice workbook →</a></span><span>Part 5 gets filled in after the data is all collected · <a href="index.html#map">See progress</a></span></div>
+<div class="pager"><span><a href="practice/index.html">最後の章・実践演習場 →</a></span><span>5部はデータをすべて集めてから埋めます · <a href="index.html#map">進捗を見る</a></span></div>
 
 </main></div>
 <!-- lab-kg:body -->
@@ -1386,12 +1387,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
 <div id="export-mount"></div>
 </div></section>
-<script type="application/json" id="kg-raw">{"version": "1.0", "page": "dialogue", "nodes": [{"id": "lab:concept/production-function", "type": "Concept", "label": {"ko": "생산함수", "en": "production function"}, "page": "dialogue", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수."}}, {"id": "lab:term/assumption", "type": "Term", "label": {"ko": "가정", "en": "assumption"}, "page": "dialogue", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석을 위해 단순하게 정한 조건."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "dialogue", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/standard-error", "type": "Concept", "label": {"ko": "표준오차", "en": "standard error", "ja": "標準誤差"}, "page": "dialogue", "anchor": "#s25", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다."}}, {"id": "lab:term/relationship", "type": "Concept", "label": {"ko": "관계", "en": "relationship", "ja": "関係"}, "page": "dialogue", "anchor": "#s26", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "개체와 개체 사이의 연관. ERD에서 마름모."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "ja": "Slope"}, "page": "dialogue", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "dialogue", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "demand"}, "page": "dialogue", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계."}}, {"id": "lab:concept/policy-table", "type": "Concept", "label": {"ko": "정책(받기·서기 표)", "en": "Policy table"}, "page": "dialogue", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "상황 200개마다 받기·서기를 정한 표."}}, {"id": "lab:concept/optimization", "type": "Concept", "label": {"ko": "최적화(최솟값 찾기)", "en": "Optimization"}, "page": "dialogue", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가장 좋은(여기서는 가장 낮은) 곳을 찾는 일."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "dialogue", "anchor": "#s19", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/depreciation", "type": "Concept", "label": {"ko": "감가상각", "en": "depreciation"}, "page": "dialogue", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차."}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation"}, "page": "dialogue", "anchor": "#s18", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이)."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ja": "状態"}, "page": "dialogue", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/cost-of-capital", "type": "Concept", "label": {"ko": "자본비용", "en": "Cost of capital", "ja": "Cost of capital"}, "page": "dialogue", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/nominal-vs-real", "type": "Concept", "label": {"ko": "명목과 실질", "en": "nominal vs real"}, "page": "dialogue", "anchor": "#s24", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양."}}, {"id": "lab:concept/scalable-identity", "type": "Concept", "label": {"ko": "규모(대량 생산)", "en": "Scalable"}, "page": "dialogue", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "crime", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "신원을 공장처럼 만들고 시험·반복한다"}}, {"id": "lab:topic/production-function", "type": "Topic", "label": {"ko": "생산함수", "en": "Production function"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/economic-models-assumptions", "type": "Topic", "label": {"ko": "모형과 가정", "en": "Economic models and assumptions"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/sampling-distribution-mean", "type": "Topic", "label": {"ko": "표본평균의 분포", "en": "Sampling distribution of the mean"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/demand-supply-curves", "type": "Topic", "label": {"ko": "수요·공급 곡선", "en": "Demand and supply curves"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/reward", "type": "Topic", "label": {"ko": "보상", "en": "Reward"}, "page": "dialogue", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/depreciation", "type": "Topic", "label": {"ko": "감가상각", "en": "Depreciation"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "page": "dialogue", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cost-of-capital", "type": "Topic", "label": {"ko": "자본비용", "en": "Cost of capital", "ja": "Cost of capital"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/nominal-real", "type": "Topic", "label": {"ko": "명목과 실질", "en": "Nominal and real"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/ai-safety", "type": "Topic", "label": {"ko": "안전성", "en": "AI safety"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/production-function", "p": "lab:broader", "o": "lab:topic/production-function", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:term/assumption", "p": "lab:broader", "o": "lab:topic/economic-models-assumptions", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/standard-error", "p": "lab:broader", "o": "lab:topic/sampling-distribution-mean", "anchor": "#s25", "confidence": "medium"}, {"s": "lab:term/relationship", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s26", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/demand-supply-curves", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:concept/policy-table", "p": "lab:broader", "o": "lab:topic/reward", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/optimization", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s19", "confidence": "medium"}, {"s": "lab:concept/depreciation", "p": "lab:broader", "o": "lab:topic/depreciation", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#s18", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/cost-of-capital", "p": "lab:broader", "o": "lab:topic/cost-of-capital", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/nominal-vs-real", "p": "lab:broader", "o": "lab:topic/nominal-real", "anchor": "#s24", "confidence": "medium"}, {"s": "lab:concept/scalable-identity", "p": "lab:broader", "o": "lab:topic/ai-safety", "anchor": "#s14", "confidence": "medium"}]}</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "dialogue", "nodes": [{"id": "lab:concept/production-function", "type": "Concept", "label": {"ko": "생산함수", "en": "production function"}, "page": "dialogue", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수."}}, {"id": "lab:term/assumption", "type": "Term", "label": {"ko": "가정", "en": "assumption"}, "page": "dialogue", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석을 위해 단순하게 정한 조건."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "dialogue", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/standard-error", "type": "Concept", "label": {"ko": "표준오차", "en": "standard error", "ja": "標準誤差"}, "page": "dialogue", "anchor": "#s25", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다."}}, {"id": "lab:term/relationship", "type": "Concept", "label": {"ko": "관계", "en": "relationship", "ja": "関係"}, "page": "dialogue", "anchor": "#s26", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "개체와 개체 사이의 연관. ERD에서 마름모."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "ja": "Slope"}, "page": "dialogue", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "dialogue", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "demand"}, "page": "dialogue", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계."}}, {"id": "lab:concept/policy-table", "type": "Concept", "label": {"ko": "정책(받기·서기 표)", "en": "Policy table"}, "page": "dialogue", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "상황 200개마다 받기·서기를 정한 표."}}, {"id": "lab:concept/optimization", "type": "Concept", "label": {"ko": "최적화(최솟값 찾기)", "en": "Optimization"}, "page": "dialogue", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가장 좋은(여기서는 가장 낮은) 곳을 찾는 일."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "dialogue", "anchor": "#s19", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/depreciation", "type": "Concept", "label": {"ko": "감가상각", "en": "depreciation"}, "page": "dialogue", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차."}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation"}, "page": "dialogue", "anchor": "#s18", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이)."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ja": "状態"}, "page": "dialogue", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/cost-of-capital", "type": "Concept", "label": {"ko": "자본비용", "en": "Cost of capital", "ja": "資本コスト"}, "page": "dialogue", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/nominal-vs-real", "type": "Concept", "label": {"ko": "명목과 실질", "en": "nominal vs real"}, "page": "dialogue", "anchor": "#s24", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양."}}, {"id": "lab:concept/scalable-identity", "type": "Concept", "label": {"ko": "규모(대량 생산)", "en": "Scalable"}, "page": "dialogue", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "crime", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "신원을 공장처럼 만들고 시험·반복한다"}}, {"id": "lab:topic/production-function", "type": "Topic", "label": {"ko": "생산함수", "en": "Production function"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/economic-models-assumptions", "type": "Topic", "label": {"ko": "모형과 가정", "en": "Economic models and assumptions"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/sampling-distribution-mean", "type": "Topic", "label": {"ko": "표본평균의 분포", "en": "Sampling distribution of the mean"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/demand-supply-curves", "type": "Topic", "label": {"ko": "수요·공급 곡선", "en": "Demand and supply curves"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/reward", "type": "Topic", "label": {"ko": "보상", "en": "Reward"}, "page": "dialogue", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/depreciation", "type": "Topic", "label": {"ko": "감가상각", "en": "Depreciation"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "page": "dialogue", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cost-of-capital", "type": "Topic", "label": {"ko": "자본비용", "en": "Cost of capital", "ja": "資本コスト"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/nominal-real", "type": "Topic", "label": {"ko": "명목과 실질", "en": "Nominal and real"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/ai-safety", "type": "Topic", "label": {"ko": "안전성", "en": "AI safety"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/production-function", "p": "lab:broader", "o": "lab:topic/production-function", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:term/assumption", "p": "lab:broader", "o": "lab:topic/economic-models-assumptions", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/standard-error", "p": "lab:broader", "o": "lab:topic/sampling-distribution-mean", "anchor": "#s25", "confidence": "medium"}, {"s": "lab:term/relationship", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s26", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/demand-supply-curves", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:concept/policy-table", "p": "lab:broader", "o": "lab:topic/reward", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/optimization", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s19", "confidence": "medium"}, {"s": "lab:concept/depreciation", "p": "lab:broader", "o": "lab:topic/depreciation", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#s18", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/cost-of-capital", "p": "lab:broader", "o": "lab:topic/cost-of-capital", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/nominal-vs-real", "p": "lab:broader", "o": "lab:topic/nominal-real", "anchor": "#s24", "confidence": "medium"}, {"s": "lab:concept/scalable-identity", "p": "lab:broader", "o": "lab:topic/ai-safety", "anchor": "#s14", "confidence": "medium"}]}</script>
 <script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"연구소 식구들의 대화 — 일할 사람이 줄어든다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"일할 사람이 줄어든다","schema:about":[{"@id":"lab:concept/production-function"},{"@id":"lab:term/assumption"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/standard-error"},{"@id":"lab:term/relationship"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/production-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"production function","@language":"en"}],"skos:definition":[{"@value":"투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/production-function"}],"skos:broader":[{"@id":"lab:topic/production-function"}]},{"@id":"lab:term/assumption","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"가정","@language":"ko"},{"@value":"assumption","@language":"en"}],"skos:definition":[{"@value":"분석을 위해 단순하게 정한 조건.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/economic-models-assumptions"}],"skos:broader":[{"@id":"lab:topic/economic-models-assumptions"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/standard-error","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준오차","@language":"ko"},{"@value":"standard error","@language":"en"}],"skos:definition":[{"@value":"같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s25","lab:broader":[{"@id":"lab:topic/sampling-distribution-mean"}],"skos:broader":[{"@id":"lab:topic/sampling-distribution-mean"}]},{"@id":"lab:term/relationship","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"관계","@language":"ko"},{"@value":"relationship","@language":"en"}],"skos:definition":[{"@value":"개체와 개체 사이의 연관. ERD에서 마름모.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s26","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"demand","@language":"en"}],"skos:definition":[{"@value":"일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/demand-supply-curves"}],"skos:broader":[{"@id":"lab:topic/demand-supply-curves"}]},{"@id":"lab:concept/policy-table","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정책(받기·서기 표)","@language":"ko"},{"@value":"Policy table","@language":"en"}],"skos:definition":[{"@value":"상황 200개마다 받기·서기를 정한 표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/reward"}],"skos:broader":[{"@id":"lab:topic/reward"}]},{"@id":"lab:concept/optimization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최적화(최솟값 찾기)","@language":"ko"},{"@value":"Optimization","@language":"en"}],"skos:definition":[{"@value":"가장 좋은(여기서는 가장 낮은) 곳을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s19","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/depreciation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"depreciation","@language":"en"}],"skos:definition":[{"@value":"유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/depreciation"}],"skos:broader":[{"@id":"lab:topic/depreciation"}]},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"skos:definition":[{"@value":"두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s18","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/cost-of-capital","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/cost-of-capital"}],"skos:broader":[{"@id":"lab:topic/cost-of-capital"}]},{"@id":"lab:concept/nominal-vs-real","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"nominal vs real","@language":"en"}],"skos:definition":[{"@value":"명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s24","lab:broader":[{"@id":"lab:topic/nominal-real"}],"skos:broader":[{"@id":"lab:topic/nominal-real"}]},{"@id":"lab:concept/scalable-identity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규모(대량 생산)","@language":"ko"},{"@value":"Scalable","@language":"en"}],"skos:definition":[{"@value":"신원을 공장처럼 만들고 시험·반복한다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/ai-safety"}],"skos:broader":[{"@id":"lab:topic/ai-safety"}]},{"@id":"lab:topic/production-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"Production function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/economic-models-assumptions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"모형과 가정","@language":"ko"},{"@value":"Economic models and assumptions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/sampling-distribution-mean","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"표본평균의 분포","@language":"ko"},{"@value":"Sampling distribution of the mean","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/demand-supply-curves","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"수요·공급 곡선","@language":"ko"},{"@value":"Demand and supply curves","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/reward","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Reward","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/depreciation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"Depreciation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/cost-of-capital","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/nominal-real","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"Nominal and real","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/ai-safety","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"안전성","@language":"ko"},{"@value":"AI safety","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"}]}</script>
 <script type="application/json" id="refs-csl">[]</script>
-<script type="application/json" id="page-meta">{"title": "研究所のみんなの会話 — 働く人が減っていく", "number": "01", "series": "Fewer people to do the work", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:term/assumption", "lab:term/judgment", "lab:concept/standard-error", "lab:term/relationship"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/dialogue.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 연구소 식구들의 대화 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "연구소 식구들의 대화 — 일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 연구소 식구들의 대화 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["ja"], "translationOf": "dialogue.html"}</script>
+<script type="application/json" id="page-meta">{"title": "研究所のみんなの会話 — 働く人が減っていく", "number": "01", "series": "働き手が減っていく", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:term/assumption", "lab:term/judgment", "lab:concept/standard-error", "lab:term/relationship"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/dialogue.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 연구소 식구들의 대화 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "연구소 식구들의 대화 — 일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 연구소 식구들의 대화 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["ja"], "translationOf": "dialogue.html"}</script>
 <!-- /lab-kg:body -->
-<footer>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About</a>) · CEO, M-Robo Co., Ltd.<br><small>Character art: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<footer>文 · 安商善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · （株）M-Robo 代表<br><small>キャラクター画像：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
 <script>(()=>{let moved=false;addEventListener('wheel',()=>moved=true,{once:true});addEventListener('touchmove',()=>moved=true,{once:true});const go=()=>{if(moved||!location.hash)return;const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()};addEventListener('load',()=>{go();setTimeout(go,600)})})();</script>
 <!-- lab-kg:script -->
 <script src="kg/kgx.ja.js"></script>

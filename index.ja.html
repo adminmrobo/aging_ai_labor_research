@@ -36,9 +36,9 @@ function mount(){if(document.getElementById('i18nSel'))return;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
   b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fewer people to do the work</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<meta name="description" content="How much can machines and AI fill in when people are scarce? Starting from a single production function tool, we work through the labor demand effects of aging, AI, and immigration from scratch.">
-<meta property="og:title" content="Fewer people to do the work"><meta property="og:description" content="How much can machines and AI fill in when people are scarce? We work through it with one production function."><meta property="og:image" content="images/og.jpg">
+<title>働き手が減っていく</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="人が減るとき、機械とAIでどれだけ埋められるのか。生産関数という一つの道具で、高齢化・AI・移民の労働需要への効果を最初から考えます。">
+<meta property="og:title" content="働き手が減っていく"><meta property="og:description" content="人が減るとき、機械とAIでどれだけ埋められるのか。生産関数一つで考えます。"><meta property="og:image" content="images/og.jpg">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .pw{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
@@ -89,80 +89,81 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:960px){.steps{grid-template-columns:1fr 1fr}.st::after{display:none}}
 @media(max-width:860px){.ask{grid-template-columns:1fr}.chg{grid-template-columns:1fr}.or{justify-self:center}}
 @media(max-width:420px){.steps{grid-template-columns:1fr}}
-</style><!-- lab-kg:head -->
-<meta name="citation_title" content="Fewer people to do the work">
-<meta name="dc.title" content="Fewer people to do the work">
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="働き手が減っていく">
+<meta name="dc.title" content="働き手が減っていく">
 <meta name="dc.date" content="2026-12-25">
 <meta name="dc.language" content="ko">
 <meta name="dc.type" content="InteractiveResource">
 <meta name="citation_author" content="Ahn Sangsun">
-<meta name="dcterms.isPartOf" content="Fewer people to do the work">
+<meta name="dcterms.isPartOf" content="働き手が減っていく">
 <!-- /lab-kg:head -->
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <header class="top"><div class="in"><b>働く人が減っていく</b><nav>
-<a href="index.html" class="on">Home</a><a href="textbook.html">Friendly textbook</a><a href="dialogue.html">Lab members' conversation</a>
-<a href="practice/index.html">Practice workbook</a><a href="#map">Chapter map</a><a href="docs/research_protocol.md">Research protocol</a>
+<a href="index.html" class="on">はじめに</a><a href="textbook.html">やさしい基本書</a><a href="dialogue.html">研究所のみんなの対話</a>
+<a href="practice/index.html">実践演習場</a><a href="#map">章マップ</a><a href="docs/research_protocol.md">研究手順書</a>
 </nav></div></header>
 <div class="pw">
 
 <figure class="cover"><img src="images/cover.webp" alt="明るい研究室。ホワイトボードに人のアイコンが左上から下へ並び、機械の腕のアイコンへつながるゆるやかな曲線が描かれている。アバボットが人のアイコンをひとつ持ち上げ、ショウジョウバエ研究員が曲線の折れた部分を指し、ハルは機械のアイコンをもうひとつ置き、博士は腕を組んで見守る。" width="1600" height="900"></figure>
 
-<section class="hero"><div class="eyebrow">Labor demand effects of aging, AI, and immigration</div>
-<h1>Fewer people to do the work</h1>
-<p>How much can machines and AI fill in when people are scarce? We follow it from the start with small numbers like 10 loaves of bread and 5 machines. You don't need to know code or equations.</p></section>
+<section class="hero"><div class="eyebrow">高齢化・AI・移民の労働需要への効果</div>
+<h1>働き手が減っていく</h1>
+<p>人が減るとき、機械とAIでどれだけ埋められるのか。パン10個、機械5台のような小さな数字から、最初から追いかけます。コードや数式を知らなくても大丈夫です。</p></section>
 
 <section class="three"><h2>初めての方へ — このページを3行で</h2><ol>
 <li><b>何を</b>：人が減ったとき、機械とAIでどれだけ埋められるかを、生産関数という道具ひとつで考えます。</li>
 <li><b>なぜ大事か</b>：欧米のAI議論は失業を心配しますが、韓国は働く人そのものが足りません。問いの向きが違います。</li>
 <li><b>仕事では</b>：「AIを入れたから人を減らしてよいか」という問いに、感覚ではなく数字ひとつで答える方法を身につけます。</li></ol>
-<p class="free">Abbreviations — CES = Constant Elasticity of Substitution (a production function with a constant elasticity of substitution). GDP = gross domestic product. HAC = heteroskedasticity- and autocorrelation-consistent standard errors (covered in Ch 19).</p></section>
+<p class="free">英語略語の説明——CES = Constant Elasticity of Substitution（代替の度合いが一定の生産関数）。GDP = 国内総生産。HAC = 自己相関と不等分散に耐える標準誤差の計算法（19章で扱います）。</p></section>
 
-<section class="flow"><h2>The five steps this book follows</h2>
-<p class="sub2">Each lab member chimes in at each step. Tap a card to go to that chapter.</p>
+<section class="flow"><h2>この本が追いかける五つの段階</h2>
+<p class="sub2">研究所のみんなが各段階で一言ずつ言います。カードを押すとその章へ移動します。</p>
 <div class="steps">
 
 <a class="st" href="textbook.html#ch1"><div class="hd"><span class="no">1</span><b>Choose a tool</b></div>
-<p>Pick the equation that writes the relationship between inputs and output.</p>
-<div class="who"><span class="nm"><img src="images/chars/jupanbot_E07.webp" alt="アバボット" width="34" height="34" style="border-color:#378ADD"><em style="color:#378ADD">Abavot</em></span><span class="q">It's an equation where you put in people and machines and out comes production.</span></div>
+<p>投入と産出の関係を書く式を選びます。</p>
+<div class="who"><span class="nm"><img src="images/chars/jupanbot_E07.webp" alt="アバボット" width="34" height="34" style="border-color:#378ADD"><em style="color:#378ADD">アバボット</em></span><span class="q">人と機械を入れると生産量が出る式だよ。</span></div>
 <span class="go">Ch 1–4 →</span></a>
 
-<a class="st sel" href="textbook.html#ch5"><div class="hd"><span class="no">2</span><b>Set one number</b></div>
-<p>Measure how easily one thing substitutes for another with one number. This is the center of the book.</p>
-<div class="who"><span class="nm"><img src="images/chars/doctor_E16.webp" alt="博士" width="34" height="34" style="border-color:#444444"><em style="color:#444444">Dr.</em></span><span class="q">This single number decides the conclusion.</span></div>
+<a class="st sel" href="textbook.html#ch5"><div class="hd"><span class="no">2</span><b>数字一つを決める</b></div>
+<p>代わりに使える度合いを一つの数字で測ります。この本の中心です。</p>
+<div class="who"><span class="nm"><img src="images/chars/doctor_E16.webp" alt="博士" width="34" height="34" style="border-color:#444444"><em style="color:#444444">博士</em></span><span class="q">この数字一つで結論が分かれます。</span></div>
 <span class="go">Ch 5 →</span></a>
 
-<a class="st" href="textbook.html#ch9"><div class="hd"><span class="no">3</span><b>Find the number of people</b></div>
-<p>Calculate how many people a firm will actually employ.</p>
-<div class="who"><span class="nm"><img src="images/chars/haru_E10.webp" alt="ハル" width="34" height="34" style="border-color:#1D9E75"><em style="color:#1D9E75">Haru</em></span><span class="q">We can't get the number of people from the ratio alone.</span></div>
+<a class="st" href="textbook.html#ch9"><div class="hd"><span class="no">3</span><b>人の数を求める</b></div>
+<p>企業が実際に何人雇うかを計算します。</p>
+<div class="who"><span class="nm"><img src="images/chars/haru_E10.webp" alt="ハル" width="34" height="34" style="border-color:#1D9E75"><em style="color:#1D9E75">ハル</em></span><span class="q">比率だけでは人数が出ません。</span></div>
 <span class="go">Ch 6–10 →</span></a>
 
-<a class="st" href="textbook.html#ch11"><div class="hd"><span class="no">4</span><b>Put in three inputs</b></div>
-<p>Put aging, AI, and immigration into the equation.</p>
-<div class="who"><span class="nm"><img src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="34" height="34" style="border-color:#D85A30"><em style="color:#D85A30">Fruit fly</em></span><span class="q">Fold AI into capital and it wears two faces.</span></div>
+<a class="st" href="textbook.html#ch11"><div class="hd"><span class="no">4</span><b>三つを入れる</b></div>
+<p>高齢化・AI・移民を式に組み込みます。</p>
+<div class="who"><span class="nm"><img src="images/chars/fruitfly_E09.webp" alt="ショウジョウバエ" width="34" height="34" style="border-color:#D85A30"><em style="color:#D85A30">ショウジョウバエ</em></span><span class="q">AIを資本にまとめると、二つの顔が混ざるよ。</span></div>
 <span class="go">Ch 11–15 →</span></a>
 
-<a class="st" href="textbook.html#ch16"><div class="hd"><span class="no">5</span><b>Measure the numbers</b></div>
-<p>Compute actual values from Korean data.</p>
-<div class="who"><span class="nm"><img src="images/chars/sia_E10.webp" alt="シア" width="34" height="34" style="border-color:#D4537E"><em style="color:#D4537E">Sia</em></span><span class="q">The statistics table names and variable names don't match.</span></div>
+<a class="st" href="textbook.html#ch16"><div class="hd"><span class="no">5</span><b>数字を測る</b></div>
+<p>韓国のデータから実際の値を求めます。</p>
+<div class="who"><span class="nm"><img src="images/chars/sia_E10.webp" alt="シア" width="34" height="34" style="border-color:#D4537E"><em style="color:#D4537E">シア</em></span><span class="q">統計表の名前と変数の名前が違いますね。</span></div>
 <span class="go">Ch 16–20 →</span></a>
 
 </div></section>
 
-<section class="ch" id="choose"><h2>How would you like to read it? Pick one.</h2>
+<section class="ch" id="choose"><h2>どう読みますか？どちらかを選んでください</h2>
 <div class="ask">
-<div class="who"><span class="nm"><img src="images/chars/sia_E04.webp" alt="シア" width="34" height="34" style="border-color:#D4537E"><em style="color:#D4537E">Sia</em></span><span class="q">I like explanations laid out in order. It's easier when tables and equations come one line at a time.</span></div>
-<div class="who"><span class="nm"><img src="images/chars/moa_E09.webp" alt="モア" width="34" height="34" style="border-color:#7F77DD"><em style="color:#7F77DD">Moa</em></span><span class="q">I take things in better when someone asks and answers. You ask what I'm wondering first.</span></div>
-<div class="who"><span class="nm"><img src="images/chars/haru_E10.webp" alt="ハル" width="34" height="34" style="border-color:#1D9E75"><em style="color:#1D9E75">Haru</em></span><span class="q">Both cover the same chapters. You can also switch between styles from chapter to chapter.</span></div>
+<div class="who"><span class="nm"><img src="images/chars/sia_E04.webp" alt="シア" width="34" height="34" style="border-color:#D4537E"><em style="color:#D4537E">シア</em></span><span class="q">私は順序立てて整理された説明がいいです。表と式が一行ずつ出てくると楽です。</span></div>
+<div class="who"><span class="nm"><img src="images/chars/moa_E09.webp" alt="モア" width="34" height="34" style="border-color:#7F77DD"><em style="color:#7F77DD">モア</em></span><span class="q">私は誰かが問いと答えを交わすのを見ると、よく入ってきます。私の聞きたいことを先に聞いてくれるので。</span></div>
+<div class="who"><span class="nm"><img src="images/chars/haru_E10.webp" alt="ハル" width="34" height="34" style="border-color:#1D9E75"><em style="color:#1D9E75">ハル</em></span><span class="q">どちらも同じ章です。読みながら章ごとに違うほうへ移っても構いません。</span></div>
 </div>
 <div class="chg">
 
 <a class="cc tb" href="textbook.html"><span class="ty" style="background:#257de0">Textbook style</span>
 <h3>Friendly textbook</h3>
-<p class="for">For: readers who want to go through one chapter at a time, carefully organized; anyone using it for class material or review.</p>
-<ul><li>Each chapter: question → small numbers → principle → equation → hand calculation → interpretation → check questions</li><li>Check questions have hidden answers</li></ul>
-<div class="smp"><div class="cap">Preview · Chapter 4, "Reading the CES function"</div>
-<b class="h">If one person leaves</b>
+<p class="for">こんな方に：一章ずつ丁寧に整理しながら読みたい方、授業資料や復習に使いたい方。</p>
+<ul><li>章ごとに 問い → 小さな数字 → 原理 → 式 → 手計算 → 解釈 → 確認問題</li><li>確認問題には、折りたたんだ答えがあります</li></ul>
+<div class="smp"><div class="cap">お試し · 4章「CES関数を読む」</div>
+<b class="h">人が一人抜けたら</b>
 <table><tr><th>人</th><th>機械</th><th>パン</th></tr><tr><td>10人</td><td>5台</td><td>100個</td></tr><tr><td>9人</td><td>5台</td><td>94.7個</td></tr><tr><td>9人</td><td>5.63 machines</td><td>100個</td></tr></table></div>
 <span class="go2">テキストで読む →</span></a>
 
@@ -172,7 +173,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3>研究所のみんなの会話</h3>
 <p class="for">こんな方に：説明を読みながら「なぜ？」がまず浮かぶ方、誰かが代わりに聞いてくれたら楽な方。</p>
 <ul><li>シア・モア・ハルが問い、アバボット・ショウジョウバエ・博士が答えます</li><li>テキスト版と同じ章番号、同じ数字</li></ul>
-<div class="smp"><div class="cap">Preview · Chapter 4, "Reading the CES function"</div>
+<div class="smp"><div class="cap">お試し · 4章「CES関数を読む」</div>
 <div class="ln"><img src="images/chars/moa_E04.webp" alt="モア" width="26" height="26" style="border-color:#7F77DD"><span>ρは何と読むんですか？</span></div>
 <div class="ln"><img src="images/chars/doctor_E13.webp" alt="博士" width="26" height="26" style="border-color:#444444"><span>「ロー」と読みます。置き換えがどれほど難しいかを表す数字です。</span></div>
 </div>
@@ -191,7 +192,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <tr><td>第1部．生産関数という道具</td><td>1〜5章</td><td>公開</td></tr>
 <tr><td>第2部．人の数はどう決まるか</td><td>6〜10章</td><td>公開</td></tr>
 <tr><td>3部. 高齢化・AI・移民を入れると</td><td>11〜15章</td><td>公開</td></tr>
-<tr><td>Part 4. Where do the numbers come from</td><td>16〜20章</td><td>公開</td></tr>
+<tr><td>4部．数字はどこから取るか</td><td>16〜20章</td><td>公開</td></tr>
 <tr><td>5部. 結果の読み方</td><td>21章</td><td>データ確保後</td></tr>
 <tr><td>最後</td><td><a href="practice/index.html">実践演習場</a></td><td>公開</td></tr>
 </tbody></table></div>
@@ -222,7 +223,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><a href="textbook.html#ch14">移民を同じ労働と見てよいか</a><a class="d" href="dialogue.html#ch14">対話</a></li>
 <li><a href="textbook.html#ch15">要素を四つに増やすと生じる問題</a><a class="d" href="dialogue.html#ch15">対話</a></li>
 </ol></div>
-<div><h3>Part 4. Where do the numbers come from</h3><ol start="16">
+<div><h3>4部．数字はどこから取るか</h3><ol start="16">
 <li><a href="textbook.html#ch16">何を測るべきか</a><a class="d" href="dialogue.html#ch16">対話</a></li>
 <li><a href="textbook.html#ch17">韓国銀行からデータを取得する</a><a class="d" href="dialogue.html#ch17">対話</a></li>
 <li><a href="textbook.html#ch18">周期の違うデータを揃える</a><a class="d" href="dialogue.html#ch18">対話</a></li>
@@ -261,9 +262,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/production-function", "type": "Concept", "label": {"ko": "생산함수", "en": "production function"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수."}}, {"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "Practice room", "ja": "実践の練習帳"}, "page": "index", "anchor": "#choose", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ja": "状態"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "demand"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계."}}, {"id": "lab:topic/production-function", "type": "Topic", "label": {"ko": "생산함수", "en": "Production function"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "page": "index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/demand-supply-curves", "type": "Topic", "label": {"ko": "수요·공급 곡선", "en": "Demand and supply curves"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}], "edges": [{"s": "lab:concept/production-function", "p": "lab:broader", "o": "lab:topic/production-function", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/practice-room", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#choose", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/demand-supply-curves", "anchor": "#map", "confidence": "medium"}]}</script>
 <script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"일할 사람이 줄어든다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"일할 사람이 줄어든다","schema:about":[{"@id":"lab:concept/production-function"},{"@id":"lab:concept/practice-room"},{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/demand"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/production-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"production function","@language":"en"}],"skos:definition":[{"@value":"투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/production-function"}],"skos:broader":[{"@id":"lab:topic/production-function"}]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"Practice room","@language":"en"}],"skos:definition":[{"@value":"드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#choose","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"demand","@language":"en"}],"skos:definition":[{"@value":"일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/demand-supply-curves"}],"skos:broader":[{"@id":"lab:topic/demand-supply-curves"}]},{"@id":"lab:topic/production-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"Production function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/demand-supply-curves","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"수요·공급 곡선","@language":"ko"},{"@value":"Demand and supply curves","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
 <script type="application/json" id="refs-csl">[]</script>
-<script type="application/json" id="page-meta">{"title": "Fewer people to do the work", "number": "02", "series": "Fewer people to do the work", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:concept/practice-room", "lab:concept/hidden-state", "lab:concept/demand"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<script type="application/json" id="page-meta">{"title": "働き手が減っていく", "number": "02", "series": "働き手が減っていく", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:concept/practice-room", "lab:concept/hidden-state", "lab:concept/demand"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
 <!-- /lab-kg:body -->
-<footer>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About</a>) · CEO, M-Robo Co., Ltd.<br><small>Character art: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<footer>文 · 安商善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · （株）M-Robo 代表<br><small>キャラクター画像：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
 <!-- lab-kg:script -->
 <script src="kg/kgx.ja.js"></script>
 <!-- /lab-kg:script -->
