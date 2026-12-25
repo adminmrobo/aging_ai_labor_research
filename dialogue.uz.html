@@ -1,0 +1,1399 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "dialogue.html", "en": "dialogue.en.html", "zh": "dialogue.zh.html", "ja": "dialogue.ja.html", "uz": "dialogue.uz.html", "ru": "dialogue.ru.html", "vi": "dialogue.vi.html"}, "cur": "uz", "auto": true, "key": "aging_ai_labor_research_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ish kuni tadqiqot xonasi suhbatlari — odamlar kamayib bormoqda</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="Siya, Moa va Haru savol beradi, AbaBot, Meva pashshasi tadqiqotchisi va Doktor javob beradi. Ishlab chiqarish funksiyasi va almashtirish egiluvchanligi kichik sonlar bilan boshidan.">
+<meta property="og:title" content="Ish kuni tadqiqot xonasi suhbatlari — odamlar kamayib bormoqda"><meta property="og:image" content="images/og.jpg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.eq{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:16px;line-height:1.9;text-align:center;max-width:760px;overflow-x:auto}
+.eq small{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.rest{border-left:4px solid #9fd3b5;background:#f6fbf8;margin:16px 0;padding:10px 16px;border-radius:0 8px 8px 0;max-width:760px}
+.rest b{font-size:14px}.rest p{margin:4px 0;font-size:14.5px}
+.ai h4{margin:10px 0 4px;font-size:15px}
+.qline{font-size:15px;color:var(--ink2);margin:18px 0 6px;font-weight:600}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Ish kuni tadqiqot xonasi suhbatlari — odamlar kamayib bormoqda">
+<meta name="dc.title" content="Ish kuni tadqiqot xonasi suhbatlari — odamlar kamayib bormoqda">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ishlaydigan odam kamayadi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="dialogue.html"><link rel="alternate" hreflang="en" href="dialogue.en.html"><link rel="alternate" hreflang="zh-CN" href="dialogue.zh.html"><link rel="alternate" hreflang="ja" href="dialogue.ja.html"><link rel="alternate" hreflang="uz" href="dialogue.uz.html"><link rel="alternate" hreflang="ru" href="dialogue.ru.html"><link rel="alternate" hreflang="vi" href="dialogue.vi.html"><link rel="alternate" hreflang="x-default" href="dialogue.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<header class="top"><div class="in"><b>Ishlaydigan odamlar kamayib bormoqda</b><nav>
+<a href="index.html">Bosh sahifa</a><a href="textbook.html">Oddiy darslik</a><a href="dialogue.html" class="on">Tadqiqot xonasi suhbatlari</a>
+<a href="practice/index.html">Amaliy mashq</a><a href="docs/research_protocol.md">Tadqiqot protokoli</a></nav></div></header>
+
+<div class="wrap"><aside class="toc">
+<a class="part" href="#s1">Ishlaydigan odamlar kamayib bormoqda — tadqiqot xonasi suhbatlari</a>
+<a href="#s2">Ishtirokchilar</a>
+<a href="#s3">0-bob. Ishlaydigan odamlar kamayib bormoqda</a>
+<a class="part" href="#s4">1-qism. Ishlab chiqarish funksiyasi vositasi</a>
+<a href="#s5">1-bob. Ishlab chiqarish funksiyasi nima</a>
+<a href="#s6">2-bob. Odam va mashinani almashtirish mumkinmi</a>
+<a href="#s7">3-bob. Kob-Duglas oldindan nimani belgilaydi</a>
+<a href="#s8">4-bob. CES funksiyasini o‘qish</a>
+<a href="#s9">5-bob. Almashtirish egiluvchanligi — bitta son nima deydi</a>
+<a class="part" href="#s10">2-qism. Odamlar soni qanday chiqadi</a>
+<a href="#s11">6-bob. Firma nimani belgilaydi</a>
+<a href="#s12">7-bob. Cheklovli optimallashtirish</a>
+<a href="#s13">8-bob. Optimal omil nisbatini topish</a>
+<a href="#s14">9-bob. Mehnat talabi funksiyasi tugallanadi</a>
+<a href="#s15">10-bob. Ish haqi 1% oshsa</a>
+<a class="part" href="#s16">3-qism. Qarish, SI va migratsiyani qo‘shsak</a>
+<a href="#s17">11-bob. Qarish nega unumdorlikni pasaytiradi</a>
+<a href="#s18">12-bob. SI almashtiradimi yoki to‘ldiradimi</a>
+<a href="#s19">13-bob. Qarish SI ni nega chaqiradi</a>
+<a href="#s20">14-bob. Migratsiyani bir xil mehnat deb qarash</a>
+<a href="#s21">15-bob. Omillarni to‘rtga oshirganda vujudga keladigan muammo</a>
+<a class="part" href="#s22">4-qism. Raqamlarni qayerdan olamiz</a>
+<a href="#s23">16-bob. Nimani o‘lchash kerak</a>
+<a href="#s24">17-bob. Bank ma’lumotlarini olish</a>
+<a href="#s25">18-bob. Turli davrli ma’lumotlarni moslash</a>
+<a href="#s26">19-bob. 195 qator nega 195 ma’lumot emas</a>
+<a href="#s27">20-bob. Qanday baholaymiz</a>
+<a class="part" href="#s28">Bu yergacha yo‘l</a>
+<a class="part" href="practice/index.html">Yakuniy bob · Amaliy mashq</a>
+</aside><main>
+
+<figure class="cover"><img src="images/cover.webp" alt="Yorug‘ laboratoriya. Oq doskada pastdan yuqoriga pastga egilgan silliq egri chiziq bilan bog‘langan odam belgilari va mashina qo‘llari bor. AbaBot bitta odam belgisini ko‘taradi, Meva pashshasi tadqiqotchisi egri chiziqning egilgan joyini ko‘rsatadi, Haru yana bir mashina belgisini qo‘yadi, Doktor qo‘llarini tushirib kuzatadi." width="1600" height="900"></figure>
+
+<section class="hero"><div class="eyebrow">Ishlaydigan odamlar kamayib bormoqda · tadqiqot xonasi suhbatlari</div>
+<h1>Tadqiqot xonasi suhbatlari</h1>
+<p>Siya, Moa va Haru savol beradi, AbaBot, Meva pashshasi tadqiqotchisi va Doktor javob beradi. Oddiy darslik bilan bir xil bob raqamlari va raqamlar.</p></section>
+
+<section class="three"><h2>Birinchi marta kelganlar uchun — bu sahifa 3 ta gapda</h2><ol>
+<li><b>Nima haqida</b>: odamlar kamayganda mashina va SI bilan qancha o‘rnini to‘ldirish mumkinligini bitta ishlab chiqarish funksiyasi vositasi bilan hisoblaymiz.</li>
+<li><b>Nega muhim</b>: G‘arbdagi SI muhokamasi ishsizlikdan qo‘rqadi, Koreyada esa ishlaydigan odamning o‘zi yetishmaydi. Savolning yo‘nalishi boshqa.</li>
+<li><b>Ishda nima uchun</b>: «SI o‘rnatdik, odamni kamaytirsak bo‘ladimi?» degan savolga taassurot bilan emas, bitta son bilan javob berish usulini o‘rganamiz.</li></ol>
+<p class="free">Kod yoki formulani bilish shart emas. Hamma tushuntirish avval 100 ta non, 10 ta odam kabi kichik sonlar bilan ko‘rsatiladi. Qisqartmalar: CES = Constant Elasticity of Substitution (almashtirish darajasi doimiy ishlab chiqarish funksiyasi), GDP = yalpi ichki mahsulot.</p></section>
+
+<div class="cast">
+<div><b><img class="av" src="images/chars/sia_E13.webp" alt="Sia" width="48" height="48" style="border-color:#D4537E">Siya</b>«Nega kerak?» deb so‘raydi</div>
+<div><b><img class="av" src="images/chars/moa_E13.webp" alt="Moa" width="48" height="48" style="border-color:#7F77DD">Moa</b>atamalar va ta’rifni tekshiradi</div>
+<div><b><img class="av" src="images/chars/haru_E13.webp" alt="Haru" width="48" height="48" style="border-color:#1D9E75">Haru</b>raqam va jarayonni tekshiradi</div>
+<div><b><img class="av" src="images/chars/jupanbot_E13.webp" alt="AbaBot" width="48" height="48" style="border-color:#378ADD">AbaBot</b>hisob-kitob va jadval</div>
+<div><b><img class="av" src="images/chars/fruitfly_E13.webp" alt="Pashsha" width="48" height="48" style="border-color:#D85A30">Meva pashshasi tadqiqotchisi</b>shubha va qarshi misol</div>
+<div><b><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="48" height="48" style="border-color:#444444">Doktor</b>xulosa va atamalar mezoni</div>
+<div><b><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="48" height="48" style="border-color:#878787">X1</b>hisob-kitob</div>
+<div><b><img class="av" src="images/chars/x2_E13.webp" alt="X2" width="48" height="48" style="border-color:#878787">X2</b>rasm</div>
+<div><b><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="48" height="48" style="border-color:#878787">X3</b>yozuv</div>
+</div>
+
+<h1 id="s1">Ishlaydigan odamlar kamayib bormoqda — tadqiqot xonasi suhbatlari</h1>
+
+<h2 id="s2">Ishtirokchilar</h2>
+<table><thead><tr><th>Ism</th><th>Vazifa</th></tr></thead><tbody>
+<tr><td>Sia</td><td>Savol beruvchi. «Nega kerak?» deb so‘raydi</td></tr>
+<tr><td>Moa</td><td>Savol beruvchi. Atamalar va ta’rifni sinchkovlik bilan tekshiradi</td></tr>
+<tr><td>Haru</td><td>Savol beruvchi. Raqam va jarayonni o‘zi tekshiradi</td></tr>
+<tr><td>AbaBot</td><td>Javob beruvchi. Hisob-kitob va jadval bilan javob beradi. Ba’zan shoshib xulosa chiqaradi</td></tr>
+<tr><td>Pashsha</td><td>Shubha qiladi va qarshi misol keltiradi</td></tr>
+<tr><td>Doktor</td><td>Javob beruvchi. Atamalar mezonini belgilab, talqinni tartibga soladi</td></tr>
+<tr><td>X1·X2·X3</td><td>Yordamchi. Hisob-kitob, rasm va yozuvni olib boradi</td></tr>
+</tbody></table>
+<p>Bu suhbatdagi raqamlar tushuntirish uchun o‘ylab topilgan qiymatlar. Haqiqiy Koreya ma’lumotlari bilan o‘lchash 4-qismda.</p>
+
+<hr>
+<span id="ch0" class="anc"></span>
+<h2 id="s3">0-bob. Ishlaydigan odamlar kamayib bormoqda <a class="alt" href="textbook.html#ch0">Oddiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Doktor, yangiliklarda «SI ishni tortib oladi» ham, «ishlaydigan odam yo‘q» ham deyiladi. Ikkalasi ham to‘g‘rimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Ikkalasi ham aytiladi, lekin qo‘rquv yo‘nalishi qarama-qarshi. Koreyada 15 yoshdan 64 yoshgacha bo‘lgan aholi ishlash yoshidagi aholi deyiladi. U 2019 yilda eng ko‘p bo‘lgan, undan beri kamaymoqda.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Ishlash yoshidagi aholi aniq nima? Haqiqatda ishlaydiganlar soni emasmi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Yo‘q, haqiqatda ishlaydiganlar soni emas, ishlay oladigan yoshdagi aholi. Ulardan haqiqatda ishlaydiganlar alohida sanaladi va bu son bandlar soni deyiladi. Ikkisini aralashtirmagan ma’qul.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Jadvalda ko‘rsatsak, shunday bo‘linadi.</p></div></div>
+
+<table><thead><tr><th></th><th>Qo‘rqish</th><th>So‘rov</th></tr></thead><tbody>
+<tr><td>Oddiy SI munozarasi</td><td>Odamlar ortib ketadimi</td><td>Ishni qancha tortib olishadi</td></tr>
+<tr><td>Koreyadagi vaziyat</td><td>Odamlar yetmay qolamizmi</td><td>Yetishmagan qismni to‘ldirish mumkinmi</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Demak, xorijiy tadqiqotni shunchaki olib kelib bo‘lmaydi-da?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>To‘g‘ridan-to‘g‘ri qiyin. Savol teskari bo‘lsa, javobni olib kelsang, nomutanosib bo‘ladi. Bizning ma’lumotimiz bilan qayta o‘lchash kerak.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Lekin «to‘ldirish mumkin, mumkin emas»ni qanday o‘lchaymiz? Har kim boshqacha gapirsa kerak.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Kitob aynan shuni qiladi. Taassurot bilan gapirsak, tugamaydi, shuning uchun bitta sonni topishga boramiz. Tartib shunday:</p></div></div>
+
+<ol>
+<li>Odam va mashinani kiritsak, ishlab chiqarish hajmi chiqadigan tenglama tuzamiz (1–4-boblar)</li>
+<li>Shu tenglamadan «almashtirish darajasi»ni bitta son qilib olamiz (5-bob)</li>
+<li>Firma haqiqatda necha odam olishini hisoblaymiz (6–10-boblar)</li>
+<li>Qarish, SI va migratsiyani tenglamaga qo‘shamiz (11–15-boblar)</li>
+<li>Shu sonni Koreya ma’lumotlari bilan o‘lchaymiz (16–20-boblar)</li>
+</ol>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>1-qism tugaganda bitta son qo‘limizda bo‘ladi. Shu son bilan «odamni kamaytirsa bo‘ladimi» degan savolga javob chiqadi. Shoshmasdan boramiz.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>SI ishni yo‘q qilishi haqidagi xavf va odam yetishmasligi haqidagi xavfga bir xil siyosat bilan javob berish mumkinmi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Bir xil siyosat bilan qiyin. Odam ortiqcha bo‘lganda ish o‘rinlarini saqlash, odam yetishmaganda unumdorlikni oshirish dolzarb. Lekin ikki xavf bitta mamlakatda sohalar bo‘yicha bir vaqtda chiqishi mumkin. Shuning uchun bitta o‘rtacha raqam yetmaydi, qaysi soha va qaysi davrning raqami ekanini birga ko‘rish kerak.</p></details>
+
+<h1 id="s4">1-qism. Ishlab chiqarish funksiyasi vositasi</h1>
+<blockquote><p>Tushuncha xulosasi: <strong>0-bob muammo qo‘yish</strong> → 1-qism vosita tanlash → 2-qism odamlar sonini topish → 3-qism uchta narsani qo‘shish → 4-qism raqamlarni o‘lchash</p></blockquote>
+<figure class="scene"><img src="images/part1_bakery.webp" alt="Laboratoriya stolida yog‘och odam qo‘g‘irchoqlari bir qatorda, yonida mashina modellari, strelkalar va non solingan tovoq. Haru bitta qo‘g‘irchoqni ko‘tarib, qatorda nuqtali bo‘sh joyni ko‘rsatadi. Meva pashshasi tadqiqotchisi mashina tomonni ko‘rsatadi, AbaBot non tovog‘i yonida hisob-chotini ushlab turadi." width="1200" height="675" loading="lazy"></figure>
+
+<hr>
+<span id="ch1" class="anc"></span>
+<h2 id="s5">1-bob. Ishlab chiqarish funksiyasi nima <a class="alt" href="textbook.html#ch1">Oddiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Tenglama tuzamiz deysiz, nimani yozadigan tenglama?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Non sexini olaylik. 10 ta odam va 5 ta mashina qo‘shsak, bir kunda 100 ta non chiqadigan sex bo‘lsin.</p></div></div>
+
+<table><thead><tr><th>Kiritiladigan narsa</th><th>qancha</th></tr></thead><tbody>
+<tr><td>Odamlar</td><td>10 ta</td></tr>
+<tr><td>Mashina</td><td>5 ta</td></tr>
+<tr><td>Chiqadigan non</td><td>100 ta</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Atamalarni avval kelishib olaylik. Kiritiladigan narsa — kirim, chiqadigan narsa — chiqim deyiladi. Odam va mashina kabi har bir kiritiladigan element ishlab chiqarish omili deb ataladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Odamni 9 taga tushirsak, non 100 tadan kam chiqadi-da.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Ha. «Biror narsani o‘zgartirsak nima bo‘ladi» degan savolga bitta tenglama bilan javob — bu ishlab chiqarish funksiyasi. Odamlar soni va mashinalar sonini kiritsak, ishlab chiqarish hajmi chiqadigan tenglama.</p></div></div>
+
+<div class="eq">Ishlab chiqarish hajmi = (odamlar soni va mashinalar soni bilan belgilanadigan biror ifoda)
+<small>Hozircha aniq shaklini belgilamadik. 2–4-boblarda belgilaymiz.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Bunday tenglamani albatta tuzish kerakmi? «Mashina bilan to‘ldiramiz» desak bo‘lmaydimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Unda bunday suhbatdan chiqib keta olmaysan. «Mashina bilan to‘ldirsak bo‘ladi» / «Bo‘lsa, allaqachon qilishgan bo‘lishardi.» Ikkalasining ham asosi yo‘q.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Tenglama bo‘lsa, «1 ta odam chiqsa, necha dona mashina kerak» degan savolga son bilan javob berish mumkin. O‘sha javob 0,5 ta yoki 5 ta bo‘lishiga qarab siyosat o‘zgaradi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Yozib qo‘yaman. Bu bosqichda xomashyo narxi, sex joylashuvi kabi narsalarni chiqarib tashladik.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>To‘g‘ri. Bu yerda soddalashtirdik. Ishlab chiqarish funksiyasi sexni aynan ko‘chirib olmaydi, faqat kiritish va chiqish o‘rtasidagi bog‘liqlikni ajratib yozadi.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Bu sexda 10 ta odamni o‘zgartirmay, mashinani 5 tadan 10 taga oshirsak, non 100 tadan 200 taga chiqadimi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Odatda unday bo‘lmaydi. Mashina ikki barobar bo‘lsa ham, uni ishlatadigan odamlar o‘sha-o‘sha. Bir tomonni oshirsak, oshirgan darajada chiqim ko‘pincha oshmaydi. Bu xususiyatni tenglama qanday ushlashini 4-bobda ko‘ramiz.</p></details>
+
+<hr>
+<span id="ch2" class="anc"></span>
+<h2 id="s6">2-bob. Odam va mashinani almashtirish mumkinmi <a class="alt" href="textbook.html#ch2">Oddiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Tenglama shaklini belgilashdan oldin avval javob berish kerak bo‘lgan narsa bor dedingiz. U nima?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Odam va mashina bir-birining o‘rnini bosa oladimi. 100 ta nonni saqlab, odamni 10 tadan 9 taga tushirish uchun mashinani necha donaga oshirish kerak?</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Bitta odam kam bo‘lsa, yarim mashina kerakdir…?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Har bir sex boshqacha. Uchtasini solishtirdim.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>Tushuntirish uchun o‘ylab topilgan raqamlar.</p></div></div>
+
+<table><thead><tr><th>Sex</th><th>9 ta odam bo‘lganda kerak bo‘lgan mashina</th><th>Qanday holat</th></tr></thead><tbody>
+<tr><td>A sex</td><td>5,2 ta</td><td>mashinani biroz oshirsak to‘ldiriladi</td></tr>
+<tr><td>B sex</td><td>6,5 ta</td><td>anchagina oshirish kerak</td></tr>
+<tr><td>V sex</td><td>to‘ldirilmaydi</td><td>mashinani qancha oshirsak ham odam qiladigan ish bor</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Uchala sex ham boshqacha. Bu farqni qanday yozamiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bir xil 100 ta non ishlab chiqaradigan kombinatsiyalarni ketma-ket chizsak, bitta egri chiziq chiqadi. Muqova rasmidagi egri chiziq shu. Uning qanchalik egilganligi farq yaratadi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x2_E13.webp" alt="X2" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X2</div><p>Muqova rasmida uchta egri chiziq bor: tekisi, o‘rtachasi va ko‘p egilgani.</p></div></div>
+
+<ul>
+<li>Egri chiziq <strong>tekis bo‘lsa</strong>: odamni biroz kamaytirib, mashinani biroz oshirsak to‘ldiriladi. Almashtirish oson.</li>
+<li>Egri chiziq <strong>ko‘p egilgan bo‘lsa</strong>: odamni biroz kamaytirsak ham mashinani ko‘p oshirish kerak. Almashtirish qiyin.</li>
+</ul>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Bu nega shunchalik muhim?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Qarishga qarshi siyosat shu yerda ajralgani uchun.</p></div></div>
+
+<table><thead><tr><th>Almashtirish</th><th>Odam kamaysa</th><th>nima qilish kerak</th></tr></thead><tbody>
+<tr><td>oson bo‘lsa</td><td>mashina va SI investitsiyasi bilan ancha to‘ldiriladi</td><td>investitsiyani qo‘llash, avtomatlashtirishni tezlashtirish</td></tr>
+<tr><td>qiyin bo‘lsa</td><td>faqat investitsiya bilan to‘ldirilmaydi</td><td>odamlarni ham oshirish kerak (migratsiya, ish faoliyatini uzaytirish)</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Bitta narsani eslatib qo‘yay. Almashtirish qiyin bo‘lgan sex yomon sex degani emas. Ko‘p ishda inson hukmi zarurligini ham bildirishi mumkin.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Kasalxonadagi hamshiralik ishi va omborda yuk tashish ishidan qaysi biri odam va mashinani almashtirish osonroq?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Odatda ombor tomoni osonroq. Yukni ko‘chirishni mashina bajarishi nisbatan oson. Hamshiralik ishida bemor holatini kuzatish va hukm chiqarish aralashgan, shuning uchun mashinaga o‘tkazish qiyin. Lekin bir xil hamshiralik ichida ham hujjat yuritish kabi ishlar almashtirishga osonroq. Shuning uchun sanoat darajasida emas, ish turi darajasida qarash kerakligi 3-qismda aytiladi.</p></details>
+
+<hr>
+<span id="ch3" class="anc"></span>
+<h2 id="s7">3-bob. Kob-Duglas oldindan nimani belgilaydi <a class="alt" href="textbook.html#ch3">Oddiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Unda egilganlik darajasini ifodalovchi tenglamani darrov ko‘rsak bo‘lmaydimi? Nega boshqa tenglamadan boshlaysiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Eng keng ishlatiladigan tenglama oldindan nimani belgilab qo‘yishini birinchi ko‘rsak, keyingi tenglama nega kerakligi aniq bo‘ladi. Bu Kob-Duglas tenglamasi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Mana shu. Darslikda ham, amalda ham eng ko‘p uchraydi. Hisoblash oson.</p></div></div>
+
+<div class="eq">Y = A · L<sup>α</sup> · K<sup>1−α</sup>
+<small>Kob-Duglas ishlab chiqarish funksiyasi. α 0,6 bo‘lsa, darajalar mos ravishda 0,6 va 0,4 bo‘ladi.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Beshta harf bor. Birma-bir tushuntirib bering.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Maktab matematikasi bilan qaraganda bu darajalar qonuni. 2³ = 8 kabi: asosni daraja ko‘rsatkichi qadar ko‘paytiramiz. Daraja 0,6 kabi o‘nlik bo‘lsa ham qoida o‘sha. Harflar shunday:</p></div></div>
+
+<table><thead><tr><th>Bo‘lak</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>Y</td><td>vay</td><td>ishlab chiqarish hajmi</td></tr>
+<tr><td>A</td><td>ei</td><td>texnologiya darajasi. Bir xil kiritishdan qancha ko‘p chiqarish mumkinligi</td></tr>
+<tr><td>L</td><td>el</td><td>odamlar soni</td></tr>
+<tr><td>K</td><td>ka</td><td>Mashinalar soni</td></tr>
+<tr><td>α</td><td>alfa</td><td>ishlab chiqarishda odam ulushi. 0 bilan 1 orasida</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Alfa 0.6 boʻlsa, inson tomoni 6 ulush ekan-da. Soʻz bilan aytganda, odamlar sonini 0.6-darajaga, mashinalar sonini 0.4-darajaga koʻtarib, koʻpaytiramiz, toʻgʻrimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Aniq to‘g‘ri. Undan keyin texnologiya darajasi A ni ko‘paytirsak, ishlab chiqarish hajmi chiqadi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Lekin bu tenglamada «egilganlik darajasi» qayerda? Ko‘rinmayapti.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Yaxshi savol. Yo‘q. Bu tenglamada o‘sha joy umuman yo‘q. Alfani o‘zgartirsak, odam va mashina ulushi o‘zgaradi, lekin egilganlik har doim bir xil qiymatda qotib qoladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Bu qotgan qiymat qancha?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Nomi bilan 5-bobda aytaman. Hozircha «bitta qiymatga qotirilgan» degan xulosani olib boraylik.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Muammo shundaki, 2-bobdagi A, B, V sexlar hammasi boshqacha xususiyatga ega, bu tenglama bilan farqini yozib bo‘lmaydi. Yarimo‘tkazgich zavodi va qariyalar uyini bir xil xususiyatli deb hisoblab qo‘yamiz.</p></div></div>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Baribir Kob-Duglas bilan sinab ko‘rdim, yaxshi mos keldi. Shu bilan ishlasak bo‘ladi.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Yaxshi mos kelishi bilan to‘g‘ri qurilgani boshqa narsa. Sen o‘lchamoqchi bo‘lgan narsa «egilganlik edi», tenglama esa uni o‘lchashdan oldin belgilab qo‘ygan.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Dastur bergan moslik ko‘rsatkichiga qarasangiz, buni ko‘rmay qolasiz. Natijani olganingizda avval «bu tenglama nimani oldindan belgilab qo‘ydi» deb so‘rang.</p></div></div>
+</div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Kob-Duglas noto‘g‘ri tenglama emas. Egilganlikni o‘lchashga hojat bo‘lmagan savollarda hozir ham yaxshi ishlatiladi. Lekin bizning savolimizga mos emas, chunki biz aynan o‘sha qotirilgan joyni o‘lchamoqchimiz.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Kob-Duglas tenglamasida alfani 0,6 dan 0,7 ga o‘zgartirsak, nima o‘zgaradi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Odam ulushi kattalashadi. Odamlar soni o‘zgarganda ishlab chiqarish hajmi kuchliroq reaksiya beradi. Lekin «1 ta odamni necha dona mashina bilan almashtirish mumkin» degan xususiyatning o‘zi o‘zgarmaydi. Alfa ulushni sozlaydi, almashtirish darajasini emas.</p></details>
+
+<hr>
+<span id="ch4" class="anc"></span>
+<h2 id="s8">4-bob. CES funksiyasini o‘qish <a class="alt" href="textbook.html#ch4">Oddiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Unda egilganlikni ifodalaydigan tenglama qanday ko‘rinishda?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bu darajani tenglama ichiga bitta harf bilan qo‘yamiz. Shu harfga qanday son kirishiga qarab egri chiziq shakli o‘zgaradi, qiymatni ma’lumotga qarab topamiz. Bu CES ishlab chiqarish funksiyasi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>CES nimani anglatadi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Constant Elasticity of Substitution — almashtirish darajasi doimiy ishlab chiqarish funksiyasi. Doimiy degani «ishlab chiqarish hajmi oshsa yoki kamaysa ham bu daraja o‘zgarmaydi». «Hamma sex bir xil» degani emas.</p></div></div>
+
+<div class="eq">Y = A · [ α · L<sup>−ρ</sup> + (1−α) · K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>CES ishlab chiqarish funksiyasi. ρ o‘rniga qanday son kirishiga qarab egri chiziq shakli o‘zgaradi.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Darajada minus bor. Buni qanday o‘qiymiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Maktab matematikasida manfiy daraja. 2<sup>−1</sup> = 1/2 kabi: daraja oldida minus bo‘lsa, teskarisi olinadi. 10<sup>−0,5</sup> — 10 ning kvadrat ildiziga bo‘lingan qiymat, 0,316.</p></div></div>
+
+<table><thead><tr><th>Bo‘lak</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>L<sup>−ρ</sup></td><td>el ning manfiy ro darajasi</td><td>odamlar sonini ro darajaga ko‘tarilgan qiymatning teskarisi</td></tr>
+<tr><td>ρ</td><td>ro</td><td>almashtirish qanchalik qiyinligi. Katta bo‘lsa, qiyin</td></tr>
+<tr><td>α</td><td>alfa</td><td>odamning ulushi</td></tr>
+<tr><td>[ ]<sup>−1/ρ</sup></td><td>kvadrat qavsdagi minus bir bo‘lingan ro darajasi</td><td>qo‘shilgan qiymatni asl birlikka qaytaradigan joy</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Ro uch joyda uchraydi, hammasi bir xil ro, to‘g‘rimi? Ha, tushunarli. Sonlarni o‘zim kiritib ko‘rmoqchiman.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Qiymatlarni shunday belgiladik. Alfa 0,6, ro 0,5 va A 13,588, 10 ta odam va 5 ta mashinada non aynan 100 ta bo‘lishi uchun moslangan.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>Hisoblash tartibi.</p></div></div>
+
+<ol>
+<li>10<sup>−0,5</sup> = 0,3162 → 0,6 ga ko‘paytirsak 0,1897</li>
+<li>5<sup>−0,5</sup> = 0,4472 → 0,4 ga ko‘paytirsak 0,1789</li>
+<li>ikkalasini qo‘shsak 0,3686</li>
+<li>0,3686 ni −2 darajaga (−1/0,5 = −2) ko‘tarsak 7,360</li>
+<li>13,588 ga ko‘paytirsak <strong>100,0</strong></li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>100 ta non chiqdi. Endi odamni bittaga kamaytiraman.</p></div></div>
+
+<table><thead><tr><th>Odamlar</th><th>Mashina</th><th>Non</th></tr></thead><tbody>
+<tr><td>10 ta</td><td>5 ta</td><td>100,0 ta</td></tr>
+<tr><td>9 ta odam</td><td>5 ta</td><td>94,7 ta</td></tr>
+<tr><td>8 ta odam</td><td>5 ta</td><td>88,9 ta</td></tr>
+<tr><td><b>9 ta odam</b></td><td><b>5,63 ta mashina</b></td><td><b>100,0 ta</b> ← mashinani oshirib to‘ldirdik</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Demak, 1 ta odam 0,63 ta mashinaga almashdi. Javob topilgandek-ku?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Yo‘q. Bu 0,63 ni ro ni 0,5 deb belgilaganimiz uchun chiqdi. Ro ga boshqacha son qo‘ysak, boshqa qiymat chiqadi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Shuning uchun keyingi savol ikkita: ro ga haqiqatda qanday son kirishi kerak. Va o‘sha sonni qanday o‘qish kerak. Bularni 5-bobda ko‘ramiz.</p></div></div>
+
+<div class="rest"><b>Bu yerda to‘xtasangiz ham bo‘ladi</b>
+<p>Minusli darajali tenglamani birinchi ko‘rganda hamma uzoq qaraydi. Hozirgi bosqichda tenglamani yod olish shart emas, faqat <b>ro degan bitta harf egri chiziq shaklini belgilashini</b> tushunish kerak. Shuni olib 5-bobga o‘tamiz.</p>
+</div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Yuqoridagi jadvalda odam 10 tadan 9 taga tushganda non 5,3 taga kamaydi (100,0 → 94,7). 9 tadan 8 taga tushganda 5,8 taga kamaydi (94,7 → 88,9). Nega keyingi kamayish ko‘proq?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Odamlar kamaygan sari bitta odamning ulushi kattalashadi. Mashina 5 ta o‘sha-o‘sha, faqat odam kamaysa, qolgan bitta odam ko‘proq ish qiladi. Shuning uchun keyingi 1 ta odam ketganda zarar ko‘proq bo‘ladi. Ishlab chiqarish funksiyasi shu xususiyatni ushlaydi.</p></details>
+
+<hr>
+<span id="ch5" class="anc"></span>
+<h2 id="s9">5-bob. Almashtirish egiluvchanligi — bitta son nima deydi <a class="alt" href="textbook.html#ch5">Oddiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Ro 0,5 ekanini eshitdim, lekin tasavvur qila olmayman. Bu katta, yoki kichikmi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>To‘g‘ri, darrov tushunib bo‘lmaydi. Ro tenglamani yozish qulay bo‘lsin deb qo‘yilgan joy, o‘zi ma’nosini darrov ko‘rsatmaydi. Shuning uchun bir marta o‘zgartiramiz.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>O‘zgartirib nimaga aylantiramiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Darrov ma’nosi ko‘rinadigan songa aylantiramiz. «Ish haqi nisbati 1% o‘zgarsa, omil nisbati necha foiz o‘zgaradi» degan ma’noda. Bu sonni almashtirish egiluvchanligi deyiladi va sigma bilan yoziladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Ish haqi nisbati nima? Birinchi marta eshityapman.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Bitta odamning narxi ish haqi w, bitta mashinaning narxi kapital xarajati r. Ularni bo‘lsak, ish haqi nisbati bo‘ladi. Mashina narxiga nisbatan odam narxi necha marta ekanini ko‘rsatadi.</p></div></div>
+
+<table><thead><tr><th>Bo‘lak</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>w</td><td>ve</td><td>ish haqi. Bitta odamni ishlatish narxi</td></tr>
+<tr><td>r</td><td>er</td><td>kapital xarajati. Bitta mashinani ishlatish narxi</td></tr>
+<tr><td>w/r</td><td>ve bo‘lingan er ga</td><td>ish haqi nisbati</td></tr>
+<tr><td>K/L</td><td>ka bo‘lingan el ga</td><td>omil nisbati. Har bir odamga necha dona mashina to‘g‘ri kelishi</td></tr>
+<tr><td>σ</td><td>sigma</td><td>almashtirish egiluvchanligi</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Odam narxi qimmatlashsa, mashinani ko‘paytirish tabiiy. Qancha ko‘paytirilishini sigma ko‘rsatadi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Aniq to‘g‘ri. Ro dan sigma ni topish formulasi oddiy.</p></div></div>
+
+<div class="eq">σ = 1 / (1 + ρ)
+<small>ρ = 0,5 bo‘lsa, σ = 1/1,5 = 0,667.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Shuni haqiqatda shunday o‘qish mumkinligini tekshirmoqchiman. Raqam bilan ko‘rsating.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Ish haqi nisbatini 3 dan 3,3 ga, ya’ni 10% ga oshirdim. Sigmani uchta qiymatga o‘zgartirib ko‘raman.</p></div></div>
+
+<table><thead><tr><th>σ</th><th>Dastlabki omil nisbati</th><th>10% oshgandan keyin</th><th>o‘zgarish</th></tr></thead><tbody>
+<tr><td>0.667</td><td>1.587</td><td>1.692</td><td>+6.6%</td></tr>
+<tr><td>1.0</td><td>2.000</td><td>2.200</td><td>+10.0%</td></tr>
+<tr><td>1.5</td><td>2.828</td><td>3.263</td><td>+15.4%</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>10% ni sigmaga ko‘paytirsa, deyarli shu chiqadi. 0,667 ga ko‘paytirsak 6,67%, jadvalda 6,6%. 1,5 ga ko‘paytirsak 15%, jadvalda 15,4%.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Shunday o‘qing. 10% kabi katta o‘zgarishda o‘nlikning birinchi raqamida biroz farq qiladi, 1% kabi kichik o‘zgarishda deyarli aniq mos keladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Demak sigma 1 dan katta bo‘lsa yaxshi, kichik bo‘lsa yomon ekanmi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Yaxshi yoki yomon emas, bu xususiyat. Uch oraliq bilan o‘qiladi.</p></div></div>
+
+<table><thead><tr><th>σ</th><th>Ma’nosi</th><th>Odam kamaysa</th></tr></thead><tbody>
+<tr><td>σ &gt; 1</td><td>Almashtirish oson (o‘rinbosarlik)</td><td>mashina va SI investitsiyasi bilan ancha to‘ldiriladi</td></tr>
+<tr><td>σ = 1</td><td>Kob-Duglas bilan bir xil bo‘ladi</td><td>3-bobdagi tenglama holati</td></tr>
+<tr><td>σ &lt; 1</td><td>Almashtirish qiyin (to‘ldiruvchilik)</td><td>faqat investitsiya bilan to‘ldirilmaydi</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>3-bobda Kob-Duglas oldindan qotirgan qiymat aslida sigma ekan-da.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>To‘g‘ri. Kob-Duglas sigma ni har doim 1 deb qo‘yadi. CES o‘sha joyni bo‘sh qoldirib, ma’lumotdan so‘raydi.</p></div></div>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Sigma 1,2 chiqdi, u 1 dan katta, odamni kamaytirsak ham mashina bilan to‘ldiriladi. Xodimlarni qisqartirsa bo‘ladi.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Bu 1,2 qaysi davr, qaysi soha raqami?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Bitta o‘rtacha bo‘lsa, sohalardagi farq hammasi bir joyga yig‘ilgan. Sizning firma o‘rtachadami yoki chetdami, bu raqamdan bilib bo‘lmaydi.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bitta sigma olsangiz, uchta narsani birga so‘rang: qaysi davr, qaysi doira, necha kuzatuvdan hisoblangan. Uchinchisi nega muhimligini 19-bobda ko‘ramiz.</p></div></div>
+</div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Kompaniyada buni qayerda ishlatamiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>«Avtomatlashtirish investitsiyasi bilan odamni qancha kamaytirish mumkin» degan savolni bersangiz, aslida sigma haqida so‘rayapsiz. Ish turi bo‘yicha sigma taxmin qilsangiz, investitsiya tartibini belgilash mumkin. Sigma katta ishlarni avval avtomatlashtiring, sigma kichik ishlarda odamni qoldiring.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Lekin hozircha faqat odam va mashinani ko‘rdik. Qanday odam, qanday mashina ekanini ko‘rmadik. 3-qismda omillar to‘rtga ko‘payadi.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Biror sohada sigma 0,4 deb taxmin qilindi. Bu sohada ish haqi oshsa, firma nima qiladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Sigma 0,4 bo‘lsa, almashtirish qiyin tomonda. Ish haqi 10% oshsa ham, mashina bilan almashtirish taxminan 4% darajasida qoladi. Mashinaga o‘tish qiyin bo‘lgani uchun xarajat oshishining katta qismini o‘zi ko‘taradi. Mahsulot narxini oshiradi, ishlab chiqarish hajmini kamaytiradi yoki boshqa joyda xarajatni tejaydi. Odamni mashinaga almashtirish katta yordam bermaydi.</p></details>
+
+<h1 id="s10">2-qism. Odamlar soni qanday chiqadi</h1>
+<blockquote><p>Tushuncha xulosasi: 0-bob muammo qo‘yish → 1-qism vosita tanlash → <strong>2-qism odamlar sonini topish</strong> → 3-qism uchta narsani qo‘shish → 4-qism raqamlarni o‘lchash</p></blockquote>
+<figure class="scene"><img src="images/part2_cost.webp" alt="Doskada pastga tushib, yana ko‘tariluvchi U shaklidagi egri chiziq chizilgan, eng past nuqtada kichik doira bor. Doktor ko‘rsatkich bilan shu nuqtani ko‘rsatadi. Oldinda tarozi, bir pallasida uchta odam qo‘g‘irchog‘i, ikkinchisida ikkita mashina, ikkalasida narx yozilmagan yorliq. Siya bitta qo‘g‘irchoqni ko‘taradi, Moa mashinani qo‘yadi." width="1200" height="675" loading="lazy"></figure>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>1-qismni tugatdik, endi odam necha ta olinishini darrov topamizmi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Hali yo‘q. Hozircha faqat mumkin bo‘lgan kombinatsiyalarni bilamiz, qaysi birini tanlashni bilmaymiz. 2-qismda xarajat kiradi. Odam narxi va mashina narxi ma’lum bo‘lsa, tanlanadi.</p></div></div>
+
+<hr>
+<span id="ch6" class="anc"></span>
+<h2 id="s11">6-bob. Firma nimani belgilaydi <a class="alt" href="textbook.html#ch6">Oddiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Bir xil 100 ta non ishlab chiqaradigan kombinatsiyalar bir nechta deb aytgan edingiz. Sex ulardan qaysi birini tanlaydi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Narx qo‘yib ko‘rish kerak. Bitta odam oyiga 200 ming so‘m, bitta mashina oyiga 100 ming so‘m deylik. Har bir kombinatsiyaning xarajatini hisobladim.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>Tushuntirish uchun o‘ylab topilgan narxlar.</p></div></div>
+
+<table><thead><tr><th>Odamlar</th><th>Mashina</th><th>Xarajat</th></tr></thead><tbody>
+<tr><td>19,0 ta odam</td><td>3 ta mashina</td><td>409,8 ming</td></tr>
+<tr><td>12,7 ta odam</td><td>4 ta mashina</td><td>293,2 ming</td></tr>
+<tr><td>10,0 ta odam</td><td>5 ta</td><td>250,0 ming</td></tr>
+<tr><td>8,5 ta odam</td><td>6 ta mashina</td><td>230,8 ming</td></tr>
+<tr><td>7,6 ta odam</td><td>7 ta mashina</td><td>222,3 ming</td></tr>
+<tr><td><b>6,8 ta odam</b></td><td><b>8,3 ta mashina</b></td><td><b>219,4 ming</b> ← eng kam</td></tr>
+<tr><td>6,5 ta odam</td><td>9 ta mashina</td><td>220,1 ming</td></tr>
+<tr><td>6,1 ta odam</td><td>10 ta mashina</td><td>222,8 ming</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>잠깐만요. 셋째 줄에 10명·5대가 있는데, 우리가 1부에서 계속 쓰던 조합이잖아요. 250만원인데 아래에 219.4만원이 있어요.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>To‘g‘ri ko‘rdingiz. 1-qismdagi kombinatsiya 100 ta non ishlab chiqaradi, lekin eng arzon usul emas edi. 1-qismda faqat «ishlab chiqara oladimi» degan savolga qaradik, «qanchaga ishlab chiqaradi» degan savolga emas.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Shuning uchun 2-qism kerak. Bir xil 100 ta nonni ishlab chiqarsa, eng kam xarajatli kombinatsiyani tanlaydi. Buni xarajatni minimallashtirish deyiladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Nega faqat xarajatga qaraymiz? Ko‘p sotish ham muhim-ku.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Chiqish hajmi oldindan belgilangan. 100 ta non sotishni rejalashtirgan bo‘lsak, daromad belgilangan. Shunda xarajatni kamaytirish foydani oshirish yo‘li.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Lekin xarajat tushib, keyin yana nega ko‘tariladi? Mashina arzon, uni ko‘p qo‘ysak yaxshi emasmi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>8 ta mashinagacha qimmat odamni arzon mashina bilan almashtirish foydali. Lekin o‘sha joyda odam allaqachon 7 tadan pastga tushgan bo‘ladi. Yana bittasini kamaytirish uchun mashinani juda ko‘p oshirish kerak.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>4-bob savolida ko‘rgan xususiyat. Odam qancha kam bo‘lsa, qolgan bitta odamning ulushi shuncha katta.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Demak jadval tuzib ko‘rsak bo‘ladi, javob chiqdi-ku.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Qiymatlar o‘zgarsa-chi? Yana jadval tuzamizmi? 3-qismda omil to‘rtta bo‘ladi, o‘shanda ham jadval bilanmi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Jadval emas, formula bilan topish usuli kerak. 7-bobda ko‘ramiz.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Agar mashina narxi 100 000 so‘mdan 50 000 so‘mga tushsa, eng arzon kombinatsiya qaysi tomonga siljiydi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Mashinani ko‘proq, odamni kamroq ishlatish tomoniga siljiydi. Mashina arzonlashgani uchun uni ko‘paytirish foydali bo‘ladi. Qanchalik siljishini 5-bobdagi σ belgilaydi. σ katta bo‘lsa ko‘p, kichik bo‘lsa oz siljiydi.</p></details>
+
+<hr>
+<span id="ch7" class="anc"></span>
+<h2 id="s12">7-bob. Cheklovli optimallashtirish <a class="alt" href="textbook.html#ch7">Asosiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Xarajatni kamaytirish tomon boramiz dedingiz. Unda odam 0 ta, mashina 0 ta bo‘lsa eng yaxshi emasmi? Xarajat 0 so‘m bo‘ladi-ku.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Non ham 0 ta bo‘ladi. Mana shu bobning muammosi. Kamaytirish kerak bo‘lgan narsa bitta (xarajat), saqlash kerak bo‘lgan narsa bitta (100 ta non). Ikkalasini birga hal qilish kerak.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Qanday qilib birga hal qilinadi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Saqlash kerak bo‘lgan narsani formulaning ichiga kiritamiz. Shunda masala bitta kamaytirish masalasiga aylanadi. Bu Lagranj ko‘paytuvchilari usuli deyiladi. Formulaga kiritilganda ko‘paytiriladigan songa ko‘paytuvchi deyiladi va u λ, lambda bilan yoziladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Lambda nimani anglatadi? Odam ham, mashina ham emasga o‘xshaydi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bitta non ko‘proq ishlab chiqarish uchun xarajat qancha oshishini bildiradi. Hozircha noma’lum qoldiriladi, keyingi bobda yo‘qoladi.</p></div></div>
+
+<table><thead><tr><th>Bo‘lak</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>wL</td><td>vL</td><td>odamga sarflangan pul (ish haqi × odam soni)</td></tr>
+<tr><td>rK</td><td>ar kay</td><td>mashinaga sarflangan pul (kapital narxi × mashina soni)</td></tr>
+<tr><td>λ</td><td>lambda</td><td>bitta nonni ko‘proq ishlab chiqarish uchun qo‘shimcha xarajat</td></tr>
+<tr><td>ℒ</td><td>el</td><td>xarajat va cheklovni birlashtirgan formula</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Keyinchalik yo‘qolar ekan, yaxshi. Unda lambda qiymatini bilmasam ham bo‘ladimi?</p></div></div>
+
+<div class="eq">ℒ = wL + rK + λ · [ 100 − (ishlab chiqarish funksiyasi) ]
+<small>Kvadrat qavs ichi: "maqsad non soni − haqiqatda ishlab chiqarilgan non soni". Aniq teng bo‘lsa, 0 bo‘ladi.</small></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Bu formula eng kichik bo‘lgan nuqtani qanday topamiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Egilishga qarang. 6-bobdagi jadvalda xarajat pasayib, keyin ko‘tarilgan edi. O‘sha burilish nuqtasi tub.</p></div></div>
+
+<div class="rest"><b>30 soniyalik takrorlash — urinma og‘ishi</b>
+<p>Biror qiymatni biroz o‘zgartirganda natija qancha o‘zgarishi og‘ish deyiladi. Og‘ish musbat bo‘lsa yana ko‘tariladi, manfiy bo‘lsa pasayadi.</p>
+<p>Eng past nuqtada og‘ish 0 bo‘ladi. Yana ilgarilasa ham, orqaga qaytsa ham ko‘tariladi, demak o‘sha joy tub.</p>
+</div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Odam sonini biroz o‘zgartirganda ℒ o‘zgarmaydigan nuqta, mashina sonini biroz o‘zgartirganda ham o‘zgarmaydigan nuqta. Ikkala shartni birdaniga qanoatlantiradigan nuqta javobdir. Bu ikki shart 1-tartibli shartlar deyiladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Demak cheklov yo‘qoldimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Yo‘q, u formulaning ichiga ko‘chirildi. Yechimdan keyin cheklov baribir bajarilgan bo‘ladi.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Cheklovni qo‘ymasdan faqat xarajatni eng kichik qilsak, javob nima bo‘ladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Odam 0 ta, mashina 0 ta. Xarajat 0 so‘m, eng kam. Lekin non ham 0 ta, foydasi yo‘q. Cheklov kerak bo‘lishining sababi mana shu.</p></details>
+
+<hr>
+<span id="ch8" class="anc"></span>
+<h2 id="s13">8-bob. Optimal kirish nisbatini topish <a class="alt" href="textbook.html#ch8">Asosiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Ikkita shart chiqdi dedingiz, ularni nima uchun ishlatamiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Ikki shart shunday ko‘rinadi. Ikkalasida ham lambda bor.</p></div></div>
+
+<div class="eq">Odam tomoni: w = λ × (bitta odam qo‘shsak ortadigan non)<br>
+Mashina tomoni: r = λ × (bitta mashina qo‘shsak ortadigan non)</div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Ikkalasida ham lambda bor… bo‘lsak, yo‘qoladi-da?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Aynan shunday. Yuqoriga va pastga qisqaradi. 7-bobda yo‘qoladi deganimiz shu.</p></div></div>
+
+<div class="eq">w / r = (bitta odam ortiradigan non) / (bitta mashina ortiradigan non)
+<small>Qiymatlar nisbati = samaralar nisbati. Bu optimal nuqtaning sharti.</small></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Bu nimani anglatadi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Agar odam mashinadan ikki baravar qimmat bo‘lsa, bitta odam bitta mashinadan ikki baravar ko‘p non qo‘shishi kerak, aks holda ishga arziydi demak. Aks holda odamni kamaytirib mashinani ko‘paytirgan ma’qul.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bu yerga CES ishlab chiqarish funksiyasini qo‘yib soddalashtirsak, shunday bo‘ladi.</p></div></div>
+
+<div class="eq">w / r = [ α / (1−α) ] · (K/L)<sup>1/σ</sup></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Biz K/L ni topmoqchimiz, teskarisini olsak bo‘ladi.</p></div></div>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup>
+<small>Optimal kirish nisbati. Bitta odamga nechta mashina eng arzon bo‘lishi.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Hm, bu yerda σ daraja ko‘rsatkichida turibdi. 5-bobda σ ni omil narxlari nisbatiga javob deb aytgan edingiz, demak mana shu ekan-da.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>To‘g‘ri. w/r σ-darajada turgani uchun shunday o‘qiladi. Sonlarni qo‘yib ko‘raylik.</p></div></div>
+
+<ol>
+<li>(1−α)/α = 0.4/0.6 = 0.6667</li>
+<li>w/r = 20/10 = 2</li>
+<li>Ikkisini ko‘paytirsak 1.3333</li>
+<li>1.3333 ni 0.667 darajaga ko‘tarsak <strong>1.2114</strong></li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>6-bobdagi jadvalda eng arzoni 6.83 odam va 8.28 mashina edi. Bo‘lib ko‘raman… 8.28 ÷ 6.83 = 1.2114. Bir xil!</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Jadval tuzmasdan ham chiqdi. Qiymat o‘zgarsa, shunchaki formulaga qayta qo‘yasiz.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Endi odam necha kishi ekanligi chiqdimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Hali yo‘q. Bu nisbat. 6.83 odam va 8.28 mashina ham nisbati 1.21, 68.3 odam va 82.8 mashina ham nisbati 1.21. Hajmi hali aniqlanmagan.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Bu formulada σ 0 bo‘lsa nima bo‘ladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Har qanday son 0-darajada 1 bo‘ladi, shuning uchun K/L doim 1 bo‘ladi. Qiymatlar qanday o‘zgarsa ham kirish nisbati qimirlamaydi. Odam va mashinani faqat belgilangan nisbatda ishlatish mumkin bo‘lgan holat bu. 2-bobdagi “dugonali fabrika” shunga yaqin.</p></details>
+
+<hr>
+<span id="ch9" class="anc"></span>
+<h2 id="s14">9-bob. Mehnat talabi funksiyasini tugallash <a class="alt" href="textbook.html#ch9">Asosiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Nisbatning o‘zi hajmni aniqlamasa, yana nima kerak?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Hali ishlatmagan bitta shart qoldi. 7-bobda formulaga kiritgan cheklov, “100 ta non ishlab chiqariladi”. Nisbat va shu cheklovni birga ishlatsak, hajm bitta qiymatga aniqlanadi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Formula uzun bo‘lib ketdi. Bo‘laklarga bo‘lib qarasak bo‘ladimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Uch bo‘lakning ko‘paytmasi. Qancha ishlab chiqariladi, odam qanchalik qimmat, va ikkalasini birga hisobga olgan tuzatish qiymati.</p></div></div>
+
+<table><thead><tr><th>bo‘lak</th><th>Ma’nosi</th><th>katta bo‘lsa</th></tr></thead><tbody>
+<tr><td>Y/A</td><td>ishlab chiqarish texnologiyaga bo‘lingani</td><td>ko‘proq odam kerak bo‘ladi</td></tr>
+<tr><td>w<sup>−σ</sup></td><td>ish haqi qimmat bo‘lsa kichrayadigan qiymat</td><td>odamni kamroq ishlatiladi</td></tr>
+<tr><td>[ … ]<sup>σ/(1−σ)</sup></td><td>ikkalasini birga hisobga olgan tuzatish qiymati</td><td>umumiy hajmni moslaydi</td></tr>
+</tbody></table>
+
+<div class="eq">L = (Y/A) · α<sup>σ</sup> · w<sup>−σ</sup> · [ α<sup>σ</sup>·w<sup>1−σ</sup> + (1−α)<sup>σ</sup>·r<sup>1−σ</sup> ]<sup>σ/(1−σ)</sup>
+<small>Shartli mehnat talabi funksiyasi. "Shartli" degani: ishlab chiqarish hajmi belgilangan.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Ish haqi daraja ko‘rsatkichida minus bilan turibdi, demak qimmatlashsa kamayadi. Sonlarni qo‘yib ko‘raman.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>100 dona non, odam 200 000 won, mashina 100 000 won. Qo‘ysak 6.83 odam chiqadi.</p></div></div>
+
+<table><thead><tr><th>Hisoblash usuli</th><th>odamlar soni</th></tr></thead><tbody>
+<tr><td>6-bob — kombinatsiyalarni birma-bir hisoblab solishtirish</td><td>6.83 odam</td></tr>
+<tr><td>9-bob — formulaga qiymatni qo‘yib darhol hisoblash</td><td>6.83 odam</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Bir xil javob chiqdi!</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Yozib qo‘yaman. Manba formulani o‘zgartirdim.</p></div></div>
+
+<div class="rest"><b>Manba formulasini o‘zgartiraman</b>
+<p>Bu sharhning asosi bo‘lgan tadqiqot yo‘riqnomasining 2026-yil noyabr nashrida bu formula boshqacha yozilgan edi. Bitta daraja va bitta koeffitsient noto‘g‘ri, orqadagi qo‘shiluvchi takrorlangan edi.</p>
+<p>Bu sharhda qayta keltirib tuzatilgan formula ishlatiladi. Ikki usulda tekshirildi: ① Lagranjdan qayta yechilganda shu formula chiqadimi ② 6-bobdagi jadvalning har bir qiymati hisoblangani formulaning qiymatiga tengmi. Batafsil ma’lumot yo‘riqnomaning N8 izohida.</p>
+</div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Bu formulada odam sonini nima belgilaydi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Uchta narsa. Qancha ishlab chiqariladi, texnologiya darajasi qanday, va odam bilan mashina narxlari o‘rtasida qanday munosabat bor. Qarishi, AI va migratsiya bu uchtasining qaysi biriga kirishi — bu 3-qismning mavzusi.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Agar 100 ta emas 200 ta non ishlab chiqarishga qaror qilsak, odam necha kishi bo‘ladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>13.66 odam, aniq ikki baravar. Formulada Y eng oldda oddiygina ko‘paytirilgan. Ishlab chiqarish ikki baravar bo‘lsa, odam ham, mashina ham ikki baravar bo‘ladi, nisbat esa 1.21 bo‘lib qoladi. Lekin bu shu ishlab chiqarish funksiyasi “ikki baravar kiritsang, ikki baravar chiqadi” xususiyatini taxmin qilgani uchun. Haqiqiy fabrikada hajm kattalashganda samaradorlik o‘zgarishi mumkin. Bu yerda soddalik uchun shunday qaraldi.</p></details>
+
+<hr>
+<span id="ch10" class="anc"></span>
+<h2 id="s15">10-bob. Ish haqi 1% oshsa <a class="alt" href="textbook.html#ch10">Asosiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Formula tayyor bo‘ldi, shuning uchun so‘rayman: ish haqi 1% oshsa, odam necha foizga kamayadi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>σ 0.667 bo‘lgani uchun 0.667% kamayadi. Qo‘yib ko‘ray.</p></div></div>
+
+<table><thead><tr><th></th><th>Ish haqi 200 000 won</th><th>Ish haqi 202 000 won</th><th>o‘zgarish</th></tr></thead><tbody>
+<tr><td>Odamlar</td><td>6.831 odam</td><td>6.814 odam</td><td>−0.250%</td></tr>
+<tr><td>Mashina</td><td>8.28 mashina</td><td>8.31 mashina</td><td>+0.4%</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>0.667% emas, 0.250% chiqdi-ku? Yarmidan ham kam.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>σ kirish nisbati qanchalik javob berishini bildiradi, odam sonining o‘zi qanchalik javob berishini emas. 5-bobda shunday ta’riflagan edik.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Nega farq bor?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Chunki 100 ta nonni baribir ishlab chiqarish kerak. Odamni kamaytirgan miqdorda mashinani ko‘paytirish kerak, mashinani ko‘paytirishga ham pul ketadi. Shuning uchun odam soni nisbat qadar katta siljiy olmaydi.</p></div></div>
+
+<div class="eq">Odam sonining o‘zgarish foizi = −σ × (umumiy xarajatda mashina ulushi)
+<small>Mashina ulushi qancha katta bo‘lsa, odamni kamaytirish imkoni shuncha katta.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Mashina ulushini hisoblab ko‘ray.</p></div></div>
+
+<ol>
+<li>Odamga ketadigan pul: 200 000 won × 6.831 = 1 366 000 won</li>
+<li>Mashinaga ketadigan pul: 100 000 won × 8.28 = 828 000 won</li>
+<li>Jami 2 194 000 so‘mdan mashina ulushi: 82,8 ÷ 219,4 = <strong>0,377</strong></li>
+<li>−0.667 × 0.377 = <strong>−0.251%</strong></li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Jadvaldagi −0.250% bilan deyarli bir xil. Faqat uchinchi kasr raqami farq qiladi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Jadval 1% kattalikni haqiqatda siljitib ko‘rgan natija, formula esa juda kichik o‘zgarishga asoslangan, shuning uchun shunday.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Mashina ulushi 0 bo‘lsa nima bo‘ladi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Odam soni deyarli kamaymaydi. Chunki faqat odam ishlatadigan fabrika, almashtirishga joy yo‘q. Mashina ulushi qanchalik katta bo‘lsa, odamni kamaytirib mashinaga o‘tish imkoni shuncha katta.</p></div></div>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Demak σ 0.667 bo‘lgani uchun minimal ish haqi 10% oshsa, bandlik 6.7% kamayadi. Hisob tugadi.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Hozirgina bunday emasligini aytdingiz-ku, mashina ulushini ko‘paytirish kerak deb.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>U ham to‘g‘ri, yana bir narsa bor. Bu formula “100 ta nonni baribir ishlab chiqaramiz” degan taxminga asoslangan. Ish haqi oshsa narx ham oshadi, non kamroq sotilishi mumkin. Bu formulaga kirmagan.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Ikkalangiz ham to‘g‘ri aytyapsiz. Bu formula ishlab chiqarish hajmi belgilangan holatdagi javob, shuning uchun “shartli” deyiladi. Ishlab chiqarish hajmining o‘zi ham o‘zgarsa, bu kitob doirasidan tashqarida. AI bergan raqamni olganingizda “nimani qotirib qo‘yib chiqqan” ekanini albatta tekshiring.</p></div></div>
+</div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Kompaniyada buni qayerda ishlatamiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Mehnat narxi oshganda avtomatlashtirish bilan qancha javob berish mumkinligini baholash mumkin. Ikki narsa kerak: o‘sha ish uchun σ va umumiy xarajatda uskunalar ulushi. Ikkalasi ham kichik bo‘lsa, avtomatlashtirish bilan javob berish imkoni kam degani.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Bir kompaniyada umumiy xarajatning 90% ish haqi, boshqasida 50%. Ikkalasida ham σ bir xil bo‘lsa, ish haqi oshganda qaysi biri bandlikni ko‘proq kamaytiradi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>50% li kompaniya. Mashina ulushi 50% bo‘lgani uchun odamni kamaytirib mashinaga o‘tish imkoni katta. 90% ish haqi bo‘lganida esa mashina ulushi 10% atrofida, almashtirishga deyarli joy yo‘q. Ish haqi ulushi katta kompaniya ish haqi oshishiga ko‘proq sezgir bo‘lar edi deb o‘ylash mumkin, lekin bandlikni kamaytirish nuqtai nazaridan aksi to‘g‘ri. Xarajat yuki ko‘proq bo‘lsa-da, odamni kamaytirish imkoni yo‘q.</p></details>
+
+<h1 id="s16">3-qism. Qarish, AI va migratsiyani qo‘shsak</h1>
+<blockquote><p>Umumiy ko‘rinish: 0-bob muammo → 1-qism vositani tanlash → 2-qism odam sonini topish → <strong>3-qism uchta narsani qo‘shish</strong> → 4-qism raqamlarni o‘lchash</p></blockquote>
+<figure class="scene"><img src="images/part3_split.webp" alt="Ish stolining chap tomonida odam qo‘g‘irchoqlari va mashinalar aralash uyum bo‘lib yotibdi, o‘ng tomonda to‘rtta tovoq turibdi. Ularda yalang qo‘l odam, asbob ushlagan odam, yorqin chip va og‘ir mashina bor. Haru qo‘g‘irchoqni ushlab turibdi, tepasida so‘roq belgisi suzib yuribdi. Doktor tovoqlar orasidagi chegarani qo‘li bilan ko‘rsatyapti, Meva pashshasi tadqiqotchisi bir tovoqqa ishora qilyapti." width="1200" height="675" loading="lazy"></figure>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>3-qismda deyarli yangi formula yo‘q. Asosan “nimani nima bilan birlashtiramiz” degan savollar bor. Shu tanlov natijani o‘zgartiradi.</p></div></div>
+
+<hr>
+<span id="ch11" class="anc"></span>
+<h2 id="s17">11-bob. Qarish nega unumdorlikni pasaytiradi <a class="alt" href="textbook.html#ch11">Asosiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>0-bobda ishlaydigan odamlar kamayishini aytgan edingiz. Unda L ni kamaytirsak bo‘lmaydimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Yana bitta narsa bor. Qolgan odamlarning yosh guruhi o‘zgaradi. Buni bosh soni bilan hisoblab bo‘lmaydi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Hozir L shunchaki odam soni. 10 kishi bo‘lsa, 10.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Muammo shu. 25 yil bir xil ish qilgan odam bilan kecha ishga kirgan odam bir xil 1 deb hisoblanadi. Bosh soni emas, bajargan ish miqdori bilan sanash kerak.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Men sanab ko‘rdim. Bosh sonini 10 da qoldirdim, yosh odamlarni 1.0, qarilarni 0.85 deb sanadim. Mashina 5 ta o‘zgarmas.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>0.85 — tushuntirish uchun o‘ylab topilgan taxminiy qiymat.</p></div></div>
+
+<table><thead><tr><th>qari ulushi</th><th>hisob usuli</th><th>bajargan ish miqdori</th><th>Non</th></tr></thead><tbody>
+<tr><td>0%</td><td>10 × 1.0</td><td>10.00 kishi-ekvivalent</td><td>100,0 ta</td></tr>
+<tr><td>20%</td><td>8 × 1.0 + 2 × 0.85</td><td>9.70 kishi-ekvivalent</td><td>98.4 ta</td></tr>
+<tr><td>40%</td><td>6 × 1.0 + 4 × 0.85</td><td>9.40 kishi-ekvivalent</td><td>96.8 ta</td></tr>
+<tr><td>60%</td><td>4 × 1.0 + 6 × 0.85</td><td>9.10 kishi-ekvivalent</td><td>95.2 ta</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Odam soni hamon 10 ta, lekin non kamaydi. Odam kamaymagan bo‘lsa ham ishlab chiqarish pasaydi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bunday hisoblangan ish samarali mehnat deyiladi. Shunday qilib qarish ikki yo‘l bilan ta’sir qiladi: odam soni kamayadi va bir xil odam soniga samarali mehnat kamayadi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Ikkisidan qaysi biri kattaroq?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Maestas va hamkasblari AQSh shtatlari ma’lumotlari bilan ajratib ko‘rgan. 60 yoshdan oshganlar 10% ortganda, bir kishiga ishlab chiqarish 5.5% kamaygan, shundan taxminan uchdan ikki qismi ikkinchi yo‘l orqali bo‘lgan.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Demak, muhojirlar hisobiga faqat sonni to‘ldirsangiz, muammoning uchdan bir qismigina hal bo‘ladimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Agar o‘sha tadqiqot to‘g‘ri bo‘lsa, shunday. Qolgani samarali mehnatni oshirish tomoniga, ya’ni texnologiya va ta’limga tegishli.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Bir narsani eslatay. Bu o‘rtacha ko‘rsatkich. “Qari ishchilar unumdorligi past” deb o‘qib bo‘lmaydi. Qaror qabul qilishni talab qiladigan yoki odam bilan ishlaydigan ishlarda tajriba oshgani sari unumdorlik ham oshishi mumkin.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>To‘g‘ri. Pasayish darajasini texnologiya o‘zgartirishi mumkin. AI aynan shu joyga kiradi. 12-bobda ko‘ramiz.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Migratsiya orqali 2 ta yosh odam qo‘shib, odam sonini 12 ga olib chiqsak, qarish muammosi hal bo‘ladimi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Yarmigina hal bo‘ladi. Odam soni to‘lgan bo‘ladi, lekin mavjud 10 kishining yoshi oshib borish oqimi davom etadi. Yuqoridagi tadqiqot to‘g‘ri bo‘lsa, odam soni yo‘li umumiyning uchdan bir qismi. Qolgani samarali mehnatni oshirish tomoniga borishi kerak. Bundan tashqari, migrant mehnatni mavjud mehnat bilan bir xil omil deb hisoblash mumkinmi — bu o‘zi bahsli masala. 14-bobda ko‘ramiz.</p></details>
+
+<hr>
+<span id="ch12" class="anc"></span>
+<h2 id="s18">12-bob. AI almashtiradimi yoki to‘ldiradimi <a class="alt" href="textbook.html#ch12">Asosiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>K mashinalar soni, unga konveyer va AI ham kirgan-ku? Ularni birga qo‘shsa bo‘ladimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Yaxshi savol. 2-qismdagi formulada K oshsa, L doim kamayardi. Faqat bir-birini siqib chiqaradigan munosabat qo‘yilgan edi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>AI boshqacha bo‘ladimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Har bir ish turi uchun boshqacha. Uchtasini solishtirib ko‘raylik.</p></div></div>
+
+<table><thead><tr><th>Ish turi</th><th>AI nima qiladi</th><th>odamga nisbatan</th></tr></thead><tbody>
+<tr><td>ombor qoldig‘ini sanash</td><td>o‘rniga sanaydi</td><td>o‘sha ishni qilgan odam siqib chiqariladi</td></tr>
+<tr><td>bemor holatini yozib borish</td><td>yozib beradi</td><td>yozishga ketgan vaqtga bemorni ko‘proq ko‘radi</td></tr>
+<tr><td>shartnoma bandini topish</td><td>topib beradi</td><td>topishga ketgan vaqtga qarorni ko‘proq chiqaradi</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Birinchi qatorda siqib chiqaradi, pastdagi ikkitasida esa kuchaytiradi. Bir xil AI, lekin yo‘nalishi teskari.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Shuning uchun hammasini bir bo‘lakka qo‘shsak, ikki ta’sir qo‘shilib bitta o‘rtacha qoladi. Ishlarni ajratish kerak. Autor va hamkasblari ishlarni oldindan belgilangan yo‘riqnomasi bor va yo‘qligiga ajratgan, shu yerdan boshlangan.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Omil ko‘payganda harflar ham ko‘payadimi? L va K ning o‘zi bilan chalkashib ketadi-ku.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Harflarga belgi qo‘yiladi. Bir xil L bo‘lsa ham, pastki indeks bilan ajratiladi.</p></div></div>
+
+<table><thead><tr><th>Belgi</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>L<sub>old</sub></td><td>el old</td><td>oldindan belgilangan yo‘riqnomasi bor ishlarning mehnati</td></tr>
+<tr><td>L<sub>new</sub></td><td>el yangi</td><td>AI bilan bajariladigan ish hajmi oshadigan ishlarning mehnati</td></tr>
+<tr><td>AI</td><td>ey ay</td><td>AI sarfi. Kapitaldan alohida ajratilgan qism</td></tr>
+<tr><td>K</td><td>ka</td><td>AI ni chiqarib olingan qolgan uskunalar</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>L ikkiga bo‘lindi, K ham ikkiga bo‘lindi. Endi to‘rttasi bo‘ldi.</p></div></div>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Lekin umumiy bandlik ma’lumotlarini ko‘rib chiqsam, AI joriy etilishi bilan bandlik deyarli bog‘liq emas. Ta’sir yo‘q ekan.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>O‘sha ma’lumot ishlarni ajratib ko‘rilganmi, yoki hammasi birga olinganmi?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Agar hammasi birga olingan bo‘lsa, o‘sha 0 “hech narsa bo‘lmadi” degani emas, “musbat va manfiy bir-birini bekor qildi” bo‘lishi mumkin. Ikki gap butunlay boshqa.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Nol chiqqanda eng ehtiyot bo‘lish kerak. Ta’sir yo‘qligi uchunmi yoki qarama-qarshi ikki yo‘nalish bir-birini bekor qilgani uchunmi — avval shuni ajratish kerak.</p></div></div>
+</div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Demak to‘rtta bo‘lakka ajratsak, hamma narsa hal bo‘ladimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Ajratgan zahoti yangi muammo chiqadi. Qaysi ish qaysi tomonga tegishli ekanini kim belgilaydi, va to‘rt bo‘lakdagi formula biz xohlagandek harakat qiladimi. 15-bobda ko‘ramiz.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Bir kompaniyada AI joriy qilingandan keyin umumiy xodimlar soni o‘sha-o‘sha qoldi. “AI bandlikka ta’sir qilmagan” deyish mumkinmi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Faqat shunga qarab bilib bo‘lmaydi. 100 kishi bo‘lsa ham ichki tarkib o‘zgargan bo‘lishi mumkin. Bir tomonda 20 kishi kamaygan, ikkinchi tomonda 20 kishi qo‘shilgan bo‘lsa, umumiy son o‘zgarmaydi, lekin 20 kishi ishsiz qoldi, boshqa 20 kishi yangi kirdi. Umumiy soni emas, ishlar bo‘yicha odam sonining o‘zgarishiga qarash kerak.</p></details>
+
+<hr>
+<span id="ch13" class="anc"></span>
+<h2 id="s19">13-bob. Qarish AI ni chaqirishi mumkin <a class="alt" href="textbook.html#ch13">Asosiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Hozirgacha strelka bir tomonga edi. Qarish unumdorlikni pasaytiradi, AI mehnatni o‘zgartiradi. Teskarisini olsak-chi?</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Teskarisi nima? Qarish AI ni chaqiradimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Yangi nazariya kerak emas. 2-qismda olingan formula o‘zi javobni beradi. Ishlaydigan odam kamaysa, odam qadrlanadi va ish haqi oshadi. Unda 8-bob formulasida w/r oshadi, demak K/L ham oshadi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Ha, mashina tomon og‘adi. Raqamlarda ko‘rmoqchiman.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Mashina narxi 100 000 won turadi, faqat ish haqini oshirib ko‘ramiz.</p></div></div>
+
+<table><thead><tr><th>ish haqi</th><th>bir kishiga mashina</th><th>boshlang‘ich holatga nisbatan</th></tr></thead><tbody>
+<tr><td>200 000 won</td><td>1.2114 ta</td><td>—</td></tr>
+<tr><td>220 000 won (+10%)</td><td>1.2909 ta</td><td>+6.6%</td></tr>
+<tr><td>240 000 won (+20%)</td><td>1.3680 ta</td><td>+12.9%</td></tr>
+<tr><td>260 000 won (+30%)</td><td>1.4430 ta</td><td>+19.1%</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Fabrika AI ni yaxshi ko‘rgani uchun emas, odam qimmatlashgani uchun. Acemoglu va Restrepo qarishi tez bo‘lgan davlatlarda sanoat robotlari ko‘proq joriy etilganini ko‘rsatgan.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Demak “robot ishni tortib oladi” emas, “odam yo‘q bo‘lgani uchun robot olindi” ekan-da.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Ikkisi ham bo‘lishi mumkin. Mana shu joyi qiyin.</p></div></div>
+
+<table><thead><tr><th>O‘qish yo‘nalishi</th><th>Hikoya</th></tr></thead><tbody>
+<tr><td>qarish → avtomatlashtirish</td><td>odam yetishmagani uchun mashina olindi</td></tr>
+<tr><td>avtomatlashtirish → qarish</td><td>mashina kirib, yosh odamlar boshqa joyga ketdi</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Ikki yo‘nalish bir vaqtda bo‘lsa, faqat raqamga qarab ajratib bo‘lmaydi. Buni teskari sabab muammosi deyiladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Unda qanday ajratiladi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Faqat bir yo‘nalishda ishlaydigan o‘zgarish topiladi. Hozirgi qarish darajasi 20 yil oldin tug‘ilgan bolalar soniga deyarli bog‘liq. 20 yil oldingi tug‘ilishni bugungi AI investitsiyasi o‘zgartira olmaydi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Vaqtni orqaga qaytarib bo‘lmaydi-ku. Unda strelka bittasi qoladi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>To‘g‘ri. Shunday ishlatiladigan o‘zgaruvchi asbob-o‘zgaruvchi deyiladi.</p></div></div>
+
+<div class="rest"><b>Bu yerda to‘xtasangiz ham bo‘ladi</b>
+<p>Asbob-o‘zgaruvchi birinchi ko‘rganda nega bo‘lishi mumkinligi qiyin tushunarli. Hozircha <b>“sababga ta’sir qiladigan, lekin natijaga to‘g‘ridan-to‘g‘ri ta’siri yo‘q o‘zgarishni topib ishlatish”</b> degan tushuncha yetarli. Amalda qanday qilinishi 4-qismda yana chiqadi.</p>
+</div>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Qarish darajasi bilan robotlar sonini solishtirib ko‘rdim. Korrelyatsiya yuqori chiqdi. Qarish sabab bo‘lib robot ko‘paygan.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Teskarisini, ya’ni robot sabab bo‘lib qarish oshgan deb o‘qish mumkinmi? Bir xil raqam-ku.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>O‘qish mumkin. Uchinchi imkoniyat ham bor: boy davlat bo‘lgani uchun ham qarishi tez, ham robot ko‘p bo‘lishi mumkin.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Birga o‘zgarish bilan bittasi ikkinchisini keltirib chiqarishi bir narsa emas. AI ham, statistik dastur ham korrelyatsiya beradi, lekin strelka yo‘nalishini aytmaydi. Yo‘nalishni tadqiqotchi loyiha orqali qurishi kerak.</p></div></div>
+</div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>“AI investitsiyasi ko‘p bo‘lgan sohalarda bandlik o‘sishi past” degan ma’lumot bor. AI ish o‘rinlarini kamaytirgan deb xulosa qilsa bo‘ladimi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Hali bo‘lmaydi. Teskari yo‘nalish ham bo‘lishi mumkin. Odam topish qiyin bo‘lgan soha bo‘lgani uchun unga ko‘proq AI kiritilgan bo‘lishi mumkin, yoki o‘sha soha o‘zi bandlikni oshirish qiyin soha bo‘lishi mumkin. Yana o‘sha soha pasayib ketayotgan bo‘lib, omon qolish uchun AI ga ham sarflagan bo‘lishi mumkin. Qaysi biri ekanini ajratish uchun AI investitsiyasiga ta’sir qiladigan, lekin bandlikka to‘g‘ridan-to‘g‘ri ta’siri yo‘q o‘zgarishni topish kerak.</p></details>
+
+<hr>
+<span id="ch14" class="anc"></span>
+<h2 id="s20">14-bob. Migrantni mavjud mehnat deb hisoblaymizmi <a class="alt" href="textbook.html#ch14">Asosiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Odam yetishmasa, migrant bilan to‘ldirsa bo‘lmaydimi? Formulaga qanday qo‘shiladi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Qo‘shishdan oldin bir narsani hal qilish kerak. Migrant mehnatni mahalliy mehnat bilan bir L deb hisoblaymizmi yoki alohida harf bilan ajratamizmi. Bu kitobda natija eng ko‘p ajraladigan tanlov.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Odam-ku, shunchaki birlashtirsa bo‘lmaydimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Birlashtirib hisoblab ko‘ray. 2-qismdagi fabrikada 6.83 odam bor edi. 2 migrantni bitta L ga qo‘shamiz.</p></div></div>
+
+<table><thead><tr><th></th><th>Odamlar</th><th>Non</th><th>bitta odam qo‘shsak ortadigan non</th></tr></thead><tbody>
+<tr><td>migratsiyadan oldin</td><td>6.83 odam</td><td>100,0 ta</td><td>9.12 ta</td></tr>
+<tr><td>migratsiyadan keyin</td><td>8.83 odam</td><td>116.9 ta</td><td><b>7.84 ta</b> (−14.0%)</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Non ko‘paydi-ku… lekin to‘rtinchi qator kamaydi. 9.12 dan 7.84 gacha.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>8-bobdagi shartni eslang. Ish haqi o‘sha odam qo‘shadigan nonga moslanadi. U 14% kamaydi, demak ish haqi ham pasayadi. Bu avval ishlayotgan odamlarning ish haqi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Demak migratsiya ish haqini pasaytiradi-da.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Birlashtirganda shunday chiqadi. Bu Borjas aytgan yo‘l. Ajratsak, gap boshqacha bo‘ladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Ajratsak-chi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Yuqoridagi hisob to‘g‘ri kelmaydi. Turli joylarda ishlayotgani uchun, migrant mehnati oshsa ham mahalliy odam qo‘shadigan non o‘sha darajada kamaymaydi. Hatto bir-birini to‘ldirsa, oshishi ham mumkin. Ottaviano va Peri aytgan yo‘l shu.</p></div></div>
+
+<table><thead><tr><th></th><th>Borjas yo‘li</th><th>Ottaviano·Peri yo‘li</th></tr></thead><tbody>
+<tr><td>migrant mehnatni</td><td>bitta L ga birlashtiramiz</td><td>boshqa harf bilan ajratamiz</td></tr>
+<tr><td>asos</td><td>bir xil ta’lim va tajriba bo‘lsa, bir xil ish qiladi</td><td>til, malaka va aloqalar boshqacha, shuning uchun ish ham boshqacha</td></tr>
+<tr><td>avvalgi ish haqiga</td><td>pasayadi</td><td>deyarli pasaymaydi yoki oshadi</td></tr>
+<tr><td>siyosatda</td><td>ehtiyot bilan</td><td>faol holda</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Bir xil davlat, bir xil ma’lumot ishlatilsa ham javob ajralib ketdimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Ha. Ma’lumot boshqa bo‘lgani uchun emas, mehnatni qanday birlashtirish boshqacha tanlangani uchun.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Unda qaysi biri to‘g‘ri?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bu kitob birini to‘g‘ri deb belgilamaydi. Uning o‘rniga tadqiqotda uchta ish qilish kerak: qanday birlashtirilganini aniq yozish, teskari tomonda ham hisoblab ko‘rish, natija o‘zgarishini qayd etish.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Agar javob birlashtirish usuliga qarab o‘zgarsa, o‘sha fakt o‘zi muhim natija. Yashirib faqat bir tomonini ko‘rsatish muammo.</p></div></div>
+
+<div class="rest"><b>Bu tanlov Koreya uchun nimani anglatadi</b>
+<p>Koreyada migratsiya tajribasi qisqa, shuning uchun taqqoslash uchun ma’lumot kam. Shuning uchun ko‘pincha chet el tadqiqotlarini olib ishlatiladi, lekin o‘sha tadqiqot qanday birlashtirganiga qarab olib kelinadigan xulosa ham o‘zgaradi.</p>
+<p>“Migratsiya ish haqini pasaytiradi” degan tadqiqot va “deyarli ta’sir yo‘q” degan tadqiqot bir vaqtda keltirilsa, ko‘pincha ular boshqa-boshqa sozlamalar ishlatgani uchun.</p>
+</div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Qurilishda chet ellik ishchilar ko‘paydi, lekin mahalliy ish haqi oshdi. Qaysi sozlamaga yaqin?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Ajratish tomoniga yaqin. Ikkisi bir-birini to‘ldirib, turli ishlarni qilgan deb o‘qish mumkin. Masalan, chet ellik ishchilar asosiy ish bajarsa, mahalliylar nazorat, xavfsizlik, uskuna tomoniga o‘tgan bo‘lsa, mahalliy ish qiymati oshishi mumkin. Lekin boshqa tushuntirish ham bor: o‘sha davrda qurilish konyunkturasi yaxshi bo‘lib, umumiy ish haqi ko‘tarilgan bo‘lishi mumkin. Buni faqat shu bitta holat bilan aniqlab bo‘lmaydi.</p></details>
+
+<hr>
+<span id="ch15" class="anc"></span>
+<h2 id="s21">15-bob. Omillarni to‘rtga ko‘paytirsak chiqadigan muammo <a class="alt" href="textbook.html#ch15">Asosiy darslikda ko‘rish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Omillarni ajratish kerak degan gap ko‘p bo‘ldi. Unda 4-bobdagi formulaga ikkita joy qo‘shsak bo‘ladi-ku?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Oson. Mana bunday.</p></div></div>
+
+<div class="eq">Y = A · [ α<sub>1</sub>·L<sub>old</sub><sup>−ρ</sup> + α<sub>2</sub>·L<sub>new</sub><sup>−ρ</sup> + α<sub>3</sub>·AI<sup>−ρ</sup> + α<sub>4</sub>·K<sup>−ρ</sup> ]<sup>−1/ρ</sup></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Biroz to‘xta. Joylar to‘rtta bo‘ldi, lekin ρ nechta?</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Bitta… hm? 5-bobda bitta ρ bitta σ ni belgilashini aytgan edingiz.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Unda bu formulada barcha omil juftlarining σ si bir xil bo‘lib qoladi.</p></div></div>
+
+<table><thead><tr><th>Qaysi juft</th><th>haqiqatda kutiladigan qiymat</th><th>bu formula beradigan qiymat</th></tr></thead><tbody>
+<tr><td>yo‘riqnomali ish ↔ AI</td><td>yuqori bo‘lishi kerak (yaxshi almashinadi)</td><td>0.667</td></tr>
+<tr><td>AI to‘ldiradigan ish ↔ AI</td><td>past bo‘lishi kerak (almashmaydi)</td><td>0.667</td></tr>
+<tr><td>oddiy uskuna ↔ AI</td><td>o‘rtacha</td><td>0.667</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>12-bobda aytilgan gaplarning hammasi buziladi-ku. AI ba’zisini almashtiradi, ba’zisini to‘ldiradi deyilgan edi, lekin formula hammasini bir xil almashadi deb qo‘ydi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Omillarni to‘rtga ajratgan sababimiz yo‘qoldi-ku.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Unda bir nechta ρ ishlatsa bo‘lmaydimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bitta formulaga bitta. Shuning uchun formulalar bir-birining ustiga qo‘yiladi. Ichki formulada bitta ρ, tashqi formulada yana bitta. Shunda σ ikkita bo‘ladi. Bu ichma-ich CES deyiladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Formula ichiga formula kiradimi? Qanday o‘qiladi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Maktab matematikasida bu murakkab funksiya. f(g(x)) kabi — qavs ichidagi natijani tashqi formulaga qo‘yasiz.</p></div></div>
+
+<table><thead><tr><th>joy</th><th>nima aralashadi</th><th>σ</th></tr></thead><tbody>
+<tr><td>ichki</td><td>yo‘riqnomali ish ↔ AI</td><td>σ<sub>ichki</sub> (yuqori)</td></tr>
+<tr><td>tashqi</td><td>ichki birlashma ↔ AI to‘ldiradigan ish ↔ uskuna</td><td>σ<sub>tashqi</sub> (past)</td></tr>
+</tbody></table>
+
+<div class="eq">Y = F( G(L<sub>old</sub>, AI), L<sub>new</sub>, K )
+<small>G — ichki birlashma, F — tashqi. Har birining o‘z σ si bor.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Yaxshi almashinadiganlarni avval birlashtirib, keyin o‘sha birlashmani tashqarida aralashtiramiz. Endi 12-bobdagi gaplar formulaga kirdi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Boshidan shunday qilsak bo‘lmaydimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Bepul emas. Hisoblanadigan qiymatlar ko‘payadi.</p></div></div>
+
+<table><thead><tr><th></th><th>2 omilli CES</th><th>ichma-ich CES</th></tr></thead><tbody>
+<tr><td>hisoblanadigan qiymat</td><td>bitta σ, bitta α</td><td>ikkita σ, uchta yoki undan ko‘p α</td></tr>
+<tr><td>kerakli ma’lumot</td><td>Y, K, L, w, r</td><td>ishlar bo‘yicha ajratilgan bandlik va ish haqi</td></tr>
+<tr><td>belgilanishi kerak</td><td>yo‘q</td><td>qaysi ishni qaysi birlashmaga kiritish</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Oxirgi qator ayniqsa og‘ir. Qaysi ish “yo‘riqnomali tomon”ga tegishli ekanini ma’lumot aytib bermaydi. Tadqiqotchi belgilaydi, va bu tanlov natijani o‘zgartiradi. 14-bobdagi migratsiya muammosi bilan bir tuzilish.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Demak bu tadqiqot ichma-ich CES bilan ketadimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Ochiq aytsam, to‘g‘ri qilish uchun ishlar bo‘yicha ajratilgan ma’lumot kerak, Koreyaning makroiqtisodiy ma’lumotlari buning uchun yetarli emas. Shuning uchun shunday boradi.</p></div></div>
+
+<ol>
+<li>Avval 2 omilli CES bilan bitta σ ni to‘g‘ri topamiz (4-qism)</li>
+<li>Ichma-ich CES ni faqat ma’lumot yetadigan darajada sinaymiz</li>
+<li>Bo‘lmaydigan qismni bo‘lmaydi deb yozamiz</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Yozib qo‘yaman. Qila oladiganimdan kattaroq gapirmayman.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Agar CES'dagi ichki guruhni (protsedurali ish, AI) emas, (AI, uskuna) deb olsak, nima oʻzgaradi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>AI inson ishini siqib chiqarmaydi, balki uskunaning bir turi deb qaraladi. Shunda AI koʻpaysa birinchi boʻlib siqib chiqariladigan odam emas, mavjud uskuna boʻladi. Bu butunlay boshqa hikoya va natija ham boshqacha boʻladi. Guruhlash usuli oʻzi taxmin ekanligi bu yerda ham namoyon boʻladi. Shuning uchun guruhlash usulini ochiq aytib, boshqacha guruhlab ham hisoblab koʻrish kerak.</p></details>
+
+<h1 id="s22">4-qism. Raqamlar qayerdan olinadi</h1>
+<blockquote><p>Umumiy yoʻl: 0-bob muammo qoʻyish → 1-qism vosita tanlash → 2-qism odam sonini topish → 3-qism uchta narsani kiritish → <strong>4-qism raqamlarni oʻlchash</strong></p></blockquote>
+<figure class="scene"><img src="images/part4_data.webp" alt="Devorda qalinligi turlicha uchta hujjat toʻplami osilgan. AbaBot yupqa toʻplamdan bir varaqni nusxalash apparatiga qoʻyib, bir xil varaqlarni baland qilib yigʻmoqda, Meva pashshasi tadqiqotchisi esa shu uyumga ishora qilib shubhali qarайди. Sia barmoq bilan asl varaqlar sonini sanaydi, Doktor qoʻllarini chalishtirib kuzatadi." width="1200" height="675" loading="lazy"></figure>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Formulalar tayyor. Endi harf oʻrniga haqiqiy raqamlarni qoʻyish kerak. 4-qism shu ishni koʻradi.</p></div></div>
+
+<hr>
+<span id="ch16" class="anc"></span>
+<h2 id="s23">16-bob. Nimani oʻlchash kerak? <a class="alt" href="textbook.html#ch16">Asosiy kitobda koʻrish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>9-bobdagi formulada sakkizta harf bor edi. Bularning hammasini qayerdan olaman?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Hammasi toʻgʻridan-toʻgʻri olinmaydi. Uch guruhga boʻlinadi.</p></div></div>
+
+<table><thead><tr><th>Harf</th><th>Ma’nosi</th><th>Qanday olinadi</th></tr></thead><tbody>
+<tr><td>Y</td><td>ishlab chiqarish hajmi</td><td>Statistikadan olinadi</td></tr>
+<tr><td>L</td><td>Mehnat kiritish</td><td>Statistikadan olinadi</td></tr>
+<tr><td>K</td><td>Kapital kiritish</td><td>Statistikadan olinadi</td></tr>
+<tr><td>w</td><td>ish haqi</td><td>Statistikadan olinadi</td></tr>
+<tr><td>r</td><td>Kapital narxi</td><td><b>Oʻzimiz hisoblaymiz</b></td></tr>
+<tr><td>α</td><td>Mehnat ulushi</td><td>Taxmin qilib topiladi</td></tr>
+<tr><td>σ</td><td>almashtirish egiluvchanligi</td><td><b>Taxmin qilib topiladi — bu tadqiqotning maqsadi</b></td></tr>
+<tr><td>A</td><td>Texnologiya darajasi</td><td>Qolgani bilan topiladi</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>L uchun shunchaki bandlar sonini olsak boʻladimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Yoʻq. 11-bobda odam soni emas, ishlangan miqdor bilan sanash kerak dedik. Faqat bandlar soni olinsa, ish vaqti qisqargan oʻzgarish butunlay tushib qoladi.</p></div></div>
+
+<div class="eq">L = bandlar soni × oʻrtacha oylik ish soati</div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>r ni nega oʻzimiz hisoblaymiz? Statistikada yoʻqmi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Yoʻq. "Bir yil davomida bitta mashina narxi" degan alohida koʻrsatkich yoʻq, shuning uchun hisoblash kerak. Uch narsa kiradi: qarz foizi, narx oshishi ayirilgani, eskirish.</p></div></div>
+
+<div class="eq">r = nominal foiz − kutilayotgan inflyatsiya + amortizatsiya darajasi</div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Foiz 5%, kutilgan inflyatsiya 2%, amortizatsiya 8% deb olaylik. 5 − 2 + 8 = 11%.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Oddiy 5% foizni olsam boʻlmaydimi? Juda oson-ku.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Haqiqiy 11% ni 5% deb oʻlchash demak. Bu yarmidan kam. Shunda narxlar nisbati buziladi.</p></div></div>
+
+<div class="rest"><b>Faqat foiz olinsa nima boʻladi</b>
+<p>Ish haqi 200 ming boʻlganda toʻgʻri oʻlchansa narxlar nisbati 1.82 boʻladi, faqat foiz olinsa 4.00 chiqadi. <b>2.2 marta farq</b>.</p>
+<p>8-bobda K/L w/r ga σ-kvadrat bilan javob berishini aytdik. Kiritish 2.2 marta buzilsa, natija ham shuncha buziladi. r ni pala-partish qilsak, σ taxmini butunlay notoʻgʻri boʻladi.</p>
+</div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Bu yerda aytib oʻtaman. Bu tadqiqotda haqiqatan yuz bergan ish.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Dastlabki maʼlumotlar roʻyxatini tuzganda r yoʻq edi. 10 ta statistika jadvali tanlangan edi: Y, K, L, w bor, r yoʻq edi. Bunday holatda oddiy CES ham baholab boʻlmasdi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Formulada bor-u roʻyxatdan tushib qolgan ekan-da.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Odatiy hol. Doim bittasi tushib qoladi. Shuning uchun formuladagi harflarni birma-bir tekshirib, roʻyxat bilan solishtirish kerak.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Amortizatsiya darajasini 8% emas, 4% deb olsak, r va narxlar nisbati qanday boʻladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>r = 5% − 2% + 4% = 7% boʻladi. Narxlar nisbati 20 ÷ 7 = 2.86 boʻladi, toʻgʻri olingandagi 1.82 dan katta. Mashina haqiqatdagidan arzonroq koʻrinadi, shuning uchun maʼlumot "mashina koʻproq ishlatilishi kerak edi" degandek koʻrinadi. Amortizatsiya darajasi uskuna turiga qarab farq qiladi, shuning uchun qaysi qiymat olinganini aytish va boshqa qiymatlar bilan ham hisoblab koʻrish kerak.</p></details>
+
+<hr>
+<span id="ch17" class="anc"></span>
+<h2 id="s24">17-bob. Bank statistikasidan maʼlumot olish <a class="alt" href="textbook.html#ch17">Asosiy kitobda koʻrish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Bu raqamlar qayerda?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Asosan Koreya banki statistika tizimida. Har bir jadval raqami bor, shu raqam bilan topiladi.</p></div></div>
+
+<table><thead><tr><th>Kitobdagi harf</th><th>Jadval</th><th>Raqam</th><th>Davr</th></tr></thead><tbody>
+<tr><td>Y (ishlab chiqarish)</td><td>Iqtisodiy faoliyat boʻyicha YaIM (real)</td><td>200Y106</td><td>Chorak</td></tr>
+<tr><td>K (kapital)</td><td>Aktivlar boʻyicha sof kapital zaxirasi (real)</td><td>291Y502</td><td>Yillik</td></tr>
+<tr><td>L (odam soni)</td><td>Iqtisodiy faol aholi</td><td>901Y027</td><td>Oylik</td></tr>
+<tr><td>L (ish soati)</td><td>Tarmoq va korxona hajmi boʻyicha ish haqi va ish soati</td><td>901Y052</td><td>Oylik</td></tr>
+<tr><td>w (ish haqi)</td><td>Tarmoq va korxona hajmi boʻyicha ish haqi va ish soati</td><td>901Y052</td><td>Oylik</td></tr>
+<tr><td>r uchun material</td><td>Depozit banklarining kredit foizi</td><td>121Y006</td><td>Oylik</td></tr>
+<tr><td>Qarish darajasi</td><td>Hisobiy aholi va keksalar ulushi</td><td>901Y028</td><td>Yillik</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Faqat raqamni bilish yetarlimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Toʻrtta joy xavfli. Birma-bir koʻraylik.</p></div></div>
+
+<p><b>Bir. Nomlar turlicha.</b> Formulada "mehnat" deyilgan, statistikada esa "iqtisodiy faol aholi" yoki "bandlar soni" deyilgan. Qaysi nom formuladagi qaysi harfga toʻgʻri kelishini jadval qilib yozmasak, keyin chalkashadi.</p>
+
+<p><b>Ikki. Nominal va real aralash.</b> Bir xil YaIM ham nominal va real boʻlishi mumkin. Ishlab chiqarishni oʻlchash uchun real kerak. Nominal olinsa, narx oshishi ishlab chiqarish oshishi deb hisoblanadi.</p>
+
+<p><b>Uch. Bazaviy yil aralashgan.</b> 2015 va 2020 bazasi aralashsa, qatorlar oraliqda uziladi.</p>
+
+<p><b>Toʻrt. Eʼlon kechikadigan maʼlumot bor.</b> Kapital zaxirasi odatda 2 yil kechikib chiqadi. 2024 dan keyingisi boʻsh boʻlishi mumkin.</p>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Shularga ehtiyot boʻlsam boʻladi-da.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Yana bittasi bor. Bir xil jadvalni boshqa kuni olsak, qiymatlar farq qilishi mumkin.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Nima? Raqam bir xil-ku?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Aholi prognozi yangi tadqiqot chiqqanda oʻtmishdagi raqamlarni ham qayta tuzatib eʼlon qiladi. Kapital zaxirasi ham bazani oʻzgartirsa orqaga qarab tuzatiladi. Shuning uchun faqat raqam bilan qaysi maʼlumot ishlatilgani aniqlanmaydi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Shuning uchun har safar olganda buni yozib qoʻyiladi: olingan sana, bazaviy yil, faylning barmoq izi, namunaning boshi va oxiri.</p></div></div>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Maʼlumotni olib hisobladim. Oʻtgan yil hisoblaganimdan natija biroz farq qildi, lekin o'xshash ekan, bo'ldi.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Kodni oʻzgartirmagan boʻlsangiz-u natija oʻzgargan boʻlsa, demak maʼlumot oʻzgargan-da?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Olingan sanani yozmagan boʻlsangiz, qaysi tomon oʻzgarganini ham bilmaysiz. Maʼlumot qayta tuzatilganmi yoki oʻzingiz boshqa koʻrsatkich tanlaganmisiz?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>"O'xshash ekan, bo'ldi" eng xavfli gap. Nega farq qilganini tushuntira olmasangiz, ikkala natijaga ham ishonish uchun asos yoʻq. Sanani yozish 10 soniya oladi.</p></div></div>
+</div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Real YaIM oʻrniga nominal YaIM olinsa nima notoʻgʻri boʻladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Narx oshgan qismi ishlab chiqarish oshgani deb hisoblanadi. Aslida bir xil miqdorda non yasalgan boʻlishi mumkin, faqat non narxi oshgani uchun summa katta boʻlgan. Shunda mehnat oshmagan boʻlsa ham ishlab chiqarish oshgandek koʻrinadi va texnologiya darajasi A oshgan deb notoʻgʻri hisoblanadi. Ish haqi ham narx oshishini ayirib koʻrilishi kerak.</p></details>
+
+<hr>
+<span id="ch18" class="anc"></span>
+<h2 id="s25">18-bob. Turli davrli maʼlumotlarni moslashtirish <a class="alt" href="textbook.html#ch18">Asosiy kitobda koʻrish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>17-bobdagi jadvalda davrlar hammasi turlicha: yillik, chorak, oylik. Bitta jadvalga qanday joylashtiramiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Avval sonlarini sanaylik. 2010 yil yanvardan 2026 yil martgacha.</p></div></div>
+
+<table><thead><tr><th>Maʼlumot</th><th>Davr</th><th>Kuzatuvlar soni</th></tr></thead><tbody>
+<tr><td>Qarish darajasi</td><td>Yillik</td><td>17 ta</td></tr>
+<tr><td>Real YaIM</td><td>Chorak</td><td>65 ta</td></tr>
+<tr><td>Bandlar soni</td><td>Oylik</td><td>195 ta</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>17 ta bilan 195 tani yonma-yon qoʻyib boʻlmaydi-ku.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Ikki yoʻl bor: uzunrogʻiga moslash yoki qisqaroq tomonga moslash.</p></div></div>
+
+<p><b>1-usul. Oylikka aylantirish</b> — bitta yillik maʼlumotni oʻsha yilning 12 oyiga bir xil qoʻyamiz. Chorak maʼlumotni oʻsha chorakning 3 oyiga bir xil qoʻyamiz. Hammasi boʻlib 195 qator boʻladi.</p>
+
+<table><thead><tr><th>Oy-yil</th><th>Qarish darajasi (yillik)</th><th>YaIM (chorak)</th><th>Bandlar soni (oylik)</th></tr></thead><tbody>
+<tr><td>2010-01</td><td>11.0</td><td>278</td><td>2,320</td></tr>
+<tr><td>2010-02</td><td>11.0</td><td>278</td><td>2,335</td></tr>
+<tr><td>2010-03</td><td>11.0</td><td>278</td><td>2,380</td></tr>
+<tr><td>2010-04</td><td>11.0</td><td>285</td><td>2,405</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Chap tomondagi ikkitasi qiymatni takrorlaydi. Qarish darajasi o'n ikki oy davomida 11,0 bo'lib turadi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>2-usul teskari: oylik maʼlumotni uch oylik qilib oʻrtachalaymiz. 65 qator boʻladi.</p></div></div>
+
+<table><thead><tr><th></th><th>Oylikka aylantirish</th><th>Chorakka qisqartirish</th></tr></thead><tbody>
+<tr><td>Qatorlar soni</td><td>195 ta</td><td>65 ta</td></tr>
+<tr><td>Oylik maʼlumotning harakati</td><td>Tirik qoladi</td><td>Oʻrtachada yoʻqoladi</td></tr>
+<tr><td>Takrorlanadigan qiymat</td><td>Koʻp</td><td>Yoʻq</td></tr>
+<tr><td>Standart xato</td><td><b>Soxta kichrayadi</b></td><td>Toʻgʻri chiqadi</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Oxirgi qator nimani anglatadi? Standart xato soxta kichrayadi, deganingiz nima?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Qatorlar 195 ta bo'ldi, lekin qarish darajasining haqiqiy axboroti hamon 17 ta. Xuddi shu qiymatni o'n ikki marta yozib qo'ydik xolos. Statistik dastur esa buni bilmaydi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>195 qator kirsa, dastur uni 195 ta xilma-xil kuzatuv deb sanaydi. Oqibati nima boʻlishini 19-bobda oʻzimiz koʻrib chiqamiz.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Bu tadqiqotda qaysi usul olinadi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Oylikka aylantiramiz. Lekin ikkalasini birga bajaramiz: standart xatoni tuzatish usulini qoʻllaymiz va barcha natijalar jadvaliga qator soni va haqiqiy kuzatuv sonini yozamiz.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Ikkinchisi muhim. Faqat "195 kuzatuv" deyilsa, oʻqiydigan odam aldanadi. "195 qator, qarish darajasi boʻyicha haqiqiy kuzatuv 17 ta" deb yozish kerak.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Chorak YaIM ni oylikka aylantirganda, uch oyga bir xil qiymat yozishdan boshqa usul yoʻqmi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Oraliq qiymatlarni silliq bogʻlab yaratish usuli ham bor. 1-chorak bilan 2-chorak orasini yumshoq bogʻlash. Lekin shunday yaratilgan oraliq qiymat kuzatilgan emas, yasalgan. Shuning uchun axborot koʻpaymaydi. Va yaratish usuliga qarab qiymatlar farq qiladi, bu yana bir tanlov boʻladi. Bu tadqiqot oddiy takrorlash usulini tanladi va buni ochiq yozdi.</p></details>
+
+<hr>
+<span id="ch19" class="anc"></span>
+<h2 id="s26">19-bob. Nega 195 qator 195 ta axborot emas <a class="alt" href="textbook.html#ch19">Asosiy kitobda koʻrish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Standart xato nima? Xatoning oʻzimi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Taxmin qilingan qiymat qanchalik tebranishi mumkinligini bildiruvchi kenglik. Maʼlumotni qayta yigʻib, qayta oʻlchasak, qiymat ozgina farq qiladi. Oʻsha farqning kengligi.</p></div></div>
+
+<table><thead><tr><th>Soʻz</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>Taxmin</td><td>Maʼlumotdan hisoblangan qiymat. Masalan: σ = 0.9</td></tr>
+<tr><td>Standart xato</td><td>Bu qiymat tebranish kengligi. Masalan: 0.1</td></tr>
+<tr><td>Muhim</td><td>Tebranishni hisobga olsak ham 0 emas deb ayta olamiz</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Kenglik kichik boʻlsa, ishonch bilan gapirish mumkin. Kenglik soxta kichrasa esa katta xavf boʻladi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Aynan shu yuz beradi. Faqat gapda tushunarsiz boʻladi, shuning uchun oʻzimiz koʻrib chiqamiz.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Shunday qilaylik. Bir-biriga hech aloqasi yoʻq ikkita raqamli qatorni 17 tadan yasaymiz. Butunlay bogʻliq emas.</p></div></div>
+
+<ol>
+<li>Bir-biriga aloqasi yoʻq ikki qatorni 17 tadan tuzamiz (yillik maʼlumot kabi)</li>
+<li>Biri ikkinchisini tushuntiradimi, hisoblaymiz → aloqa boʻlmasligi kerak</li>
+<li>Xuddi shu qatorlarni o'n ikki martadan nusxalab 204 taga yetkazamiz (oyga cho'zilgan holat)</li>
+<li>Qayta hisoblaymiz</li>
+<li>4 000 marta takrorlab oʻrtachasini olamiz</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>Hisob tugadi. Natija mana:</p></div></div>
+
+<table><thead><tr><th></th><th>Yillik 17 ta</th><th>Oylik 204 ta</th></tr></thead><tbody>
+<tr><td>Standart xato (tebranish kengligi)</td><td>0.2592</td><td><b>0.0706</b></td></tr>
+<tr><td>boshlang‘ich holatga nisbatan</td><td>—</td><td>3.67 marta kichrayadi</td></tr>
+<tr><td><b>Aloqa yoʻq boʻlsa ham "bor" deb notoʻgʻri chiqqan ulush</b></td><td>6.7%</td><td><b>61.0%</b></td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>61% ekanmi? Oʻn martadan oltitasi notoʻgʻri-ku?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Ikki raqam oʻrtasida hech qanday aloqa yoʻq boʻlsa ham shunday. Odatda yigirma martada bir, taxminan 5% boʻlishi kerak edi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Nega aynan 3.67 marta?</p></div></div>
+
+<div class="rest"><b>Nega 3.67 marta</b>
+<p>Maʼlumot sonini oshirsak, standart xato odatda sonning kvadrat ildiziga teskari proporsional kichrayadi. 12 marta koʻpaytirilgani uchun √12 = 3.46 marta kichrayadi. Haqiqatda 3.67 chiqdi.</p>
+<p>Muammo shundaki, bu kichrayish <b>haqiqiy axborot ko'paygani uchun emas</b>. Xuddi shu qiymat o'n ikki marta yozilgan, lekin dastur uni o'n ikkita yangi kuzatuv deb sanaydi.</p>
+</div>
+
+<details class="code"><summary>Oʻzingiz ishga tushirib koʻrmoqchi boʻlsangiz (bilmasangiz ham boʻladi)</summary>
+<pre>python src/00b_standard_error_demo.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Repozitoriydagi quyidagi buyruqni bajarsangiz, yuqoridagi jadvaldagi raqamlar aynan chiqadi. Tasodifiy urugʻ belgilangan, shuning uchun necha marta ishga tushirmang, bir xil natija chiqadi.</p>
+</details>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Buning oldini qanday olamiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Ikki yoʻl bor. Yonma-yon qiymatlar oʻxshashligini hisobga olib kenglikni qayta hisoblash, yoki davrni chorakka qisqartirish. Qaysi biri boʻlmasin, natijalar jadvaliga qator soni va haqiqiy kuzatuv sonini birga yozamiz.</p></div></div>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Sinab koʻrdim, p-qiymat 0.001 chiqdi. Juda ishonchli. Kuzatuv ham 195 ta-ku.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Oʻsha 195 tadan nechta xilma-xil qiymat bor?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Qarish darajasi boʻyicha 17 ta. Qolgan 178 tasi nusxa. Oʻsha 0.001 nusxalar tufayli chiqqan raqam boʻlishi mumkin.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Statistika dasturi ham, AI ham "bu qator nusxa" deb aytib bermaydi. Berilganicha sanaydi. P-qiymat juda kichik chiqqanda xursand boʻlishdan oldin kuzatuv haqiqatan shuncha ekanini tekshiring.</p></div></div>
+</div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bu bobdan olinadigan saboq faqat bitta statistik usul emas. Natija yaxshi koʻringanda shubhalanish odati. Maʼlumotni koʻpaytirsak raqamlar chiroyli boʻladi. Bu chiroy maʼlumotning oʻzidanmi yoki uni qayta ishlash usulidanmi, alohida tekshirish kerak.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Biror maqolada "kuzatuv 2 400 ta" deb yozilgan. Shu oʻzi bilan maʼlumot yetarli deb aytish mumkinmi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Yoʻq. 20 mamlakatning 10 yillik yillik maʼlumotini oylikka aylantirsak 20 × 10 × 12 = 2 400 boʻladi. Haqiqiy axborot esa 200 ta. Raqamning oʻziga emas, qanday davrli maʼlumot qanday moslanganiga qarash kerak. Bir hududni bir necha marta sanaganda ham shunga oʻxshash muammo chiqadi.</p></details>
+
+<hr>
+<span id="ch20" class="anc"></span>
+<h2 id="s27">20-bob. Qanday baholaymiz <a class="alt" href="textbook.html#ch20">Asosiy kitobda koʻrish →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Maʼlumot tayyor boʻlsa, σ ni qanday topamiz?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>8-bobda topilgan formulaga qaytamiz.</p></div></div>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>σ daraja ichida turibdi. Uni chiqarib olish qiyin emasmi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Logarifm olsak boʻladi. Logarifm darajani oldinga chiqarib beradi.</p></div></div>
+
+<div class="rest"><b>30 soniyalik eslatma — logarifm olsak</b>
+<p>Logarifm darajani oldinga chiqaradi. 3<sup>2</sup> ning logarifmi 2 × (3 ning logarifmi) boʻladi. Koʻpaytma yigʻindiga, daraja esa koʻpaytmaga aylanadi.</p>
+<p>Shuning uchun darajada yashirin turgan qiymatni olish kerak boʻlganda logarifm olinadi.</p>
+</div>
+
+<div class="eq">ln(K/L) = doimiy + σ · ln(w/r)
+<small>σ daraja ichidan chiqib, koʻpaytuvchi boʻlib keldi.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Bu toʻgʻri chiziq tenglamasi emasmi? y = ax + b shakli-ku.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Toʻgʻri. Va burchak koeffitsiyenti oʻrnida σ turibdi.</p></div></div>
+
+<table><thead><tr><th>joy</th><th>Nima</th></tr></thead><tbody>
+<tr><td>Abssissa</td><td>ln(w/r) — odam narxi mashina narxiga nisbatan qanchalik qimmat</td></tr>
+<tr><td>Ordinata</td><td>ln(K/L) — bir odamga nechta mashina toʻgʻri keladi</td></tr>
+<tr><td>Burchak koeffitsiyenti</td><td><b>σ — bu tadqiqot topmoqchi boʻlgan qiymat</b></td></tr>
+<tr><td>Kesishish</td><td>Bu yerdan α teskari hisoblanadi</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Har oy ikki qiymatni nuqta qilib belgilab, toʻgʻri chiziq tortib, burchak oʻqisak boʻladi. Juda oson-ku.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Toʻgʻridan-toʻgʻri boʻlmaydi. Uch narsa aralashadi.</p></div></div>
+
+<p><b>Bir. Tendensiya aralashadi.</b> Texnologiya rivojlansa, narxlar nisbati oʻzgarmasa ham mashina tomon siljiydi. Shu harakat ham σ sifatida olinsa, σ shishib ketadi.</p>
+
+<p><b>Ikki. Ish haqi va bandlik bir-birini belgilaydi.</b> Ish haqi oshsa odam kamayadi, lekin odam yetishmasa ish haqi ham oshadi. Bu 13-bobdagi teskari sabab.</p>
+
+<p><b>Uch. Birlik tanlanganiga qarab qiymatlar aralashadi.</b> α va σ bir-biriga bogʻlangan, qaysi birlikda oʻlchanganiga qarab ikkisi turlicha ajraladi.</p>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Uchinchisi nega muammo?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bu tadqiqot 2015 yildan keyin σ oshdimi, shuni koʻrmoqchi. Lekin davrlar turli birlikda boʻlsa, ikki raqamni yonma-yon qoʻyib boʻlmaydi. Turli oʻlchov bilan oʻlchagan boʻlamiz.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Namunaning oʻrtadagi nuqtasini tayanch qilib, barcha qiymatlarni shu nuqtaga nisbatan qayta yozsak, α va σ ajraladi va solishtirish mumkin boʻladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Unda qanday ketma-ketlik boʻladi?</p></div></div>
+
+<ol>
+<li><b>Avval oddiy usul bilan</b> — toʻgʻri chiziq tenglamasi bilan σ ni topamiz. Standart xatoni 19-bobdagi usul bilan tuzatamiz.</li>
+<li><b>Tayanch nuqta bilan qayta</b> — davrlarni solishtirish mumkin boʻlishi uchun qayta hisoblaymiz.</li>
+<li><b>Teskari sababni hal qilamiz</b> — 13-bobdagi asbob oʻzgaruvchidan foydalanamiz.</li>
+<li><b>Davrni boʻlamiz</b> — 2015 yildan oldin va keyin, 2022 yildan oldin va keyin alohida hisoblaymiz.</li>
+<li><b>Silkitib koʻramiz</b> — mehnatni faqat odam soni bilan oʻlchasak, chorakka moslasak, koronavirus davrini chiqarib tashlasak natija oʻzgaradimi, tekshiramiz.</li>
+</ol>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Eng muhimi beshinchisi. Sozlamani ozgina oʻzgartirganda xulosa aylanib ketsa, bu xulosa maʼlumotdan emas, sozlamadan kelgan.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Unda Koreyaning σ qancha?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Hali bilmaymiz. Bu kitob yozilayotganda maʼlumotlar hammasi yigʻilmagan. Shuning uchun aytib boʻlmaydi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Unda hozirgacha koʻrgan raqamlaringiz-chi? 100 ta non va 6.83 odam.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Hammasi tushuntirish uchun yasalgan qiymatlar. σ = 0.667 ham shunday. Koreyaning haqiqiy qiymati maʼlumot yigʻib oʻlchanganda bilinadi. 5-qism oʻsha joy, hozircha u boʻsh.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Natija chiqqandan keyin bir vaqtda eʼlon qilsak boʻlmaydimi?</p></div></div>
+
+<div class="rest"><b>Nega boʻshligicha eʼlon qilinadi</b>
+<p>Natija chiqqach, bir vaqtda eʼlon qilish ham mumkin. Lekin shunda oʻquvchi formula va natijani birdaniga oladi, natija qaysi taxminda chiqqanini kuzatish qiyin boʻladi.</p>
+<p>Formula va taxminni oldindan yozib qoʻysak, keyin chiqqan raqam shu taxmindan kelganini tekshirish mumkin. Natijaga qarab taxminni oʻzgartirish xavfi ham kamayadi.</p>
+</div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Yozib qoʻyamiz. Taxmin oldin, raqam keyin.</p></div></div>
+
+<div class="qline">Tekshiruv savoli</div>
+<p>Toʻgʻri chiziq tortdik, burchak 1.3 chiqdi. Shunda "Koreyaning σ 1.3" deb yozsak boʻladimi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Hali erta. Kamida uchtasini tekshirish kerak. Birinchi, standart xato tuzatilganmi. Tuzatilmagan boʻlsa, 1.3 ning nolga teng emasligi haqidagi hukmga ishonib boʻlmaydi. Ikkinchi, tendensiya hadi kiritilganmi. Kiritilmagan boʻlsa, texnologiya oʻsishi σ ga aralashib ketgan boʻlishi mumkin. Uchinchi, sozlama oʻzgarsa ham 1.3 atrofida chiqadimi. Mehnat taʼrifi oʻzgarganda 0.7 chiqsa, 1.3 maʼlumotdan emas, taʼrifdan kelgan boʻladi.</p></details>
+
+<h1 id="s28">Shu yerga qanday kelindi</h1>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>1–4-qismlarni yozuv shaklida jamlaymiz.</p></div></div>
+
+<ol>
+<li>0-bob — Koreya ishlay oladigan odamlar yetishmasligidan xavotirda. Savol yoʻnalishi gʻarbdan farq qiladi.</li>
+<li>1-bob — his-tuygʻu bilan emas, aniq gapirish uchun kiritish va chiqarishni bogʻlaydigan tenglama kerak.</li>
+<li>2-bob — asosiy gap: bir xil mahsulot chiqaradigan kombinatsiyalar egri chizigʻi qanchalik egilgan.</li>
+<li>3-bob — eng keng tarqalgan Kobb-Duglas bu qiymatni 1 ga qotirib qoʻyadi.</li>
+<li>4-bob — CES bu joyni ρ harfi bilan boʻsh qoldiradi.</li>
+<li>5-bob — ρ ni oʻqish qulay qilib oʻzgartirilgani almashtirish egiluvchanligi σ.</li>
+<li>6-bob — qiymatlar kiritilgach, zavod eng arzon kombinatsiyani tanlaydi.</li>
+<li>7-bob — saqlanishi kerak boʻlgan narsani tenglamaga kiritib, bitta masalaga aylantiramiz.</li>
+<li>8-bob — ikki shartni ajratsak, optimal kiritish nisbati chiqadi.</li>
+<li>9-bob — nisbatga ishlab chiqarish cheklovini qoʻshsak, odam soni chiqadi.</li>
+<li>10-bob — ish haqi oshganda odam soni σ ga mashina ulushini koʻpaytirgan darajada kamayadi.</li>
+<li>11-bob — qarish ikki yoʻl bilan kiradi: boshi soni va samarali mehnat.</li>
+<li>12-bob — AI ba'zi ishlarda siqib chiqaradi, ba'zilarida koʻpaytiradi.</li>
+<li>13-bob — qarish avtomatlashtirishning sababi boʻlishi mumkin. Oʻq yoʻnalishini faqat maʼlumot bilan aniqlab boʻlmaydi.</li>
+<li>14-bob — xorijiy mehnatni birga olamizmi ajratamizmi, xulosani shu belgilaydi.</li>
+<li>15-bob — omillarni koʻpaytirishning oʻzi kifoya emas, tenglamalarni ustma-ust qurish kerak.</li>
+<li>16-bob — Y, L, K, w ni olamiz, r ni hisoblaymiz, σ ni baholaymiz.</li>
+<li>17-bob — Koreya bankining jadval raqami bilan olamiz, olingan sanani yozamiz.</li>
+<li>18-bob — turli davrli maʼlumotlarni bitta jadvalga moslaymiz.</li>
+<li>19-bob — qatorni koʻpaytirish axborotni koʻpaytirmaydi. Standart xatoni tuzatish kerak.</li>
+<li>20-bob — logarifm olsak toʻgʻri chiziq chiqadi, uning burchagi σ.</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>3 va 4-qismda javob deyarli berilmadi. Faqat aniqlanishi kerak boʻlgan narsalar koʻpaygandek.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Toʻgʻri. Lekin nimani aniqlash kerakligi yigʻildi. Jami toʻqqizta.</p></div></div>
+
+<table><thead><tr><th>belgilanishi kerak</th><th>Qaysi bob</th><th>Aniqlanmasa nima boʻladi</th></tr></thead><tbody>
+<tr><td>Odamni boshi soni bilanmi, ishlagan miqdor bilanmi sanaymiz</td><td>11-bob</td><td>Qarish ta'siri faqat yarmi koʻrinadi</td></tr>
+<tr><td>AI ni uskuna bilan birgalikdami, alohidami</td><td>12-bob</td><td>Siqib chiqarish va koʻpaytirish ta'siri bir-birini yoʻqqa chiqaradi</td></tr>
+<tr><td>Qarish va avtomatlashtirish oʻrtasidagi oʻq yoʻnalishi</td><td>13-bob</td><td>Korrelyatsiyani sabab deb notoʻgʻri oʻqiymiz</td></tr>
+<tr><td>Xorijiy mehnatni birga olamizmi, ajratamizmi</td><td>14-bob</td><td>Ish haqi ta'sirining belgisi teskari boʻlib qoladi</td></tr>
+<tr><td>Qaysi ishni qaysi guruhga kiritamiz</td><td>15-bob</td><td>Ustma-ust tenglama qurib boʻlmaydi</td></tr>
+<tr><td>Kapital narxi r ni qanday hosil qilamiz</td><td>16-bob</td><td>Narxlar nisbati ikki baravardan ortiq buziladi</td></tr>
+<tr><td>Davrni oylikka koʻpaytiramizmi, chorakka qisqartiramizmi</td><td>18-bob</td><td>Standart xato soxta kichrayadi</td></tr>
+<tr><td>Standart xatoni tuzatamizmi</td><td>19-bob</td><td>Yoʻq bogʻliqlik ham ahamiyatli chiqadi</td></tr>
+<tr><td>Tayanch nuqta olamizmi</td><td>20-bob</td><td>Davrlarni bir-biri bilan solishtirib boʻlmaydi</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Oʻnta narsaning hech biri maʼlumot bilan hal boʻlmaydi. Tadqiqotchi tanlaydi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bular hal qilinmay raqam oʻlchansa, chiqqan xulosa maʼlumotdanmi, taxmindanmi, ajratib boʻlmay qoladi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>5-qismda nima boʻladi?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Baholash natijalari. Nima kiritilishi allaqachon belgilangan.</p></div></div>
+
+<ul>
+<li>σ bahosi va uning standart xatosi, qator soni va haqiqiy kuzatuv soni</li>
+<li>Davrlar boʻyicha σ — 2015 yil atrofi, 2022 yil atrofi</li>
+<li>Qarish darajasi bilan unumdorlik va kapital zichligi munosabati</li>
+<li>Sozlama oʻzgarganda xulosa saqlanadimi</li>
+</ul>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Jadvaldagi nomlar ham oldindan yozib qoʻyilgan. Baholash tugagach faqat raqamlar kiritiladi.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Yana 19-bobni qayta oʻqing. Natija chiroyli koʻringanda eng xavfli.</p></div></div>
+
+<div class="pager"><span><a href="practice/index.html">Oxirgi bob · Amaliy mashq maydoni →</a></span><span>5-qism maʼlumotlar toʻliq yigʻilgach toʻldiriladi · <a href="index.html#map">Holatni koʻrish</a></span></div>
+
+</main></div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "dialogue", "nodes": [{"id": "lab:concept/production-function", "type": "Concept", "label": {"ko": "생산함수", "en": "production function"}, "page": "dialogue", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수."}}, {"id": "lab:term/assumption", "type": "Term", "label": {"ko": "가정", "en": "assumption"}, "page": "dialogue", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석을 위해 단순하게 정한 조건."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "dialogue", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/standard-error", "type": "Concept", "label": {"ko": "표준오차", "en": "standard error", "uz": "Standart xato"}, "page": "dialogue", "anchor": "#s25", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다."}}, {"id": "lab:term/relationship", "type": "Concept", "label": {"ko": "관계", "en": "relationship", "uz": "Munosabat"}, "page": "dialogue", "anchor": "#s26", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "개체와 개체 사이의 연관. ERD에서 마름모."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "uz": "Burchak koeffitsiyenti"}, "page": "dialogue", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "dialogue", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "demand"}, "page": "dialogue", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계."}}, {"id": "lab:concept/policy-table", "type": "Concept", "label": {"ko": "정책(받기·서기 표)", "en": "Policy table"}, "page": "dialogue", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "상황 200개마다 받기·서기를 정한 표."}}, {"id": "lab:concept/optimization", "type": "Concept", "label": {"ko": "최적화(최솟값 찾기)", "en": "Optimization"}, "page": "dialogue", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가장 좋은(여기서는 가장 낮은) 곳을 찾는 일."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "dialogue", "anchor": "#s19", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/depreciation", "type": "Concept", "label": {"ko": "감가상각", "en": "depreciation"}, "page": "dialogue", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차."}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation"}, "page": "dialogue", "anchor": "#s18", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이)."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "uz": "Holati"}, "page": "dialogue", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/cost-of-capital", "type": "Concept", "label": {"ko": "자본비용", "en": "Cost of capital", "uz": "Kapital narxi"}, "page": "dialogue", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/nominal-vs-real", "type": "Concept", "label": {"ko": "명목과 실질", "en": "nominal vs real"}, "page": "dialogue", "anchor": "#s24", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양."}}, {"id": "lab:concept/scalable-identity", "type": "Concept", "label": {"ko": "규모(대량 생산)", "en": "Scalable"}, "page": "dialogue", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "crime", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "신원을 공장처럼 만들고 시험·반복한다"}}, {"id": "lab:topic/production-function", "type": "Topic", "label": {"ko": "생산함수", "en": "Production function"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/economic-models-assumptions", "type": "Topic", "label": {"ko": "모형과 가정", "en": "Economic models and assumptions"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/sampling-distribution-mean", "type": "Topic", "label": {"ko": "표본평균의 분포", "en": "Sampling distribution of the mean"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/demand-supply-curves", "type": "Topic", "label": {"ko": "수요·공급 곡선", "en": "Demand and supply curves"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/reward", "type": "Topic", "label": {"ko": "보상", "en": "Reward"}, "page": "dialogue", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/depreciation", "type": "Topic", "label": {"ko": "감가상각", "en": "Depreciation"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "uz": "rekurrent neyron tarmoq"}, "page": "dialogue", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cost-of-capital", "type": "Topic", "label": {"ko": "자본비용", "en": "Cost of capital", "uz": "Kapital narxi"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/nominal-real", "type": "Topic", "label": {"ko": "명목과 실질", "en": "Nominal and real"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/ai-safety", "type": "Topic", "label": {"ko": "안전성", "en": "AI safety"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/production-function", "p": "lab:broader", "o": "lab:topic/production-function", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:term/assumption", "p": "lab:broader", "o": "lab:topic/economic-models-assumptions", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/standard-error", "p": "lab:broader", "o": "lab:topic/sampling-distribution-mean", "anchor": "#s25", "confidence": "medium"}, {"s": "lab:term/relationship", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s26", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/demand-supply-curves", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:concept/policy-table", "p": "lab:broader", "o": "lab:topic/reward", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/optimization", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s19", "confidence": "medium"}, {"s": "lab:concept/depreciation", "p": "lab:broader", "o": "lab:topic/depreciation", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#s18", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/cost-of-capital", "p": "lab:broader", "o": "lab:topic/cost-of-capital", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/nominal-vs-real", "p": "lab:broader", "o": "lab:topic/nominal-real", "anchor": "#s24", "confidence": "medium"}, {"s": "lab:concept/scalable-identity", "p": "lab:broader", "o": "lab:topic/ai-safety", "anchor": "#s14", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"연구소 식구들의 대화 — 일할 사람이 줄어든다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"일할 사람이 줄어든다","schema:about":[{"@id":"lab:concept/production-function"},{"@id":"lab:term/assumption"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/standard-error"},{"@id":"lab:term/relationship"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/production-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"production function","@language":"en"}],"skos:definition":[{"@value":"투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/production-function"}],"skos:broader":[{"@id":"lab:topic/production-function"}]},{"@id":"lab:term/assumption","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"가정","@language":"ko"},{"@value":"assumption","@language":"en"}],"skos:definition":[{"@value":"분석을 위해 단순하게 정한 조건.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/economic-models-assumptions"}],"skos:broader":[{"@id":"lab:topic/economic-models-assumptions"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/standard-error","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준오차","@language":"ko"},{"@value":"standard error","@language":"en"}],"skos:definition":[{"@value":"같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s25","lab:broader":[{"@id":"lab:topic/sampling-distribution-mean"}],"skos:broader":[{"@id":"lab:topic/sampling-distribution-mean"}]},{"@id":"lab:term/relationship","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"관계","@language":"ko"},{"@value":"relationship","@language":"en"}],"skos:definition":[{"@value":"개체와 개체 사이의 연관. ERD에서 마름모.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s26","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"demand","@language":"en"}],"skos:definition":[{"@value":"일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/demand-supply-curves"}],"skos:broader":[{"@id":"lab:topic/demand-supply-curves"}]},{"@id":"lab:concept/policy-table","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정책(받기·서기 표)","@language":"ko"},{"@value":"Policy table","@language":"en"}],"skos:definition":[{"@value":"상황 200개마다 받기·서기를 정한 표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/reward"}],"skos:broader":[{"@id":"lab:topic/reward"}]},{"@id":"lab:concept/optimization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최적화(최솟값 찾기)","@language":"ko"},{"@value":"Optimization","@language":"en"}],"skos:definition":[{"@value":"가장 좋은(여기서는 가장 낮은) 곳을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s19","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/depreciation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"depreciation","@language":"en"}],"skos:definition":[{"@value":"유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/depreciation"}],"skos:broader":[{"@id":"lab:topic/depreciation"}]},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"skos:definition":[{"@value":"두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s18","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/cost-of-capital","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/cost-of-capital"}],"skos:broader":[{"@id":"lab:topic/cost-of-capital"}]},{"@id":"lab:concept/nominal-vs-real","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"nominal vs real","@language":"en"}],"skos:definition":[{"@value":"명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s24","lab:broader":[{"@id":"lab:topic/nominal-real"}],"skos:broader":[{"@id":"lab:topic/nominal-real"}]},{"@id":"lab:concept/scalable-identity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규모(대량 생산)","@language":"ko"},{"@value":"Scalable","@language":"en"}],"skos:definition":[{"@value":"신원을 공장처럼 만들고 시험·반복한다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/ai-safety"}],"skos:broader":[{"@id":"lab:topic/ai-safety"}]},{"@id":"lab:topic/production-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"Production function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/economic-models-assumptions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"모형과 가정","@language":"ko"},{"@value":"Economic models and assumptions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/sampling-distribution-mean","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"표본평균의 분포","@language":"ko"},{"@value":"Sampling distribution of the mean","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/demand-supply-curves","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"수요·공급 곡선","@language":"ko"},{"@value":"Demand and supply curves","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/reward","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Reward","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/depreciation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"Depreciation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/cost-of-capital","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/nominal-real","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"Nominal and real","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/ai-safety","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"안전성","@language":"ko"},{"@value":"AI safety","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Ish kuni tadqiqot xonasi suhbatlari — odamlar kamayib bormoqda", "number": "01", "series": "Ishlaydigan odam kamayadi", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:term/assumption", "lab:term/judgment", "lab:concept/standard-error", "lab:term/relationship"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/dialogue.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 연구소 식구들의 대화 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "연구소 식구들의 대화 — 일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 연구소 식구들의 대화 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["uz"], "translationOf": "dialogue.html"}</script>
+<!-- /lab-kg:body -->
+<footer>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · M-Robo kompaniyasi rahbari<br><small>Personaj rasmlari: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<script>(()=>{let moved=false;addEventListener('wheel',()=>moved=true,{once:true});addEventListener('touchmove',()=>moved=true,{once:true});const go=()=>{if(moved||!location.hash)return;const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()};addEventListener('load',()=>{go();setTimeout(go,600)})})();</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

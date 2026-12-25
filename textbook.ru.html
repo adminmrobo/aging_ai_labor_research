@@ -1,0 +1,1614 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "textbook.html", "en": "textbook.en.html", "zh": "textbook.zh.html", "ja": "textbook.ja.html", "uz": "textbook.uz.html", "ru": "textbook.ru.html", "vi": "textbook.vi.html"}, "cur": "ru", "auto": true, "key": "aging_ai_labor_research_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Учебник с пояснениями — Работников становится меньше</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="Производственная функция и эластичность замещения с маленькими числами с самого начала. Считаем, насколько машины и ИИ могут заменить людей, когда их становится меньше.">
+<meta property="og:title" content="Учебник с пояснениями — Работников становится меньше"><meta property="og:image" content="images/og.jpg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.why2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;max-width:860px}
+.wbox{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.wbox.q{border-color:#cfd9e6;background:#f7fafd}
+.wbox h4{margin:0 0 10px;font-size:15px}
+.wbox h4 .tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:7px;padding:1px 8px;margin-right:7px;vertical-align:2px}
+.wbox.q h4 .tag{background:#1D9E75}
+.wbox p{margin:6px 0;font-size:14.5px;line-height:1.75;max-width:none}
+.wbox ol,.wbox ul{margin:6px 0;padding-left:20px;font-size:14.5px;line-height:1.75}
+.wbox li{max-width:none}
+.wbox table{font-size:13.5px;margin:8px 0}
+.eq{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:16px;line-height:1.9;text-align:center;max-width:760px;overflow-x:auto}
+.eq small{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.rest{border-left:4px solid #9fd3b5;background:#f6fbf8;margin:16px 0;padding:10px 16px;border-radius:0 8px 8px 0;max-width:760px}
+.rest b{font-size:14px}
+.rest p{margin:4px 0;font-size:14.5px}
+.ai h4{margin:10px 0 4px;font-size:15px}
+.ai p{font-size:14.5px}
+@media(max-width:860px){.why2{grid-template-columns:1fr}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Учебник с пояснениями — Работников становится меньше">
+<meta name="dc.title" content="Учебник с пояснениями — Работников становится меньше">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Людей для работы становится меньше">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="textbook.html"><link rel="alternate" hreflang="en" href="textbook.en.html"><link rel="alternate" hreflang="zh-CN" href="textbook.zh.html"><link rel="alternate" hreflang="ja" href="textbook.ja.html"><link rel="alternate" hreflang="uz" href="textbook.uz.html"><link rel="alternate" hreflang="ru" href="textbook.ru.html"><link rel="alternate" hreflang="vi" href="textbook.vi.html"><link rel="alternate" hreflang="x-default" href="textbook.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<header class="top"><div class="in"><b>Рабочих рук становится меньше</b><nav>
+<a href="index.html">Начало</a><a href="textbook.html" class="on">Учебник с пояснениями</a><a href="dialogue.html">Диалоги сотрудников института</a>
+<a href="practice/index.html">Тренировочная площадка</a><a href="docs/research_protocol.md">Исследовательский протокол</a></nav></div></header>
+
+<div class="wrap"><aside class="toc">
+<a class="part" href="#s1">Работников становится меньше — учебник с пояснениями</a>
+<a href="#s2">Вступление: как читать эту книгу</a>
+<a href="#s3">Глава 0. Работников становится меньше</a>
+<a class="part" href="#s4">Часть 1. Инструмент: производственная функция</a>
+<a href="#s5">Глава 1. Что такое производственная функция</a>
+<a href="#s6">Глава 2. Можно ли заменить людей машинами</a>
+<a href="#s7">Глава 3. Что заранее решает Кобб-Дуглас</a>
+<a href="#s8">Глава 4. Читаем функцию CES</a>
+<a href="#s9">Глава 5. Эластичность замещения — одно число, что оно говорит</a>
+<a class="part" href="#s10">Часть 2. Как получается число людей</a>
+<a href="#s11">Глава 6. Что решает фирма</a>
+<a href="#s12">Глава 7. Оптимизация с ограничением</a>
+<a href="#s13">Глава 8. Как найти оптимальное соотношение ресурсов</a>
+<a href="#s14">Глава 9. Завершаем функцию спроса на труд</a>
+<a href="#s15">Глава 10. Если зарплата вырастет на 1%</a>
+<a class="part" href="#s16">Часть 3. Если добавить старение, ИИ и мигрантов</a>
+<a href="#s17">Глава 11. Почему старение снижает производительность</a>
+<a href="#s18">Глава 12. ИИ — замена или дополнение</a>
+<a href="#s19">Глава 13. Старение и подталкивает к ИИ</a>
+<a href="#s20">Глава 14. Считать ли мигрантов таким же трудом</a>
+<a href="#s21">Глава 15. Какая проблема возникает, когда факторов четыре</a>
+<a class="part" href="#s22">Часть 4. Откуда берём числа</a>
+<a href="#s23">Глава 16. Что нужно измерять</a>
+<a href="#s24">Глава 17. Берём данные из Банка Кореи</a>
+<a href="#s25">Глава 18. Сводим данные с разной частотой</a>
+<a href="#s26">Глава 19. Почему 195 строк — это не 195 наблюдений</a>
+<a href="#s27">Глава 20. Как оценивать</a>
+<a class="part" href="#s28">Путь до сих пор</a>
+<a class="part" href="practice/index.html">Финальная глава · Тренировочная площадка</a>
+</aside><main>
+
+<figure class="cover"><img src="images/cover.webp" alt="Светлая лаборатория. На доске нарисованы иконки людей, идущие сверху вниз, и плавная кривая, ведущая к иконкам механических рук. АбаБот поднимает одну иконку человека, Исследователь-дрозофила указывает на изгиб кривой, Хару добавляет ещё одну иконку машины, а Доктор, скрестив руки, наблюдает." width="1600" height="900"></figure>
+
+<section class="hero"><div class="eyebrow">Работников становится меньше · Учебник с пояснениями</div>
+<h1>Понятный учебник</h1>
+<p>В каждой главе порядок такой: вопрос → маленькое число → принцип → формула → расчёт руками → вывод → контрольный вопрос.</p></section>
+
+<section class="three"><h2>Для тех, кто здесь впервые — эта страница в трёх строках</h2><ol>
+<li><b>О чём</b>: сколько людей можно заменить машинами и ИИ — разбираем это с помощью одного инструмента, производственной функции.</li>
+<li><b>Почему это важно</b>: западные дискуссии об ИИ тревожатся о безработице, а в Корее не хватает самих работников. Вопрос задан с другого конца.</li>
+<li><b>Для работы</b>: на вопрос «внедрили ИИ — можно сокращать людей?» учимся отвечать одним числом, а не ощущениями.</li></ol>
+<p class="free">Код и формулы знать не нужно. Сначала всё показано на малых числах: 100 булочек, 10 работников. Расшифровка аббревиатур: CES = Constant Elasticity of Substitution (производственная функция с постоянной эластичностью замещения), ВВП = валовой внутренний продукт.</p></section>
+
+<h1 id="s1">Работников становится меньше — учебник с пояснениями</h1>
+
+<h2 id="s2">Вступление: как читать эту книгу</h2>
+<p>Книга для тех, кто не учился на экономиста. Для тех, кто при виде формулы теряется, и для тех, кто умеет считать, но на вопросе «и что это значит?» застревает. Написано так, чтобы дойти до конца.</p>
+<p>В книге одно правило.</p>
+<blockquote><p>Каждое новое понятие вводится так: <strong>зачем нужно → как видно на маленьком числе → как называется</strong>. Объяснять одно понятие через другое, которое ещё не объяснено, не будем.</p></blockquote>
+<p>Поэтому «производственная функция» и «эластичность замещения» появляются только после того, как вы увидите, зачем нужно это число. Если где-то застряли, ничего страшного. То место, где застряли, — это вопрос, который решит следующая глава.</p>
+
+<h3>Пример, с которым работаем в книге</h3>
+<p>Одна пекарня — с ней работаем до конца. 10 человек и 5 машин выпекают 100 булочек. Числа маленькие, чтобы можно было проследить руками.</p>
+<p>Эти числа придуманы для объяснения и не являются реальными измерениями. Как измерить реальные корейские данные, рассказано в части 4.</p>
+
+<div class="rest"><b>Обозначения, которые книга использует заранее</b>
+<p>В каждой главе они объясняются заново при первом появлении, но сведём их сюда. Заучивать не нужно.</p>
+<table><thead><tr><th>символ</th><th>Как читается</th><th>Значение</th></tr></thead><tbody>
+<tr><td>Y</td><td>игрек</td><td>Выпуск (число булочек)</td></tr>
+<tr><td>L</td><td>эль</td><td>Труд (число людей)</td></tr>
+<tr><td>K</td><td>ка</td><td>Капитал (число машин)</td></tr>
+<tr><td>A</td><td>а</td><td>Уровень технологий</td></tr>
+<tr><td>α</td><td>альфа</td><td>Доля труда в производстве</td></tr>
+<tr><td>ρ</td><td>ро</td><td>Насколько трудно заменить один ресурс другим</td></tr>
+<tr><td>σ</td><td>сигма</td><td>Степень заменяемости (вычисляется из ρ)</td></tr>
+<tr><td>w</td><td>дубль-вэ</td><td>заработная плата (стоимость одного работника)</td></tr>
+<tr><td>r</td><td>эр</td><td>стоимость капитала (стоимость одной машины)</td></tr>
+</tbody></table></div>
+
+<hr>
+<span id="ch0" class="anc"></span>
+<h2 id="s3">Глава 0. Рабочих рук становится меньше. <a class="alt" href="dialogue.html#ch0">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В Корее население в возрасте от 15 до 64 лет было самым большим в 2019 году и с тех пор сокращается. Эту возрастную группу называют <strong>трудоспособным населением</strong>. Это значит — население того возраста, когда человек может работать.</p>
+<p>Тогда возникает такой вопрос.</p>
+<blockquote><p>Если людей, которые работают, становится меньше, то и производство сокращается в той же мере? Если можно компенсировать нехватку рабочих машинами и ИИ, то насколько можно это сделать?</p></blockquote>
+
+<h3>Две тревоги направлены в разные стороны</h3>
+<p>Когда речь заходит об ИИ, часто слышишь тревогу: «ИИ лишит людей работы». Но то, что происходит сейчас в Корее, ближе к обратному.</p>
+<table><thead><tr><th></th><th>Чего боятся</th><th>Что спрашивают</th></tr></thead><tbody>
+<tr><td>Типичная дискуссия об ИИ</td><td>Людей станет слишком много</td><td>Сколько рабочих мест отнимет</td></tr>
+<tr><td>Ситуация в Корее</td><td>Людей станет не хватать</td><td>Можно ли восполнить нехватку</td></tr>
+</tbody></table>
+<p>Про одну и ту же технологию вопросы противоположны. Поэтому результаты зарубежных исследований нельзя просто перенести. Нужно пересчитать на наших данных.</p>
+
+<h3>Способ, которым пишет эта книга</h3>
+<p>Если говорить «можно компенсировать» или «нельзя» на глаз, разговор ни к чему не придёт. Поэтому эта книга идёт к тому, чтобы получить одно число.</p>
+<ol>
+<li>Строим формулу, которая выдаёт объём выпуска по людям и машинам (главы 1–4)</li>
+<li>Из этой формулы выводим одно число — «степень замещаемости» (глава 5)</li>
+<li>Считаем, сколько людей фирма реально возьмёт (главы 6–10)</li>
+<li>Вводим в формулу старение, ИИ и миграцию (главы 11–15)</li>
+<li>Измеряем это число по корейским данным (главы 16–20)</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/doctor_E16.webp" alt="Доктор" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Доктор</div><p>К концу части 1 у нас в руках будет одно число. По нему и решится, можно ли сокращать людей. Не будем торопиться.</p></div></div>
+
+<h3>Итог</h3>
+<ul>
+<li>Трудоспособное население Кореи сокращается после пика 2019 года.</li>
+<li>Западные дискуссии об ИИ — о том, что людей станет лишними, в Корее — о том, что людей не хватает.</li>
+<li>Эта книга идёт путём получения одного числа: «насколько можно компенсировать».</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Одинаковую ли политику можно применить к тревоге «ИИ лишит работы» и к тревоге «не хватает рабочих рук»? — Ответы будем строить, начиная с главы 1.</p>
+<details class="ans"><summary>Показать ответ</summary><p>Нет, одной политикой не получится. Когда людей много, важнее сохранить рабочие места; когда людей не хватает — поднять производительность. Но обе тревоги могут проявиться в одной стране одновременно, но в разных отраслях. Поэтому одного среднего по стране мало: надо смотреть, по какой отрасли и за какой период взято число.</p></details>
+
+<h1 id="s4">Часть 1. Производственная функция как инструмент</h1>
+<blockquote><p>Схема: <strong>Глава 0 — постановка</strong> → Часть 1 выбираем инструмент → Часть 2 считаем число людей → Часть 3 добавляем три фактора → Часть 4 измеряем числа</p></blockquote>
+<figure class="scene"><img src="images/part1_bakery.webp" alt="На рабочем столе лаборатории деревянные фигурки людей выстроены в ряд, рядом механические модели, стрелки и поднос с булочками. Хару берёт одну фигурку, и в ряду видно пунктирное пустое место. Исследователь-дрозофила показывает на машины, а АбаБот с абакусом стоит у подноса с булочками." width="1200" height="675" loading="lazy"></figure>
+
+<hr>
+<span id="ch1" class="anc"></span>
+<h2 id="s5">Глава 1. Что такое производственная функция <a class="alt" href="dialogue.html#ch1">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>Чтобы сказать, насколько сократится производство, если людей станет меньше, сначала нужно записать: «сколько и чего вложить — сколько получится». Как это записать?</p>
+
+<h3>Разбор на маленьком примере</h3>
+<p>Есть хлебный завод. Текущее состояние такое.</p>
+<table><thead><tr><th>Что вкладываем</th><th>Сколько</th></tr></thead><tbody>
+<tr><td>Люди</td><td>10 человек</td></tr>
+<tr><td>Машины</td><td>5 штук</td></tr>
+</tbody></table>
+<p>Поэтому в день выходит 100 буханок хлеба. То, что вкладываем, называется <strong>затраты</strong>, то, что получается, — <strong>выпуск</strong>. Каждый вид затрат, например люди и машины, называется <strong>фактором производства</strong>.</p>
+
+<h3>Принцип</h3>
+<p>Если менять затраты, меняется и выпуск. Если сократить людей до 9, хлеба будет меньше 100 буханок. Если добавить машины до 6, будет больше 100.</p>
+<p>Эту связь «что будет, если поменять» записывают одной формулой — <strong>производственной функцией</strong>. Подставляешь число людей и число машин — получаешь объём производства.</p>
+
+<div class="eq">Выпуск = (какая-то формула от числа людей и машин)
+<small>Конкретный вид пока не задаём. Его определим в главах 2–4.</small></div>
+
+<h3>Зачем нужна эта формула</h3>
+<p>Без формулы из такого разговора не выбраться.</p>
+<ul>
+<li>«Людей станет меньше — заменим машинами.»</li>
+<li>«Если бы это работало, уже бы сделали.»</li>
+</ul>
+<p>Оба утверждения ничем не подкреплены. С формулой можно числом ответить на вопрос «сколько машин нужно, чтобы заменить одного человека». От того, 0,5 это машины или 5, зависит политика.</p>
+
+<h3>Толкование</h3>
+<p>Производственная функция — не точная копия реального завода. Это лишь выделение связи «если затраты изменить на столько, выпуск изменится на столько». Здесь всё упрощено. Сырьё, местоположение завода, атмосфера в коллективе пока опущены.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Что вкладываем — затраты, что получается — выпуск, каждый пункт затрат — фактор производства.</li>
+<li>Производственная функция — формула, которая при подстановке затрат даёт выпуск.</li>
+<li>Благодаря формуле можно числом ответить на вопрос «если один человек уйдёт, сколько нужно машин».</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Если на этой фабрике оставить 10 работников, а количество машин увеличить с 5 до 10, будет ли выпуск хлеба 200 штук вместо 100?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Обычно нет. Машин стало вдвое, но работать на них по-прежнему некому. Если увеличить только одно, выпуск часто растёт меньше, чем прибавка. Как формула передаёт это свойство, разберём в главе 4.</p></details>
+
+<hr>
+<span id="ch2" class="anc"></span>
+<h2 id="s6">Глава 2. Можно ли заменять людей машинами <a class="alt" href="dialogue.html#ch2">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В главе 1 мы пришли к необходимости формулы. Но чтобы задать её вид, сначала нужно ответить: люди и машины — взаимозаменяемые?</p>
+
+<h3>Разбор на маленьком примере</h3>
+<p>Пусть мы хотим производить те же 100 буханок, но сократить людей с 10 до 9. На сколько нужно увеличить машины? На каждом заводе ответ разный.</p>
+<table><thead><tr><th>Цех</th><th>Сколько машин нужно при 9 работниках</th><th>Что происходит</th></tr></thead><tbody>
+<tr><td>Цех А</td><td>5,2 машины</td><td>Можно восполнить, добавив немного машин</td></tr>
+<tr><td>Цех Б</td><td>6,5 машины</td><td>Нужно добавить довольно много</td></tr>
+<tr><td>Цех В</td><td>Не восполняется</td><td>Сколько ни добавляй машин, остаётся работа, которую должен делать человек</td></tr>
+</tbody></table>
+<p>Эти числа — лишь для пояснения. Важно не конкретное значение, а то, что <strong>на разных заводах ответ разный</strong>.</p>
+
+<h3>Принцип</h3>
+<p>Одинаковые 100 буханок можно сделать не одним способом. Можно использовать много людей и мало машин, а можно наоборот. Если соединить все сочетания, дающие одинаковый выпуск, получится одна кривая. Это та кривая, что изображена на обложке.</p>
+<p>Главное в этой главе — насколько эта кривая изогнута.</p>
+<ul>
+<li>Если кривая <strong>прямая</strong>: немного убавляем людей, немного добавляем машин — восполняется. Замещение легко.</li>
+<li>Если кривая <strong>сильно изогнута</strong>: даже при небольшом сокращении людей машин нужно добавить много. Замещение трудно.</li>
+</ul>
+
+<h3>Почему этот вопрос важен</h3>
+<p>От этого зависит политика в ответ на старение.</p>
+<table><thead><tr><th>Замещение</th><th>Если людей станет меньше</th><th>что делать</th></tr></thead><tbody>
+<tr><td>Легко</td><td>Восполнится во многом инвестициями в машины и ИИ</td><td>поддержка инвестиций, стимулирование автоматизации</td></tr>
+<tr><td>Трудно</td><td>Одними инвестициями не восполнить</td><td>нужно и увеличивать число людей (миграция, продление трудовой карьеры)</td></tr>
+</tbody></table>
+<p>Поэтому эта книга доходит до того, чтобы измерить числом, «насколько кривая изогнута».</p>
+
+<h3>Толкование</h3>
+<p>Есть важное замечание. Лёгкость или трудность взаимозаменяемости — свойство завода, а не хорошо или плохо. Завод, где трудно заменить, не обязательно плох. Это может значить, что для многих работ нужно человеческое суждение.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Сочетаний людей и машин с одинаковым выпуском много, и если их соединить, получается кривая.</li>
+<li>Если кривая пологая, заменять легко; если она резко изогнута, трудно.</li>
+<li>От того, какой случай, зависит политика в ответ на старение.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Из двух работ — уход за больными в больнице и перенос грузов на складе — где проще заменять людей машинами?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Обычно на складе. Перенос грузов относительно легко переложить на машины. В уходе за больными много оценки состояния пациента и принятия решений, и это трудно передать машинам. Но и внутри ухода есть работы, которые заменить проще, например ведение записей. Поэтому смотреть нужно на уровне работ, а не отраслей. Об этом пойдёт речь в части 3.</p></details>
+
+<hr>
+<span id="ch3" class="anc"></span>
+<h2 id="s7">Глава 3. Что заранее фиксирует Кобба-Дугласа <a class="alt" href="dialogue.html#ch3">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В главе 2 мы дошли до того, что ключевое — «насколько изогнута кривая». Как же в формуле учесть эту степень изогнутости? Начнём с формулы, которую чаще всего используют в экономике.</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Зачем</span>Почему смотрим именно эту формулу</h4>
+<p><b>Ситуация</b> Производственных функций несколько. Нужно решить, с какой начинать.</p>
+<p><b>Самая используемая</b> Формула Кобба-Дугласа — самая распространённая в учебниках и на практике. Её легко применять, вычисления аккуратные.</p>
+<p><b>Ограничение</b> Однако эта формула заранее фиксирует «степень изогнутости», которую в главе 2 мы назвали ключевой. Данным не даёт возможности что-то сказать.</p>
+<p><b>Поэтому</b> если сначала увидеть, где эта формула не работает, станет ясно, почему нужна формула следующей главы.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Формула</span>Дуся, которая не любит символы, спрашивает напрямую</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>В формуле пять букв. Объясните по одной, пожалуйста.</p></div></div>
+<p><b>Если смотреть как школьную математику</b> это законы степеней. Например, 2³ = 8: основание умножается само на себя столько раз, сколько показатель. Даже если показатель дробный, как 0,6, правило то же.</p>
+<table><thead><tr><th>Элемент</th><th>Как читается</th><th>Значение</th></tr></thead><tbody>
+<tr><td>Y</td><td>игрек</td><td>выпуск</td></tr>
+<tr><td>A</td><td>а</td><td>уровень технологии. Сколько выпускаем при тех же вложениях</td></tr>
+<tr><td>L</td><td>эль</td><td>число людей</td></tr>
+<tr><td>K</td><td>ка</td><td>Число машин</td></tr>
+<tr><td>α</td><td>альфа</td><td>доля людей в производстве. От 0 до 1</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Если альфа равна 0,6, доля людей составляет шесть десятых. Понятно.</p></div></div>
+</div>
+</div>
+
+<h3>Формула</h3>
+<p>Словами это выглядит так. Число людей возводим в степень 0,6, число машин — в степень 0,4, перемножаем и умножаем на уровень технологии. Это и есть выпуск.</p>
+
+<div class="eq">Y = A · L<sup>α</sup> · K<sup>1−α</sup>
+<small>Производственная функция Кобба-Дугласа. При α = 0,6 показатели степени равны 0,6 и 0,4.</small></div>
+
+<h3>Что эта формула заранее фиксирует</h3>
+<p>В этой формуле нет места, чтобы менять «степень изогнутости», о которой говорили в главе 2. Если менять альфу, меняется доля людей и машин, но степень изогнутости не меняется. Она всегда одна и та же.</p>
+<p>Что это за фиксированное значение, станет ясно в главе 5 вместе с названием. Здесь достаточно запомнить, что оно зафиксировано.</p>
+<p>В чём проблема: в главе 2 мы видели, что у заводов «А», «Б», «В» разные свойства, а в этой формуле эту разницу записать нельзя. Получается, что завод полупроводников и дом престарелых считают по одной и той же логике.</p>
+
+<div class="ai"><h4>Комментарий ИИ</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="АбаБот" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">АбаБот</div><p>Прогнал через Кобба-Дугласа. Работает хорошо? Значит, так и будем делать.</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Дрозофила" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Дрозофила</div><p>Подходит — не значит правильно сформулировано. Ты хотел измерить «степень изгиба», а эта формула её задала ещё до измерения.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Доктор" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Доктор</div><p>Если смотреть только на подгонку, которую выдаёт программа, это упускают. Получив результат, сначала спросите: «Что эта формула уже предопределила?»</p></div></div>
+</div>
+
+<h3>Толкование</h3>
+<p>Формула Кобба-Дугласа — не неверная. Для вопросов, где не нужно учитывать степень изогнутости, её и сейчас успешно используют. Но для вопросов этой книги она не подходит, потому что именно эту зафиксированную величину мы хотим измерить.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Производственная функция Кобба-Дугласа позволяет менять долю людей и машин (альфа), но степень взаимозаменяемости фиксирует на одном значении.</li>
+<li>Поэтому она не может учесть различия свойств по отраслям и периодам.</li>
+<li>Именно эта зафиксированная величина — объект измерения, поэтому нужна другая формула.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Если в формуле Кобба-Дугласа изменить α с 0,6 на 0,7, что поменяется?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Вырастет доля людей. Выпуск станет сильнее реагировать на число людей. Но свойство «сколько машин заменяют одного человека» само не меняется. α регулирует долю, а не степень замещения.</p></details>
+
+<hr>
+<span id="ch4" class="anc"></span>
+<h2 id="s8">Глава 4. Чтение функции CES <a class="alt" href="dialogue.html#ch4">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>Чтобы не фиксировать степень изогнутости, нужно, чтобы в самой формуле было отдельное место для неё. Как выглядит такая формула?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Зачем</span>Почему используем именно эту формулу</h4>
+<p><b>Ситуация</b> В главе 2 мы хотели измерить «насколько изогнута кривая».</p>
+<p><b>Ограничение прежней формулы</b> Кобб-Дуглас зафиксировал это значение. Различия между отраслями записать нельзя.</p>
+<p><b>Решение</b> Внутрь формулы помещаем степень изогнутости одной буквой. От того, какое число в эту букву подставить, меняется форма кривой. Значение определяем по данным.</p>
+<p><b>Название</b> Такую формулу называют функцией CES — Constant Elasticity of Substitution, то есть производственной функцией с постоянной эластичностью замещения. «Постоянная» значит, что степень не меняется при росте или снижении выпуска, но не значит, что все заводы одинаковы.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Формула</span>Дуся, которая не любит символы, спрашивает напрямую</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>В показателе стоит минус. Как это читать?</p></div></div>
+<p><b>Если смотреть как школьную математику</b> это отрицательный показатель. Например, 2<sup>−1</sup> = 1/2: если в показателе минус, получаем обратную величину. 10<sup>−0,5</sup> — это деление на квадратный корень из 10, то есть 0,316.</p>
+<table><thead><tr><th>Элемент</th><th>Как читается</th><th>Значение</th></tr></thead><tbody>
+<tr><td>L<sup>−ρ</sup></td><td>эль в степени минус ро</td><td>обратная величина от числа людей в степени ро</td></tr>
+<tr><td>ρ</td><td>ро</td><td>насколько трудно заменять. Чем больше, тем труднее</td></tr>
+<tr><td>α</td><td>альфа</td><td>доля людей в производстве</td></tr>
+<tr><td>[ ]<sup>−1/ρ</sup></td><td>в квадратных скобках: минус единица делить на ро</td><td>место, где возвращаем сумму к исходным единицам</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Логарифм стоит в трёх местах. Это ведь один и тот же логарифм, верно? Да, понятно.</p></div></div>
+</div>
+</div>
+
+<h3>Формула</h3>
+<p>Словами это выглядит так. Число людей и число машин каждое возводим в степень ро, берём обратную величину, умножаем на доли и складываем, затем возвращаем обратно, умножая на уровень технологии.</p>
+
+<div class="eq">Y = A · [ α · L<sup>−ρ</sup> + (1−α) · K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>Производственная функция CES. Какое число стоит вместо ро, от того и зависит форма кривой.</small></div>
+
+<h3>Попробуем с числами</h3>
+<p>Подставим значения в хлебный завод. Значения такие.</p>
+<table><thead><tr><th>символ</th><th>Значение</th><th>Почему такое значение</th></tr></thead><tbody>
+<tr><td>α</td><td>0.6</td><td>사람 쪽 비중을 6할로 둠</td></tr>
+<tr><td>ρ</td><td>0.5</td><td>Выбрано для пояснения</td></tr>
+<tr><td>A</td><td>13.588</td><td>Подобрано так, чтобы при 10 людях и 5 машинах получалось ровно 100 буханок</td></tr>
+</tbody></table>
+
+<p>Подставим 10 людей и 5 машин.</p>
+<ol>
+<li>10<sup>−0,5</sup> = 0,3162 → умножаем на 0,6 → 0,1897</li>
+<li>5<sup>−0,5</sup> = 0,4472 → умножаем на 0,4 → 0,1789</li>
+<li>Складываем: 0,3686</li>
+<li>0,3686 в степени −2 (−1/0,5 = −2) — 7,360</li>
+<li>Умножаем на 13,588 → <strong>100,0</strong></li>
+</ol>
+<p>Получилось 100 буханок. Теперь сократим на одного человека.</p>
+
+<table><thead><tr><th>Люди</th><th>Машины</th><th>Булочки</th></tr></thead><tbody>
+<tr><td>10 человек</td><td>5 штук</td><td>100,0 шт.</td></tr>
+<tr><td>9 человек</td><td>5 штук</td><td>94,7 шт.</td></tr>
+<tr><td>8 человек</td><td>5 штук</td><td>88,9 шт.</td></tr>
+<tr><td><b>9 человек</b></td><td><b>5,63 машины</b></td><td><b>100,0 шт.</b> ← машины добавлены</td></tr>
+</tbody></table>
+
+<p>Если уходит один человек, хлеба становится 94,7 вместо 100. Если увеличить машины с 5 до 5,63, снова получим 100. Один человек примерно равен 0,63 машины.</p>
+
+<details class="code"><summary>Если хотите проверить расчёт сами (можно пропустить)</summary>
+<pre>python src/00_verify_examples.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Если запустить эту команду в репозитории, получатся те же числа, что в таблице выше. Все числа в тексте проверены этим расчётом.</p>
+</details>
+
+<h3>Толкование</h3>
+<p>Получилось «1 человек = 0,63 машины». Но это значение получено при ро = 0,5. При другом ро значение будет другим.</p>
+<p>Следующий вопрос: какое значение ро нужно подставить на самом деле и как его понимать. Это рассмотрим в главе 5.</p>
+
+<div class="rest"><b>Здесь можно сделать паузу</b>
+<p>Формула с минусом в показателе поначалу всем кажется сложной. На этом этапе нужно не заучивать формулу, а понять одно: <b>буква ро определяет форму кривой</b>. С этим знанием переходим к главе 5.</p>
+</div>
+
+<h3>Итог</h3>
+<ul>
+<li>Функция CES сохраняет степень взаимозаменяемости в одной букве ро внутри формулы.</li>
+<li>От значения ро меняется форма кривой одинакового выпуска.</li>
+<li>В примере с хлебным заводом 1 человек заменялся 0,63 машины. Это значение получилось при ро = 0,5.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>В таблице выше, когда работников становится 9 вместо 10, булочек выходит на 5,3 меньше (100,0 → 94,7). Когда с 9 до 8, уменьшение 5,8 (94,7 → 88,9). Почему потери растут?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Чем меньше людей, тем больше доля каждого. Машины остаются пять, а людей убываем — каждому оставшемуся приходится тянуть больше. Поэтому одинаковое сокращение на одного человека бьёт всё сильнее. Формула передаёт именно это свойство.</p></details>
+
+<hr>
+<span id="ch5" class="anc"></span>
+<h2 id="s9">Глава 5. Эластичность замещения — что говорит одно число <a class="alt" href="dialogue.html#ch5">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В главе 4 мы сказали, что ро задаёт форму кривой. Но когда слышишь ро = 0,5, непонятно, большое это значение или маленькое. Как его читать?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Зачем</span>Зачем вводить ещё одно число</h4>
+<p><b>Ситуация</b> Одного значения ро = 0,5 недостаточно для интерпретации. Не сразу понятно, 0,5 — это «легко заменить» или «трудно».</p>
+<p><b>Ограничение</b> ро — параметр, введённый для удобства записи формулы, и его смысл сразу не прочитать.</p>
+<p><b>Решение</b> Преобразуем ро в число, которое сразу читается. Пусть оно означает <b>«на сколько процентов изменится доля затрат, если относительная цена факторов изменится на 1%»</b>.</p>
+<p><b>Название</b> Это число называется <b>эластичностью замещения</b> и обозначается σ (сигма).</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Формула</span>Дуся, которая не любит символы, спрашивает напрямую</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Что такое относительная цена факторов? Слышу впервые.</p></div></div>
+<p><b>Словами сначала</b> Стоимость использования одного человека — зарплата w, стоимость одной машины — стоимость капитала r. Их отношение (w/r) — относительная цена факторов. Это значит «во сколько раз стоимость одного человека больше стоимости одной машины».</p>
+<table><thead><tr><th>Элемент</th><th>Как читается</th><th>Значение</th></tr></thead><tbody>
+<tr><td>w</td><td>дубль-вэ</td><td>ставка. Цена одного работника</td></tr>
+<tr><td>r</td><td>эр</td><td>стоимость капитала. Цена одной машины</td></tr>
+<tr><td>w/r</td><td>дубль-вэ делить на эр</td><td>относительная цена факторов</td></tr>
+<tr><td>K/L</td><td>ка делить на эль</td><td>соотношение факторов. Сколько машин на одного человека</td></tr>
+<tr><td>σ</td><td>сигма</td><td>эластичность замещения</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Если работник дорожает, компании естественно ставить больше машин. Вопрос — насколько, и это и есть сигма.</p></div></div>
+</div>
+</div>
+
+<h3>Формула</h3>
+<p>Формула, которая переводит ро в σ, проста.</p>
+
+<div class="eq">σ = 1 / (1 + ρ)
+<small>При ρ = 0,5 σ = 1/1,5 = 0,667.</small></div>
+
+<h3>Попробуем с числами</h3>
+<p>Проверим, что σ действительно означает «на сколько процентов растёт доля затрат, если относительная цена растёт на 1%». Поднимем относительную цену с 3 до 3,3, то есть на 10%.</p>
+
+<table><thead><tr><th>σ</th><th>Исходная доля факторов</th><th>После роста на 10%</th><th>Изменение</th></tr></thead><tbody>
+<tr><td>0.667</td><td>1.587</td><td>1.692</td><td>+6.6%</td></tr>
+<tr><td>1.0</td><td>2.000</td><td>2.200</td><td>+10.0%</td></tr>
+<tr><td>1.5</td><td>2.828</td><td>3.263</td><td>+15.4%</td></tr>
+</tbody></table>
+
+<p>Если поднять относительную цену на 10%, то при σ = 0,667 доля затрат вырастет на 6,6%, а при σ = 1,5 — на 15,4%. Это почти то же самое, что 10% умножить на σ. Так и читаем σ.</p>
+
+<h3>Чтение по трём диапазонам</h3>
+<table><thead><tr><th>σ</th><th>Значение</th><th>Если людей станет меньше</th></tr></thead><tbody>
+<tr><td>σ &gt; 1</td><td>Легко заменить (субституты)</td><td>Восполнится во многом инвестициями в машины и ИИ</td></tr>
+<tr><td>σ = 1</td><td>совпадает с Кобба-Дугласом</td><td>как в формуле главы 3</td></tr>
+<tr><td>σ &lt; 1</td><td>Трудно заменить (комплементы)</td><td>Одними инвестициями не восполнить</td></tr>
+</tbody></table>
+<p>Значение σ — тот самый параметр, который в главе 3 формула Кобба-Дугласа фиксирует. Кобб-Дуглас всегда полагает σ = 1. CES оставляет это место пустым и оценивает по данным.</p>
+
+<div class="ai"><h4>Комментарий ИИ</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="АбаБот" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">АбаБот</div><p>Оценили — σ вышло 1,2. Больше 1, значит, людей можно убрать, заменив машинами. Можно сокращать персонал.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Сия" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Сия</div><p>К какому периоду и какому отраслевому показателю относится эта цифра 1.2?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Дрозофила" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Дрозофила</div><p>Если значение получено как среднее по всей экономике, то разница между отраслями усредняется. Ваша компания ближе к среднему или к краю — по этому числу не понять.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Доктор" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Доктор</div><p>Когда получаете одну сигму, задайте три вопроса: за какой период, по какой группе, по скольким наблюдениям. Третий почему важен, расскажем в главе 19.</p></div></div>
+</div>
+
+<h3>Толкование</h3>
+<p>σ — показатель, суммирующий свойства завода в одном числе. От того, больше он 1 или меньше, зависит направление политики в ответ на старение.</p>
+<p>Однако здесь мы рассмотрели упрощённо. До сих пор говорили только о людях и машинах. На деле ответ зависит от того, какие люди (возраст, виды работ) и какие машины (обычное оборудование или ИИ). В части 3 будем добавлять факторы.</p>
+
+<h3>На практике</h3>
+<p>Когда в компании спрашивают «насколько можно сократить людей, инвестируя в автоматизацию», ответ по сути — вопрос о σ. Если прикинуть σ по видам работ, можно определить порядок инвестиций. Сначала автоматизировать работы с большим σ, а на работах с малым σ оставить людей.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Эластичность замещения σ показывает, на сколько процентов меняется соотношение затрат при изменении относительной цены факторов на 1%.</li>
+<li>Считается как σ = 1/(1+ро). При ро = 0,5 получаем σ = 0,667.</li>
+<li>Если σ &gt; 1, заменять легко; если σ &lt; 1, трудно. При σ = 1 это то же, что Кобб-Дуглас.</li>
+<li>Получив одно значение σ, нужно уточнять: за какой период, в каком диапазоне и по скольким наблюдениям.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>По одной отрасли оценили сигму 0,4. Что будет делать фирма, если там вырастет зарплата?</p>
+<details class="ans"><summary>Показать ответ</summary><p>При сигме 0,4 замещать трудно. Даже если зарплата вырастет на 10%, переход на машины будет около 4%. Машинам не так легко заменить людей, поэтому рост издержек в основном ложится на фирму. Она поднимает цену, сокращает выпуск или экономит в другом месте. Переход на машины помогает мало.</p></details>
+
+<h1 id="s10">Часть 2. Как получается число людей</h1>
+<blockquote><p>Схема: Глава 0 — постановка → Часть 1 выбираем инструмент → <strong>Часть 2 считаем число людей</strong> → Часть 3 добавляем три фактора → Часть 4 измеряем числа</p></blockquote>
+<figure class="scene"><img src="images/part2_cost.webp" alt="На доске нарисована U-образная кривая, опускающаяся вниз и снова поднимающаяся, с маленьким кружком в самой низкой точке. Доктор указывает указкой на эту точку. Слева на весах стоят три фигурки людей, справа две машины, все с пустыми ценниками. Сия поднимает одну фигурку, а Моа ставит машину на весы." width="1200" height="675" loading="lazy"></figure>
+<p>В части 1 мы знали только возможные сочетания. Что 100 буханок можно сделать несколькими способами — вот и всё. В части 2 найдём, какое сочетание на самом деле выбирает завод. Когда появляются затраты, ответ определяется однозначно.</p>
+
+<hr>
+<span id="ch6" class="anc"></span>
+<h2 id="s11">Глава 6. Что решает фирма <a class="alt" href="dialogue.html#ch6">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В части 1 мы видели, что сочетаний, дающих 100 буханок, много. Какое же из них выберет завод?</p>
+
+<h3>Разбор на маленьком примере</h3>
+<p>Чтобы сравнивать, нужны значения. Пусть один человек в месяц стоит 200 тысяч вон, одна машина в месяц — 100 тысяч. Запишем стоимость сочетаний, дающих 100 буханок.</p>
+
+<table><thead><tr><th>Люди</th><th>Машины</th><th>Издержки</th></tr></thead><tbody>
+<tr><td>19,0 чел.</td><td>3 машины</td><td>4098 тыс.</td></tr>
+<tr><td>12,7 чел.</td><td>4 машины</td><td>2932 тыс.</td></tr>
+<tr><td>10,0 чел.</td><td>5 штук</td><td>2500 тыс.</td></tr>
+<tr><td>8,5 чел.</td><td>6 машин</td><td>2308 тыс.</td></tr>
+<tr><td>7,6 чел.</td><td>7 машин</td><td>2223 тыс.</td></tr>
+<tr><td><b>6,8 чел.</b></td><td><b>8,3 машины</b></td><td><b>2194 тыс.</b> ← минимум</td></tr>
+<tr><td>6,5 чел.</td><td>9 машин</td><td>2201 тыс.</td></tr>
+<tr><td>6,1 чел.</td><td>10 машин</td><td>2228 тыс.</td></tr>
+</tbody></table>
+
+<p>Стоимость сначала падает, потом растёт. Минимум — при 8,3 машины и 6,8 человека.</p>
+
+<div class="rest"><b>Вернёмся к сочетанию из части 1</b>
+<p>В третьей строке таблицы стоят 10 человек и 5 машин. Это сочетание, которым мы пользовались в части 1. Стоимость — 250,0 тыс. вон.</p>
+<p>Однако самое дешёвое сочетание стоит 219,4 тыс. вон. <b>Сочетание из части 1 даёт 100 буханок, но не самый дешёвый способ.</b> В части 1 мы смотрели, «можно ли сделать», но не «сколько это стоит».</p>
+</div>
+
+<h3>Принцип</h3>
+<p>Если нужно сделать те же 100 буханок, завод выбирает сочетание с наименьшими затратами. Это называется <strong>минимизацией издержек</strong>.</p>
+<p>Почему смотрим только на снижение затрат? Потому что объём производства задан: если решено продать 100 буханок, выручка фиксирована. Если выручка фиксирована, то снижение затрат — способ увеличить прибыль.</p>
+
+<h3>Почему стоимость сначала падает, потом растёт</h3>
+<p>Пока машин становится от 3 до 8, мы меньше используем дорогих людей (200 тыс.) и больше дешёвых машин (100 тыс.). Поэтому затраты падают.</p>
+<p>Но когда машин больше 8, всё меняется. Людей уже меньше 7, и чтобы сократить ещё одного, нужно очень сильно увеличить число машин. Это свойство, которое мы видели в вопросе после главы 4. Поэтому затраты снова растут.</p>
+
+<h3>Толкование</h3>
+<p>По таблице можно сказать «значит, будем делать 8,3 машины» и на этом закончить. Но чтобы составить таблицу, нужно вычислять каждое сочетание. При изменении значений таблицу нужно переделывать, а при четырёх факторах (как будет в части 3) таблицей уже не обойтись.</p>
+<p>Поэтому нужен способ найти ответ через формулу, а не таблицу. Посмотрим этот способ в главе 7.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Минимизация издержек — выбор среди сочетаний, дающих одинаковый выпуск, того, которое стоит меньше всего.</li>
+<li>В примере с хлебным заводом минимум — 6,8 человека, 8,3 машины, стоимость 219,4 тыс. вон.</li>
+<li>10 людей и 5 машин из части 1 дают 100 буханок, но не самое дешёвое сочетание.</li>
+<li>Сравнение таблицами перестаёт работать, когда факторов становится больше. Нужна формула.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Если цена машины упадёт с 100 000 до 50 000 вон, в какую сторону сместится самая дешёвая комбинация?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Она сдвинется к большему числу машин и меньшему числу людей. Раз машины подешевели, выгоднее использовать больше машин. Насколько сильно сдвинется, определяет σ из главы 5: при большом σ сдвиг большой, при малом — небольшой.</p></details>
+
+<hr>
+<span id="ch7" class="anc"></span>
+<h2 id="s12">Глава 7. Оптимизация с ограничением <a class="alt" href="dialogue.html#ch7">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>Мы сказали, что идём к снижению затрат. Но если снижать только затраты, лучший вариант — 0 человек и 0 машин, ведь затраты нулевые. Конечно, и буханок тогда 0. Как совместить эти два условия?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Зачем</span>Почему выбираем этот метод</h4>
+<p><b>Ситуация</b> Есть то, что нужно уменьшить (затраты), и то, что нужно сохранить (100 буханок).</p>
+<p><b>Ограничение табличного подхода</b> Как в главе 6, можно вычислять сочетания по одному и сравнивать. Но при каждом изменении значений таблицу нужно пересоздавать, а при четырёх факторах сочетаний становится слишком много.</p>
+<p><b>Решение</b> Вкладываем то, что нужно сохранить, в формулу, чтобы получить одну задачу на уменьшение. Тогда ответ находится без таблицы.</p>
+<p><b>Название</b> Этот метод называется <b>методом множителей Лагранжа</b>. Число, которое мы умножаем при вкладывании ограничения в формулу, называется множителем и обозначается λ (лямбда).</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Формула</span>Дуся, которая не любит символы, спрашивает напрямую</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Что означает число лямбда? Оно не похоже ни на людей, ни на машины.</p></div></div>
+<p><b>Словами сначала</b> Сколько стоит дополнительная одна буханка. Это значение пока неизвестно, мы строим формулу, а потом оно исчезнет.</p>
+<table><thead><tr><th>Элемент</th><th>Как читается</th><th>Значение</th></tr></thead><tbody>
+<tr><td>wL</td><td>дабл-ю эль</td><td>Расходы на людей (зарплата × число людей)</td></tr>
+<tr><td>rK</td><td>эр ка</td><td>Расходы на машины (стоимость капитала × число машин)</td></tr>
+<tr><td>λ</td><td>лямбда</td><td>Дополнительные издержки на производство ещё одной единицы хлеба</td></tr>
+<tr><td>ℒ</td><td>эль</td><td>Формула, объединяющая издержки и ограничение</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Хорошо, что оно исчезает. Значит, знать λ не нужно?</p></div></div>
+</div>
+</div>
+
+<h3>Формула</h3>
+<p>Словами это выглядит так. Складываем деньги на людей и деньги на машины, а к ним добавляем «недостающее число буханок × λ».</p>
+
+<div class="eq">ℒ = wL + rK + λ · [ 100 − (производственная функция) ]
+<small>В скобках — «целевое число хлеба минус фактически произведённое». Если всё сходится, значение равно 0.</small></div>
+
+<p>Когда выражение в скобках станет нулём, ограничение выполнено. Это значит 100 буханок произведено. Если найдём число людей и машин, минимизирующих эту формулу, это будет ответ, который в таблице главы 6 мы искали.</p>
+
+<h3>Принцип — как найти самую низкую точку</h3>
+<p>Здесь нужна касательная, то есть производная.</p>
+
+<div class="rest"><b>Повторение за 30 секунд — наклон касательной</b>
+<p>Если при небольшом изменении значения результат меняется, то величину изменения называют наклоном. Положительный наклон означает рост, отрицательный — падение.</p>
+<p>В самой низкой точке наклон равен нулю. Если пойти дальше — поднимается, и назад — тоже поднимается, значит, это дно. Это тот изгиб в таблице главы 6, где затраты сначала падали, потом росли.</p>
+</div>
+
+<p>Поэтому делаем так. Ищем точку, где ℒ не меняется при небольшом изменении числа людей, и точку, где ℒ не меняется при небольшом изменении числа машин. Точка, удовлетворяющая обоим условиям одновременно, и есть ответ.</p>
+<p>Эти два условия называются <strong>условиями первого порядка</strong>. Получается два условия.</p>
+
+<h3>Толкование</h3>
+<p>Метод множителей Лагранжа не «убирает» ограничение. Он переносит ограничение внутрь формулы, позволяя решать задачу так, будто ограничения нет. После решения ограничение соблюдено.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Метод применяется, когда есть то, что нужно уменьшить (затраты), и то, что нужно сохранить (выпуск).</li>
+<li>Ограничение умножаем на λ и вкладываем в формулу — получаем одну формулу ℒ.</li>
+<li>Минимум ℒ находится там, где наклон равен нулю, и получаются два условия.</li>
+<li>λ — «дополнительная стоимость одной буханки», и в следующей главе оно исчезнет.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Если не вводить ограничение и просто минимизировать издержки, каков будет ответ?</p>
+<details class="ans"><summary>Показать ответ</summary><p>0 людей и 0 машин. Затраты 0, значит, минимальны. Но и буханок 0, так что это бесполезно. Именно поэтому нужно ограничение. Только если добавить «100 буханок обязательно», получится содержательный ответ.</p></details>
+
+<hr>
+<span id="ch8" class="anc"></span>
+<h2 id="s13">Глава 8. Поиск оптимального соотношения ресурсов <a class="alt" href="dialogue.html#ch8">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В главе 7 получилось два условия. Что из этих двух условий можно вывести?</p>
+
+<h3>Принцип — разделим два условия</h3>
+<p>Условия выглядят так. Слева — цена фактора, справа — что-то, умноженное на λ.</p>
+
+<div class="eq">Люди: w = λ × (сколько буханок добавит ещё один человек)<br>
+Машины: r = λ × (сколько буханок добавит ещё одна машина)
+<small>В обоих уравнениях есть λ.</small></div>
+
+<p>Если разделить два уравнения, λ сокращается в числителе и знаменателе и исчезает. Это то место, о котором в главе 7 сказали «исчезнет».</p>
+
+<div class="eq">w / r = (сколько буханок добавляет один человек) / (сколько буханок добавляет одна машина)
+<small>Отношение цен = отношение эффектов. Именно это условие оптимума.</small></div>
+
+<p>Словами: если человек вдвое дороже машины, то один человек должен добавить вдвое больше буханок, чем машина, чтобы оправдать свою цену. Если нет, лучше сократить людей и увеличить машины.</p>
+
+<h3>Формула</h3>
+<p>Подставив функцию CES и упростив, правая часть аккуратно выражается через отношение числа людей и машин.</p>
+
+<div class="eq">w / r = [ α / (1−α) ] · (K/L)<sup>1/σ</sup>
+<small>Всё справа — либо известные значения, либо то, что нужно найти.</small></div>
+
+<p>Нам нужно K/L, поэтому переставим формулу.</p>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup>
+<small>Оптимальное соотношение ресурсов: сколько машин на одного человека самое дешёвое.</small></div>
+
+<p>В главе 5 мы определили σ как «на сколько процентов меняется соотношение затрат, если относительная цена меняется на 1%». По этой формуле видно почему: w/r стоит в степени σ.</p>
+
+<h3>Попробуем с числами</h3>
+<p>Подставим значения из главы 6: α = 0,6, σ = 0,667, человек 200 тыс., машина 100 тыс.</p>
+<ol>
+<li>(1−α)/α = 0.4/0.6 = 0.6667</li>
+<li>w/r = 20/10 = 2</li>
+<li>Перемножим: 1.3333</li>
+<li>1.3333 в степени 0.667 даёт <strong>1.2114</strong></li>
+</ol>
+<p>То есть на одного человека самое дешёвое сочетание — 1,21 машины.</p>
+
+<p>Самое дешёвое сочетание из таблицы главы 6 — 6,83 человека и 8,28 машины. Посчитаем.</p>
+
+<div class="eq">8,28 ÷ 6,83 = 1,2114
+<small>Совпадает с результатом формулы. Ответ получен без составления таблицы.</small></div>
+
+<details class="code"><summary>Если хотите проверить расчёт сами (можно пропустить)</summary>
+<pre>python src/00_verify_examples.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Если запустить эту команду в репозитории, получатся таблица из главы 6 и значение 1,2114 из этой главы.</p>
+</details>
+
+<h3>Толкование</h3>
+<p>То, что раньше сравнивали по одной строке таблицы, теперь получено одной формулой. Если значения меняются, достаточно подставить их в формулу.</p>
+<p>Но это ещё не конец. Формула даёт только <strong>соотношение</strong>. Мы знаем, что на одного человека приходится 1,21 машины, но не знаем, сколько людей. 6,83 человека и 8,28 машин дают соотношение 1,21, и 68,3 человека и 82,8 машин тоже дают 1,21.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Разделив два условия, λ исчезает, и остаётся условие: отношение цен равно отношению эффектов.</li>
+<li>Итак, оптимальное соотношение ресурсов: K/L = [((1−α)/α)·(w/r)]<sup>σ</sup>.</li>
+<li>В примере с хлебным заводом получаем 1,2114, что совпадает со значением из таблицы главы 6.</li>
+<li>Мы получили только соотношение, число людей ещё неизвестно. Это определим в главе 9.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Что будет, если σ равно 0?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Любое число в степени 0 равно 1, поэтому K/L всегда будет 1. Соотношение не меняется, как бы ни менялись цены. Это случай, когда людей и машины можно использовать только в фиксированной пропорции. Фабрика «всё-в-одном» из главы 2 ближе к этому случаю.</p></details>
+
+<hr>
+<span id="ch9" class="anc"></span>
+<h2 id="s14">Глава 9. Завершение функции спроса на труд <a class="alt" href="dialogue.html#ch9">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В главе 8 мы выяснили, что соотношение равно 1,21. Сколько же людей?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Зачем</span>Почему нужна ещё одна формула</h4>
+<p><b>Ситуация</b> Сочетаний, дающих соотношение 1,21, множество. И 6,83 человека с 8,28 машинами, и 68,3 человека с 82,8 машинами дают одинаковое соотношение.</p>
+<p><b>Ограничение</b> Одного соотношения недостаточно для определения размера.</p>
+<p><b>Решение</b> Осталось одно условие, которое мы ещё не использовали: ограничение из главы 7 — «производим 100 буханок». Вместе с соотношением оно однозначно определяет размер.</p>
+<p><b>Результат</b> Полученная формула называется <b>функцией спроса на труд</b>. Подставив объём производства, зарплату и стоимость капитала, получаем число людей.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Формула</span>Дуся, которая не любит символы, спрашивает напрямую</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Формула стала длинной. Можно разбить её на части?</p></div></div>
+<p><b>Словами сначала</b> Произведение трёх частей: ① сколько производим ② насколько дорог человек ③ поправка, учитывающая цены обоих факторов вместе.</p>
+<table><thead><tr><th>часть</th><th>Значение</th><th>растёт</th></tr></thead><tbody>
+<tr><td>Y/A</td><td>объём производства, делённый на технологию</td><td>нужно больше людей</td></tr>
+<tr><td>w<sup>−σ</sup></td><td>значение, которое уменьшается при росте зарплаты</td><td>людей используют меньше</td></tr>
+<tr><td>[ … ]<sup>σ/(1−σ)</sup></td><td>поправка с учётом обоих значений</td><td>задаёт общий масштаб</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Три части — понятно. Зарплата стоит в показателе со знаком минус, значит, при росте зарплаты число людей уменьшается.</p></div></div>
+</div>
+</div>
+
+<h3>Формула</h3>
+<p>Словами это выглядит так. Объём производства делим на технологию, умножаем на величину, которая уменьшается при росте зарплаты, и умножаем на поправку, учитывающую цены обоих факторов.</p>
+
+<div class="eq">L = (Y/A) · α<sup>σ</sup> · w<sup>−σ</sup> · [ α<sup>σ</sup>·w<sup>1−σ</sup> + (1−α)<sup>σ</sup>·r<sup>1−σ</sup> ]<sup>σ/(1−σ)</sup>
+<small>Условная функция спроса на труд. «Условная» означает, что объём производства зафиксирован.</small></div>
+
+<h3>Попробуем с числами</h3>
+<p>Если подставить 100 буханок, 200 тыс. за человека и 100 тыс. за машину, получим <strong>6,83 человека</strong>. Совпадает со значением, которое мы в главе 6 нашли по таблице.</p>
+
+<table><thead><tr><th>Способ</th><th>число людей</th></tr></thead><tbody>
+<tr><td>Глава 6 — перебирать комбинации по одной</td><td>6.83 человека</td></tr>
+<tr><td>Глава 9 — подставить значения в формулу и сразу посчитать</td><td>6.83 человека</td></tr>
+</tbody></table>
+
+<p>Получили тот же ответ. Теперь при изменении значений не нужно пересоздавать таблицу.</p>
+
+<div class="rest"><b>Исходная формула изменена</b>
+<p>В версии процедурного руководства к исследованию от ноября 2026 года, на которой основано это пояснение, формула была записана иначе. Был неверен один показатель и один коэффициент, а последний член повторялся.</p>
+<p>В этом пояснении используется формула, выведенная заново и исправленная. Проверено двумя способами: ① решение методом Лагранжа с нуля даёт ту же формулу; ② значения, посчитанные по таблице главы 6 по одному варианту, совпадают с формулой. Подробности — в примечании N8 руководства.</p>
+</div>
+
+<h3>Толкование</h3>
+<p>Из формулы видно, что на число людей влияют три вещи.</p>
+<ol>
+<li><b>Сколько производим</b> — при росте выпуска Y людей тоже нужно больше.</li>
+<li><b>Уровень технологий</b> — при росте A одно и то же количество производится меньшим числом людей.</li>
+<li><b>Соотношение цен</b> — при росте зарплаты w людей становится меньше, при росте стоимости капитала r — больше.</li>
+</ol>
+<p>Старение, ИИ и иммиграция попадают в одну из этих трёх категорий. Это рассмотрим в части 3.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Соотношение плюс ограничение объёма производства однозначно определяют число людей.</li>
+<li>Эта формула — функция спроса на труд. Подставив объём производства, технологию, зарплату и стоимость капитала, получаем число людей.</li>
+<li>В примере с хлебным заводом получаем 6,83 человека, что совпадает со значением из таблицы главы 6.</li>
+<li>В исходной формуле была ошибка, поэтому в этом разборе используется исправленная формула.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Если производить не 100, а 200 штук хлеба, сколько будет людей?</p>
+<details class="ans"><summary>Показать ответ</summary><p>13.66 человека, то есть ровно вдвое. Потому что Y стоит в начале формулы как простой множитель. Удвоение продукции удваивает и людей, и машины, а соотношение остаётся 1.21. Это следствие предположения, что производственная функция обладает свойством «вдвое больше ресурсов — вдвое больше продукции». На реальных заводах при росте масштаба эффективность может меняться. Здесь мы упростили.</p></details>
+
+<hr>
+<span id="ch10" class="anc"></span>
+<h2 id="s15">Глава 10. Если зарплата вырастет на 1%… <a class="alt" href="dialogue.html#ch10">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>Модель готова, теперь можно спросить: если зарплата вырастет на 1%, на сколько процентов сократится число людей?</p>
+
+<h3>Разбор на маленьком примере</h3>
+<p>Поднимем стоимость человека с 200 000 до 202 000 вон, то есть на 1%.</p>
+
+<table><thead><tr><th></th><th>Зарплата 200 тысяч вон</th><th>Зарплата 202 тысячи вон</th><th>Изменение</th></tr></thead><tbody>
+<tr><td>Люди</td><td>6.831 человека</td><td>6.814 человека</td><td>−0.250%</td></tr>
+<tr><td>Машины</td><td>8.28 машины</td><td>8.31 машины</td><td>+0.4%</td></tr>
+</tbody></table>
+
+<p>Людей становится меньше, машин больше — направление ожидаемое. Но по величине результат может отличаться от ожидания.</p>
+
+<h3>Почему не 0,667%</h3>
+<p>В главе 5 мы получили σ = 0,667. Значит, при росте зарплаты на 1% людей должно было бы стать меньше на 0,667%. Но на деле сокращение составило лишь 0,250%.</p>
+<p>Причина в следующем. σ показывает, насколько реагирует <strong>доля факторов</strong> в производстве, а не то, насколько реагирует само число людей.</p>
+<p>100 булок нужно выпечь в любом случае. Сократив людей, нужно увеличить число машин, а на машины тоже нужны деньги. Поэтому число людей не может сократиться так сильно, как сама доля.</p>
+
+<h3>Формула</h3>
+<p>Насколько именно сдвинется число людей, определяется так:</p>
+
+<div class="eq">Процентное изменение числа людей = −σ × (доля машин в общих издержках)
+<small>Чем больше доля машин, тем больше возможностей сократить людей.</small></div>
+
+<h3>Попробуем с числами</h3>
+<ol>
+<li>Деньги на людей: 200 тысяч вон × 6,831 = 1 366 тысяч вон</li>
+<li>Деньги на машины: 100 тысяч вон × 8,28 = 828 тысяч вон</li>
+<li>Доля машины из общих 219,4 млн вон: 82.8 ÷ 219.4 = <strong>0.377</strong></li>
+<li>−0.667 × 0.377 = <strong>−0.251%</strong></li>
+</ol>
+<p>Это почти совпадает с −0,250%, которое мы посчитали прямо по таблице выше. Небольшое расхождение в третьем знаке после запятой объясняется тем, что таблица показывает реальный сдвиг на 1%, а формула опирается на бесконечно малое изменение.</p>
+
+<h3>Что говорит эта формула</h3>
+<p>Если доля машин близка к нулю, то есть фабрика почти полностью держится на людях, при росте зарплаты число людей почти не сократится: пересесть некуда.</p>
+<p>Чем больше доля машин, тем больше простора заменять людей машинами.</p>
+
+<div class="ai"><h4>Комментарий ИИ</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="АбаБот" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">АбаБот</div><p>σ вышел 0,667, значит, если минимальная зарплата вырастет на 10%, занятость упадёт на 6,7%. Всё, расчёт окончен.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Моа" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Моа</div><p>Но ведь в главе 10 вы сказали, что это не так? Нужно умножать на долю машин.</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Дрозофила" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Дрозофила</div><p>Верно, и есть ещё одно. Эта формула предполагает, что «100 штук хлеба производим в любом случае». Если зарплата растёт, цена хлеба тоже растёт, и хлеба могут продавать меньше. Этого в формуле нет.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Доктор" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Доктор</div><p>Вы оба правы. Эта формула даёт ответ при зафиксированном объёме производства, поэтому её называют «условной». Случай, когда меняется и объём производства, выходит за рамки этой книги. Когда вы получаете цифры от ИИ, всегда проверяйте, что было зафиксировано.</p></div></div>
+</div>
+
+<h3>На практике</h3>
+<p>Когда растут затраты на труд, можно оценить, насколько автоматизация способна это компенсировать. Нужны две вещи: σ для данной работы и доля оборудования в общих издержках. Если обе малы, возможности автоматизации ограничены.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Зарплата растёт — людей становится меньше, машин больше.</li>
+<li>Относительное изменение числа людей равно −σ × доля машин. Одного σ недостаточно.</li>
+<li>В примере с пекарней 1% роста зарплаты приводит к сокращению людей на 0,25%.</li>
+<li>Эта формула даёт ответ при зафиксированном выпуске. Случай, когда выпуск тоже меняется, здесь не рассматривается.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>В одной компании 90% издержек — зарплаты, в другой — 50%. При одинаковом σ в какой компании рост зарплат сильнее сократит занятость?</p>
+<details class="ans"><summary>Показать ответ</summary><p>В компании, где 50%. Доля машин там 50%, поэтому есть большой простор сократить людей и перейти на машины. В компании, где 90% — зарплаты, доля машин всего 10%, и переходить почти некуда. Может показаться, что высокая доля зарплат делает компанию более чувствительной к росту зарплат, но по сокращению занятости всё наоборот. Компания несёт бо́льшие издержки, но людей сократить не может.</p></details>
+
+<h1 id="s16">Часть 3. Если добавить старение, ИИ и иммиграцию</h1>
+<blockquote><p>Порядок: глава 0 постановка вопроса → часть 1 выбор инструментов → часть 2 подсчёт числа людей → <strong>часть 3 три добавки</strong> → часть 4 измерение чисел</p></blockquote>
+<figure class="scene"><img src="images/part3_split.webp" alt="На левой стороне рабочего стола свалены в кучу фигурки людей и машины, а справа стоят четыре поддона. В них лежат голые руки людей, люди с инструментами, светящиеся чипы и тяжёлые машины. Хару держит одну фигурку с вопросительным знаком, доктор показывает рукой на границу между поддонами, а исследователь дрозофил указывает на один из поддонов." width="1200" height="675" loading="lazy"></figure>
+<p>В частях 2 и ранее «люди» были одной массой: десять человек — это десять, без различия по возрасту и по роду работы. «Машины» тоже были одной массой, где смешивались обычное оборудование и ИИ. В части 3 мы эту массу разделим. Здесь больше говорится не о новых формулах, а о том, <strong>что с чем объединять</strong>. Этот выбор меняет результат.</p>
+
+<hr>
+<span id="ch11" class="anc"></span>
+<h2 id="s17">Глава 11. Почему старение снижает производительность <a class="alt" href="dialogue.html#ch11">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В главе 0 говорилось, что людей, готовых работать, становится меньше. Но у старения есть и другой эффект, помимо простого уменьшения числа людей: меняется возрастной состав оставшихся. Как это учесть в формуле?</p>
+
+<h3>Что оставалось за скобками</h3>
+<p>До части 2 L означало число людей: десять человек — это 10. Но такой подсчёт считает всех одинаково. Тот, кто 25 лет делает одну и ту же работу, и тот, кто пришёл вчера, — это одна и та же единица.</p>
+<p>На деле люди различаются по тому, сколько делают за час. Чтобы учесть эту разницу, нужно считать не головы, а <strong>объём работы</strong>.</p>
+
+<h3>Разбор на маленьком примере</h3>
+<p>В пекарне 10 человек. Число голов оставим прежним, но будем считать, что каждый выдаёт разный объём: молодой работник — 1,0, пожилой — 0,85.</p>
+
+<table><thead><tr><th>доля пожилых</th><th>способ подсчёта</th><th>объём работы</th><th>Булочки</th></tr></thead><tbody>
+<tr><td>0%</td><td>10 × 1.0</td><td>10.00 человеко-единиц</td><td>100,0 шт.</td></tr>
+<tr><td>20%</td><td>8 × 1.0 + 2 × 0.85</td><td>9.70 человеко-единиц</td><td>98.4 штуки</td></tr>
+<tr><td>40%</td><td>6 × 1.0 + 4 × 0.85</td><td>9.40 человеко-единиц</td><td>96.8 штуки</td></tr>
+<tr><td>60%</td><td>4 × 1.0 + 6 × 0.85</td><td>9.10 человеко-единиц</td><td>95.2 штуки</td></tr>
+</tbody></table>
+
+<p>Число людей по-прежнему 10. Но булок стало 95,2 вместо 100. Людей не стало меньше, а выпуск сократился.</p>
+
+<div class="rest"><b>О числе 0,85</b>
+<p>Это значение выбрано для объяснения, а не измерено. На деле его нужно измерять по данным, и этим мы займёмся в части 4.</p>
+<p>Кроме того, эта арифметика описывает среднее, а не конкретного человека. В одних работах опыт со временем повышает выработку: там, где нужно суждение и работа с людьми. Снижение среднего не означает, что каждый пожилой работник хуже.</p>
+</div>
+
+<h3>Принцип</h3>
+<p>Труд, посчитанный с учётом того, сколько каждый человек вносит, называется <strong>эффективным трудом</strong>. Это количество, измеренное не числом голов, а объёмом работы.</p>
+<p>Старение входит в функцию спроса на труд по двум путям.</p>
+<ol>
+<li><b>Людей становится меньше</b> — тех, кого можно нанять, убывает.</li>
+<li><b>Эффективного труда при том же числе людей становится меньше</b> — оставшиеся работники стареют.</li>
+</ol>
+
+<h3>Как разделились мнения в существующих исследованиях</h3>
+<p>Maestas, Mullen, Powell (2023) разделили эти два пути по данным штатов США. Рост доли населения 60+ на 10% снижал выпуск на одного работника на 5,5%, и примерно две трети этого эффекта шло по второму пути. Иными словами, решающим оказался <strong>состав оставшихся</strong>, а не просто их число.</p>
+<p>Если этот результат верен, то заполнять только число людей иммиграцией — половинчатая мера. Другую половину даёт рост эффективного труда, то есть технологии и образование.</p>
+
+<h3>Толкование</h3>
+<p>Здесь есть одна оговорка. Нельзя читать это как «пожилые работники менее продуктивны». Такое число — среднее, а среднее стирает разницу внутри группы. Даже внутри 60-летних разброс по работам велик.</p>
+<p>И падение эффективного труда можно сдвинуть технологиями. Именно здесь появляется ИИ. Об этом пойдёт речь в главе 12.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Труд, измеренный объёмом работы, а не числом голов, называется эффективным трудом.</li>
+<li>Старение входит двумя путями: через сокращение числа людей и через снижение эффективного труда при том же числе людей.</li>
+<li>В существующих исследованиях второй путь дал около двух третей эффекта.</li>
+<li>Это разговор о среднем, а не о конкретном человеке.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Если иммиграцией привлечь ещё 2 молодых человека и довести число голов до 12, решится ли проблема старения?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Только наполовину. Число голов увеличится, но возрастная структура прежних 10 человек по-прежнему стареет. Если верить упомянутому исследованию, путь через число голов даёт около трети эффекта. Остальное нужно получать через рост эффективного труда. К тому же объединять труд иммигрантов с трудом местных в один фактор — уже предмет споров. Это разбирается в главе 14.</p></details>
+
+<hr>
+<span id="ch12" class="anc"></span>
+<h2 id="s18">Глава 12. ИИ — замещает или дополняет? <a class="alt" href="dialogue.html#ch12">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>До части 2 K означало количество машин. В него входили и конвейеры, и ИИ. Можно ли объединить их в одну массу?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Почему</span>Зачем разделять машины</h4>
+<p><b>Ситуация</b> В формуле из части 2 рост K всегда сопровождался сокращением L. Заданы только отношения вытеснения между машинами и людьми.</p>
+<p><b>Ограничение</b> Но ИИ так работает не всегда. В одних работах он вытесняет людей, в других — увеличивает объём работы, который делает каждый человек. Если объединить всё в одну массу, эти два эффекта усредняются и исчезают.</p>
+<p><b>Решение</b> Разбиваем работы на части. Отдельно считаем то, что вытесняется, и то, что увеличивается.</p>
+<p><b>Основа</b> Отправная точка — работа Autor, Levy, Murnane (2003), которые разделили работы на рутинные, с чётко заданной процедурой, и нерутинные.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Формула</span>Дуся, которая не любит символы, спрашивает напрямую</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Когда факторов много, растут ли и обозначения? Я запутаюсь, если будет только L и K.</p></div></div>
+<p><b>Сначала словами</b> Даём буквам ярлыки. Это тот же L, но индексом показываем, к какому типу работ он относится.</p>
+<table><thead><tr><th>символ</th><th>Как читается</th><th>Значение</th></tr></thead><tbody>
+<tr><td>L<sub>old</sub></td><td>эль олд</td><td>Труд в работах с чёткой процедурой</td></tr>
+<tr><td>L<sub>new</sub></td><td>эль нью</td><td>Труд в работах, где ИИ увеличивает объём выполняемого</td></tr>
+<tr><td>AI</td><td>эй-ай</td><td>Вложение ИИ. Выделено из капитала</td></tr>
+<tr><td>K</td><td>ка</td><td>Остальное оборудование без ИИ</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>L разделилось на два, и K тоже на два. Стало четыре.</p></div></div>
+</div>
+</div>
+
+<h3>Почему один и тот же ИИ действует по-разному</h3>
+<p>Сравним работу на складе и уход за больными. Это сравнение уже появлялось в вопросах главы 2.</p>
+
+<table><thead><tr><th>Работа</th><th>Что делает ИИ</th><th>для людей</th></tr></thead><tbody>
+<tr><td>Подсчёт остатков на складе</td><td>Считает вместо людей</td><td>Человек, который это делал, остаётся без работы</td></tr>
+<tr><td>Записи о состоянии пациента</td><td>Записывает за врачом</td><td>Врач больше времени тратит на пациентов</td></tr>
+<tr><td>Поиск пунктов в договоре</td><td>Находит пункты</td><td>Больше времени на суждение</td></tr>
+</tbody></table>
+
+<p>Первая строка — вытеснение. Вторая и третья — увеличение. Один и тот же ИИ даёт противоположные эффекты в зависимости от типа работы.</p>
+
+<h3>Почему это важно</h3>
+<p>Если объединить всё в одну массу, два эффекта складываются и получается одно среднее. Если оно близко к нулю, вывод звучит как «ИИ не влияет на занятость». Но внутри может происходить так: одни люди вытеснены, а у других объём работы вырос.</p>
+<p>С точки зрения политики это совсем разные истории. Отсутствие эффекта и смесь вытесненных и выигравших требуют разных мер.</p>
+
+<div class="ai"><h4>Комментарий ИИ</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="АбаБот" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">АбаБот</div><p>По данным о занятости в целом ИИ почти не связан с занятостью. Значит, эффекта нет.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Сия" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Сия</div><p>Эти данные были по отдельным работам или сведены вместе?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Дрозофила" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Дрозофила</div><p>Если свели вместе, этот ноль может означать не «ничего не произошло», а «плюс и минус взаимно погасились». Это совсем разные выводы.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Доктор" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Доктор</div><p>Когда получается ноль, нужно быть особенно осторожным. Сначала выяснить, это ноль из-за отсутствия эффекта или из-за того, что два противоположных эффекта наложились.</p></div></div>
+</div>
+
+<h3>Толкование</h3>
+<p>Если разбить факторы на четыре части, картина становится точнее. Но при разбиении возникает новая проблема: кто решает, какая работа к какой группе относится? И сама формула с четырьмя частями не будет вести себя так, как мы хотим. Этому посвящена глава 15.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>ИИ в зависимости от работы может вытеснять людей, а может увеличивать объём работы каждого.</li>
+<li>При объединении в одну массу два направления смешиваются и остаётся только одно среднее.</li>
+<li>Поэтому труд делим на два, капитал делим на два, получаем четыре.</li>
+<li>Если по общим данным эффект равен нулю, сначала нужно выяснить, не компенсируют ли эффекты друг друга.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>В одной компании после внедрения ИИ общее число сотрудников осталось прежним. Можно ли сказать, что «ИИ не повлиял на занятость»?</p>
+<details class="ans"><summary>Показать ответ</summary><p>По одному этому факту нельзя. Даже при 100 сотрудниках состав мог измениться. Если в одной группе сократилось 20 человек, а в другой прибавилось 20, то общее число не меняется, но 20 человек лишились работы, а 20 новых пришли. Нужно смотреть на изменение числа по работам, а не на общее число.</p></details>
+
+<hr>
+<span id="ch13" class="anc"></span>
+<h2 id="s19">Глава 13. Старение может привести к ИИ <a class="alt" href="dialogue.html#ch13">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>До сих пор мы смотрели в одну сторону: старение снижает производительность, ИИ меняет труд. А что если перевернуть стрелку? Не порождает ли старение ИИ?</p>
+
+<h3>Механизм — объясняется тем, что уже пройдено</h3>
+<p>Нового учения не требуется. Формула, полученная в части 2, даёт ответ напрямую.</p>
+<ol>
+<li>Работников становится меньше → люди дорожают → <b>зарплата растёт</b></li>
+<li>Формула из главы 8: K/L = [((1−α)/α) · (w/r)]<sup>σ</sup></li>
+<li>Зарплата растёт → w/r растёт → K/L растёт → <b>движение в сторону машин и ИИ</b></li>
+</ol>
+<p>Таким образом, старение становится <strong>причиной</strong> автоматизации.</p>
+
+<h3>Попробуем с числами</h3>
+<p>Добавим ситуацию, в которой люди дорожают и зарплата растёт. Цена машины остаётся 100 000 вон.</p>
+
+<table><thead><tr><th>Зарплата</th><th>Машин на одного человека</th><th>по сравнению с начальным</th></tr></thead><tbody>
+<tr><td>200 тысяч вон</td><td>1.2114 машины</td><td>—</td></tr>
+<tr><td>220 тысяч вон (+10%)</td><td>1.2909 машины</td><td>+6.6%</td></tr>
+<tr><td>240 тысяч вон (+20%)</td><td>1.3680 машины</td><td>+12.9%</td></tr>
+<tr><td>260 тысяч вон (+30%)</td><td>1.4430 машины</td><td>+19.1%</td></tr>
+</tbody></table>
+
+<p>Чем выше зарплата, тем больше наклон к машинам. Дело не в том, что фабрика любит ИИ, а в том, что люди стали дороже.</p>
+
+<h3>Работа, которая первой показала это направление</h3>
+<p>Acemoglu и Restrepo показали, что в странах, где население стареет быстрее, промышленных роботов внедряли больше. Обычно говорят, что «роботы отнимают работу», но оказывается, что в странах с нехваткой рабочих рук роботов внедряли раньше.</p>
+
+<h3>Что тут усложняет анализ</h3>
+<p>Здесь возникает неприятная проблема. По данным видно, что там, где старение быстрое, автоматизации тоже больше. Но что является причиной?</p>
+
+<table><thead><tr><th>Направление</th><th>Рассказ</th></tr></thead><tbody>
+<tr><td>старение → автоматизация</td><td>людей не хватало, поэтому поставили машины</td></tr>
+<tr><td>автоматизация → старение</td><td>пришли машины, и молодые люди ушли в другое место</td></tr>
+</tbody></table>
+
+<p>Если работают обе стрелки сразу, по одним цифрам их не разделить. Это называется проблемой <strong>обратной причинности</strong>.</p>
+
+<h3>Как их разделить</h3>
+<p>Нужно найти изменение, которое действует только в одном направлении. Например, нынешний уровень старения почти полностью определён числом детей, родившихся 20 лет назад. Число новорождённых 20 лет назад сегодняшние инвестиции в ИИ изменить не могут: во времени назад не влияют.</p>
+<p>Поэтому, если рассматривать связь автоматизации со старением только через «старение, предсказанное числом родившихся 20 лет назад», остаётся одна стрелка. Такая переменная называется <strong>инструментальной переменной</strong>.</p>
+
+<div class="rest"><b>Здесь можно сделать паузу</b>
+<p>Инструментальная переменная сначала трудна для понимания: почему это работает? Пока достаточно запомнить идею: <b>«берут изменение, которое влияет на причину, но не влияет на результат напрямую»</b>. Как это делается на практике, разберём в части 4.</p>
+</div>
+
+<div class="ai"><h4>Комментарий ИИ</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="АбаБот" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">АбаБот</div><p>Я прогнал вместе долю пожилых и число роботов. Корреляция получилась высокая. Значит, роботов стало больше из-за старения.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Моа" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Моа</div><p>А можно обратно: что из-за роботов растёт старение? Цифры-то те же.</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Дрозофила" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Дрозофила</div><p>Можно прочитать и так. Поэтому одной корреляцией ничего не решить. Есть и третья возможность: страна богатая, поэтому и старение быстрое, и роботов много.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Доктор" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Доктор</div><p>Движение вместе и одна вещь вызывает другую — это разные вещи. Корреляцию покажет любая программа, но направление стрелки она не задаёт. Направление должен задать исследователь через план исследования.</p></div></div>
+</div>
+
+<h3>Итог</h3>
+<ul>
+<li>Людей становится меньше, люди дорожают, зарплата растёт, и движение идёт к машинам и ИИ.</li>
+<li>Значит, старение может быть не следствием автоматизации, а её причиной.</li>
+<li>Если работают обе стрелки, по одним данным их не разделить. Это проблема обратной причинности.</li>
+<li>Нужно найти изменение, действующее только в одном направлении (инструментальную переменную).</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Есть данные, что в отраслях с большими инвестициями в ИИ рост занятости ниже. Значит, ИИ уменьшил занятость?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Пока нельзя. Может быть обратное направление: в отрасли, где трудно найти людей, больше инвестируют в ИИ, и эта отрасль по природе не может расширять занятость. Или отрасль сокращается, поэтому и занятость падает, и для выживания инвестируют в ИИ. Чтобы понять, что на самом деле, нужно найти изменение, которое влияет на инвестиции в ИИ, но не влияет на занятость напрямую.</p></details>
+
+<hr>
+<span id="ch14" class="anc"></span>
+<h2 id="s20">Глава 14. Считать ли иммигрантов тем же трудом? <a class="alt" href="dialogue.html#ch14">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>Людей не хватает, поэтому предлагают заполнять их иммиграцией. Но чтобы записать это в формулу, нужно сначала решить одну вещь. Считать ли труд иммигрантов тем же <strong>L</strong>, что и труд местных, или выделить его отдельной буквой?</p>
+<p>Это самый спорный выбор во всей книге.</p>
+
+<h3>Что получается, если объединить</h3>
+<p>Объединим в одну букву L. В пекарне из части 2 было 6,83 человека. Добавим 2 иммигрантов.</p>
+
+<table><thead><tr><th></th><th>Люди</th><th>Булочки</th><th>прибавка хлеба от одного человека</th></tr></thead><tbody>
+<tr><td>До иммиграции</td><td>6.83 человека</td><td>100,0 шт.</td><td>9.12 штуки</td></tr>
+<tr><td>После иммиграции</td><td>8.83 человека</td><td>116.9 штуки</td><td><b>7.84 штуки</b> (−14.0%)</td></tr>
+</tbody></table>
+
+<p>Булок стало больше: было 100, стало 116,9. Но посмотрите на четвёртый пункт. Булок, которые добавляет один человек, стало меньше: с 9,12 до 7,84, то есть на 14%.</p>
+<p>Вспомните условие из главы 8: зарплата привязана к тому, сколько булок добавляет данный человек. Если этот объём сократился на 14%, то <strong>зарплата тоже падает</strong>. Это зарплата работников, которые уже работали.</p>
+<p>Это путь, о котором писал Borjas (2003). Когда в одной квалификационной группе людей становится больше, зарплата этой группы падает.</p>
+
+<h3>Что получается, если разделить</h3>
+<p>Теперь обозначим их разными буквами. Предположим, что труд местных и иммигрантов выполняет не одинаковую работу.</p>
+<p>Тогда приведённый выше расчёт не работает. Даже если иммигрантов становится больше, объём булок, который добавляют местные работники, сокращается не так сильно. Они стоят на разных местах. Более того, если они взаимно дополняют друг друга, зарплата местных может даже вырасти.</p>
+<p>Это путь, о котором писали Ottaviano и Peri (2012).</p>
+
+<h3>Одни данные, разные ответы</h3>
+<table><thead><tr><th></th><th>Сторона Borjas</th><th>Сторона Ottaviano·Peri</th></tr></thead><tbody>
+<tr><td>труд иммигрантов</td><td>объединяем в один L</td><td>выделяем в другой</td></tr>
+<tr><td>основание</td><td>при одинаковом образовании и опыте работа одинаковая</td><td>языки, квалификация и связи различаются, поэтому работы разные</td></tr>
+<tr><td>зарплата местных</td><td>снижается</td><td>почти не снижается или растёт</td></tr>
+<tr><td>в политике</td><td>действовать осторожно</td><td>активно</td></tr>
+</tbody></table>
+
+<p>Для одной страны и одних данных получились противоположные ответы. Причина не в данных, а в том, что <strong>способ объединения был выбран разный</strong>.</p>
+
+<h3>Толкование</h3>
+<p>Что же правильно? Эта книга не объявляет ни один вариант верным. Вместо этого в исследовании нужно сделать следующее.</p>
+<ol>
+<li><b>Указать</b>, как сгруппированы данные</li>
+<li>Посчитать и с противоположной группировкой</li>
+<li>Записать, меняется ли вывод</li>
+</ol>
+<p>Если вывод переворачивается в зависимости от способа группировки, сам этот факт — важный результат. Проблема в том, чтобы скрыть это и показать только одну сторону.</p>
+
+<div class="rest"><b>Что этот выбор значит для Кореи</b>
+<p>В Корее опыт иммиграции короткий, и данных для сравнения мало. Поэтому часто берут зарубежные исследования, а их вывод зависит от того, как в них объединяли труд.</p>
+<p>Если одновременно цитируют «иммиграция снижает зарплаты» и «почти нет влияния», то чаще всего это значит, что в этих исследованиях были разные настройки.</p>
+</div>
+
+<h3>Итог</h3>
+<ul>
+<li>От того, объединять ли труд иммигрантов и местных под одной буквой, зависит вывод.</li>
+<li>При объединении каждый добавленный человек даёт меньше булок, и зарплата падает (Borjas).</li>
+<li>При разделении труд дополняет друг друга, и зарплата почти не падает или растёт (Ottaviano, Peri).</li>
+<li>В исследовании надо указать, как сгруппированы данные, и посчитать с противоположной группировкой.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>На стройке число иностранных работников выросло, а зарплата местных даже повысилась. К какой настройке это ближе?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Ближе к варианту разделения. Они могли взять разные работы и дополнять друг друга. Например, иностранцы делают полевые работы, а местные переходят к надзору, безопасности и управлению техникой, и тогда стоимость их труда растёт. Но возможно и другое объяснение: в тот период строительство бурно росло, и зарплаты росли у всех. Одним фактом это не решить.</p></details>
+
+<hr>
+<span id="ch15" class="anc"></span>
+<h2 id="s21">Глава 15. Проблемы, которые возникают при делении фактора на четыре <a class="alt" href="dialogue.html#ch15">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В главах 11–14 накопился вывод: факторы нужно разделять. Труд на два, капитал на два, итого четыре. Можно ли тогда просто добавить в формулу главы 4 ещё два места?</p>
+
+<h3>Попробуем расширить</h3>
+<p>Если добавить факторы в формулу главы 4, получится следующее.</p>
+
+<div class="eq">Y = A · [ α<sub>1</sub>·L<sub>old</sub><sup>−ρ</sup> + α<sub>2</sub>·L<sub>new</sub><sup>−ρ</sup> + α<sub>3</sub>·AI<sup>−ρ</sup> + α<sub>4</sub>·K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>Мест стало больше. Но ρ остался один.</small></div>
+
+<p>Добавить места несложно. Проблема в ρ. Мы разбили на четыре, а ρ по-прежнему один.</p>
+
+<h3>Что значит, что ρ один</h3>
+<p>В главе 5 мы говорили, что один ρ определяет один σ. Значит, в этой формуле <strong>σ у всех пар факторов одинаков.</strong></p>
+
+<table><thead><tr><th>какая пара</th><th>что нужно на самом деле</th><th>что даёт эта формула</th></tr></thead><tbody>
+<tr><td>работа с процедурой ↔ ИИ</td><td>должно быть высоким (легко заменяется)</td><td>0.667</td></tr>
+<tr><td>работа, дополняемая ИИ ↔ ИИ</td><td>должно быть низким (не заменяется)</td><td>0.667</td></tr>
+<tr><td>обычное оборудование ↔ ИИ</td><td>где-то посередине</td><td>0.667</td></tr>
+</tbody></table>
+
+<p>Рушится идея главы 12. Мы сказали, что «ИИ одни работы замещает, а другие дополняет», но в формуле все замещаются в одинаковой степени.</p>
+<p>Мы разбили на четыре, но сама причина, по которой мы это делали, исчезла.</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Почему</span>Зачем вкладывать формулы друг в друга</h4>
+<p><b>Ситуация</b> Для разных пар факторов нужны разные σ.</p>
+<p><b>Ограничение</b> Если в одной формуле один ρ, то и σ один.</p>
+<p><b>Решение</b> Вкладываем формулы друг в друга. Во внутренней формуле один ρ, во внешней — другой ρ. Так σ становится двумя.</p>
+<p><b>Название</b> Такая вложенная формула называется <b>вложенной CES</b> (nested CES).</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Формула</span>Дуся, которая не любит символы, спрашивает напрямую</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>То есть формула внутри формулы? Как её читать?</p></div></div>
+<p><b>Если смотреть через школьную математику</b> Это сложная функция. Как f(g(x)), где результат внутренней скобки подставляется во внешнюю функцию.</p>
+<table><thead><tr><th>место</th><th>что смешивается</th><th>σ</th></tr></thead><tbody>
+<tr><td>внутреннее</td><td>работа с процедурой ↔ ИИ</td><td>σ<sub>внутр</sub> (высокое)</td></tr>
+<tr><td>внешнее</td><td>внутренний блок ↔ работа, дополняемая ИИ ↔ оборудование</td><td>σ<sub>внешн</sub> (низкое)</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>То есть сначала объединяем то, что хорошо заменяется, а потом эту группу снова смешиваем с остальным снаружи.</p></div></div>
+</div>
+</div>
+
+<h3>Формула</h3>
+<p>Словами: сначала объединяем рутинные работы и ИИ в одну группу. Потом эту группу смешиваем с остальными.</p>
+
+<div class="eq">Y = F( G(L<sub>old</sub>, AI), L<sub>new</sub>, K )
+<small>G — внутренний блок, F — внешний. У каждого свой σ.</small></div>
+
+<p>Если внутри задать большой σ, рутинные работы хорошо замещаются ИИ. Если снаружи задать малый σ, эта группа и другие работы замещаются плохо. Замысел главы 12 теперь выражается в формуле.</p>
+
+<h3>Это не бесплатно</h3>
+<p>Вложив формулы, мы можем описать больше. Но и значений для оценки становится больше.</p>
+
+<table><thead><tr><th></th><th>двухфакторный CES</th><th>вложенный CES</th></tr></thead><tbody>
+<tr><td>что оцениваем</td><td>один σ, один α</td><td>два σ, три и более α</td></tr>
+<tr><td>нужные данные</td><td>Y, K, L, w, r</td><td>занятость и зарплаты по каждой работе отдельно</td></tr>
+<tr><td>что нужно решить</td><td>ничего</td><td>в какой блок отнести каждую работу</td></tr>
+</tbody></table>
+
+<p>Последняя строка особенно неприятна. Данные не говорят, какую работу отнести к «рутинной». Решает исследователь. И этот выбор меняет результат. Структура та же, что и с вопросом об иммигрантах в главе 14.</p>
+
+<h3>Что это исследование может сделать на деле</h3>
+<p>Честно скажем. Чтобы правильно оценить вложенную CES, нужны данные, разбитые по работам, а макроданных Кореи для этого не хватает. Поэтому исследование идёт так.</p>
+<ol>
+<li>Сначала корректно оценим σ одним параметром через двухфакторный CES (часть 4)</li>
+<li>Вложенный CES пробуем только в той мере, в какой позволяют данные</li>
+<li>Там, где не получается, так и пишем</li>
+</ol>
+<p>Не делать выводы громче, чем позволяют данные: вот принцип, которого держится эта книга.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Даже если разбить факторы на четыре, при одном ρ σ у всех пар факторов одинаков.</li>
+<li>Тогда утверждение «ИИ одни работы замещает, другие дополняет» исчезает из формулы.</li>
+<li>Если вложить формулы друг в друга, можно использовать больше одного σ.</li>
+<li>Взамен растёт число величин для оценки и требуемых данных, а исследователю нужно решить, куда отнести каждую работу.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Что изменится, если во вложенном CES внутреннюю группу (рутинный труд, ИИ) заменить на (ИИ, оборудование)?</p>
+<details class="ans"><summary>Показать ответ</summary><p>ИИ тогда рассматривается не как вытесняющий труд, а как один из видов оборудования. Тогда при росте ИИ первым вытесняется не человек, а существующее оборудование. Это совсем другая история, и результат, конечно, меняется. Способ группировки здесь тоже становится допущением. Поэтому нужно указать, как сгруппировано, и посчитать и при другой группировке.</p></details>
+
+<h1 id="s22">Часть 4. Откуда брать числа</h1>
+<blockquote><p>Краткий обзор: 0 гл. постановка вопроса → часть 1 выбор инструмента → часть 2 расчёт числа людей → часть 3 добавляем три фактора → <strong>часть 4 измеряем числа</strong></p></blockquote>
+<figure class="scene"><img src="images/part4_data.webp" alt="На стене висят три связки записей разной толщины. АбаБот берёт верхний лист из тонкой связки, кладёт в копировальный аппарат и складывает одинаковые копии высокой стопкой. Исследователь-дрозофила смотрит на стопку с подозрением. Сия пальцем пересчитывает оригиналы, а Доктор стоит, скрестив руки, и наблюдает." width="1200" height="675" loading="lazy"></figure>
+<p>К части 3 формулы готовы. Теперь нужно подставить реальные числа в буквы. Часть 4 посвящена этому: что брать из Банка Кореи, как сводить данные с разной периодичностью и какие ловушки прячутся в кажущемся большом объёме данных.</p>
+
+<hr>
+<span id="ch16" class="anc"></span>
+<h2 id="s23">Глава 16. Что нужно измерять <a class="alt" href="dialogue.html#ch16">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В функции спроса на труд из главы 9 есть несколько букв: Y, A, L, K, w, r, α, σ. Какие из них берём из данных, а какие нужно вычислять?</p>
+
+<h3>Делятся на две группы</h3>
+<table><thead><tr><th>Буква</th><th>Значение</th><th>Как получить</th></tr></thead><tbody>
+<tr><td>Y</td><td>выпуск</td><td>Берётся из данных</td></tr>
+<tr><td>L</td><td>Труд</td><td>Берётся из данных</td></tr>
+<tr><td>K</td><td>Капитал</td><td>Берётся из данных</td></tr>
+<tr><td>w</td><td>Зарплата</td><td>Берётся из данных</td></tr>
+<tr><td>r</td><td>Стоимость капитала</td><td><b>Нужно построить самостоятельно</b></td></tr>
+<tr><td>α</td><td>Доля труда</td><td>Оценивается</td></tr>
+<tr><td>σ</td><td>эластичность замещения</td><td><b>Оценивается — цель этого исследования</b></td></tr>
+<tr><td>A</td><td>Уровень технологий</td><td>Вычисляется как остаток</td></tr>
+</tbody></table>
+<p>Первые четыре берутся из данных. Нижние четыре — это работа. Среди них r самый трудный.</p>
+
+<h3>Чем измерять труд</h3>
+<p>Начнём с L. В главе 11 мы говорили, что считать нужно не головы, а объём работы. В данных есть два разных показателя.</p>
+<ul>
+<li>Число занятых — сколько людей работают</li>
+<li>Отработанные часы — сколько часов работает каждый</li>
+</ul>
+<p>Объём работы получается, если перемножить эти два показателя. Если брать только число занятых, пропадает всё изменение продолжительности работы. В период, когда сокращалась рабочая неделя (например, после перехода на 52 часа), разница велика.</p>
+
+<div class="eq">L = число занятых × среднемесячные отработанные часы
+<small>Оба показателя можно взять из Банка Кореи.</small></div>
+
+<h3>Как вычислить стоимость капитала r</h3>
+<p>r — это «стоимость использования одной машины в течение года». В таблицах такого показателя нет. Его приходится строить самим.</p>
+<p>Если подумать, годовые издержки использования машины складываются из трёх частей.</p>
+<ol>
+<li><b>Проценты по кредиту</b> — если деньги на машину взяты в долг, за них платят проценты</li>
+<li><b>Вычитаем рост цены</b> — если цены растут, стоимость машины тоже растёт, и это выгода</li>
+<li><b>Износ</b> — машина каждый год стареет</li>
+</ol>
+
+<div class="eq">r = номинальная ставка − ожидаемая инфляция + норма амортизации
+<small>Три части складываются и вычитаются.</small></div>
+
+<h3>Попробуем с числами</h3>
+<p>Пусть номинальная ставка 5%, ожидаемая инфляция 2%, норма амортизации 8%.</p>
+<ol>
+<li>5% − 2% = 3% (реальная ставка)</li>
+<li>3% + 8% = <strong>11%</strong></li>
+</ol>
+
+<div class="rest"><b>Что будет, если брать только ставку</b>
+<p>Если просто подставить 5% вместо r, получим ошибку: фактически 11%, а мы считаем как <b>45% от нужного</b>.</p>
+<p>Тогда отношение цен факторов w/r искажается. При зарплате 200 000 вон правильный расчёт даёт 1,82, а если взять только ставку, получится 4,00. Разница в <b>2,2 раза</b>.</p>
+<p>В главе 8 говорилось, что K/L реагирует на w/r в степени σ. Если входные данные искажены в 2.2 раза, результат тоже искажён. Если построить r грубо, оценка σ будет полностью неверной.</p>
+</div>
+
+<h3>Что обнаружило это исследование</h3>
+<p>Когда мы впервые составляли список данных, r не был в нём. Из 10 таблиц Банка Кореи, которые мы выбрали, были Y, K, L и w, но r не было.</p>
+<p>Без r нельзя построить отношение цен факторов, а без него нельзя оценить σ. То есть <strong>даже базовую CES нельзя было оценить</strong>. Мы добавили 11-й показатель — ставку по кредитам банков.</p>
+<p>Такое случается часто. В формуле буква есть, а в списке данных её не оказалось. Почти всегда одна буква выпадает.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Y, L, K и w берём из данных, r строим сами, α, σ и A оцениваем.</li>
+<li>Труд нужно считать не только по числу людей, но и умножать на отработанные часы, чтобы получить объём работы.</li>
+<li>Стоимость капитала r = номинальная ставка − ожидаемая инфляция + норма амортизации.</li>
+<li>Если брать только ставку, отношение цен факторов искажается более чем вдвое, и оценка σ становится совершенно неверной.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Если взять норму амортизации 4% вместо 8%, как изменится r и соотношение цен факторов?</p>
+<details class="ans"><summary>Показать ответ</summary><p>r = 5% − 2% + 4% = 7%. Соотношение цен факторов 20 ÷ 7 = 2.86, это больше, чем 1.82 при правильном расчёте. Машина выглядит дешевле, чем есть на самом деле, и данные будто бы говорят, что её должны были использовать больше. Норма амортизации различается по типам активов, поэтому нужно указать, какое значение взято, и проверить расчёт с другими значениями.</p></details>
+
+<hr>
+<span id="ch17" class="anc"></span>
+<h2 id="s24">Глава 17. Берём данные из Банка Кореи <a class="alt" href="dialogue.html#ch17">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>Что нужно измерять, мы определили. Но где же эти числа?</p>
+
+<h3>Откуда брать</h3>
+<p>Большинство есть в Системе статистики Банка Кореи (ECOS). У каждой таблицы свой номер, по нему и ищем.</p>
+
+<table><thead><tr><th>Буква в этой книге</th><th>Таблица</th><th>Номер</th><th>Период</th></tr></thead><tbody>
+<tr><td>Y (выпуск)</td><td>ВВП по видам экономической деятельности (реальный)</td><td>200Y106</td><td>Годовая</td></tr>
+<tr><td>K (капитал)</td><td>Чистый запас капитала по видам активов (реальный)</td><td>291Y502</td><td>Квартальная</td></tr>
+<tr><td>L (число людей)</td><td>Экономически активное население</td><td>901Y027</td><td>Месячная</td></tr>
+<tr><td>L (рабочее время)</td><td>Заработная плата и рабочее время по отраслям и размеру предприятий</td><td>901Y052</td><td>Месячная</td></tr>
+<tr><td>w (зарплата)</td><td>Заработная плата и рабочее время по отраслям и размеру предприятий</td><td>901Y052</td><td>Месячная</td></tr>
+<tr><td>Материал для r</td><td>Ставка по кредитам банков депозитов</td><td>121Y006</td><td>Месячная</td></tr>
+<tr><td>Доля пожилых</td><td>Прогнозное население, доля пожилого населения</td><td>901Y028</td><td>Квартальная</td></tr>
+</tbody></table>
+
+<h3>Четыре вещи, на которые стоит обратить внимание при загрузке</h3>
+
+<p><b>Первая. Названия не совпадают.</b> В формуле написано «труд», а в таблицах — «экономически активное население» или «число занятых». Если не записать, какой показатель соответствует какой букве, потом запутаетесь.</p>
+
+<p><b>Второе. Номинальные и реальные значения смешаны.</b> Один и тот же ВВП есть в номинальном и реальном виде. Разница в том, учтён ли рост цен. Для выпуска нужно брать реальные значения. Если взять номинальные, рост цен примут за рост производства.</p>
+
+<p><b>Третье. Смешаны базовые годы.</b> Реальные ряды зависят от того, какой год взят за базу цен. Если склеить ряд с базой 2015 года и ряд с базой 2020 года, в середине получится разрыв.</p>
+
+<p><b>Четвёртое. Есть данные с запаздыванием публикации.</b> Например, запасы капитала обычно публикуются с задержкой примерно в 2 года. Если запросить данные за 2026 год, данные после 2024 года могут быть пусты. Тогда нужно либо сдвинуть конец выборки, либо решить, как заполнять пропуски.</p>
+
+<h3>Один номер, но значения могут отличаться</h3>
+<p>И есть ещё одна проблема: <strong>одну и ту же таблицу, загруженную в разные дни, можно получить с разными значениями.</strong></p>
+<p>Оценки численности населения при появлении новых обследований пересматривают и прошлые значения. Запасы капитала тоже пересчитывают при смене методики. Поэтому фраза «я взял таблицу 901Y028» не определяет, какие именно числа использовались.</p>
+<p>Поэтому в этом исследовании при каждой загрузке данных записываем следующее.</p>
+<ul>
+<li>Дата загрузки</li>
+<li>Базовый год</li>
+<li>Контрольная сумма файла (значение, по которому проверяется, тот же ли файл)</li>
+<li>Начало и конец выборки</li>
+</ul>
+<p>Если это не записать, то через несколько месяцев, запустив тот же код, можно получить другой результат и не понять почему.</p>
+
+<div class="ai"><h4>Комментарий ИИ</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="АбаБот" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">АбаБот</div><p>Я скачал данные и запустил. Прошлогодний результат немного отличался, но в целом похоже, так что нормально.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Моа" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Моа</div><p>Если код не менялся, а результат изменился, значит, поменялись данные?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Дрозофила" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Дрозофила</div><p>Если не записал дату загрузки, не знаешь, что именно поменялось: данные пересмотрели или ты выбрал другой показатель.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Доктор" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Доктор</div><p>Самая опасная фраза — «примерно похоже, значит, годится». Если не можешь объяснить, почему результаты отличаются, у тебя нет оснований доверять ни одному из них. Записать дату загрузки занимает 10 секунд.</p></div></div>
+</div>
+
+<h3>Итог</h3>
+<ul>
+<li>Нужные данные в основном есть в Системе статистики Банка Кореи (ECOS) под номерами таблиц.</li>
+<li>Названия букв в формуле и пункты таблиц не совпадают, поэтому заранее составляем таблицу соответствия.</li>
+<li>Нужно проверить номинальные и реальные значения, базовый год и задержку публикации.</li>
+<li>Даже с одним номером таблицы значения могут отличаться в зависимости от даты загрузки, поэтому записываем дату и базовый год.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Что будет, если вместо реального ВВП использовать номинальный?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Рост цен будет засчитан как рост производства. На деле могли произвести то же количество хлеба, а из-за роста цены на хлеб сумма выросла. Тогда получится, что труд не вырос, а производство выросло, и технический уровень A будет посчитан как выросший. Зарплату тоже нужно считать без учёта роста цен.</p></details>
+
+<hr>
+<span id="ch18" class="anc"></span>
+<h2 id="s25">Глава 18. Как свести данные с разной периодичностью <a class="alt" href="dialogue.html#ch18">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>Если снова посмотреть на таблицу из главы 17, периодичность разная. Доля пожилых публикуется раз в год, ВВП раз в три месяца, число занятых раз в месяц. Как собрать их в одну таблицу?</p>
+
+<h3>Разбор на маленьком примере</h3>
+<p>Посмотрим с января 2010 по март 2026. Число наблюдений у разных данных разное.</p>
+
+<table><thead><tr><th>Данные</th><th>Период</th><th>Число наблюдений</th></tr></thead><tbody>
+<tr><td>Доля пожилых</td><td>Квартальная</td><td>17</td></tr>
+<tr><td>Реальный ВВП</td><td>Годовая</td><td>65</td></tr>
+<tr><td>Число занятых</td><td>Месячная</td><td>195</td></tr>
+</tbody></table>
+
+<p>Нельзя положить рядом 17, 65 и 195 строк в одну таблицу. Их нужно выровнять.</p>
+
+<h3>Два способа</h3>
+
+<p><b>Способ 1. Выравнивание по длинной стороне (растянуть до месяцев)</b></p>
+<p>Годовое значение записываем в каждый из 12 месяцев этого года. Квартальное значение записываем в каждый из 3 месяцев этого квартала. Тогда всего получается 195 строк.</p>
+
+<table><thead><tr><th>Год-месяц</th><th>Доля пожилых (годовая)</th><th>ВВП (квартальный)</th><th>Число занятых (месячное)</th></tr></thead><tbody>
+<tr><td>2010-01</td><td>11.0</td><td>278</td><td>2,320</td></tr>
+<tr><td>2010-02</td><td>11.0</td><td>278</td><td>2,335</td></tr>
+<tr><td>2010-03</td><td>11.0</td><td>278</td><td>2,380</td></tr>
+<tr><td>2010-04</td><td>11.0</td><td>285</td><td>2,405</td></tr>
+</tbody></table>
+
+<p>Два левых показателя повторяются. Доля пожилого населения одинакова все двенадцать месяцев, ВВП одинаков три месяца подряд. Меняется только правый столбец, и то каждый месяц.</p>
+
+<p><b>Способ 2. Выравнивание по короткой стороне (сжать до квартала или года)</b></p>
+<p>Месячные данные усредняем по три месяца и получаем квартальные. Тогда получается 65 строк. Строк меньше, но повторяющихся значений нет.</p>
+
+<h3>Какой способ лучше</h3>
+<table><thead><tr><th></th><th>Растягиваем до месяцев</th><th>Сжимаем до кварталов</th></tr></thead><tbody>
+<tr><td>Число строк</td><td>195</td><td>65</td></tr>
+<tr><td>Динамика месячных данных</td><td>Сохраняется</td><td>Сглаживается средним</td></tr>
+<tr><td>Повторяющиеся значения</td><td>Много</td><td>Нет</td></tr>
+<tr><td>Стандартная ошибка</td><td><b>Ложно уменьшается</b></td><td>Получается правильно</td></tr>
+</tbody></table>
+
+<p>Последняя строка и есть проблема. Если перевести всё в месячные данные, строк станет 195, но реальной информации о доле пожилых по-прежнему останется всего на 17 значений. Просто одно и то же значение записано двенадцать раз.</p>
+<p>Но статистические программы этого не знают. Если получат 195 строк, будут считать 195 различных наблюдений. Что тогда произойдёт, увидим в главе 19.</p>
+
+<h3>Способ, который выбрало это исследование</h3>
+<p>Растягиваем до месяцев. Но делаем две вещи вместе.</p>
+<ol>
+<li>Применяем метод коррекции стандартных ошибок (глава 19)</li>
+<li>В каждой таблице результатов <b>указываем число строк и число реальных наблюдений</b></li>
+</ol>
+<p>Второе важно. Если написать только «наблюдений 195», читатель введётся. Нужно писать: «строк 195, реальных наблюдений доли пожилых 17».</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Чтобы собрать годовые, квартальные и месячные данные в одну таблицу, нужно выровнять периодичность.</li>
+<li>При выравнивании по длинной стороне (растягивание до месяцев) строк становится больше, но значения повторяются.</li>
+<li>При выравнивании по короткой стороне (сжатие до квартала) строк становится меньше, но повторов нет.</li>
+<li>При растягивании до месяцев обязательно нужно применять коррекцию стандартных ошибок и указывать реальное число наблюдений.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>При растягивании квартального ВВП до месяцев есть ли другой способ, кроме повторения одного значения три раза?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Есть способ плавно интерполировать промежуточные значения. Например, плавно соединить значения первого и второго кварталов. Но такие промежуточные значения не наблюдались, а построены. Поэтому информация не увеличилась. И результат будет зависеть от метода построения, то есть возникнет ещё один выбор. В этом исследовании выбран простой вариант: повторять одно и то же значение, и это прямо оговорено.</p></details>
+
+<hr>
+<span id="ch19" class="anc"></span>
+<h2 id="s26">Глава 19. Почему 195 строк — это не 195 единиц информации <a class="alt" href="dialogue.html#ch19">Смотреть как диалог →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>В главе 18 мы растянули данные до месяцев и получили 195 строк. Статистическая программа пишет «наблюдений 195». Можно ли этому верить?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Почему</span>Зачем нужна отдельная глава</h4>
+<p><b>Ситуация</b> Когда данные растягиваются, результаты статистики выглядят лучше. p-значение уменьшается, и появляется слово «статистически значимо».</p>
+<p><b>Проблема</b> Этот «прирост» не настоящий. Вы просто продублировали те же значения, а программа считает их как новые данные.</p>
+<p><b>Почему это опасно</b> Результат не неверный на вид, а <b>неверный, но выглядящий правильным</b>. Это опаснее, потому что его трудно заметить.</p>
+<p><b>Поэтому</b> прежде чем считать числа, стоит заранее увидеть эту ловушку.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Формула</span>Дуся, которая не любит символы, спрашивает напрямую</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Что такое стандартная ошибка? Это то же самое, что ошибка?</p></div></div>
+<p><b>Сначала словами</b> Это размах, на который может колебаться оценённое значение. Если заново собрать данные и пересчитать, значение немного изменится; вот этот разброс и есть размах.</p>
+<table><thead><tr><th>Термин</th><th>Значение</th></tr></thead><tbody>
+<tr><td>Оценка</td><td>Значение, найденное по данным. Пример: σ = 0.9</td></tr>
+<tr><td>Стандартная ошибка</td><td>Разброс этого значения, например 0.1</td></tr>
+<tr><td>Значимо</td><td>Значимо</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Хару" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Хару</div><p>Даже с учётом колебания можно утверждать, что значение не равно нулю</p></div></div>
+</div>
+</div>
+
+<h3>Попробуем сами</h3>
+<p>Чтобы не ограничиться словами, создадим два числовых ряда, никак не связанных друг с другом, и проверим.</p>
+<ol>
+<li>Создаём два ряда чисел по 17 значений в каждом (как будто годовые данные)</li>
+<li>Считаем, объясняет ли один ряд другой → разумеется, связи быть не должно</li>
+<li>Размножить каждое число двенадцать раз, получить 204 (как при растягивании до месяцев)</li>
+<li>Считаем заново</li>
+<li>Повторяем это 4 000 раз и смотрим среднее</li>
+</ol>
+
+<h3>Результат</h3>
+<table><thead><tr><th></th><th>Годовых 17</th><th>Месячных 204</th></tr></thead><tbody>
+<tr><td>Стандартная ошибка (колебание)</td><td>0.2592</td><td><b>0.0706</b></td></tr>
+<tr><td>по сравнению с начальным</td><td>—</td><td>Уменьшилась в 3.67 раза</td></tr>
+<tr><td><b>Доля ошибочных заключений «есть связь», хотя её нет</b></td><td>6.7%</td><td><b>61.0%</b></td></tr>
+</tbody></table>
+
+<p>Посмотрите на строку ниже. Между двумя рядами чисел нет никакой связи. Однако при переходе к месячным данным в <strong>шести случаях из десяти</strong> программа заявила, что связь «есть». В норме такое должно случаться примерно в одном из двадцати (5%).</p>
+
+<div class="rest"><b>Почему 3.67 раза</b>
+<p>Если увеличить данные, стандартная ошибка обычно уменьшается обратно пропорционально квадратному корню из числа наблюдений. Увеличили в 12 раз, значит, √12 ≈ 3.46 раза. Фактически получилось 3.67.</p>
+<p>Но проблема в том, что уменьшение происходит <b>не из-за появления новой информации</b>. Одно и то же значение записали двенадцать раз, а программа считает это двенадцатью новыми наблюдениями.</p>
+</div>
+
+<details class="code"><summary>Хотите повторить сами (необязательно)</summary>
+<pre>python src/00b_standard_error_demo.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Если запустить эту команду из репозитория, получатся те же числа из таблицы выше. Seed генератора случайных чисел зафиксирован, поэтому сколько раз ни запускай, результат будет одинаковым.</p>
+</details>
+
+<h3>Как этого избежать</h3>
+<p>Есть два способа.</p>
+<ol>
+<li><b>Скорректировать стандартную ошибку</b> — можно пересчитать размах с учётом того, что соседние значения похожи друг на друга. При большом числе повторов размах автоматически увеличится.</li>
+<li><b>Уменьшить частоту</b> — перейти к квартальным или годовым данным. Строк станет меньше, зато нет ложной информации.</li>
+</ol>
+<p>И в любом случае в таблице результатов укажите <strong>и число строк, и число реальных наблюдений</strong>.</p>
+
+<div class="ai"><h4>Комментарий ИИ</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="АбаБот" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">АбаБот</div><p>Я запустил, p-значение 0.001. Очень уверенно. И наблюдений 195.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Сия" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Сия</div><p>Сколько из этих 195 различных значений?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Дрозофила" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Дрозофила</div><p>По доле пожилых — 17. Остальные 178 — копии. И это 0.001 может появиться благодаря копиям.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Доктор" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Доктор</div><p>Ни статистическая программа, ни ИИ не скажут «эта строка — копия». Они считают то, что им дали. Если p-значение получилось очень маленьким, прежде чем радоваться, проверьте, сколько на самом деле независимых наблюдений.</p></div></div>
+</div>
+
+<h3>Толкование</h3>
+<p>Урок этой главы не в одном статистическом приёме. Это <strong>привычка сомневаться, когда результат выглядит слишком хорошо</strong>.</p>
+<p>Когда вы увеличиваете данные, числа становятся «красивее». P-значение уменьшается, появляются звёздочки, и это выглядит удобно для статьи. Однако нужно отдельно проверить, связано ли это улучшение с самими данными или со способом их обработки.</p>
+
+<h3>Итог</h3>
+<ul>
+<li>Добавление строк не добавляет информации. Это просто копии одних и тех же значений.</li>
+<li>Но статистическая программа считает копии за новые наблюдения и ложно уменьшает стандартную ошибку.</li>
+<li>В имитационном эксперименте, где связи нет вовсе, в 61% случаев было объявлено «значимо».</li>
+<li>Нужно скорректировать стандартную ошибку или уменьшить частоту данных, а также указывать и число строк, и число реальных наблюдений.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>В одной статье написано «2400 наблюдений». Достаточно ли этого, чтобы считать данные достаточными?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Нельзя. Если годовые данные 20 стран за 10 лет растянуть до месяцев, получится 20 × 10 × 12 = 2400. Реальной информации — 200. Важно смотреть не на число, а на то, какая периодичность использовалась и как её совмещали. Похожая проблема возникает, если одни и те же регионы посчитаны много раз.</p></details>
+
+<hr>
+<span id="ch20" class="anc"></span>
+<h2 id="s27">Глава 20. Как оценивать <a class="alt" href="dialogue.html#ch20">Смотреть в диалоге →</a></h2>
+
+<h3>Вопрос этой главы</h3>
+<p>Данные готовы. Как теперь получить σ?</p>
+
+<h3>Самый простой способ</h3>
+<p>Вернёмся к формуле из главы 8.</p>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup></div>
+
+<p>В этой формуле искомое σ находится в показателе степени. Работать с этим неудобно, поэтому возьмём логарифм обеих частей.</p>
+
+<div class="rest"><b>Повтор за 30 секунд — логарифм</b>
+<p>Логарифм выносит показатель вперёд. Логарифм от 3<sup>2</sup> равен 2 × (логарифм от 3). Умножение превращается в сложение, степень — в умножение.</p>
+<p>Поэтому, когда нужно достать значение, спрятанное в показателе, берут логарифм.</p>
+</div>
+
+<div class="eq">ln(K/L) = константа + σ · ln(w/r)
+<small>σ спустилось из показателя и теперь умножается.</small></div>
+
+<h3>Что означает эта формула</h3>
+<p>Это уравнение прямой. Если по горизонтальной оси отложить ln(w/r), а по вертикальной ln(K/L), то <strong>наклон равен σ</strong>.</p>
+<p>Дальше всё просто: каждый месяц отмечаем две величины точкой, проводим прямую, которая лучше всего проходит через точки, и считываем её наклон. Этот наклон и есть σ.</p>
+
+<table><thead><tr><th>место</th><th>Что означает</th></tr></thead><tbody>
+<tr><td>Ось X</td><td>ln(w/r) — во сколько раз труд дороже машины</td></tr>
+<tr><td>Ось Y</td><td>ln(K/L) — сколько машин приходится на одного работника</td></tr>
+<tr><td>Наклон</td><td><b>σ — то, что мы ищем в этом исследовании</b></td></tr>
+<tr><td>Свободный член</td><td>Через него обратно вычисляется α</td></tr>
+</tbody></table>
+
+<h3>Почему так нельзя — три причины</h3>
+
+<p><b>Первая: вмешивается тренд.</b> С развитием технологий даже при неизменном соотношении цен факторов доля машин растёт. Если это движение тоже попадёт в σ, σ окажется завышенным. Поэтому добавляют ещё один член, зависящий от времени.</p>
+
+<p><b>Вторая: зарплата и занятость определяют друг друга.</b> Зарплата может расти и поэтому сокращать число работников, а может расти из-за нехватки работников. Это та же проблема обратной причинности, что и в главе 13. Нужно найти изменение, которое действует только в одном направлении.</p>
+
+<p><b>Третья: значения смешиваются из-за единиц измерения.</b> α и σ перепутаны между собой, и то, как они разделятся, зависит от выбранной единицы. Тогда периоды нельзя сравнивать. Это исследование хочет понять, вырос ли σ после 2015 года, так что без сопоставимости ничего не получится.</p>
+
+<h3>Как решить третью проблему</h3>
+<p>Можно взять точку в середине выборки за базовую и пересчитать все значения относительно неё. Тогда α и σ разделятся, и периоды станут сопоставимыми.</p>
+<p>Без этого нельзя просто сравнить два числа, например «в первой половине 2010-х σ был 0,8, а во второй 1,1». Это значит, что мерили разными линейками.</p>
+
+<h3>Порядок работы в этом исследовании</h3>
+<ol>
+<li><b>Сначала простой способ</b> — найти σ по приведённому выше уравнению прямой. Стандартную ошибку корректируем методом из главы 19.</li>
+<li><b>Потом с опорной точкой</b> — пересчитываем так, чтобы периоды можно было сравнивать.</li>
+<li><b>Разбираемся с обратной причинностью</b> — применяем инструментальные переменные из главы 13.</li>
+<li><b>Делим по периодам</b> — отдельно до и после 2015 года, отдельно до и после 2022 года.</li>
+<li><b>Проверяем на устойчивость</b> — меняем определение труда (только число людей, квартальная периодичность, без периода COVID) и смотрим, меняется ли результат.</li>
+</ol>
+<p>Пятый пункт важен. Если небольшое изменение спецификации переворачивает вывод, значит, вывод происходит от спецификации, а не от данных.</p>
+
+<h3>Где мы сейчас</h3>
+<p>Честно скажу: на момент написания этой книги <strong>данные ещё не собраны полностью.</strong> Поэтому назвать значение σ пока нельзя.</p>
+<p>Все числа в этом разборе созданы для иллюстрации. 100 булочек, 6,83 человека, σ = 0,667 — всё это условные значения. Реальное σ для Кореи можно узнать, только собрав и обработав данные.</p>
+<p>Пятая часть предназначена для результатов. Сейчас она пуста.</p>
+
+<div class="rest"><b>Почему сначала пустое, а потом открываем</b>
+<p>Можно показать всё сразу после получения результатов. Но тогда читатель получит формулы и результаты одновременно и не сможет понять, из каких допущений они получились.</p>
+<p>Если сначала записать формулы и допущения, потом можно проверить, что число получено именно из этих допущений. А также исключить подгонку допущений под результат.</p>
+</div>
+
+<h3>Итог</h3>
+<ul>
+<li>Если взять логарифм от формулы из главы 8, получится уравнение прямой, и её наклон равен σ.</li>
+<li>Если использовать это напрямую, в расчёт вмешаются тренд, обратная причинность и проблема единиц.</li>
+<li>Нужно добавить член тренда, использовать инструментальные переменные и пересчитать относительно базовой точки.</li>
+<li>Нужно проверить, сохраняется ли вывод при изменении спецификации.</li>
+<li>На момент написания книги данные собраны не полностью, а пятая часть пуста.</li>
+</ul>
+
+<h3>Проверочный вопрос</h3>
+<p>Провели прямую, наклон 1.3. Можно сразу написать «σ для Кореи = 1.3»?</p>
+<details class="ans"><summary>Показать ответ</summary><p>Рано. Нужно проверить как минимум три вещи. Первое: скорректирована ли стандартная ошибка? Если нет, нельзя верить тому, что 1.3 отличается от нуля. Второе: включён ли трендовый член? Если нет, эффект технологического прогресса может попасть в σ. Третье: если поменять определение труда, остаётся ли около 1.3? Если при изменении определения получается 0.7, то 1.3 — не из данных, а из определения.</p></details>
+
+<h1 id="s28">Путь, который мы прошли</h1>
+<p>К четвёртой части формулы и данные наконец встретились.</p>
+<ol>
+<li>Глава 0 — в Корее больше беспокоятся о нехватке рабочих рук. Направление вопроса отличается от западного.</li>
+<li>Глава 1 — чтобы не говорить на ощупь, нужна формула, связывающая вход и выход.</li>
+<li>Глава 2 — главное: насколько изогнута кривая комбинаций, дающих одинаковый выпуск.</li>
+<li>Глава 3 — самая распространённая функция Кобба-Дугласа фиксирует это значение как 1.</li>
+<li>Глава 4 — CES оставляет это место пустым под буквой ρ.</li>
+<li>Глава 5 — σ, эластичность замещения, — это ρ, переписанный удобно для чтения.</li>
+<li>Глава 6 — когда значения подставлены, фирма выбирает комбинацию с наименьшими издержками.</li>
+<li>Глава 7 — то, что нужно соблюдать, включаем в формулу и получаем одну задачу.</li>
+<li>Глава 8 — разделив два условия, получаем оптимальную пропорцию факторов.</li>
+<li>Глава 9 — соединив пропорцию с ограничением по выпуску, получаем число людей.</li>
+<li>Глава 10 — при росте зарплаты число людей снижается на σ, умноженное на долю машин.</li>
+<li>Глава 11 — старение входит двумя путями: через число людей и через эффективный труд.</li>
+<li>Глава 12 — ИИ в зависимости от задачи может вытеснять, а может и дополнять.</li>
+<li>Глава 13 — старение может быть причиной автоматизации. Направление стрелки по одним данным не определить.</li>
+<li>Глава 14 — объединять или разделять труд мигрантов — от этого зависит вывод.</li>
+<li>Глава 15 — одного увеличения факторов мало, нужно наслаивать уравнения.</li>
+<li>Глава 16 — Y, L, K, w берём из данных, r строим, σ оцениваем.</li>
+<li>Глава 17 — берём по номерам таблиц Банка Кореи и записываем дату загрузки.</li>
+<li>Глава 18 — совмещаем данные разной периодичности в одной таблице.</li>
+<li>Глава 19 — увеличение строк не добавляет информации. Стандартную ошибку нужно корректировать.</li>
+<li>Глава 20 — логарифм превращает задачу в прямую, а её наклон — это σ.</li>
+</ol>
+
+<h3>Что оставили третья и четвёртая части</h3>
+<p>В третьей части почти нет новых формул. Зато появилось больше <strong>того, что нужно решить заранее</strong>.</p>
+<table><thead><tr><th>что нужно решить</th><th>Глава</th><th>Если не решить</th></tr></thead><tbody>
+<tr><td>Считать людей по головам или по объёму работы?</td><td>Глава 11</td><td>Эффект старения учтён только наполовину</td></tr>
+<tr><td>Объединять ИИ с оборудованием или держать отдельно?</td><td>Глава 12</td><td>Эффект вытеснения и эффект дополнения взаимно гасятся</td></tr>
+<tr><td>Направление стрелки между старением и автоматизацией</td><td>Глава 13</td><td>Корреляцию ошибочно принимаем за причинность</td></tr>
+<tr><td>Труд мигрантов объединять или разделять?</td><td>Глава 14</td><td>Знак эффекта зарплаты переворачивается</td></tr>
+<tr><td>В какую группу относить каждую задачу?</td><td>Глава 15</td><td>Нельзя записать наложенное уравнение</td></tr>
+</tbody></table>
+<p>Ни одно из этих пяти решений не диктуется данными. Их принимает исследователь, и от них зависит вывод. В четвёртой части к ним добавился выбор, связанный с данными.</p>
+
+<table><thead><tr><th>что нужно решить</th><th>Глава</th><th>Если не решить</th></tr></thead><tbody>
+<tr><td>Как построить стоимость капитала r?</td><td>Глава 16</td><td>Соотношение цен факторов ошибается более чем в 2 раза</td></tr>
+<tr><td>Растягивать периодичность до месяцев или сжимать до кварталов?</td><td>Глава 18</td><td>Стандартная ошибка ложно уменьшается</td></tr>
+<tr><td>Корректировать ли стандартную ошибку?</td><td>Глава 19</td><td>Отсутствующая связь выглядит значимой</td></tr>
+<tr><td>Брать ли опорную точку?</td><td>Глава 20</td><td>Периоды нельзя сравнивать между собой</td></tr>
+</tbody></table>
+
+<h3>Что будет в пятой части</h3>
+<p>Пятая часть предназначена для результатов оценивания. Сейчас она пуста, потому что данные ещё не собраны полностью.</p>
+<p>Содержание уже определено.</p>
+<ul>
+<li>Оценка σ, её стандартная ошибка, число строк и реальное число наблюдений</li>
+<li>σ по периодам — около 2015 года и около 2022 года</li>
+<li>Связь доли пожилых с производительностью и капиталоёмкостью</li>
+<li>Сохраняется ли вывод при изменении настроек</li>
+</ul>
+<p>Названия пунктов таблиц записаны заранее, поэтому после оценивания останется только вписать числа.</p>
+
+<div class="say"><img class="av" src="images/chars/doctor_E16.webp" alt="Доктор" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Доктор</div><p>Это всё, что нужно решить до того, как считать числа. Получилось девять пунктов. Их много, но если не записать их заранее и сразу начать считать, позже будет невозможно понять, вытекает ли вывод из данных или из допущений.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Дрозофила" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Дрозофила</div><p>И перечитай главу 19. Самое опасное — когда результат выглядит слишком хорошо.</p></div></div>
+
+<div class="pager"><span><a href="practice/index.html">Последняя глава · Практикум →</a></span><span>Часть 5 заполним после сбора всех данных · <a href="index.html#map">Смотреть ход работы</a></span></div>
+
+</main></div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "textbook", "nodes": [{"id": "lab:concept/production-function", "type": "Concept", "label": {"ko": "생산함수", "en": "production function"}, "page": "textbook", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수."}}, {"id": "lab:concept/standard-error", "type": "Concept", "label": {"ko": "표준오차", "en": "standard error", "ru": "Стандартная ошибка"}, "page": "textbook", "anchor": "#s26", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다."}}, {"id": "lab:term/assumption", "type": "Term", "label": {"ko": "가정", "en": "assumption"}, "page": "textbook", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석을 위해 단순하게 정한 조건."}}, {"id": "lab:term/relationship", "type": "Concept", "label": {"ko": "관계", "en": "relationship", "ru": "Отношения"}, "page": "textbook", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "개체와 개체 사이의 연관. ERD에서 마름모."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "textbook", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/cost-of-capital", "type": "Concept", "label": {"ko": "자본비용", "en": "Cost of capital", "ru": "Стоимость капитала"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "ru": "Наклон"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ru": "Статус"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "demand"}, "page": "textbook", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계."}}, {"id": "lab:concept/policy-table", "type": "Concept", "label": {"ko": "정책(받기·서기 표)", "en": "Policy table"}, "page": "textbook", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "상황 200개마다 받기·서기를 정한 표."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "textbook", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/depreciation", "type": "Concept", "label": {"ko": "감가상각", "en": "depreciation"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "textbook", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/optimization", "type": "Concept", "label": {"ko": "최적화(최솟값 찾기)", "en": "Optimization"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가장 좋은(여기서는 가장 낮은) 곳을 찾는 일."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "textbook", "anchor": "#s19", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/nominal-vs-real", "type": "Concept", "label": {"ko": "명목과 실질", "en": "nominal vs real"}, "page": "textbook", "anchor": "#s24", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양."}}, {"id": "lab:term/lagrange-multiplier", "type": "Concept", "label": {"ko": "라그랑주 승수", "en": "Lagrange multiplier"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "제약을 1 늘릴 때 최적값의 변화. 비용최소화에서는 한계비용."}}, {"id": "lab:topic/production-function", "type": "Topic", "label": {"ko": "생산함수", "en": "Production function"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/sampling-distribution-mean", "type": "Topic", "label": {"ko": "표본평균의 분포", "en": "Sampling distribution of the mean"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/economic-models-assumptions", "type": "Topic", "label": {"ko": "모형과 가정", "en": "Economic models and assumptions"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cost-of-capital", "type": "Topic", "label": {"ko": "자본비용", "en": "Cost of capital", "ru": "Стоимость капитала"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ru": "рекуррентная нейронная сеть"}, "page": "textbook", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/demand-supply-curves", "type": "Topic", "label": {"ko": "수요·공급 곡선", "en": "Demand and supply curves"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/reward", "type": "Topic", "label": {"ko": "보상", "en": "Reward"}, "page": "textbook", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/depreciation", "type": "Topic", "label": {"ko": "감가상각", "en": "Depreciation"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/nominal-real", "type": "Topic", "label": {"ko": "명목과 실질", "en": "Nominal and real"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/lagrange-multipliers", "type": "Topic", "label": {"ko": "라그랑주 승수", "en": "Lagrange multipliers"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/production-function", "p": "lab:broader", "o": "lab:topic/production-function", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/standard-error", "p": "lab:broader", "o": "lab:topic/sampling-distribution-mean", "anchor": "#s26", "confidence": "medium"}, {"s": "lab:term/assumption", "p": "lab:broader", "o": "lab:topic/economic-models-assumptions", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:term/relationship", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/cost-of-capital", "p": "lab:broader", "o": "lab:topic/cost-of-capital", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/demand-supply-curves", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:concept/policy-table", "p": "lab:broader", "o": "lab:topic/reward", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/depreciation", "p": "lab:broader", "o": "lab:topic/depreciation", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/optimization", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s19", "confidence": "medium"}, {"s": "lab:concept/nominal-vs-real", "p": "lab:broader", "o": "lab:topic/nominal-real", "anchor": "#s24", "confidence": "medium"}, {"s": "lab:term/lagrange-multiplier", "p": "lab:broader", "o": "lab:topic/lagrange-multipliers", "anchor": "#s12", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"친절한 기본서 — 일할 사람이 줄어든다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"일할 사람이 줄어든다","schema:about":[{"@id":"lab:concept/production-function"},{"@id":"lab:concept/standard-error"},{"@id":"lab:term/assumption"},{"@id":"lab:term/relationship"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/production-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"production function","@language":"en"}],"skos:definition":[{"@value":"투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/production-function"}],"skos:broader":[{"@id":"lab:topic/production-function"}]},{"@id":"lab:concept/standard-error","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준오차","@language":"ko"},{"@value":"standard error","@language":"en"}],"skos:definition":[{"@value":"같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s26","lab:broader":[{"@id":"lab:topic/sampling-distribution-mean"}],"skos:broader":[{"@id":"lab:topic/sampling-distribution-mean"}]},{"@id":"lab:term/assumption","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"가정","@language":"ko"},{"@value":"assumption","@language":"en"}],"skos:definition":[{"@value":"분석을 위해 단순하게 정한 조건.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/economic-models-assumptions"}],"skos:broader":[{"@id":"lab:topic/economic-models-assumptions"}]},{"@id":"lab:term/relationship","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"관계","@language":"ko"},{"@value":"relationship","@language":"en"}],"skos:definition":[{"@value":"개체와 개체 사이의 연관. ERD에서 마름모.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/cost-of-capital","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/cost-of-capital"}],"skos:broader":[{"@id":"lab:topic/cost-of-capital"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"demand","@language":"en"}],"skos:definition":[{"@value":"일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/demand-supply-curves"}],"skos:broader":[{"@id":"lab:topic/demand-supply-curves"}]},{"@id":"lab:concept/policy-table","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정책(받기·서기 표)","@language":"ko"},{"@value":"Policy table","@language":"en"}],"skos:definition":[{"@value":"상황 200개마다 받기·서기를 정한 표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/reward"}],"skos:broader":[{"@id":"lab:topic/reward"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/depreciation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"depreciation","@language":"en"}],"skos:definition":[{"@value":"유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/depreciation"}],"skos:broader":[{"@id":"lab:topic/depreciation"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/optimization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최적화(최솟값 찾기)","@language":"ko"},{"@value":"Optimization","@language":"en"}],"skos:definition":[{"@value":"가장 좋은(여기서는 가장 낮은) 곳을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s19","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/nominal-vs-real","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"nominal vs real","@language":"en"}],"skos:definition":[{"@value":"명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s24","lab:broader":[{"@id":"lab:topic/nominal-real"}],"skos:broader":[{"@id":"lab:topic/nominal-real"}]},{"@id":"lab:term/lagrange-multiplier","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라그랑주 승수","@language":"ko"},{"@value":"Lagrange multiplier","@language":"en"}],"skos:definition":[{"@value":"제약을 1 늘릴 때 최적값의 변화. 비용최소화에서는 한계비용.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/lagrange-multipliers"}],"skos:broader":[{"@id":"lab:topic/lagrange-multipliers"}]},{"@id":"lab:topic/production-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"Production function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/sampling-distribution-mean","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"표본평균의 분포","@language":"ko"},{"@value":"Sampling distribution of the mean","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/economic-models-assumptions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"모형과 가정","@language":"ko"},{"@value":"Economic models and assumptions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/cost-of-capital","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/demand-supply-curves","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"수요·공급 곡선","@language":"ko"},{"@value":"Demand and supply curves","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/reward","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Reward","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/depreciation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"Depreciation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/nominal-real","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"Nominal and real","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/lagrange-multipliers","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"라그랑주 승수","@language":"ko"},{"@value":"Lagrange multipliers","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Учебник с пояснениями — Работников становится меньше", "number": "04", "series": "Людей для работы становится меньше", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:concept/standard-error", "lab:term/assumption", "lab:term/relationship", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/textbook.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 친절한 기본서 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "친절한 기본서 — 일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 친절한 기본서 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["ru"], "translationOf": "textbook.html"}</script>
+<!-- /lab-kg:body -->
+<footer>Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo<br><small>Изображения персонажей: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<script>(()=>{let moved=false;addEventListener('wheel',()=>moved=true,{once:true});addEventListener('touchmove',()=>moved=true,{once:true});const go=()=>{if(moved||!location.hash)return;const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()};addEventListener('load',()=>{go();setTimeout(go,600)})})();</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

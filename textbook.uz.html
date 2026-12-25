@@ -1,0 +1,1614 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "textbook.html", "en": "textbook.en.html", "zh": "textbook.zh.html", "ja": "textbook.ja.html", "uz": "textbook.uz.html", "ru": "textbook.ru.html", "vi": "textbook.vi.html"}, "cur": "uz", "auto": true, "key": "aging_ai_labor_research_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oddiy darslik — Odamlar kamayib bormoqda</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="Ishlab chiqarish funksiyasi va almashtirish elastikligi kichik raqamlar bilan boshidan. Odamlar kamayganda mashina va AI bilan qancha oʻrnini toʻldirish mumkinligini hisoblaymiz.">
+<meta property="og:title" content="Oddiy darslik — Odamlar kamayib bormoqda"><meta property="og:image" content="images/og.jpg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.why2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;max-width:860px}
+.wbox{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.wbox.q{border-color:#cfd9e6;background:#f7fafd}
+.wbox h4{margin:0 0 10px;font-size:15px}
+.wbox h4 .tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:7px;padding:1px 8px;margin-right:7px;vertical-align:2px}
+.wbox.q h4 .tag{background:#1D9E75}
+.wbox p{margin:6px 0;font-size:14.5px;line-height:1.75;max-width:none}
+.wbox ol,.wbox ul{margin:6px 0;padding-left:20px;font-size:14.5px;line-height:1.75}
+.wbox li{max-width:none}
+.wbox table{font-size:13.5px;margin:8px 0}
+.eq{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:16px;line-height:1.9;text-align:center;max-width:760px;overflow-x:auto}
+.eq small{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.rest{border-left:4px solid #9fd3b5;background:#f6fbf8;margin:16px 0;padding:10px 16px;border-radius:0 8px 8px 0;max-width:760px}
+.rest b{font-size:14px}
+.rest p{margin:4px 0;font-size:14.5px}
+.ai h4{margin:10px 0 4px;font-size:15px}
+.ai p{font-size:14.5px}
+@media(max-width:860px){.why2{grid-template-columns:1fr}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Oddiy darslik — Odamlar kamayib bormoqda">
+<meta name="dc.title" content="Oddiy darslik — Odamlar kamayib bormoqda">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ishlaydigan odam kamayadi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="textbook.html"><link rel="alternate" hreflang="en" href="textbook.en.html"><link rel="alternate" hreflang="zh-CN" href="textbook.zh.html"><link rel="alternate" hreflang="ja" href="textbook.ja.html"><link rel="alternate" hreflang="uz" href="textbook.uz.html"><link rel="alternate" hreflang="ru" href="textbook.ru.html"><link rel="alternate" hreflang="vi" href="textbook.vi.html"><link rel="alternate" hreflang="x-default" href="textbook.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<header class="top"><div class="in"><b>Ishlaydigan odamlar kamayib bormoqda</b><nav>
+<a href="index.html">Bosh sahifa</a><a href="textbook.html" class="on">Oddiy darslik</a><a href="dialogue.html">Tadqiqot markazi suhbati</a>
+<a href="practice/index.html">Amaliyot maydoni</a><a href="docs/research_protocol.md">Tadqiqot protokoli</a></nav></div></header>
+
+<div class="wrap"><aside class="toc">
+<a class="part" href="#s1">Odamlar kamayib bormoqda — oddiy darslik</a>
+<a href="#s2">Kirish: bu kitobni qanday oʻqish kerak</a>
+<a href="#s3">0-bob. Odamlar kamayib bormoqda</a>
+<a class="part" href="#s4">1-qism. Ishlab chiqarish funksiyasi vositasi</a>
+<a href="#s5">1-bob. Ishlab chiqarish funksiyasi nima</a>
+<a href="#s6">2-bob. Odam va mashinani almashtirish mumkinmi</a>
+<a href="#s7">3-bob. Kobb-Duglas oldindan belgilab qoʻyadigan narsa</a>
+<a href="#s8">4-bob. CES funksiyasini oʻqish</a>
+<a href="#s9">5-bob. Almashtirish elastikligi — bitta raqam nimani aytadi</a>
+<a class="part" href="#s10">2-qism. Odamlar soni qanday chiqadi</a>
+<a href="#s11">6-bob. Korxona nimani belgilaydi</a>
+<a href="#s12">7-bob. Cheklovli optimallashtirish</a>
+<a href="#s13">8-bob. Optimal kirish nisbatini topish</a>
+<a href="#s14">9-bob. Mehnat talabi funksiyasini tugallash</a>
+<a href="#s15">10-bob. Ish haqi 1% oshsa</a>
+<a class="part" href="#s16">3-qism. Qarish, AI va migratsiyani qoʻshsak</a>
+<a href="#s17">11-bob. Qarish nega unumdorlikni pasaytiradi</a>
+<a href="#s18">12-bob. AI almashtiradimi yoki toʻldiradimi</a>
+<a href="#s19">13-bob. Qarish aksincha AI ni chaqiradi</a>
+<a href="#s20">14-bob. Migratsiyani bir xil mehnat deb qarash kerakmi</a>
+<a href="#s21">15-bob. Omillarni toʻrtta qilganda chiqadigan muammo</a>
+<a class="part" href="#s22">4-qism. Raqamlarni qayerdan olamiz</a>
+<a href="#s23">16-bob. Nimani oʻlchash kerak</a>
+<a href="#s24">17-bob. Bank ma'lumotlarini olish</a>
+<a href="#s25">18-bob. Davri turlicha maʼlumotlarni moslashtirish</a>
+<a href="#s26">19-bob. 195 ta qator nega 195 ta axborot emas</a>
+<a href="#s27">20-bob. Qanday baholanadi</a>
+<a class="part" href="#s28">Bu yerga kelgan yoʻl</a>
+<a class="part" href="practice/index.html">Oxirgi bob · Amaliyot maydoni</a>
+</aside><main>
+
+<figure class="cover"><img src="images/cover.webp" alt="Yorug‘ laboratoriya. Oq doskada pastdan yuqoriga pastga egilgan silliq egri chiziq bilan bog‘langan odam belgilari va mashina qo‘llari bor. AbaBot bitta odam belgisini ko‘taradi, Meva pashshasi tadqiqotchisi egri chiziqning egilgan joyini ko‘rsatadi, Haru yana bir mashina belgisini qo‘yadi, Doktor qo‘llarini tushirib kuzatadi." width="1600" height="900"></figure>
+
+<section class="hero"><div class="eyebrow">Odamlar kamayib bormoqda · Oddiy darslik</div>
+<h1>Oddiy asosiy kitob</h1>
+<p>Har bob: savol → kichik raqam → tamoyil → formula → qoʻlda hisob → talqin → tekshiruv savoli tartibida tushuntiriladi.</p></section>
+
+<section class="three"><h2>Birinchi marta kelganlar uchun — bu sahifa 3 ta gapda</h2><ol>
+<li><b>Nima haqida</b>: odamlar kamayganda mashina va SI bilan qancha o‘rnini to‘ldirish mumkinligini bitta ishlab chiqarish funksiyasi vositasi bilan hisoblaymiz.</li>
+<li><b>Nega muhim</b>: G‘arbdagi SI muhokamasi ishsizlikdan qo‘rqadi, Koreyada esa ishlaydigan odamning o‘zi yetishmaydi. Savolning yo‘nalishi boshqa.</li>
+<li><b>Ishda nima uchun</b>: «SI o‘rnatdik, odamni kamaytirsak bo‘ladimi?» degan savolga taassurot bilan emas, bitta son bilan javob berish usulini o‘rganamiz.</li></ol>
+<p class="free">Kod yoki formulani bilish shart emas. Hamma tushuntirish avval 100 ta non, 10 ta odam kabi kichik sonlar bilan ko‘rsatiladi. Qisqartmalar: CES = Constant Elasticity of Substitution (almashtirish darajasi doimiy ishlab chiqarish funksiyasi), GDP = yalpi ichki mahsulot.</p></section>
+
+<h1 id="s1">Odamlar kamayib bormoqda — oddiy darslik</h1>
+
+<h2 id="s2">Kirish: bu kitobni qanday oʻqish kerak</h2>
+<p>Bu kitob iqtisod boʻyicha maxsus taʼlim olmaganlar uchun. Formulaga qarab toʻxtab qolgan, hisobni tushunsa-yu, "xoʻsh, bu nimani anglatadi?" deb qotib qolganlar ham oxirigacha ergashib keladi.</p>
+<p>Bu kitob bitta qoidaga amal qiladi.</p>
+<blockquote><p>Yangi atama <strong>nega kerakligi → kichik raqamda koʻrinishi → nomlanishi</strong> tartibida kiritiladi. Hali tushuntirilmagan atama bilan boshqa atamani tushuntirmaymiz.</p></blockquote>
+<p>Shuning uchun "ishlab chiqarish funksiyasi", "almashtirish elastikligi" kabi nomlar oʻsha raqam nega kerakligi koʻrsatilgandan keyin chiqadi. Oʻrtada toʻxtasangiz ham boʻladi. Toʻxtagan joy — keyingi bob yechadigan savol.</p>
+
+<h3>Kitobdagi misol</h3>
+<p>Bitta non fabrikasi oxirigacha ishlatiladi. 10 kishi va 5 mashina bilan 100 ta non tayyorlaydigan fabrika. Raqamlar kichik boʻlsa qoʻlda hisoblab koʻrish osonroq boʻlgani uchun shunday tanlandi.</p>
+<p>Bu raqamlar tushuntirish uchun yasalgan, haqiqiy oʻlchov natijasi emas. Haqiqiy Koreya maʼlumotlari bilan oʻlchash 4-qismda.</p>
+
+<div class="rest"><b>Bu kitobda oldindan ishlatiladigan belgilar</b>
+<p>Har bir bob birinchi marta chiqqanda qaytadan tushuntiriladi, lekin bu yerda bir joyga yigʻilgan. Yodlash shart emas.</p>
+<table><thead><tr><th>Belgi</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>Y</td><td>vay</td><td>Ishlab chiqarish (non soni)</td></tr>
+<tr><td>L</td><td>el</td><td>Mehnat kiritish (odamlar soni)</td></tr>
+<tr><td>K</td><td>ka</td><td>Kapital kiritish (mashinalar soni)</td></tr>
+<tr><td>A</td><td>ei</td><td>Texnologiya darajasi</td></tr>
+<tr><td>α</td><td>alfa</td><td>Ishlab chiqarishda odamning ulushi</td></tr>
+<tr><td>ρ</td><td>ro</td><td>Bir-birini almashtirish qanchalik qiyinligi</td></tr>
+<tr><td>σ</td><td>sigma</td><td>Almashtirish darajasi (ρ dan hisoblanadi)</td></tr>
+<tr><td>w</td><td>ve</td><td>Ish haqi (bir ishchining narxi)</td></tr>
+<tr><td>r</td><td>er</td><td>Kapital xarajati (bir mashina narxi)</td></tr>
+</tbody></table></div>
+
+<hr>
+<span id="ch0" class="anc"></span>
+<h2 id="s3">0-bob. Ishlaydigan odamlar kamayadi <a class="alt" href="dialogue.html#ch0">Suhbat sifatida koʻrish →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>Koreyada 15 dan 64 yoshgacha boʻlgan aholi 2019-yilda eng koʻp boʻlgan, undan keyin kamaymoqda. Bu yosh oraligʻini <strong>ishchi yoshdagi aholi</strong> deb ataymiz. Ishlay oladigan yosh degani.</p>
+<p>Shunda quyidagi savol tugʻiladi.</p>
+<blockquote><p>Ishlaydigan odamlar kamaysa, ishlab chiqarish ham shuncha kamayadimi? Mashina va AI bilan qancha oʻrnini toʻldirish mumkin?</p></blockquote>
+
+<h3>Ikki xavotir yoʻnalishi turlicha</h3>
+<p>AI haqida gap ketganda tez-tez eshitiladigan xavotir: «AI ish oʻrinlarini yoʻq qiladi». Ammo Koreyada hozir boʻlayotgan narsa unga teskari tomonga yaqin.</p>
+<table><thead><tr><th></th><th>Qo‘rqish</th><th>So‘rov</th></tr></thead><tbody>
+<tr><td>Oddiy SI munozarasi</td><td>Odamlar ortib ketadimi</td><td>Ishni qancha tortib olishadi</td></tr>
+<tr><td>Koreyadagi vaziyat</td><td>Odamlar yetmay qolamizmi</td><td>Yetishmagan qismni to‘ldirish mumkinmi</td></tr>
+</tbody></table>
+<p>Bir xil texnologiya haqida savol teskari. Shu sababli chet el tadqiqot natijalarini toʻgʻridan-toʻgʻri olish qiyin. Ularni oʻz maʼlumotlarimiz bilan qayta oʻlchash kerak.</p>
+
+<h3>Bu kitob qanday usulda ishlaydi</h3>
+<p>«Toʻldirish mumkin», «mumkin emas» deb his-tuygʻu bilan gapirsak, yakun chiqmaydi. Shuning uchun bu kitob bitta raqamni topish tomon boradi.</p>
+<ol>
+<li>Odam va mashinani kiritsak, ishlab chiqarish hajmi chiqadigan tenglama tuzamiz (1–4-boblar)</li>
+<li>Shu tenglamadan «almashtirish darajasi»ni bitta son qilib olamiz (5-bob)</li>
+<li>Firma haqiqatda necha odam olishini hisoblaymiz (6–10-boblar)</li>
+<li>Qarish, SI va migratsiyani tenglamaga qo‘shamiz (11–15-boblar)</li>
+<li>Shu sonni Koreya ma’lumotlari bilan o‘lchaymiz (16–20-boblar)</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>1-qism tugaganda bitta son qo‘limizda bo‘ladi. Shu son bilan «odamni kamaytirsa bo‘ladimi» degan savolga javob chiqadi. Shoshmasdan boramiz.</p></div></div>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Koreyada ishchi yoshdagi aholi 2019-yilgi choʻqqidan keyin kamaymoqda.</li>
+<li>Gʻarb AI muhokamasi odamlar ortiqcha boʻlib qolishi xavotiri, Koreyada esa odam yetishmasligi xavotiri.</li>
+<li>Bu kitob «qancha toʻldirish mumkin»ni bitta raqam bilan topish yoʻlidan boradi.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>AI ish oʻrinlarini yoʻq qiladi degan xavotir va ishchi yetishmaydi degan xavotir bir xil siyosat bilan javob berilishi mumkinmi? — 1-bobdan javob yigʻa boshlaymiz.</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Bir xil siyosat bilan qiyin. Odam ortiqcha bo‘lganda ish o‘rinlarini saqlash, odam yetishmaganda unumdorlikni oshirish dolzarb. Lekin ikki xavf bitta mamlakatda sohalar bo‘yicha bir vaqtda chiqishi mumkin. Shuning uchun bitta o‘rtacha raqam yetmaydi, qaysi soha va qaysi davrning raqami ekanini birga ko‘rish kerak.</p></details>
+
+<h1 id="s4">1-qism. Ishlab chiqarish funksiyasi vositasi</h1>
+<blockquote><p>Tushuncha xulosasi: <strong>0-bob muammo qo‘yish</strong> → 1-qism vosita tanlash → 2-qism odamlar sonini topish → 3-qism uchta narsani qo‘shish → 4-qism raqamlarni o‘lchash</p></blockquote>
+<figure class="scene"><img src="images/part1_bakery.webp" alt="Laboratoriya stolida yog‘och odam qo‘g‘irchoqlari bir qatorda, yonida mashina modellari, strelkalar va non solingan tovoq. Haru bitta qo‘g‘irchoqni ko‘tarib, qatorda nuqtali bo‘sh joyni ko‘rsatadi. Meva pashshasi tadqiqotchisi mashina tomonni ko‘rsatadi, AbaBot non tovog‘i yonida hisob-chotini ushlab turadi." width="1200" height="675" loading="lazy"></figure>
+
+<hr>
+<span id="ch1" class="anc"></span>
+<h2 id="s5">1-bob. Ishlab chiqarish funksiyasi nima <a class="alt" href="dialogue.html#ch1">Suhbat sifatida koʻrish →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>Odamlar kamaysa ishlab chiqarish qancha kamayishini aytish uchun avval «odam va mashinani qancha qoʻyilsa, qancha chiqadi»ni yozish kerak. Buni qanday yozamiz?</p>
+
+<h3>Kichik raqamlar bilan koʻrish</h3>
+<p>Non zavodi bor. Hozirgi holat shunday.</p>
+<table><thead><tr><th>Kiritiladigan narsa</th><th>qancha</th></tr></thead><tbody>
+<tr><td>Odamlar</td><td>10 ta</td></tr>
+<tr><td>Mashina</td><td>5 ta</td></tr>
+</tbody></table>
+<p>Shunday qilib kuniga 100 ta non chiqadi. Kiritilgan narsani <strong>kirim</strong>, chiqqan narsani <strong>chiqim</strong> deb ataymiz. Odam va mashina kabi kiritiladigan har bir narsa <strong>ishlab chiqarish omili</strong> deyiladi.</p>
+
+<h3>Tamoyil</h3>
+<p>Kirimni oʻzgartirsak chiqim ham oʻzgaradi. Odamni 9 taga tushirsak non 100 tadan kam chiqadi. Mashinani 6 taga koʻpaytirsak 100 tadan koʻp chiqadi.</p>
+<p>Bu «oʻzgartirsa nima boʻladi»ni bitta formulaga yozib qoʻyish — <strong>ishlab chiqarish funksiyasi</strong>. Odamlar soni va mashinalar sonini qoʻysak, ishlab chiqarish miqdori chiqadigan formula.</p>
+
+<div class="eq">Ishlab chiqarish hajmi = (odamlar soni va mashinalar soni bilan belgilanadigan biror ifoda)
+<small>Hozircha aniq shaklini belgilamadik. 2–4-boblarda belgilaymiz.</small></div>
+
+<h3>Bu formula nega kerak</h3>
+<p>Formula boʻlmasa bunday suhbatdan chiqib boʻlmaydi.</p>
+<ul>
+<li>«Odam kamaysa ham mashina bilan toʻldirsa boʻladi.»</li>
+<li>«Shunday qilsa, allaqachon qilgan boʻlardik.»</li>
+</ul>
+<p>Ikkalasining ham asosi yoʻq. Formula boʻlsa «1 ta odam chiqsa, necha dona mashina kerak» degan savolga raqam bilan javob berish mumkin. Javob 0.5 dona boʻladimi yoki 5 dona boʻladimi — siyosat shunga qarab oʻzgaradi.</p>
+
+<h3>Talqin</h3>
+<p>Ishlab chiqarish funksiyasi zavodning haqiqiy koʻrinishini aynan nusxalamaydi. «Kirimni shuncha oʻzgartirsa, chiqim shuncha oʻzgaradi» degan bogʻliqlikni ajratib yozadi. Bu yerda soddalashtirildi: xom ashyo narxi, zavod joylashuvi, ish muhiti kabilar hozircha chetda qoldirildi.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Qoʻyiladigan narsa kirim, chiqqan narsa chiqim, kirimdagi har bir element ishlab chiqarish omili.</li>
+<li>Ishlab chiqarish funksiyasi — kirim berilsa chiqimni beradigan formula.</li>
+<li>Formula boʻlsa «1 odam ketsa necha dona mashina» degan savolga raqam bilan javob berish mumkin.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Bu sexda 10 ta odamni o‘zgartirmay, mashinani 5 tadan 10 taga oshirsak, non 100 tadan 200 taga chiqadimi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Odatda unday bo‘lmaydi. Mashina ikki barobar bo‘lsa ham, uni ishlatadigan odamlar o‘sha-o‘sha. Bir tomonni oshirsak, oshirgan darajada chiqim ko‘pincha oshmaydi. Bu xususiyatni tenglama qanday ushlashini 4-bobda ko‘ramiz.</p></details>
+
+<hr>
+<span id="ch2" class="anc"></span>
+<h2 id="s6">2-bob. Odam va mashinani almashtirish mumkinmi <a class="alt" href="dialogue.html#ch2">Suhbat sifatida koʻrish →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>1-bobda formula kerakligi haqida gapirdik. Ammo formulaning shaklini belgilashdan oldin javob berish kerak boʻlgan savol bor: odam va mashina bir-birining oʻrnini bosa oladimi?</p>
+
+<h3>Kichik raqamlar bilan koʻrish</h3>
+<p>Xuddi shu 100 ta nonni ishlab chiqarib, odamlar sonini 10 dan 9 ga tushiraylik. Mashinalar sonini necha donaga koʻpaytirish kerak? Har bir zavod uchun javob boshqacha.</p>
+<table><thead><tr><th>Sex</th><th>9 ta odam bo‘lganda kerak bo‘lgan mashina</th><th>Qanday holat</th></tr></thead><tbody>
+<tr><td>A sex</td><td>5,2 ta</td><td>mashinani biroz oshirsak to‘ldiriladi</td></tr>
+<tr><td>B sex</td><td>6,5 ta</td><td>anchagina oshirish kerak</td></tr>
+<tr><td>V sex</td><td>to‘ldirilmaydi</td><td>mashinani qancha oshirsak ham odam qiladigan ish bor</td></tr>
+</tbody></table>
+<p>Bu raqamlar tushuntirish uchun tuzilgan. Muhim boʻlgan qiymatning oʻzi emas, <strong>har bir zavodda javob boshqacha ekanligi</strong>.</p>
+
+<h3>Tamoyil</h3>
+<p>Bir xil 100 ta nonni ishlab chiqarishning bitta usuli yoʻq. Koʻp odam va oz mashina bilan ham, aksincha ham mumkin. Bir xil chiqimni beradigan kombinatsiyalarni birlashtirib chizsak, bitta egri chiziq chiqadi. Muqova rasmidagi egri chiziq ana shu.</p>
+<p>Bu egri chiziq qanchalik egilgani bu bobning asosiy masalasi.</p>
+<ul>
+<li>Egri chiziq <strong>tekis bo‘lsa</strong>: odamni biroz kamaytirib, mashinani biroz oshirsak to‘ldiriladi. Almashtirish oson.</li>
+<li>Egri chiziq <strong>ko‘p egilgan bo‘lsa</strong>: odamni biroz kamaytirsak ham mashinani ko‘p oshirish kerak. Almashtirish qiyin.</li>
+</ul>
+
+<h3>Bu savol nega muhim</h3>
+<p>Qarish siyosati shu yerda ajraladi.</p>
+<table><thead><tr><th>Almashtirish</th><th>Odam kamaysa</th><th>nima qilish kerak</th></tr></thead><tbody>
+<tr><td>oson bo‘lsa</td><td>mashina va SI investitsiyasi bilan ancha to‘ldiriladi</td><td>investitsiyani qo‘llash, avtomatlashtirishni tezlashtirish</td></tr>
+<tr><td>qiyin bo‘lsa</td><td>faqat investitsiya bilan to‘ldirilmaydi</td><td>odamlarni ham oshirish kerak (migratsiya, ish faoliyatini uzaytirish)</td></tr>
+</tbody></table>
+<p>Shuning uchun bu kitob «qanchalik egilgan»ni raqam bilan oʻlchashgacha boradi.</p>
+
+<h3>Talqin</h3>
+<p>Shu yerda eslatib oʻtish kerakki, oʻrin almashtirish oson yoki qiyinligi zavodning xususiyati, yaxshi yoki yomonlik emas. Oʻrin almashtirish qiyin zavod yomon degani emas. Odamning qarori kerak boʻlgan ish koʻp ekanini ham bildirishi mumkin.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Bir xil chiqimni beradigan odam-mashina kombinatsiyalari bir nechta, ularni birlashtirsak egri chiziq boʻladi.</li>
+<li>Chiziq tekis boʻlsa oʻrin almashtirish oson, bukilgan boʻlsa qiyin.</li>
+<li>Qaysi holat ekaniga qarab qarish siyosati oʻzgaradi.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Kasalxonadagi hamshiralik ishi va omborda yuk tashish ishidan qaysi biri odam va mashinani almashtirish osonroq?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Odatda ombor tomoni osonroq. Yukni ko‘chirishni mashina bajarishi nisbatan oson. Hamshiralik ishida bemor holatini kuzatish va hukm chiqarish aralashgan, shuning uchun mashinaga o‘tkazish qiyin. Lekin bir xil hamshiralik ichida ham hujjat yuritish kabi ishlar almashtirishga osonroq. Shuning uchun sanoat darajasida emas, ish turi darajasida qarash kerakligi 3-qismda aytiladi.</p></details>
+
+<hr>
+<span id="ch3" class="anc"></span>
+<h2 id="s7">3-bob. Kobb-Duglas oldindan nimani belgilab qoʻyadi <a class="alt" href="dialogue.html#ch3">Suhbat sifatida koʻrish →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>2-bobda «egri chiziq qanchalik egilgani» asosiy ekanligiga keldik. Shunda formula yozganda bu egilish darajasini qanday kiritamiz? Iqtisodiyotda eng koʻp ishlatiladigan formuladan boshlaymiz.</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Nega</span>Nega avval bu formula</h4>
+<p><b>Vaziyat</b> Ishlab chiqarish funksiyasini tuzmoqchimiz, shakli bir nechta. Qaysi biridan boshlashni hal qilish kerak.</p>
+<p><b>Eng koʻp ishlatiladigani</b> Kobb-Duglas formulasi darslikda va amaliyotda eng keng qoʻllanadi. Ishlatish oson, hisob-kitobi sodda.</p>
+<p><b>Cheklov</b> Ammo bu formula 2-bobda asosiy deb aytilgan «egilish darajasi»ni oldindan bitta qilib belgilab qoʻyadi. Maʼlumotdan soʻrash imkoni qolmaydi.</p>
+<p><b>Shuning uchun</b> bu formulaning qayerda tiqilib qolganini avval koʻrsak, keyingi bobdagi formula nega kerakligi aniq boʻladi.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Formula</span>Belgilarni qiynalgan Haru buni soʻraydi</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Formulada beshta harf bor, bittasini tushuntirib bering.</p></div></div>
+<p><b>Maktab matematikasi bilan</b> Bu darajali ifoda qoidasi. 2³ = 8 kabi: asos shuncha marta koʻpaytiriladi. Daraja 0.6 kabi kasr boʻlsa ham qoida oʻsha.</p>
+<table><thead><tr><th>Bo‘lak</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>Y</td><td>vay</td><td>ishlab chiqarish hajmi</td></tr>
+<tr><td>A</td><td>ei</td><td>texnologiya darajasi. Bir xil kiritishdan qancha ko‘p chiqarish mumkinligi</td></tr>
+<tr><td>L</td><td>el</td><td>odamlar soni</td></tr>
+<tr><td>K</td><td>ka</td><td>Mashinalar soni</td></tr>
+<tr><td>α</td><td>alfa</td><td>ishlab chiqarishda odam ulushi. 0 bilan 1 orasida</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Alfa 0.6 boʻlsa odam tomoni 6 ulush degani ekan. Tushundim.</p></div></div>
+</div>
+</div>
+
+<h3>Formula</h3>
+<p>Avval soʻz bilan: odam sonini 0.6 darajaga koʻtaramiz, mashina sonini 0.4 darajaga koʻtaramiz, ikkalasini koʻpaytiramiz, texnologiya darajasiga koʻpaytiramiz. Bu ishlab chiqarish miqdori.</p>
+
+<div class="eq">Y = A · L<sup>α</sup> · K<sup>1−α</sup>
+<small>Kob-Duglas ishlab chiqarish funksiyasi. α 0,6 bo‘lsa, darajalar mos ravishda 0,6 va 0,4 bo‘ladi.</small></div>
+
+<h3>Bu formula oldindan belgilab qoʻygan narsa</h3>
+<p>Bu formulada 2-bobda aytilgan «egilish darajasi»ni sozlaydigan joy yoʻq. α ni oʻzgartirsak odam va mashina ulushi oʻzgaradi, lekin egilish darajasi oʻzgarmaydi. Doim bir xil qiymatda qotib turadi.</p>
+<p>Bu qotib qolgan qiymat nima ekani 5-bobda nomi bilan chiqadi. Hozircha «bitta qiymatga qotirilgan» degan faktni eslab qoling.</p>
+<p>Muammo nimada: 2-bobdagi A, B, C zavodlari hammasi har xil xususiyatga ega, bu formula bilan esa bu farqni yozib boʻlmaydi. Yarimoʻtkazgich zavodi bilan qariyalar uyini bir xil xususiyat bilan hisoblab qoʻyamiz.</p>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Kobb-Duglasda sinab koʻrdim. Yaxshi chiqdi. Shuni ishlataman.</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Yaxshi mos kelishi bilan to‘g‘ri qurilgani boshqa narsa. Sen o‘lchamoqchi bo‘lgan narsa «egilganlik edi», tenglama esa uni o‘lchashdan oldin belgilab qo‘ygan.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Dastur bergan moslik ko‘rsatkichiga qarasangiz, buni ko‘rmay qolasiz. Natijani olganingizda avval «bu tenglama nimani oldindan belgilab qo‘ydi» deb so‘rang.</p></div></div>
+</div>
+
+<h3>Talqin</h3>
+<p>Kobb-Duglas notoʻgʻri formula emas. Egilish darajasini hisobga olish shart boʻlmagan savollarda hozir ham yaxshi ishlaydi. Ammo bu kitobning savoliga mos emas, chunki biz oʻlchamoqchi boʻlgan narsa aynan oʻsha qotib qolgan joy.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Kobb-Duglas ishlab chiqarish funksiyasi odam va mashina ulushini (α) oʻzgartirishga imkon beradi, lekin oʻrin almashtirish darajasini bitta qilib qotirib qoʻyadi.</li>
+<li>Shuning uchun har xil sanoat va davrlarning turli xususiyatlarini ifodalay olmaydi.</li>
+<li>Biz oʻlchamoqchi boʻlgan narsa aynan shu qotib qolgan joy, shuning uchun boshqa formula kerak.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Kob-Duglas tenglamasida alfani 0,6 dan 0,7 ga o‘zgartirsak, nima o‘zgaradi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Odam ulushi kattalashadi. Odamlar soni o‘zgarganda ishlab chiqarish hajmi kuchliroq reaksiya beradi. Lekin «1 ta odamni necha dona mashina bilan almashtirish mumkin» degan xususiyatning o‘zi o‘zgarmaydi. Alfa ulushni sozlaydi, almashtirish darajasini emas.</p></details>
+
+<hr>
+<span id="ch4" class="anc"></span>
+<h2 id="s8">4-bob. CES funksiyasini oʻqish <a class="alt" href="dialogue.html#ch4">Suhbat sifatida koʻrish →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>Egilish darajasini qotirib qoʻymaslik uchun uni formulaning ichida alohida joyda saqlash kerak. Bunday formula qanday koʻrinishda boʻladi?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Nega</span>Nega bu formulani ishlatamiz</h4>
+<p><b>Vaziyat</b> 2-bobda oʻlchamoqchi boʻlgan narsa «egri chiziq qanchalik egilgan»ligi edi.</p>
+<p><b>Oldingi formulaning cheklovi</b> Kobb-Duglas bu qiymatni bitta qilib belgilab qoʻygan. Sanoatlar oʻrtasidagi farqni yozib boʻlmaydi.</p>
+<p><b>Yechim</b> Egilish darajasini bitta harf bilan formulaning ichiga qoʻyamiz. Shu harfga qanday son kirishiga qarab egri chiziq shakli oʻzgaradi. Qiymatni maʼlumotga qarab aniqlaymiz.</p>
+<p><b>Nomi</b> Bunday formula CES ishlab chiqarish funksiyasi deyiladi. Constant Elasticity of Substitution — oʻrin almashtirish darajasi doimiy ishlab chiqarish funksiyasi degani. «Doimiy» degani «ishlab chiqarish miqdori oshsa ham kamaysa ham bu daraja oʻzgarmaydi». «Barcha zavodlar bir xil» degani emas.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Formula</span>Belgilarni qiynalgan Haru buni soʻraydi</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Darajada minus bor. Buni qanday o‘qiymiz?</p></div></div>
+<p><b>Maktab matematikasi bilan</b> Manfiy daraja. 2<sup>−1</sup> = 1/2 kabi: darajada minus boʻlsa teskarisi chiqadi. 10<sup>−0.5</sup> — 10 ning kvadrat ildiziga boʻlingan qiymat, ya’ni 0.316.</p>
+<table><thead><tr><th>Bo‘lak</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>L<sup>−ρ</sup></td><td>el ning manfiy ro darajasi</td><td>odamlar sonini ro darajaga ko‘tarilgan qiymatning teskarisi</td></tr>
+<tr><td>ρ</td><td>ro</td><td>almashtirish qanchalik qiyinligi. Katta bo‘lsa, qiyin</td></tr>
+<tr><td>α</td><td>alfa</td><td>odamning ulushi</td></tr>
+<tr><td>[ ]<sup>−1/ρ</sup></td><td>kvadrat qavsdagi minus bir bo‘lingan ro darajasi</td><td>qo‘shilgan qiymatni asl birlikka qaytaradigan joy</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Log uch joyda kiryapti. Hammasi bir xil log bo'ladimi? Ha, tushunarli.</p></div></div>
+</div>
+</div>
+
+<h3>Formula</h3>
+<p>Avval soʻz bilan: odam va mashina sonini har biri logarifm darajasiga koʻtarib teskarisini olamiz, ulushga koʻpaytirib qoʻshamiz, keyin qaytarib texnologiya darajasiga koʻpaytiramiz.</p>
+
+<div class="eq">Y = A · [ α · L<sup>−ρ</sup> + (1−α) · K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>CES ishlab chiqarish funksiyasi. ρ o‘rniga qanday son kirishiga qarab egri chiziq shakli o‘zgaradi.</small></div>
+
+<h3>Son bilan bir marta hisoblab koʻraylik</h3>
+<p>Non zavodiga haqiqatda qoʻyib koʻramiz. Qiymatlarni shunday tanladik.</p>
+<table><thead><tr><th>Belgi</th><th>Qiymat</th><th>Nega bu qiymat</th></tr></thead><tbody>
+<tr><td>α</td><td>0.6</td><td>Odam tomoni ulushi 6 ulush deb olindi</td></tr>
+<tr><td>ρ</td><td>0.5</td><td>Tushuntirish uchun tanlangan qiymat</td></tr>
+<tr><td>A</td><td>13.588</td><td>10 odam va 5 mashinada non aynan 100 ta boʻlishi uchun moslangan qiymat</td></tr>
+</tbody></table>
+
+<p>10 odam va 5 mashina qoʻyib koʻramiz.</p>
+<ol>
+<li>10<sup>−0,5</sup> = 0,3162 → 0,6 ga ko‘paytirsak 0,1897</li>
+<li>5<sup>−0,5</sup> = 0,4472 → 0,4 ga ko‘paytirsak 0,1789</li>
+<li>ikkalasini qo‘shsak 0,3686</li>
+<li>0,3686 ni −2 darajaga (−1/0,5 = −2) ko‘tarsak 7,360</li>
+<li>13,588 ga ko‘paytirsak <strong>100,0</strong></li>
+</ol>
+<p>100 ta non chiqdi. Endi bitta odamni kamaytiramiz.</p>
+
+<table><thead><tr><th>Odamlar</th><th>Mashina</th><th>Non</th></tr></thead><tbody>
+<tr><td>10 ta</td><td>5 ta</td><td>100,0 ta</td></tr>
+<tr><td>9 ta odam</td><td>5 ta</td><td>94,7 ta</td></tr>
+<tr><td>8 ta odam</td><td>5 ta</td><td>88,9 ta</td></tr>
+<tr><td><b>9 ta odam</b></td><td><b>5,63 ta mashina</b></td><td><b>100,0 ta</b> ← mashinani oshirib to‘ldirdik</td></tr>
+</tbody></table>
+
+<p>Bitta odam kamaysa non 100 dan 94.7 taga tushadi. Mashinani 5 dan 5.63 donaga koʻpaytirsak yana 100 ta boʻladi. 1 odam 0.63 dona mashinaga almashgan boʻldi.</p>
+
+<details class="code"><summary>Hisobni oʻzingiz tekshirmoqchi boʻlsangiz (bilmasangiz ham boʻladi)</summary>
+<pre>python src/00_verify_examples.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Repozitoriydagi bu buyruqni bajarsangiz, yuqoridagi jadvaldagi raqamlar xuddi shunday chiqadi. Matndagi barcha raqamlar shu hisob bilan tekshirilgan.</p>
+</details>
+
+<h3>Talqin</h3>
+<p>«1 odam = 0.63 dona mashina» raqami chiqdi. Ammo bu qiymat ρ ni 0.5 deb olganimiz uchun chiqdi. ρ ni boshqacha qoʻysak boshqa qiymat chiqadi.</p>
+<p>Shunday qilib keyingi savol: ρ ga haqiqatda qanday son kirishi kerak va bu sonni qanday oʻqish kerak. 5-bobda shu haqida gaplashamiz.</p>
+
+<div class="rest"><b>Bu yerda to‘xtasangiz ham bo‘ladi</b>
+<p>Minusli darajali tenglamani birinchi ko‘rganda hamma uzoq qaraydi. Hozirgi bosqichda tenglamani yod olish shart emas, faqat <b>ro degan bitta harf egri chiziq shaklini belgilashini</b> tushunish kerak. Shuni olib 5-bobga o‘tamiz.</p>
+</div>
+
+<h3>Xulosa</h3>
+<ul>
+<li>CES funksiyasi oʻrin almashtirish darajasini ρ degan bitta harf bilan formula ichida qoldiradi.</li>
+<li>ρ qiymatiga qarab bir xil chiqimni beradigan kombinatsiyalar egri chizigʻi shakli oʻzgaradi.</li>
+<li>Non zavodi misolida 1 odam 0.63 dona mashinaga almashdi. Bu qiymat ρ = 0.5 deb olganimiz uchun chiqdi.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Yuqoridagi jadvalda odam 10 tadan 9 taga tushganda non 5,3 taga kamaydi (100,0 → 94,7). 9 tadan 8 taga tushganda 5,8 taga kamaydi (94,7 → 88,9). Nega keyingi kamayish ko‘proq?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Odamlar kamaygan sari bitta odamning ulushi kattalashadi. Mashina 5 ta o‘sha-o‘sha, faqat odam kamaysa, qolgan bitta odam ko‘proq ish qiladi. Shuning uchun keyingi 1 ta odam ketganda zarar ko‘proq bo‘ladi. Ishlab chiqarish funksiyasi shu xususiyatni ushlaydi.</p></details>
+
+<hr>
+<span id="ch5" class="anc"></span>
+<h2 id="s9">5-bob. Oʻrin almashtirish elastikligi — bitta raqam nimani aytadi <a class="alt" href="dialogue.html#ch5">Suhbat sifatida koʻrish →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>4-bobda ρ egri chiziq shaklini belgilashiga keldik. Ammo ρ = 0.5 degan qiymatni eshitganda katta yoki kichikligi sezilmaydi. Bu qiymatni qanday oʻqish kerak?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Nega</span>Nega yana bitta raqam yasaymiz</h4>
+<p><b>Vaziyat</b> ρ = 0.5 degan qiymatning oʻzi bilan talqin qilib boʻlmaydi. 0.5 «oʻrin almashtirish oson» tomonimi yoki «qiyin» tomonimi, darhol bilinmaydi.</p>
+<p><b>Cheklov</b> ρ formulani yozish qulay boʻlsin deb kiritilgan oʻrin, uning maʼnosini darhol oʻqib boʻlmaydi.</p>
+<p><b>Yechim</b> ρ ni bir marta almashtiramiz, shunda oʻqilganda maʼnosi darhol chiqadigan raqam boʻladi. Bu raqam <b>«ishchi narxi nisbati 1% oʻzgarsa, kirim nisbati necha % oʻzgaradi»</b> boʻlishi kerak.</p>
+<p><b>Nomi</b> Bu raqam <b>oʻrin almashtirish elastikligi</b> deyiladi va σ (sigma) bilan yoziladi.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Formula</span>Belgilarni qiynalgan Haru buni soʻraydi</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Ish haqi nisbati nima? Birinchi marta eshityapman.</p></div></div>
+<p><b>Avval soʻz bilan</b> Bitta odamni ishlatish narxi ish haqi w, bitta mashinaniki kapital xarajati r. Ularning nisbati (w/r) ishchi narxi nisbati. «Bitta mashina narxiga nisbatan bitta odam narxi necha marta» degani.</p>
+<table><thead><tr><th>Bo‘lak</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>w</td><td>ve</td><td>ish haqi. Bitta odamni ishlatish narxi</td></tr>
+<tr><td>r</td><td>er</td><td>kapital xarajati. Bitta mashinani ishlatish narxi</td></tr>
+<tr><td>w/r</td><td>ve bo‘lingan er ga</td><td>ish haqi nisbati</td></tr>
+<tr><td>K/L</td><td>ka bo‘lingan el ga</td><td>omil nisbati. Har bir odamga necha dona mashina to‘g‘ri kelishi</td></tr>
+<tr><td>σ</td><td>sigma</td><td>almashtirish egiluvchanligi</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Odam narxi qimmatlashsa, mashinani ko‘paytirish tabiiy. Qancha ko‘paytirilishini sigma ko‘rsatadi.</p></div></div>
+</div>
+</div>
+
+<h3>Formula</h3>
+<p>ρ dan σ ni topish formulasi oddiy.</p>
+
+<div class="eq">σ = 1 / (1 + ρ)
+<small>ρ = 0,5 bo‘lsa, σ = 1/1,5 = 0,667.</small></div>
+
+<h3>Son bilan bir marta hisoblab koʻraylik</h3>
+<p>σ haqiqatan «ishchi narxi nisbati 1% oshsa kirim nisbati necha % oshadi»mi, tekshiraylik. Narx nisbatini 3 dan 3.3 ga, ya’ni 10% oshiramiz.</p>
+
+<table><thead><tr><th>σ</th><th>Dastlabki omil nisbati</th><th>10% oshgandan keyin</th><th>o‘zgarish</th></tr></thead><tbody>
+<tr><td>0.667</td><td>1.587</td><td>1.692</td><td>+6.6%</td></tr>
+<tr><td>1.0</td><td>2.000</td><td>2.200</td><td>+10.0%</td></tr>
+<tr><td>1.5</td><td>2.828</td><td>3.263</td><td>+15.4%</td></tr>
+</tbody></table>
+
+<p>Narx nisbati 10% oshganda σ = 0.667 boʻlsa kirim nisbati 6.6% oshadi, σ = 1.5 boʻlsa 15.4% oshadi. 10% ni σ ga koʻpaytirgan qiymatga yaqin. σ shunday oʻqiladi.</p>
+
+<h3>Uch oraliq boʻyicha oʻqish</h3>
+<table><thead><tr><th>σ</th><th>Ma’nosi</th><th>Odam kamaysa</th></tr></thead><tbody>
+<tr><td>σ &gt; 1</td><td>Almashtirish oson (o‘rinbosarlik)</td><td>mashina va SI investitsiyasi bilan ancha to‘ldiriladi</td></tr>
+<tr><td>σ = 1</td><td>Kob-Duglas bilan bir xil bo‘ladi</td><td>3-bobdagi tenglama holati</td></tr>
+<tr><td>σ &lt; 1</td><td>Almashtirish qiyin (to‘ldiruvchilik)</td><td>faqat investitsiya bilan to‘ldirilmaydi</td></tr>
+</tbody></table>
+<p>3-bobda «Kobb-Duglas bitta qilib qotiradi» degan qiymat aynan σ edi. Kobb-Duglas σ ni doim 1 deb qoʻyadi. CES bu joyni boʻsh qoldirib maʼlumotdan soʻraydi.</p>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Hisob chiqdi, σ 1.2 ekan. 1 dan katta, demak odamni kamaytirsak ham mashina bilan toʻlar ekan. Xodimlarni qisqartirsak boʻladi.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Bu 1,2 qaysi davr, qaysi soha raqami?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Umumiy oʻrtacha bitta raqam boʻlsa, sanoatlar oʻrtasidagi farq hammasi birlashtirilgan. Sizning kompaniyangiz oʻrtacha tomondami yoki chetdami, bu raqamdan bilib boʻlmaydi.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bitta sigma olsangiz, uchta narsani birga so‘rang: qaysi davr, qaysi doira, necha kuzatuvdan hisoblangan. Uchinchisi nega muhimligini 19-bobda ko‘ramiz.</p></div></div>
+</div>
+
+<h3>Talqin</h3>
+<p>σ zavodning xususiyatini bitta raqam bilan jamlaydi. Bu raqam 1 dan katta yoki kichik ekaniga qarab qarishga javob yoʻnalishi oʻzgaradi.</p>
+<p>Bu yerda soddalashtirilgan narsa bor: hozirgacha faqat ikki narsa — odam va mashina haqida gapirdik. Amalda odam qanday (yoshi, ishi), mashina qanday (oddiy uskuna yoki AI) ekaniga qarab javob oʻzgaradi. 3-qismda omillarni koʻpaytiramiz.</p>
+
+<h3>Ish joyida</h3>
+<p>Kompaniya «avtomatlashtirishga sarmoya bilan xodimlarni qancha kamaytirish mumkin» deb soʻraganda, javob aslida σ ni soʻrash demak. Ish turlari boʻyicha σ ni taxmin qilsak investitsiya tartibini belgilash mumkin. σ katta ishlarni avval avtomatlashtiramiz, σ kichik ishlarda odamni qoldiramiz.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Oʻrin almashtirish elastikligi σ — narx nisbati 1% oʻzgarganda kirim nisbati necha % oʻzgarishini bildiradi.</li>
+<li>σ = 1/(1+ρ) bilan topiladi. ρ = 0.5 boʻlsa σ = 0.667.</li>
+<li>σ &gt; 1 — almashtirish oson, σ &lt; 1 — qiyin. σ = 1 — Kobb-Duglas bilan bir xil.</li>
+<li>σ bitta raqam olganda, qaysi davr, qaysi hudud va nechta kuzatuvdan chiqqanini ham soʻrash kerak.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Biror sohada sigma 0,4 deb taxmin qilindi. Bu sohada ish haqi oshsa, firma nima qiladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Sigma 0,4 bo‘lsa, almashtirish qiyin tomonda. Ish haqi 10% oshsa ham, mashina bilan almashtirish taxminan 4% darajasida qoladi. Mashinaga o‘tish qiyin bo‘lgani uchun xarajat oshishining katta qismini o‘zi ko‘taradi. Mahsulot narxini oshiradi, ishlab chiqarish hajmini kamaytiradi yoki boshqa joyda xarajatni tejaydi. Odamni mashinaga almashtirish katta yordam bermaydi.</p></details>
+
+<h1 id="s10">2-qism. Odamlar soni qanday chiqadi</h1>
+<blockquote><p>Tushuncha xulosasi: 0-bob muammo qo‘yish → 1-qism vosita tanlash → <strong>2-qism odamlar sonini topish</strong> → 3-qism uchta narsani qo‘shish → 4-qism raqamlarni o‘lchash</p></blockquote>
+<figure class="scene"><img src="images/part2_cost.webp" alt="Doskada pastga tushib, yana ko‘tariluvchi U shaklidagi egri chiziq chizilgan, eng past nuqtada kichik doira bor. Doktor ko‘rsatkich bilan shu nuqtani ko‘rsatadi. Oldinda tarozi, bir pallasida uchta odam qo‘g‘irchog‘i, ikkinchisida ikkita mashina, ikkalasida narx yozilmagan yorliq. Siya bitta qo‘g‘irchoqni ko‘taradi, Moa mashinani qo‘yadi." width="1200" height="675" loading="lazy"></figure>
+<p>1-qismda faqat mumkin boʻlgan kombinatsiyalarni bildik. 100 ta non ishlab chiqarishning bir necha usuli borligi shu edi. 2-qismda zavod haqiqatda qaysi kombinatsiyani tanlashini topamiz. Narx kiritilsa javob bitta boʻladi.</p>
+
+<hr>
+<span id="ch6" class="anc"></span>
+<h2 id="s11">6-bob. Korxona nimani belgilaydi <a class="alt" href="dialogue.html#ch6">Suhbat sifatida koʻrish →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>1-qismda 100 ta non ishlab chiqaradigan kombinatsiyalar bir nechta ekanini koʻrdik. Zavod ulardan qaysi birini tanlaydi?</p>
+
+<h3>Kichik raqamlar bilan koʻrish</h3>
+<p>Taqqoslash uchun qiymat kerak. Bir odamni bir oy ishlatish 200 ming won, bir mashinani bir oy ishlatish 100 ming won deb olaylik. 100 ta non ishlab chiqaradigan kombinatsiyalarning xarajatini yozib koʻramiz.</p>
+
+<table><thead><tr><th>Odamlar</th><th>Mashina</th><th>Xarajat</th></tr></thead><tbody>
+<tr><td>19,0 ta odam</td><td>3 ta mashina</td><td>409,8 ming</td></tr>
+<tr><td>12,7 ta odam</td><td>4 ta mashina</td><td>293,2 ming</td></tr>
+<tr><td>10,0 ta odam</td><td>5 ta</td><td>250,0 ming</td></tr>
+<tr><td>8,5 ta odam</td><td>6 ta mashina</td><td>230,8 ming</td></tr>
+<tr><td>7,6 ta odam</td><td>7 ta mashina</td><td>222,3 ming</td></tr>
+<tr><td><b>6,8 ta odam</b></td><td><b>8,3 ta mashina</b></td><td><b>219,4 ming</b> ← eng kam</td></tr>
+<tr><td>6,5 ta odam</td><td>9 ta mashina</td><td>220,1 ming</td></tr>
+<tr><td>6,1 ta odam</td><td>10 ta mashina</td><td>222,8 ming</td></tr>
+</tbody></table>
+
+<p>Xarajat avval kamayadi, keyin qaytadan oshadi. 8.3 dona mashina, 6.8 odamda eng kam.</p>
+
+<div class="rest"><b>1-qismdagi kombinatsiyaga qaytamiz</b>
+<p>Jadvalning uchinchi qatorida odam 10 ta, mashina 5 ta. 1-qismda doim shu kombinatsiyani ishlatdik. Xarajati 250,0 ming won.</p>
+<p>Lekin eng kam kombinatsiya 219,4 ming won. <b>1-qismda tanlagan kombinatsiyamiz 100 ta non ishlab chiqaradi, lekin eng arzon usul emas edi.</b> 1-qismda «ishlab chiqara oladimi» degan savolni koʻrgan edik, «qancha turadi» degan savolni koʻrmagandik.</p>
+</div>
+
+<h3>Tamoyil</h3>
+<p>Zavod bir xil 100 ta non ishlab chiqarsa, xarajati eng kam kombinatsiyani tanlaydi. Buni <strong>xarajatni minimallashtirish</strong> deb ataymiz.</p>
+<p>Nega faqat xarajatni kamaytirish tomonidan qaraymiz? Chunki ishlab chiqarish miqdori oldindan belgilangan. Masalan 100 ta non sotishga kelishgan boʻlsak, tushum ham belgilangan. Tushum belgilangan boʻlsa, foyda oshirish yoʻli xarajatni kamaytirishdir.</p>
+
+<h3>Nega xarajat avval tushib, keyin koʻtariladi</h3>
+<p>Mashinani 3 dan 8 taga oshirganda qimmat odamni (200 ming) kamroq, arzon mashinani (100 ming) koʻproq ishlatamiz. Shuning uchun xarajat kamayadi.</p>
+<p>Ammo mashina 8 tadan oshsa oʻzgaradi. Odam allaqachon 7 dan kam boʻlgan, yana bittasini kamaytirish uchun mashinani juda koʻp qoʻshish kerak. 4-bobdagi tekshiruv savolida koʻrgan xususiyat. Shu sabab xarajat yana oshadi.</p>
+
+<h3>Talqin</h3>
+<p>Jadvalga qarab «8.3 dona bilan qilsak boʻladi» deyish mumkin. Lekin jadval tuzish uchun har bir kombinatsiyani hisoblash kerak. Qiymat oʻzgarsa jadvalni qayta tuzish kerak, omillar toʻrtta boʻlsa (3-qismda shunday boʻladi) jadval bilan boʻlmaydi.</p>
+<p>Shu sabab jadval emas, formula bilan javob topadigan usul kerak. 7-bobda shu usulni koʻramiz.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Bir xil chiqimni beradigan kombinatsiyalar ichida xarajati eng kamini tanlash xarajatni minimallashtirish.</li>
+<li>Nonfabrika misolida odam 6,8 ta, mashina 8,3 dona, xarajat 219,4 ming won eng kam.</li>
+<li>1-qismda ishlatilgan 10 odam va 5 mashina 100 ta non beradi, lekin eng arzon kombinatsiya emas edi.</li>
+<li>Jadval bilan solishtirish usuli omillar koʻpaysa ishlamaydi. Formula kerak.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Agar mashina narxi 100 000 so‘mdan 50 000 so‘mga tushsa, eng arzon kombinatsiya qaysi tomonga siljiydi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Mashinani ko‘proq, odamni kamroq ishlatish tomoniga siljiydi. Mashina arzonlashgani uchun uni ko‘paytirish foydali bo‘ladi. Qanchalik siljishini 5-bobdagi σ belgilaydi. σ katta bo‘lsa ko‘p, kichik bo‘lsa oz siljiydi.</p></details>
+
+<hr>
+<span id="ch7" class="anc"></span>
+<h2 id="s12">7-bob. Cheklovli optimallashtirish <a class="alt" href="dialogue.html#ch7">Suhbat sifatida koʻrish →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>Xarajatni kamaytirish tomonga boramiz dedik. Ammo faqat xarajatni kamaytirsak, 0 odam, 0 mashina eng yaxshi. Xarajat 0 won boʻladi. Albatta non ham 0 ta boʻladi. Ikkalasini qanday birga koʻramiz?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Nega</span>Nega bu usulni ishlatamiz</h4>
+<p><b>Vaziyat</b> Kamaytirish kerak boʻlgan narsa (xarajat) va saqlash kerak boʻlgan narsa (100 ta non) alohida.</p>
+<p><b>Jadval usulining cheklovi</b> 6-bobdagidek kombinatsiyalarni bittalab hisoblab solishtirsa boʻladi. Lekin qiymat oʻzgarsa qayta tuzish kerak, omillar toʻrt boʻlsa kombinatsiyalar juda koʻp boʻladi.</p>
+<p><b>Yechim</b> Saqlash kerak boʻlgan narsani formulaning ichiga kiritamiz, shunda kamaytirish masalasi bitta boʻladi. Jadvalsiz darhol javob chiqadi.</p>
+<p><b>Nomi</b> Bu usul <b>Lagranj koʻpaytuvchilari usuli</b> deyiladi. Formulaga kiritishda koʻpaytiriladigan sonni koʻpaytuvchi deyiladi va λ (lambda) bilan yoziladi.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Formula</span>Belgilarni qiynalgan Haru buni soʻraydi</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Lambda nimani anglatadi? Odam ham, mashina ham emasga o‘xshaydi.</p></div></div>
+<p><b>Avval soʻz bilan</b> Yana bitta non ishlab chiqarish uchun xarajat qancha qoʻshimcha boʻladi. Bu qiymatni bilmasdan turib formula yozamiz, keyin u yoʻqoladi.</p>
+<table><thead><tr><th>Bo‘lak</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>wL</td><td>vL</td><td>odamga sarflangan pul (ish haqi × odam soni)</td></tr>
+<tr><td>rK</td><td>ar kay</td><td>mashinaga sarflangan pul (kapital narxi × mashina soni)</td></tr>
+<tr><td>λ</td><td>lambda</td><td>bitta nonni ko‘proq ishlab chiqarish uchun qo‘shimcha xarajat</td></tr>
+<tr><td>ℒ</td><td>el</td><td>xarajat va cheklovni birlashtirgan formula</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Yoʻqolishini eshitib xursand boʻldim. Demak λ qiymatini bilish shart emas ekan.</p></div></div>
+</div>
+</div>
+
+<h3>Formula</h3>
+<p>Avval soʻz bilan: odamga sarflangan pul va mashinaga sarflangan pulni qoʻshamiz, ustiga «yetishmagan non soni × λ»ni qoʻshamiz.</p>
+
+<div class="eq">ℒ = wL + rK + λ · [ 100 − (ishlab chiqarish funksiyasi) ]
+<small>Kvadrat qavs ichi: "maqsad non soni − haqiqatda ishlab chiqarilgan non soni". Aniq teng bo‘lsa, 0 bo‘ladi.</small></div>
+
+<p>Kvadrat qavs ichi 0 boʻlsa cheklov bajarilgan boʻladi. 100 ta non ishlab chiqarilgan holat. Bu bitta formulani eng kichik qiladigan odam va mashina soni 6-bob jadvalidagi javob.</p>
+
+<h3>Tamoyil — eng kichik nuqtani qanday topamiz</h3>
+<p>Bu yerda kerak boʻladigan narsa urinmaning ogʻishi, yaʼni hosila.</p>
+
+<div class="rest"><b>30 soniyalik takrorlash — urinma og‘ishi</b>
+<p>Biror qiymatni biroz o‘zgartirganda natija qancha o‘zgarishi og‘ish deyiladi. Og‘ish musbat bo‘lsa yana ko‘tariladi, manfiy bo‘lsa pasayadi.</p>
+<p>Eng past nuqtada ogʻish 0. Ko'proq bossak ham, kamroq bossak ham ko'tariladi, shu joy tub. 6-bob jadvalida xarajat avval tushib keyin koʻtarilgan oʻsha burilish nuqtasi.</p>
+</div>
+
+<p>Shuning uchun shunday qilamiz. Odam sonini ozgina oʻzgartirganda ℒ oʻzgarmaydigan nuqtani, mashina sonini ozgina oʻzgartirganda ℒ oʻzgarmaydigan nuqtani topamiz. Ikkala shartni bir vaqtda qanoatlantiradigan nuqta javob.</p>
+<p>Bu ikki shart <strong>1-tartib shartlari</strong> deyiladi. Ikkita shart chiqadi.</p>
+
+<h3>Talqin</h3>
+<p>Lagranj koʻpaytuvchisi cheklovni «yoʻq qilish» usuli emas. Cheklovni formula ichiga koʻchirib, cheklovsiz masaladek yechish usuli. Yechilgandan keyin cheklov ham bajarilgan boʻladi.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Kamaytirish kerak boʻlgan narsa (xarajat) va saqlash kerak boʻlgan narsa (ishlab chiqarish miqdori) alohida boʻlganda qoʻllanadigan usul.</li>
+<li>Saqlash kerak boʻlgan narsani λ ga koʻpaytirib formulaga kiritamiz, bitta ℒ formula hosil boʻladi.</li>
+<li>ℒ eng kichik boʻlgan nuqta ogʻishi 0 boʻlgan joy, shartlar ikkita chiqadi.</li>
+<li>λ — «yana bitta non ishlab chiqarishning qoʻshimcha xarajati», u keyingi bobda yoʻqoladi.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Cheklovni qo‘ymasdan faqat xarajatni eng kichik qilsak, javob nima bo‘ladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>0 odam, 0 mashina. Xarajat 0, eng kam. Lekin non ham 0, foydasi yoʻq. Cheklov kerakligi shu. «100 ta non albatta ishlab chiqariladi»ni qoʻshsak ma’noli javob chiqadi.</p></details>
+
+<hr>
+<span id="ch8" class="anc"></span>
+<h2 id="s13">8-bob. Eng yaxshi omil nisbatini topish <a class="alt" href="dialogue.html#ch8">Suhbat sifatida koʻrish →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>7-bobda ikkita shart chiqdi. Ikkita shartdan nimani chiqara olamiz?</p>
+
+<h3>Tamoyil — ikki shartni ajratamiz</h3>
+<p>Ikki shart shunday koʻrinishda. Chapda omil narxi, oʻngda λ koʻpaytirilgan narsa.</p>
+
+<div class="eq">Odam tomoni: w = λ × (bitta odam qoʻshilganda oshadigan non)<br>
+Mashina tomoni: r = λ × (bitta mashina qoʻshilganda oshadigan non)
+<small>Ikkala tenglamada ham λ bor.</small></div>
+
+<p>Ikkalasini boʻlsak λ yuqoridan va pastdan qisqarib yoʻqoladi. 7-bobda «keyin yoʻqoladi» degani shu.</p>
+
+<div class="eq">w / r = (bitta odam oshiradigan non) / (bitta mashina oshiradigan non)
+<small>Narxlar nisbati = samaralar nisbati. Eng yaxshi nuqtaning sharti shu.</small></div>
+
+<p>Soʻz bilan: odam mashinadan ikki marta qimmat boʻlsa, odam bitta non oshirishi mashinadan ikki marta koʻp boʻlsa oqlanadi. Aks holda odamni kamaytirib mashinani koʻpaytirgan maʼqul.</p>
+
+<h3>Formula</h3>
+<p>CES funksiyasini qoʻyib soddalashtirsak, oʻng tomon odam va mashina soni nisbati bilan toza koʻrinadi.</p>
+
+<div class="eq">w / r = [ α / (1−α) ] · (K/L)<sup>1/σ</sup>
+<small>Ikki tomondagi narsalar ham bizga maʼlum, ham izlanayotgan.</small></div>
+
+<p>Bizga K/L kerak, shuning uchun teskarisini olib sodda qilamiz.</p>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup>
+<small>Optimal kirish nisbati. Bitta odamga nechta mashina eng arzon bo‘lishi.</small></div>
+
+<p>5-bobda σ ni «ishchi narxi nisbati 1% oʻzgarsa, omil nisbati necha % oʻzgaradi» deb aniqlagan edik. Bu formulada buning nega shunday ekani darhol koʻrinadi: w/r σ-daraja ostida.</p>
+
+<h3>Son bilan bir marta hisoblab koʻraylik</h3>
+<p>6-bobdagi qiymatlarni qoʻyamiz. α = 0.6, σ = 0.667, odam 200 ming, mashina 100 ming won.</p>
+<ol>
+<li>(1−α)/α = 0.4/0.6 = 0.6667</li>
+<li>w/r = 20/10 = 2</li>
+<li>Ikkisini ko‘paytirsak 1.3333</li>
+<li>1.3333 ni 0.667 darajaga ko‘tarsak <strong>1.2114</strong></li>
+</ol>
+<p>Bitta odamga 1.21 dona mashina eng arzon ekanligini bildiradi.</p>
+
+<p>6-bob jadvalida topilgan eng arzon kombinatsiya 6.83 odam va 8.28 dona mashina edi. Nisbatini hisoblaymiz.</p>
+
+<div class="eq">8.28 ÷ 6.83 = 1.2114
+<small>Formuladan olingan qiymat bilan bir xil. Jadval tuzmasdan javob chiqdi.</small></div>
+
+<details class="code"><summary>Hisobni oʻzingiz tekshirmoqchi boʻlsangiz (bilmasangiz ham boʻladi)</summary>
+<pre>python src/00_verify_examples.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Repozitoriydagi bu buyruqni bajarsangiz, 6-bob jadvali va bu bobdagi 1.2114 xuddi shunday chiqadi.</p>
+</details>
+
+<h3>Talqin</h3>
+<p>Jadval tuzib birma-bir solishtirgan ishni bitta formula bilan darhol topdik. Qiymat oʻzgarsa formulaga qayta qoʻyish kifoya.</p>
+<p>Ammo hali tugamadi. Bu formula faqat <strong>nisbatni</strong> beradi. Bitta odamga 1.21 dona mashina ekanini bildik, lekin odam necha kishi ekanini hali bilmaymiz. Odam 6.83 va mashina 8.28 ham, odam 68.3 va mashina 82.8 ham nisbati 1.21.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Ikki shartni ajratsak λ yoʻqoladi, qolgan shart — qiymatlar nisbati va samaralar nisbati teng boʻlishi.</li>
+<li>Xulosa: eng yaxshi omil nisbati K/L = [((1−α)/α)·(w/r)]<sup>σ</sup>.</li>
+<li>Non zavodi misolida 1.2114 chiqdi, 6-bob jadvalidagi qiymat bilan bir xil.</li>
+<li>Faqat nisbat chiqdi, odam soni hali nomaʼlum. 9-bobda topamiz.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Bu formulada σ 0 bo‘lsa nima bo‘ladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Har qanday son 0-darajada 1 bo‘ladi, shuning uchun K/L doim 1 bo‘ladi. Qiymatlar qanday o‘zgarsa ham kirish nisbati qimirlamaydi. Odam va mashinani faqat belgilangan nisbatda ishlatish mumkin bo‘lgan holat bu. 2-bobdagi “dugonali fabrika” shunga yaqin.</p></details>
+
+<hr>
+<span id="ch9" class="anc"></span>
+<h2 id="s14">9-bob. Mehnat talabi funksiyasini yakunlash <a class="alt" href="dialogue.html#ch9">Suhbat sifatida koʻrish →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>8-bobda nisbat 1.21 ekanligiga keldik. Odam necha kishi boʻladi?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Nega</span>Nega yana bitta formula kerak</h4>
+<p><b>Vaziyat</b> Nisbati 1.21 boʻlgan kombinatsiyalar juda koʻp. 6.83 odam va 8.28 mashina ham, 68.3 odam va 82.8 mashina ham nisbati bir xil.</p>
+<p><b>Cheklov</b> Faqat nisbat bilan hajm aniqlanmaydi.</p>
+<p><b>Yechim</b> Hali ishlatilmagan bitta shart bor. 7-bobda formulaga kiritgan cheklov, ya’ni «100 ta non ishlab chiqariladi». Nisbat va shu cheklovni birga ishlatsak hajm bitta boʻladi.</p>
+<p><b>Natija</b> Shunday chiqqan formula <b>mehnat talabi funksiyasi</b> deyiladi. Ishlab chiqarish, ish haqi va kapital xarajatini qoʻysak odam soni chiqadi.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Formula</span>Belgilarni qiynalgan Haru buni soʻraydi</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Formula uzun bo‘lib ketdi. Bo‘laklarga bo‘lib qarasak bo‘ladimi?</p></div></div>
+<p><b>Avval soʻz bilan</b> Uch qismning koʻpaytmasi: ① qancha ishlab chiqaramiz ② odam qanchalik qimmat ③ odam va mashina narxini birga hisobga olgan tuzatish.</p>
+<table><thead><tr><th>bo‘lak</th><th>Ma’nosi</th><th>katta bo‘lsa</th></tr></thead><tbody>
+<tr><td>Y/A</td><td>ishlab chiqarish texnologiyaga bo‘lingani</td><td>ko‘proq odam kerak bo‘ladi</td></tr>
+<tr><td>w<sup>−σ</sup></td><td>ish haqi qimmat bo‘lsa kichrayadigan qiymat</td><td>odamni kamroq ishlatiladi</td></tr>
+<tr><td>[ … ]<sup>σ/(1−σ)</sup></td><td>ikkalasini birga hisobga olgan tuzatish qiymati</td><td>umumiy hajmni moslaydi</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Uch qism tushunarli. Ish haqi darajada minus bilan turgani uchun qimmatlashsa kamayadi.</p></div></div>
+</div>
+</div>
+
+<h3>Formula</h3>
+<p>Soʻz bilan: ishlab chiqarish miqdorini texnologiyaga boʻlamiz, ish haqi qanchalik qimmat boʻlsa shuncha kamayadigan qiymatni koʻpaytiramiz, ikki omil narxini birga koʻrgan tuzatishni koʻpaytiramiz.</p>
+
+<div class="eq">L = (Y/A) · α<sup>σ</sup> · w<sup>−σ</sup> · [ α<sup>σ</sup>·w<sup>1−σ</sup> + (1−α)<sup>σ</sup>·r<sup>1−σ</sup> ]<sup>σ/(1−σ)</sup>
+<small>Shartli mehnat talabi funksiyasi. "Shartli" degani: ishlab chiqarish hajmi belgilangan.</small></div>
+
+<h3>Son bilan bir marta hisoblab koʻraylik</h3>
+<p>100 ta non, odam 200 ming, mashina 100 ming won qoʻyilsa, <strong>6.83 odam</strong> chiqadi. 6-bobda jadval bilan topilgan qiymat bilan bir xil.</p>
+
+<table><thead><tr><th>Hisoblash usuli</th><th>odamlar soni</th></tr></thead><tbody>
+<tr><td>6-bob — kombinatsiyalarni birma-bir hisoblab solishtirish</td><td>6.83 odam</td></tr>
+<tr><td>9-bob — formulaga qiymatni qo‘yib darhol hisoblash</td><td>6.83 odam</td></tr>
+</tbody></table>
+
+<p>Bir xil javob chiqdi. Endi qiymatlar oʻzgarsa jadval qayta tuzish shart emas.</p>
+
+<div class="rest"><b>Manba formulasini o‘zgartiraman</b>
+<p>Bu sharhning asosi bo‘lgan tadqiqot yo‘riqnomasining 2026-yil noyabr nashrida bu formula boshqacha yozilgan edi. Bitta daraja va bitta koeffitsient noto‘g‘ri, orqadagi qo‘shiluvchi takrorlangan edi.</p>
+<p>Bu sharhda qayta keltirib tuzatilgan formula ishlatiladi. Ikki usulda tekshirildi: ① Lagranjdan qayta yechilganda shu formula chiqadimi ② 6-bobdagi jadvalning har bir qiymati hisoblangani formulaning qiymatiga tengmi. Batafsil ma’lumot yo‘riqnomaning N8 izohida.</p>
+</div>
+
+<h3>Talqin</h3>
+<p>Formulaga qarasak odam sonini belgilaydigan uchta narsa borligi koʻrinadi.</p>
+<ol>
+<li><b>Qancha ishlab chiqaramiz</b> — Y oshsa odam ham koʻpayadi.</li>
+<li><b>Texnologiya darajasi</b> — A oshsa xuddi shu miqdorni kamroq odam bilan ishlab chiqaramiz.</li>
+<li><b>Qiymatlar bogʻlanishi</b> — ish haqi w oshsa odamni kamaytiramiz, kapital xarajati r oshsa odamni koʻpaytiramiz.</li>
+</ol>
+<p>Qarish, AI va migratsiya bu uch narsadan qaysi biriga kiradi? 3-qismda koʻramiz.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Nisbatni ishlab chiqarish cheklovi bilan birlashtirsak odam soni bitta boʻladi.</li>
+<li>Shu formula mehnat talabi funksiyasi. Ishlab chiqarish, texnologiya, ish haqi va kapital xarajatini qoʻysak odam soni chiqadi.</li>
+<li>Non zavodi misolida 6.83 odam chiqdi, 6-bobda jadval bilan topilgan qiymat bilan bir xil.</li>
+<li>Asl manbadagi formulada xato bor, shu sharhda toʻgʻrilangan formula ishlatiladi.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Agar 100 ta emas 200 ta non ishlab chiqarishga qaror qilsak, odam necha kishi bo‘ladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>13.66 odam, aniq ikki baravar. Formulada Y eng oldda oddiygina ko‘paytirilgan. Ishlab chiqarish ikki baravar bo‘lsa, odam ham, mashina ham ikki baravar bo‘ladi, nisbat esa 1.21 bo‘lib qoladi. Lekin bu shu ishlab chiqarish funksiyasi “ikki baravar kiritsang, ikki baravar chiqadi” xususiyatini taxmin qilgani uchun. Haqiqiy fabrikada hajm kattalashganda samaradorlik o‘zgarishi mumkin. Bu yerda soddalik uchun shunday qaraldi.</p></details>
+
+<hr>
+<span id="ch10" class="anc"></span>
+<h2 id="s15">10-bob. Ish haqi 1% oshsa <a class="alt" href="dialogue.html#ch10">suhbat orqali koʻring →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>Tenglama tayyor boʻldi, endi savol berish mumkin. Ish haqi 1% oshsa, odamlar soni necha % kamayadi?</p>
+
+<h3>Kichik raqamlar bilan koʻrish</h3>
+<p>Odam narxini 200 ming soʻmdan 202 ming soʻmgacha 1% oshiramiz.</p>
+
+<table><thead><tr><th></th><th>Ish haqi 200 000 won</th><th>Ish haqi 202 000 won</th><th>o‘zgarish</th></tr></thead><tbody>
+<tr><td>Odamlar</td><td>6.831 odam</td><td>6.814 odam</td><td>−0.250%</td></tr>
+<tr><td>Mashina</td><td>8.28 mashina</td><td>8.31 mashina</td><td>+0.4%</td></tr>
+</tbody></table>
+
+<p>Odamlar kamayadi, mashinalar koʻpayadi. Yoʻnalish kutilganidek. Lekin kattaligi sizning taxminingizdan farq qilishi mumkin.</p>
+
+<h3>Nega 0.667% emas</h3>
+<p>5-bobda σ = 0.667 deb aytgan edik. Demak, ish haqi 1% oshsa, odamlar 0.667% kamayishi kerakdek. Ammo haqiqatda atigi 0.250% kamaydi.</p>
+<p>Sababi shundaki, σ — <strong>kiritish nisbati</strong>ning qanchalik oʻzgarishini bildiradi. Odamlar sonining oʻzi qanchalik oʻzgarishini emas.</p>
+<p>100 dona non oʻsha hajmda ishlab chiqarilishi kerak. Odamlarni kamaytirgan miqdorda mashinani koʻpaytirish kerak, mashinani koʻpaytirish esa pul talab qiladi. Shuning uchun odamlar soni nisbat qadar katta oʻzgara olmaydi.</p>
+
+<h3>Formula</h3>
+<p>Qanchalik oʻzgarishi shunday aniqlanadi.</p>
+
+<div class="eq">Odam sonining o‘zgarish foizi = −σ × (umumiy xarajatda mashina ulushi)
+<small>Mashina ulushi qancha katta bo‘lsa, odamni kamaytirish imkoni shuncha katta.</small></div>
+
+<h3>Son bilan bir marta hisoblab koʻraylik</h3>
+<ol>
+<li>Odamga ketadigan pul: 200 000 won × 6.831 = 1 366 000 won</li>
+<li>Mashinaga ketadigan pul: 100 000 won × 8.28 = 828 000 won</li>
+<li>Jami 2 194 000 so‘mdan mashina ulushi: 82,8 ÷ 219,4 = <strong>0,377</strong></li>
+<li>−0.667 × 0.377 = <strong>−0.251%</strong></li>
+</ol>
+<p>Yuqoridagi jadvaldan toʻgʻridan-toʻgʻri hisoblangan −0.250% bilan deyarli bir xil. Oʻnlik-kasrning uchinchi xonasida biroz farq qilishi, jadval 1% kattalikdagi haqiqiy oʻzgarishni sinab koʻrgan qiymat, tenglama esa juda kichik oʻzgarishga asoslangan qiymat boʻlgani uchun.</p>
+
+<h3>Bu tenglama nimani anglatadi</h3>
+<p>Mashina ulushi nolga yaqin boʻlsa, yaʼni deyarli faqat odam ishlatadigan sexda, ish haqi oshsa ham odamlar soni deyarli kamaymaydi. Chunki almashtirish uchun joy yoʻq.</p>
+<p>Mashina ulushi qanchalik katta boʻlsa, odamni kamaytirib mashinaga oʻtish imkoniyati shunchalik katta boʻladi.</p>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>σ 0.667 chiqqani uchun, minimal ish haqi 10% oshsa, bandlik 6.7% kamayadi. Hisob tugadi.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>10-bobda bunday emasligini aytmadingizmi? Mashina ulushini koʻpaytirish kerak, deyilgan edi.</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>U ham to‘g‘ri, yana bir narsa bor. Bu formula “100 ta nonni baribir ishlab chiqaramiz” degan taxminga asoslangan. Ish haqi oshsa narx ham oshadi, non kamroq sotilishi mumkin. Bu formulaga kirmagan.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Ikkalangiz ham to‘g‘ri aytyapsiz. Bu formula ishlab chiqarish hajmi belgilangan holatdagi javob, shuning uchun “shartli” deyiladi. Ishlab chiqarish hajmining o‘zi ham o‘zgarsa, bu kitob doirasidan tashqarida. AI bergan raqamni olganingizda “nimani qotirib qo‘yib chiqqan” ekanini albatta tekshiring.</p></div></div>
+</div>
+
+<h3>Ish joyida</h3>
+<p>Mehnat xarajati oshganda avtomatlashtirish bilan qanchalik javob berish mumkinligini baholash mumkin. Ikki narsa kerak: oʻsha ishning σ si va umumiy xarajatda uskunaning ulushi. Ikkalasi ham kichik boʻlsa, avtomatlashtirish bilan javob berish imkoniyati kam.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Ish haqi oshsa, odamlar kamayadi, mashinalar koʻpayadi.</li>
+<li>Odamlar soni oʻzgarish tezligi = −σ × mashina ulushi. Faqat σ bilan yetarli emas.</li>
+<li>Non sexi misolida ish haqi 1% oshishi odamlarning 0.25% kamayishiga olib keladi.</li>
+<li>Bu tenglama ishlab chiqarish hajmi belgilangan holat uchun javob. Ishlab chiqarish ham oʻzgaradigan holat bu yerda koʻrib chiqilmagan.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Bir kompaniyada umumiy xarajatning 90% ish haqi, boshqasida 50%. Ikkalasida ham σ bir xil bo‘lsa, ish haqi oshganda qaysi biri bandlikni ko‘proq kamaytiradi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>50% li kompaniya. Mashina ulushi 50% bo‘lgani uchun odamni kamaytirib mashinaga o‘tish imkoni katta. 90% ish haqi bo‘lganida esa mashina ulushi 10% atrofida, almashtirishga deyarli joy yo‘q. Ish haqi ulushi katta kompaniya ish haqi oshishiga ko‘proq sezgir bo‘lar edi deb o‘ylash mumkin, lekin bandlikni kamaytirish nuqtai nazaridan aksi to‘g‘ri. Xarajat yuki ko‘proq bo‘lsa-da, odamni kamaytirish imkoni yo‘q.</p></details>
+
+<h1 id="s16">3-qism. Qarish, AI va migratsiyani qo‘shsak</h1>
+<blockquote><p>Umumiy ko‘rinish: 0-bob muammo → 1-qism vositani tanlash → 2-qism odam sonini topish → <strong>3-qism uchta narsani qo‘shish</strong> → 4-qism raqamlarni o‘lchash</p></blockquote>
+<figure class="scene"><img src="images/part3_split.webp" alt="Ish stolining chap tomonida odam qo‘g‘irchoqlari va mashinalar aralash uyum bo‘lib yotibdi, o‘ng tomonda to‘rtta tovoq turibdi. Ularda yalang qo‘l odam, asbob ushlagan odam, yorqin chip va og‘ir mashina bor. Haru qo‘g‘irchoqni ushlab turibdi, tepasida so‘roq belgisi suzib yuribdi. Doktor tovoqlar orasidagi chegarani qo‘li bilan ko‘rsatyapti, Meva pashshasi tadqiqotchisi bir tovoqqa ishora qilyapti." width="1200" height="675" loading="lazy"></figure>
+<p>2-qismgacha "odam" bir xil edi. 10 kishi boʻlsa 10 kishi, yoshi va ishi farqlanmasdi. "Mashina" ham bir xil edi, oddiy uskuna va AI aralash edi. 3-qismda bu bloklarni ajratamiz. Yangi formuladan koʻra, <strong>nimani nima bilan birlashtirish</strong>ni belgilash koʻproq gap. Bu tanlov natijani oʻzgartiradi.</p>
+
+<hr>
+<span id="ch11" class="anc"></span>
+<h2 id="s17">11-bob. Qarish nega unumdorlikni pasaytiradi <a class="alt" href="dialogue.html#ch11">suhbat orqali koʻring →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>0-bobda ishlaydigan odamlar kamayayotgani aytilgan edi. Lekin qarishning faqat soni kamayishdan boshqa yana bir taʼsiri bor: qolgan odamlarning yosh tarkibi oʻzgaradi. Buni tenglamaga qanday kiritamiz?</p>
+
+<h3>Hozirgacha yetishmayotgan narsa</h3>
+<p>2-qismgacha L odamlar soni edi. 10 kishi boʻlsa, 10. Lekin bu hisob hamma odamni bir xil koʻradi. 25 yildan beri bir ishni qilib kelayotgan kishi bilan kecha ishga kirgan kishi bir xil 1 hisoblanadi.</p>
+<p>Aslida odamlarning bir soatda bajaradigan ishi turlicha. Bu farqni kiritish uchun boshi sonini emas, <strong>bajargan ish miqdori</strong>ni hisoblash kerak.</p>
+
+<h3>Kichik raqamlar bilan koʻrish</h3>
+<p>Non sexida 10 kishi bor. Boshi sonini oʻzgartirmay, har bir kishi bajaradigan ish miqdorini boshqacha hisoblab koʻramiz. Yosh kishini 1.0, qari kishini 0.85 deb olamiz.</p>
+
+<table><thead><tr><th>qari ulushi</th><th>hisob usuli</th><th>bajargan ish miqdori</th><th>Non</th></tr></thead><tbody>
+<tr><td>0%</td><td>10 × 1.0</td><td>10.00 kishi-ekvivalent</td><td>100,0 ta</td></tr>
+<tr><td>20%</td><td>8 × 1.0 + 2 × 0.85</td><td>9.70 kishi-ekvivalent</td><td>98.4 ta</td></tr>
+<tr><td>40%</td><td>6 × 1.0 + 4 × 0.85</td><td>9.40 kishi-ekvivalent</td><td>96.8 ta</td></tr>
+<tr><td>60%</td><td>4 × 1.0 + 6 × 0.85</td><td>9.10 kishi-ekvivalent</td><td>95.2 ta</td></tr>
+</tbody></table>
+
+<p>Boshi soni doim 10 kishi. Lekin non 100 donadan 95.2 donaga tushdi. Odamlar kamaymagan, ammo ishlab chiqarish kamaygan.</p>
+
+<div class="rest"><b>0.85 raqami haqida</b>
+<p>Bu qiymat tushuntirish uchun tanlangan, oʻlchangan emas. Haqiqatda qancha ekanini maʼlumot bilan oʻlchash kerak, bu ish 4-qismda qilinadi.</p>
+<p>Bu hisob oʻrtacha haqida gapiradi, har bir inson haqida emas. Ba'zi ishlarda tajriba oshgani sayin bajariladigan ish miqdori oshadi. Mulohaza talab qiladigan va odamlar bilan ishlaydigan ishlar shunday. Oʻrtacha pasaygani barcha qari ishchilar shunday degani emas.</p>
+</div>
+
+<h3>Tamoyil</h3>
+<p>Har bir odamning ulushini hisobga olib oʻlchangan mehnat <strong>samarali mehnat</strong> deyiladi. Boshi soni emas, bajargan ish miqdori bilan oʻlchangan qiymat.</p>
+<p>Qarish mehnat talabi funksiyasiga ikki yoʻl bilan kiradi.</p>
+<ol>
+<li><b>Boshi soni kamayadi</b> — ishlatish mumkin boʻlgan odamlar oʻzi kamayadi</li>
+<li><b>Bir xil boshi sonidagi samarali mehnat kamayadi</b> — qolgan odamlarning yosh tarkibi oshadi</li>
+</ol>
+
+<h3>Mavjud tadqiqotlar buni qanday ajratdi</h3>
+<p>Maestas, Mullen, Powell(2023) AQSh shtatlari maʼlumotlari bilan bularni ajratib koʻrdi. 60 yoshdan katta aholi 10% oshganda, bir kishi baholangan ishlab chiqarish 5.5% kamaydi, bunning taxminan uchdan ikki qismi 2-yoʻlga toʻgʻri keldi. Yaʼni boshi sonidan koʻra <strong>qolgan odamlarning tarkibi</strong> katta ulush oʻynadi.</p>
+<p>Agar bu natija toʻgʻri boʻlsa, faqat migratsiya bilan boshi sonini toʻldirish yarim javob. Qolgan yarmi samarali mehnatni oshirish, yaʼni texnologiya va taʼlim.</p>
+
+<h3>Talqin</h3>
+<p>Bu yerda ehtiyot boʻlish kerak. "Qari ishchilarning unumdorligi past" deb tushunmaslik kerak. Bu raqam oʻrtacha, oʻrtacha esa ichidagi farqlarni yashiradi. 60 yoshlilar orasida ham qilayotgan ishiga qarab farq katta.</p>
+<p>Samarali mehnatning pasayish darajasi texnologiya bilan oʻzgarishi mumkin. Aynan shu yerda AI kiradi. 12-bobda koʻramiz.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Boshi sonidan emas, bajargan ish miqdoridan oʻlchangan mehnat samarali mehnat deyiladi.</li>
+<li>Qarish ikki yoʻl bilan kiradi: boshi sonini kamaytirish va bir xil boshi sonidagi samarali mehnatni kamaytirish.</li>
+<li>Mavjud tadqiqotlarda ikkinchi yoʻl taxminan uchdan ikkisini tashkil etdi.</li>
+<li>Oʻrtacha haqida gapiriladi, har bir inson haqida emas.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Migratsiya orqali 2 ta yosh odam qo‘shib, odam sonini 12 ga olib chiqsak, qarish muammosi hal bo‘ladimi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Yarmigina hal bo‘ladi. Odam soni to‘lgan bo‘ladi, lekin mavjud 10 kishining yoshi oshib borish oqimi davom etadi. Yuqoridagi tadqiqot to‘g‘ri bo‘lsa, odam soni yo‘li umumiyning uchdan bir qismi. Qolgani samarali mehnatni oshirish tomoniga borishi kerak. Bundan tashqari, migrant mehnatni mavjud mehnat bilan bir xil omil deb hisoblash mumkinmi — bu o‘zi bahsli masala. 14-bobda ko‘ramiz.</p></details>
+
+<hr>
+<span id="ch12" class="anc"></span>
+<h2 id="s18">12-bob. AI almashtiradimi yoki toʻldiradimi <a class="alt" href="dialogue.html#ch12">suhbat orqali koʻring →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>2-qismgacha K mashinalar soni edi. Unga konveyer ham, AI ham kirardi. Ularni bitta blokka birlashtirish mumkinmi?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Nega</span>nega mashinalarni ajratish kerak</h4>
+<p><b>Holat</b> 2-qismdagi tenglamada K oshsa, L doim kamayardi. Mashina va odam bir-birini siqib chiqaradigan qilib qurilgan.</p>
+<p><b>Cheklov</b> Lekin AI bunday emas. Ba'zi ishlarda odamni siqib chiqaradi, ba'zilarida esa odam bajaradigan ish miqdorini oshiradi. Bitta blokka birlashtirsak, bu ikki narsa oʻrtachada aralashib yoʻqoladi.</p>
+<p><b>Yechim</b> Ishlarni ajratib koʻramiz. Siqib chiqariladigan va oshiriladigan qismlarni alohida hisoblaymiz.</p>
+<p><b>Asos boʻlgan tadqiqot</b> Autor, Levy, Murnane(2003) ishlarni aniq qoidali va qoidasiz turlarga ajratgan edi, shu boshlanish nuqtasi.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Formula</span>Belgilarni qiynalgan Haru buni soʻraydi</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Omil ko‘payganda harflar ham ko‘payadimi? L va K ning o‘zi bilan chalkashib ketadi-ku.</p></div></div>
+<p><b>Avval soʻz bilan</b> Harflarga nom beramiz. Bir xil L boʻlsa ham, qaysi turdagi ishga tegishli ekanini pastki indeks bilan ajratamiz.</p>
+<table><thead><tr><th>Belgi</th><th>O‘qilishi</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>L<sub>old</sub></td><td>el old</td><td>oldindan belgilangan yo‘riqnomasi bor ishlarning mehnati</td></tr>
+<tr><td>L<sub>new</sub></td><td>el yangi</td><td>AI bilan bajariladigan ish hajmi oshadigan ishlarning mehnati</td></tr>
+<tr><td>AI</td><td>ey ay</td><td>AI sarfi. Kapitaldan alohida ajratilgan qism</td></tr>
+<tr><td>K</td><td>ka</td><td>AI ni chiqarib olingan qolgan uskunalar</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>L ikkiga bo‘lindi, K ham ikkiga bo‘lindi. Endi to‘rttasi bo‘ldi.</p></div></div>
+</div>
+</div>
+
+<h3>Bir xil AI nega boshqacha</h3>
+<p>Ombor ishi va hamshiralik ishini solishtiramiz. 2-bobdagi savolda ham shu taqqoslash chiqqan edi.</p>
+
+<table><thead><tr><th>Ish turi</th><th>AI nima qiladi</th><th>odamga nisbatan</th></tr></thead><tbody>
+<tr><td>ombor qoldig‘ini sanash</td><td>o‘rniga sanaydi</td><td>o‘sha ishni qilgan odam siqib chiqariladi</td></tr>
+<tr><td>bemor holatini yozib borish</td><td>yozib beradi</td><td>yozishga ketgan vaqtga bemorni ko‘proq ko‘radi</td></tr>
+<tr><td>shartnoma bandini topish</td><td>topib beradi</td><td>topishga ketgan vaqtga qarorni ko‘proq chiqaradi</td></tr>
+</tbody></table>
+
+<p>Birinchi qator siqib chiqaradigan tomon. Ikkinchi va uchinchi qatorlar oshiradigan tomon. Bir xil AI boʻlsa ham, ish turiga qarab yoʻnalish teskari.</p>
+
+<h3>Bu nega muhim</h3>
+<p>Bitta blokka birlashtirsak, ikki taʼsir qoʻshilib bitta oʻrtacha chiqadi. Bu oʻrtacha nolga yaqin boʻlsa, "AI bandlikka taʼsir qilmaydi" degan xulosa chiqadi. Lekin ichkarida bir tomon siqib chiqarilgan, ikkinchi tomon oshgan boʻlishi mumkin.</p>
+<p>Siyosat nuqtai nazaridan bu mutlaqo boshqa gap. Taʼsir yoʻqligi bilan siqib chiqarilgan va oshirilgan odamlar aralash boʻlishi bir xil narsa emas, ularga qilinadigan ish ham boshqa.</p>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Umumiy bandlik maʼlumotlarini tekshirdim. AI joriy etish bilan bandlik deyarli bogʻliq emas. Taʼsir yoʻq ekan.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>O‘sha ma’lumot ishlarni ajratib ko‘rilganmi, yoki hammasi birga olinganmi?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Agar hammasi birga olingan bo‘lsa, o‘sha 0 “hech narsa bo‘lmadi” degani emas, “musbat va manfiy bir-birini bekor qildi” bo‘lishi mumkin. Ikki gap butunlay boshqa.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Nol chiqqanda eng ehtiyot bo‘lish kerak. Ta’sir yo‘qligi uchunmi yoki qarama-qarshi ikki yo‘nalish bir-birini bekor qilgani uchunmi — avval shuni ajratish kerak.</p></div></div>
+</div>
+
+<h3>Talqin</h3>
+<p>Omillarni toʻrtga boʻlsak aniqroq koʻrinadi. Lekin boʻlgan zahoti yangi muammo chiqadi: qaysi ish qaysi turga tegishli ekanini kim belgilaydi? Toʻrtga oshirilgan tenglama ham xohlagan tarzda harakat qilmaydi. 15-bobda koʻramiz.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>AI ishga qarab odamni siqib chiqarishi ham, bajariladigan ish miqdorini oshirishi ham mumkin.</li>
+<li>Bitta blokka birlashtirsak, ikki yoʻnalish aralashib bitta oʻrtacha qoladi.</li>
+<li>Shuning uchun mehnatni ikkiga, kapitalni ikkiga boʻlib, toʻrtta boʻlakda qaraymiz.</li>
+<li>Umumiy maʼlumotda taʼsir nolga chiqsa, avval qarama-qarshi taʼsirlar bir-birini bekor qilganmi yoʻqmi, tekshirish kerak.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Bir kompaniyada AI joriy qilingandan keyin umumiy xodimlar soni o‘sha-o‘sha qoldi. “AI bandlikka ta’sir qilmagan” deyish mumkinmi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Faqat shunga qarab bilib bo‘lmaydi. 100 kishi bo‘lsa ham ichki tarkib o‘zgargan bo‘lishi mumkin. Bir tomonda 20 kishi kamaygan, ikkinchi tomonda 20 kishi qo‘shilgan bo‘lsa, umumiy son o‘zgarmaydi, lekin 20 kishi ishsiz qoldi, boshqa 20 kishi yangi kirdi. Umumiy soni emas, ishlar bo‘yicha odam sonining o‘zgarishiga qarash kerak.</p></details>
+
+<hr>
+<span id="ch13" class="anc"></span>
+<h2 id="s19">13-bob. Qarish aksincha AI ni chaqiradimi <a class="alt" href="dialogue.html#ch13">suhbat orqali koʻring →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>Hozirgacha bir yoʻnalishda qaradik. Qarish unumdorlikni pasaytiradi, AI mehnatni oʻzgartiradi. Lekin strelkani teskari aylantirsak-chi? Qarish AI ni chaqiradimi?</p>
+
+<h3>Mexanizm — oʻtilgan narsa bilan tushuntiriladi</h3>
+<p>Yangi nazariya kerak emas. 2-qismda olingan tenglama oʻsha javobni beradi.</p>
+<ol>
+<li>Ishlaydigan odamlar kamayadi → odam qimmatlashadi → <b>ish haqi oshadi</b></li>
+<li>8-bobdagi tenglama: K/L = [((1−α)/α) · (w/r)]<sup>σ</sup></li>
+<li>w oshsa, w/r oshadi va K/L oshadi → <b>mashina va AI tomonga oʻtadi</b></li>
+</ol>
+<p>Demak qarish avtomatlashtirishning <strong>sababi</strong> boʻlib qoladi.</p>
+
+<h3>Son bilan bir marta hisoblab koʻraylik</h3>
+<p>Odam qimmatlashib ish haqi oshgan holatni qoʻshib koʻramiz. Mashina narxi 100 ming soʻmda qoladi.</p>
+
+<table><thead><tr><th>ish haqi</th><th>bir kishiga mashina</th><th>boshlang‘ich holatga nisbatan</th></tr></thead><tbody>
+<tr><td>200 000 won</td><td>1.2114 ta</td><td>—</td></tr>
+<tr><td>220 000 won (+10%)</td><td>1.2909 ta</td><td>+6.6%</td></tr>
+<tr><td>240 000 won (+20%)</td><td>1.3680 ta</td><td>+12.9%</td></tr>
+<tr><td>260 000 won (+30%)</td><td>1.4430 ta</td><td>+19.1%</td></tr>
+</tbody></table>
+
+<p>Ish haqi qancha oshsa, mashina tomon shuncha ogʻadi. Sex AI ni yaxshi koʻrgani uchun emas, odam qimmatlashgani uchun.</p>
+
+<h3>Bu yoʻnalishni birinchi boʻlib koʻrsatgan tadqiqot</h3>
+<p>Acemoglu va Restrepo qarishi tez davlatlarda sanoat robotlari koʻproq joriy etilganini koʻrsatdi. Koʻpincha "robot ishni tortib oladi" deyiladi, lekin odam yetishmayotgan davlat robotni birinchi boʻlib joriy etgan.</p>
+
+<h3>Bu tahlilni qiyinlashtiradi</h3>
+<p>Bu yerda bezovta qiluvchi muammo bor. Maʼlumotlarga qarasak, qarishi tez joylarda avtomatlashtirish ham koʻp. Lekin qaysi biri sabab?</p>
+
+<table><thead><tr><th>O‘qish yo‘nalishi</th><th>Hikoya</th></tr></thead><tbody>
+<tr><td>qarish → avtomatlashtirish</td><td>odam yetishmagani uchun mashina olindi</td></tr>
+<tr><td>avtomatlashtirish → qarish</td><td>mashina kirib, yosh odamlar boshqa joyga ketdi</td></tr>
+</tbody></table>
+
+<p>Ikki yoʻnalish bir vaqtda boʻlsa, raqamlarning oʻzidan ajratib boʻlmaydi. Bunga <strong>teskari sabab</strong> muammosi deyiladi.</p>
+
+<h3>Qanday ajratamiz</h3>
+<p>Faqat bir yoʻnalishda ishlaydigan oʻzgaruvchi topib ishlatamiz. Masalan, hozirgi qarish darajasi 20 yil oldin tugʻilgan bolalar soniga deyarli bogʻliq. 20 yil oldingi tugʻilishni bugungi AI investitsiyasi oʻzgartira olmaydi, chunki vaqtga orqaga taʼsir qilib boʻlmaydi.</p>
+<p>Shunday qilib, faqat "20 yil oldingi tugʻilishdan bashorat qilingan qarish"ni avtomatlashtirish bilan bogʻliqligini tekshirsak, bitta strelka qoladi. Bunday ishlatiladigan oʻzgaruvchi <strong>asboblar oʻzgaruvchisi</strong> deyiladi.</p>
+
+<div class="rest"><b>Bu yerda to‘xtasangiz ham bo‘ladi</b>
+<p>Asbob-o‘zgaruvchi birinchi ko‘rganda nega bo‘lishi mumkinligi qiyin tushunarli. Hozircha <b>“sababga ta’sir qiladigan, lekin natijaga to‘g‘ridan-to‘g‘ri ta’siri yo‘q o‘zgarishni topib ishlatish”</b> degan tushuncha yetarli. Amalda qanday qilinishi 4-qismda yana chiqadi.</p>
+</div>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Qarish darajasi bilan robotlar sonini birga hisoblab koʻrdim. Korrelyatsiya yuqori chiqdi. Qarishi tufayli robotlar koʻpaygan.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Teskarisini, ya’ni robot sabab bo‘lib qarish oshgan deb o‘qish mumkinmi? Bir xil raqam-ku.</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Shunday oʻqish mumkin. Shuning uchun faqat korrelyatsiya bilan hech narsani aniqlab boʻlmaydi. Uchinchi imkoniyat ham bor: boy davlat boʻlgani uchun qarishi ham tez, robot ham koʻp boʻlishi mumkin.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Birga o‘zgarish bilan bittasi ikkinchisini keltirib chiqarishi bir narsa emas. AI ham, statistik dastur ham korrelyatsiya beradi, lekin strelka yo‘nalishini aytmaydi. Yo‘nalishni tadqiqotchi loyiha orqali qurishi kerak.</p></div></div>
+</div>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Odam qimmatlashsa, ish haqi oshadi; ish haqi oshsa, mashina va AI tomonga oʻtiladi.</li>
+<li>Demak qarish avtomatlashtirishning natijasi emas, sababi boʻlishi mumkin.</li>
+<li>Ikki yoʻnalish bir vaqtda boʻlsa, faqat maʼlumotga qarab ajratib boʻlmaydi. Bu teskari sabab muammosi.</li>
+<li>Faqat bir yoʻnalishda ishlaydigan oʻzgarish (asboblar oʻzgaruvchisi) topib ishlatish kerak.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>“AI investitsiyasi ko‘p bo‘lgan sohalarda bandlik o‘sishi past” degan ma’lumot bor. AI ish o‘rinlarini kamaytirgan deb xulosa qilsa bo‘ladimi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Hali bo‘lmaydi. Teskari yo‘nalish ham bo‘lishi mumkin. Odam topish qiyin bo‘lgan soha bo‘lgani uchun unga ko‘proq AI kiritilgan bo‘lishi mumkin, yoki o‘sha soha o‘zi bandlikni oshirish qiyin soha bo‘lishi mumkin. Yana o‘sha soha pasayib ketayotgan bo‘lib, omon qolish uchun AI ga ham sarflagan bo‘lishi mumkin. Qaysi biri ekanini ajratish uchun AI investitsiyasiga ta’sir qiladigan, lekin bandlikka to‘g‘ridan-to‘g‘ri ta’siri yo‘q o‘zgarishni topish kerak.</p></details>
+
+<hr>
+<span id="ch14" class="anc"></span>
+<h2 id="s20">14-bob. Migrantlarni bir xil mehnat deb hisoblaymizmi <a class="alt" href="dialogue.html#ch14">suhbat orqali koʻring →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>Ishchi kuchi yetishmayotgani uchun migratsiya bilan toʻldirish haqida gap boradi. Lekin tenglamaga kiritishdan oldin hal qilinadigan narsa bor. Migrant mehnatini mahalliy mehnat bilan <strong>bir xil L</strong> deb birlashtiramizmi yoki boshqa harf bilan ajratamizmi?</p>
+<p>Bu kitobdagi xulosa eng koʻp ajraladigan tanlov.</p>
+
+<h3>Birlashtirsak nima boʻladi</h3>
+<p>Bir xil L bilan birlashtirib koʻramiz. 2-qismdagi non sexida 6.83 kishi bor edi. Unga 2 migrant ishchi qoʻshamiz.</p>
+
+<table><thead><tr><th></th><th>Odamlar</th><th>Non</th><th>bitta odam qo‘shsak ortadigan non</th></tr></thead><tbody>
+<tr><td>migratsiyadan oldin</td><td>6.83 odam</td><td>100,0 ta</td><td>9.12 ta</td></tr>
+<tr><td>migratsiyadan keyin</td><td>8.83 odam</td><td>116.9 ta</td><td><b>7.84 ta</b> (−14.0%)</td></tr>
+</tbody></table>
+
+<p>Non koʻpaydi: 100 donadan 116.9 donagacha. Lekin toʻrtinchi qatorga qarang: bir kishi qoʻshib beradigan non 9.12 donadan 7.84 donaga, 14% ga kamaydi.</p>
+<p>8-bobdagi shartni eslasak, ish haqi "oʻsha odam qoʻshib beradigan non"ga qarab belgilanadi. U 14% kamaydi, demak <strong>ish haqi ham tushadi.</strong> Bu avvalgi ishchilarning ish haqi.</p>
+<p>Bu Borjas (2003) aytgan yoʻl. Bir xil malaka guruhiga odam qoʻshilsa, shu guruh ish haqi pasayadi.</p>
+
+<h3>Ajratsak nima boʻladi</h3>
+<p>Endi boshqa harf bilan qoʻyamiz. Mahalliy mehnat va migrant mehnat butunlay bir xil ish qilmaydi, deb hisoblaymiz.</p>
+<p>Shunda yuqoridagi hisob oʻrinli boʻlmaydi. Migrant mehnat oshsa ham mahalliy mehnat qoʻshib beradigan non shuncha kamaymaydi. Chunki ular turli oʻrinlarda. Aksincha, bir-birini toʻldirsa mahalliy ish haqi hatto oshishi mumkin.</p>
+<p>Bu Ottaviano va Peri (2012) aytgan tomon.</p>
+
+<h3>Bir xil maʼlumot, boshqa javob</h3>
+<table><thead><tr><th></th><th>Borjas yo‘li</th><th>Ottaviano·Peri yo‘li</th></tr></thead><tbody>
+<tr><td>migrant mehnatni</td><td>bitta L ga birlashtiramiz</td><td>boshqa harf bilan ajratamiz</td></tr>
+<tr><td>asos</td><td>bir xil ta’lim va tajriba bo‘lsa, bir xil ish qiladi</td><td>til, malaka va aloqalar boshqacha, shuning uchun ish ham boshqacha</td></tr>
+<tr><td>avvalgi ish haqiga</td><td>pasayadi</td><td>deyarli pasaymaydi yoki oshadi</td></tr>
+<tr><td>siyosatda</td><td>ehtiyot bilan</td><td>faol holda</td></tr>
+</tbody></table>
+
+<p>Bir davlat, bir xil maʼlumot, lekin javob turlicha chiqdi. Sabab maʼlumot emas, <strong>birlashtirish usuli boshqacha tanlangani</strong>.</p>
+
+<h3>Talqin</h3>
+<p>Qaysi biri toʻgʻri? Bu kitob birini toʻgʻri deb belgilamaydi. Tadqiqotchi qiladigan ish esa quyidagicha.</p>
+<ol>
+<li>Qaysi usulda birlashtirilganini <b>aniq yozish</b></li>
+<li>Teskari usulda ham hisoblab koʻrish</li>
+<li>Xulosa oʻzgaradimi yoʻqmi yozib qoʻyish</li>
+</ol>
+<p>Agar xulosa birlashtirish usuliga qarab teskari boʻlsa, bu oʻzi muhim natija. Yashirib faqat bir tomonini koʻrsatish muammo.</p>
+
+<div class="rest"><b>Bu tanlov Koreya uchun nimani anglatadi</b>
+<p>Koreyada migratsiya tajribasi qisqa, shuning uchun taqqoslash uchun ma’lumot kam. Shuning uchun ko‘pincha chet el tadqiqotlarini olib ishlatiladi, lekin o‘sha tadqiqot qanday birlashtirganiga qarab olib kelinadigan xulosa ham o‘zgaradi.</p>
+<p>“Migratsiya ish haqini pasaytiradi” degan tadqiqot va “deyarli ta’sir yo‘q” degan tadqiqot bir vaqtda keltirilsa, ko‘pincha ular boshqa-boshqa sozlamalar ishlatgani uchun.</p>
+</div>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Migrant mehnatni mahalliy mehnat bilan bir xil harf bilan birlashtirish yoki ajratish xulosani belgilaydi.</li>
+<li>Birlashtirsak, bir kishi qoʻshib beradigan non kamayadi va ish haqi tushadi (Borjas).</li>
+<li>Ajratsak, bir-birini toʻldirib ish haqi deyarli tushmaydi yoki oshadi (Ottaviano·Peri).</li>
+<li>Tadqiqotda qaysi usulda birlashtirilganini yozish va teskari usulda ham hisoblash kerak.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Qurilishda chet ellik ishchilar ko‘paydi, lekin mahalliy ish haqi oshdi. Qaysi sozlamaga yaqin?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Ajratish tomoniga yaqin. Ikkisi bir-birini to‘ldirib, turli ishlarni qilgan deb o‘qish mumkin. Masalan, chet ellik ishchilar asosiy ish bajarsa, mahalliylar nazorat, xavfsizlik, uskuna tomoniga o‘tgan bo‘lsa, mahalliy ish qiymati oshishi mumkin. Lekin boshqa tushuntirish ham bor: o‘sha davrda qurilish konyunkturasi yaxshi bo‘lib, umumiy ish haqi ko‘tarilgan bo‘lishi mumkin. Buni faqat shu bitta holat bilan aniqlab bo‘lmaydi.</p></details>
+
+<hr>
+<span id="ch15" class="anc"></span>
+<h2 id="s21">15-bob. Omillarni toʻrtga oshirganda chiqadigan muammo <a class="alt" href="dialogue.html#ch15">suhbat orqali koʻring →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>11-14-boblarda mehnatni ikkiga, kapitalni ikkiga, jami toʻrtga boʻlish kerak degan xulosa toʻplandi. Unda 4-qismdagi tenglamaga yana ikkita oʻrin qoʻshsak boʻladimi?</p>
+
+<h3>Kengaytirib koʻramiz</h3>
+<p>4-qismdagi tenglamaga omillar qoʻshilsa, shunday boʻladi.</p>
+
+<div class="eq">Y = A · [ α<sub>1</sub>·L<sub>old</sub><sup>−ρ</sup> + α<sub>2</sub>·L<sub>new</sub><sup>−ρ</sup> + α<sub>3</sub>·AI<sup>−ρ</sup> + α<sub>4</sub>·K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>Oʻrinlar koʻpaydi. Lekin ρ bitta.</small></div>
+
+<p>Oʻrin qoʻshish qiyin emas. Muammo ρ da. Toʻrtga oshirildi, lekin ρ hamon bitta.</p>
+
+<h3>ρ bittaligining maʼnosi</h3>
+<p>5-bobda bitta ρ bitta σ ni belgilaydi, deyilgan edi. Demak bu tenglamada <strong>barcha omil juftliklarining σ si bir xil boʻladi.</strong></p>
+
+<table><thead><tr><th>Qaysi juft</th><th>haqiqatda kutiladigan qiymat</th><th>bu formula beradigan qiymat</th></tr></thead><tbody>
+<tr><td>yo‘riqnomali ish ↔ AI</td><td>yuqori bo‘lishi kerak (yaxshi almashinadi)</td><td>0.667</td></tr>
+<tr><td>AI to‘ldiradigan ish ↔ AI</td><td>past bo‘lishi kerak (almashmaydi)</td><td>0.667</td></tr>
+<tr><td>oddiy uskuna ↔ AI</td><td>o‘rtacha</td><td>0.667</td></tr>
+</tbody></table>
+
+<p>12-bobdagi fikr buziladi. "AI ba'zi ishlarni almashtiradi, ba'zilarini toʻldiradi" deb aytdik, lekin tenglamada hammasi bir xil darajada almashtiriladi deb belgilanadi.</p>
+<p>Toʻrtga oshirdik, lekin toʻrtga boʻlish sababi yoʻqoldi.</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Nega</span>nega ustma-ust qoʻyiladi</h4>
+<p><b>Holat</b> Har bir omil juftligi uchun turli σ kerak.</p>
+<p><b>Cheklov</b> Bitta tenglamada bitta ρ boʻlsa, σ ham bitta boʻladi.</p>
+<p><b>Yechim</b> Tenglamani ustma-ust qoʻyamiz. Ichki tenglamada bitta ρ, tashqi tenglamada yana bitta ρ ishlatiladi. Shunda σ ikkita boʻladi.</p>
+<p><b>Nomi</b> Bunday ustma-ust qoʻyilgan tenglama <b>ichma-ich CES</b> (nested CES) deyiladi.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Formula</span>Belgilarni qiynalgan Haru buni soʻraydi</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Formula ichiga formula kiradimi? Qanday o‘qiladi?</p></div></div>
+<p><b>Maktab matematikasi bilan</b> Bu murakkab funksiya. f(g(x)) kabi: qavs ichidagi natija yana tashqi tenglamaga qoʻyiladi.</p>
+<table><thead><tr><th>joy</th><th>nima aralashadi</th><th>σ</th></tr></thead><tbody>
+<tr><td>ichki</td><td>yo‘riqnomali ish ↔ AI</td><td>σ<sub>ichki</sub> (yuqori)</td></tr>
+<tr><td>tashqi</td><td>ichki birlashma ↔ AI to‘ldiradigan ish ↔ uskuna</td><td>σ<sub>tashqi</sub> (past)</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Demak, yaxshi almashinadigan ikkitasini avval birlashtirib, keyin shu birikmani tashqarida boshqalar bilan aralashtiramiz.</p></div></div>
+</div>
+</div>
+
+<h3>Formula</h3>
+<p>Soʻz bilan avval shunday: avval tartibli ish va AI bitta boʻladi. Keyin shu birikma va qolgani yana aralashadi.</p>
+
+<div class="eq">Y = F( G(L<sub>old</sub>, AI), L<sub>new</sub>, K )
+<small>G — ichki birlashma, F — tashqi. Har birining o‘z σ si bor.</small></div>
+
+<p>Ichki σ katta boʻlsa, tartibli ish AI ga yaxshi almashadi. Tashqi σ kichik boʻlsa, shu birikma va boshqa ishlar yaxshi almashmaydi. 12-bobdagi gap endi tenglamaga kiradi.</p>
+
+<h3>Bepul emas</h3>
+<p>Ustma-ust qoʻysak, ifodalash mumkin boʻlgan narsa koʻpayadi. Lekin hisoblanadigan qiymatlar ham koʻpayadi.</p>
+
+<table><thead><tr><th></th><th>2 omilli CES</th><th>ichma-ich CES</th></tr></thead><tbody>
+<tr><td>hisoblanadigan qiymat</td><td>bitta σ, bitta α</td><td>ikkita σ, uchta yoki undan ko‘p α</td></tr>
+<tr><td>kerakli ma’lumot</td><td>Y, K, L, w, r</td><td>ishlar bo‘yicha ajratilgan bandlik va ish haqi</td></tr>
+<tr><td>belgilanishi kerak</td><td>yo‘q</td><td>qaysi ishni qaysi birlashmaga kiritish</td></tr>
+</tbody></table>
+
+<p>Oxirgi qator ayniqsa qiyin. Qaysi ishni "tartibli" tomonga qoʻyish maʼlumotda aytilmaydi. Tadqiqotchi tanlaydi va bu tanlov natijani oʻzgartiradi. Bu 14-bobdagi migratsiya muammosi bilan bir xil tuzilma.</p>
+
+<h3>Bu tadqiqot haqiqatda nimani qila oladi</h3>
+<p>Ochiq aytib qoʻyaman: ichma-ich CES ni toʻgʻri baholash uchun ishlarga boʻlingan maʼlumot kerak, Koreya makroiqtisodiy maʼlumotlari esa yetarli emas. Shuning uchun bu tadqiqot quyidagicha boradi.</p>
+<ol>
+<li>Avval 2 omilli CES bilan bitta σ ni to‘g‘ri topamiz (4-qism)</li>
+<li>Ichma-ich CES ni faqat ma’lumot yetadigan darajada sinaymiz</li>
+<li>Bo‘lmaydigan qismni bo‘lmaydi deb yozamiz</li>
+</ol>
+<p>Qila olganidan kattaroq gapirmaslik — bu kitob saqlamoqchi boʻlgan chegara.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Omillarni toʻrtga oshirsak ham, ρ bitta boʻlsa barcha omil juftliklarining σ si bir xil boʻladi.</li>
+<li>Shunda "AI ba'zi ishlarni almashtiradi, ba'zilarini toʻldiradi" degan gap tenglamadan chiqib ketadi.</li>
+<li>Tenglamani ustma-ust qoʻysak, bir nechta σ ishlatish mumkin.</li>
+<li>Lekin hisoblanadigan qiymat va kerakli maʼlumot koʻpayadi, qaysi ishni qayerga qoʻyishni tadqiqotchi belgilaydi.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Agar CES'dagi ichki guruhni (protsedurali ish, AI) emas, (AI, uskuna) deb olsak, nima oʻzgaradi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>AI inson ishini siqib chiqarmaydi, balki uskunaning bir turi deb qaraladi. Shunda AI koʻpaysa birinchi boʻlib siqib chiqariladigan odam emas, mavjud uskuna boʻladi. Bu butunlay boshqa hikoya va natija ham boshqacha boʻladi. Guruhlash usuli oʻzi taxmin ekanligi bu yerda ham namoyon boʻladi. Shuning uchun guruhlash usulini ochiq aytib, boshqacha guruhlab ham hisoblab koʻrish kerak.</p></details>
+
+<h1 id="s22">4-qism. Raqamlar qayerdan olinadi</h1>
+<blockquote><p>Umumiy yoʻl: 0-bob muammo qoʻyish → 1-qism vosita tanlash → 2-qism odam sonini topish → 3-qism uchta narsani kiritish → <strong>4-qism raqamlarni oʻlchash</strong></p></blockquote>
+<figure class="scene"><img src="images/part4_data.webp" alt="Devorda qalinligi turlicha uchta hujjat toʻplami osilgan. AbaBot yupqa toʻplamdan bir varaqni nusxalash apparatiga qoʻyib, bir xil varaqlarni baland qilib yigʻmoqda, Meva pashshasi tadqiqotchisi esa shu uyumga ishora qilib shubhali qarайди. Sia barmoq bilan asl varaqlar sonini sanaydi, Doktor qoʻllarini chalishtirib kuzatadi." width="1200" height="675" loading="lazy"></figure>
+<p>3-qismgacha tenglamalar tayyor. Endi harflar oʻrniga haqiqiy raqamlar qoʻyish kerak. 4-qism shu ishni qiladi: Koreya banki maʼlumotlarini qayerdan olish, turli chastotali maʼlumotlarni qanday moslashtirish va koʻp koʻringan, lekin aslida kam boʻlgan maʼlumot tuzogʻini koʻramiz.</p>
+
+<hr>
+<span id="ch16" class="anc"></span>
+<h2 id="s23">16-bob. Nimani oʻlchash kerak <a class="alt" href="dialogue.html#ch16">suhbat orqali koʻring →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>9-bobdagi mehnat talabi funksiyasida harflar koʻp: Y, A, L, K, w, r, α, σ. Ulardan qaysilarini maʼlumotdan olamiz, qaysilarini hisoblab topamiz?</p>
+
+<h3>Ikki guruhga boʻlinadi</h3>
+<table><thead><tr><th>Harf</th><th>Ma’nosi</th><th>Qanday olinadi</th></tr></thead><tbody>
+<tr><td>Y</td><td>ishlab chiqarish hajmi</td><td>Statistikadan olinadi</td></tr>
+<tr><td>L</td><td>Mehnat kiritish</td><td>Statistikadan olinadi</td></tr>
+<tr><td>K</td><td>Kapital kiritish</td><td>Statistikadan olinadi</td></tr>
+<tr><td>w</td><td>ish haqi</td><td>Statistikadan olinadi</td></tr>
+<tr><td>r</td><td>Kapital narxi</td><td><b>Oʻzimiz hisoblaymiz</b></td></tr>
+<tr><td>α</td><td>Mehnat ulushi</td><td>Taxmin qilib topiladi</td></tr>
+<tr><td>σ</td><td>almashtirish egiluvchanligi</td><td><b>Taxmin qilib topiladi — bu tadqiqotning maqsadi</b></td></tr>
+<tr><td>A</td><td>Texnologiya darajasi</td><td>Qolgani bilan topiladi</td></tr>
+</tbody></table>
+<p>Yuqoridagi toʻrttasini maʼlumotdan olish mumkin. Pastdagi toʻrttasi ish. Ulardan r eng qiyini.</p>
+
+<h3>Mehnatni nima bilan oʻlchaymiz</h3>
+<p>L dan boshlaymiz. 11-bobda boshi soni emas, bajargan ish miqdori bilan oʻlchash kerakligi aytilgan edi. Maʼlumotda esa ikki narsa alohida turadi.</p>
+<ul>
+<li>Bandlar soni — necha kishi ishlaydi</li>
+<li>Ish soatlari — bir kishi necha soat ishlaydi</li>
+</ul>
+<p>Bajargan ish miqdori uchun ikkisini koʻpaytirish kerak. Faqat bandlar sonini olsak, ish soatlarining kamayishi butunlay yoʻqoladi. Haftasiga 52 soat kabi ish vaqti qisqargan davrda farq katta.</p>
+
+<div class="eq">L = bandlar soni × oʻrtacha oylik ish soati
+<small>Ikkalasi ham Koreya banki maʼlumotlaridan olinishi mumkin.</small></div>
+
+<h3>Kapital narxi r ni yaratish</h3>
+<p>r — "bitta mashinani bir yil ishlatish narxi". Lekin statistik jadvalda bunday qator yoʻq. Oʻzimiz yaratishimiz kerak.</p>
+<p>Mashinani bir yil ishlatish narxi uchta narsadan iborat.</p>
+<ol>
+<li><b>Qarzning foizi</b> — mashina sotib olish uchun pul qarz olingan boʻlsa, foiz toʻlanadi</li>
+<li><b>Narx oshgan qismini ayirish</b> — inflyatsiya boʻlsa, mashina narxi ham oshadi va bu foyda</li>
+<li><b>Eskirish</b> — mashina har yili eskiradi</li>
+</ol>
+
+<div class="eq">r = nominal foiz − kutilayotgan inflyatsiya + amortizatsiya darajasi
+<small>Uchtasini qoʻshib va ayirib hosil qilamiz.</small></div>
+
+<h3>Son bilan bir marta hisoblab koʻraylik</h3>
+<p>Nominal foiz 5%, kutilayotgan inflyatsiya 2%, amortizatsiya 8% boʻlsin.</p>
+<ol>
+<li>5% − 2% = 3% (real foiz)</li>
+<li>3% + 8% = <strong>11%</strong></li>
+</ol>
+
+<div class="rest"><b>Faqat foiz olinsa nima boʻladi</b>
+<p>r oʻrniga faqat 5% foizni qoʻysak nima boʻladi. Haqiqiy 11% ning <b>45% darajasi</b> sifatida notoʻgʻri oʻlchanadi.</p>
+<p>Shunda narxlar nisbati w/r buziladi. Ish haqi 200 ming boʻlganda, toʻgʻri hisoblasak 1.82, faqat foiz olsak 4.00 chiqadi. <b>2.2 marta farq</b>.</p>
+<p>8-bobda K/L w/r ga σ-kvadrat bilan javob berishini aytdik. Kiritish 2.2 marta buzilsa, natija ham shuncha buziladi. r ni pala-partish qilsak, σ taxmini butunlay notoʻgʻri boʻladi.</p>
+</div>
+
+<h3>Tadqiqotda topilgan narsa</h3>
+<p>Maʼlumotlar roʻyxatini tuzganimizda r yoʻq edi. Koreya banki jadvallarining 10 tasini tanlaganimizda Y, K, L, w bor edi, r yoʻq edi.</p>
+<p>r boʻlmasa narxlar nisbati yaratib boʻlmaydi, narxlar nisbati boʻlmasa σ topib boʻlmaydi. Ya'ni <strong>oddiy CES ni ham baholab boʻlmas edi</strong>. 11-qator sifatida bank kreditlari stavkasini qoʻshib toʻldirdik.</p>
+<p>Bunday hol odatiy. Tenglamada bor narsa maʼlumotlar roʻyxatida yoʻq boʻlishi har doim bitta harf bilan uchraydi.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Y, L, K, w maʼlumotdan olinadi, r qoʻlda yaratiladi, α, σ, A baholanib topiladi.</li>
+<li>Mehnat faqat bandlar soni emas, ish soati bilan koʻpaytirilishi kerak.</li>
+<li>Kapital narxi r = nominal foiz − kutilayotgan inflyatsiya + amortizatsiya.</li>
+<li>Faqat foiz olsak narxlar nisbati ikki baravardan koʻproq buziladi va σ natijasi butunlay notoʻgʻri boʻladi.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Amortizatsiya darajasini 8% emas, 4% deb olsak, r va narxlar nisbati qanday boʻladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>r = 5% − 2% + 4% = 7% boʻladi. Narxlar nisbati 20 ÷ 7 = 2.86 boʻladi, toʻgʻri olingandagi 1.82 dan katta. Mashina haqiqatdagidan arzonroq koʻrinadi, shuning uchun maʼlumot "mashina koʻproq ishlatilishi kerak edi" degandek koʻrinadi. Amortizatsiya darajasi uskuna turiga qarab farq qiladi, shuning uchun qaysi qiymat olinganini aytish va boshqa qiymatlar bilan ham hisoblab koʻrish kerak.</p></details>
+
+<hr>
+<span id="ch17" class="anc"></span>
+<h2 id="s24">17-bob. Koreya bankidan maʼlumot olish <a class="alt" href="dialogue.html#ch17">suhbat orqali koʻring →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>Nimani oʻlchash kerakligini aniqladik. Endi bu raqamlar qayerda?</p>
+
+<h3>Qayerdan olinadi</h3>
+<p>Koʻpi Koreya banki iqtisodiy statistika tizimida. Jadvallarning har birida raqam bor, shu raqam bilan topiladi.</p>
+
+<table><thead><tr><th>Kitobdagi harf</th><th>Jadval</th><th>Raqam</th><th>Davr</th></tr></thead><tbody>
+<tr><td>Y (ishlab chiqarish)</td><td>Iqtisodiy faoliyat boʻyicha YaIM (real)</td><td>200Y106</td><td>Chorak</td></tr>
+<tr><td>K (kapital)</td><td>Aktivlar boʻyicha sof kapital zaxirasi (real)</td><td>291Y502</td><td>Yillik</td></tr>
+<tr><td>L (odam soni)</td><td>Iqtisodiy faol aholi</td><td>901Y027</td><td>Oylik</td></tr>
+<tr><td>L (ish soati)</td><td>Tarmoq va korxona hajmi boʻyicha ish haqi va ish soati</td><td>901Y052</td><td>Oylik</td></tr>
+<tr><td>w (ish haqi)</td><td>Tarmoq va korxona hajmi boʻyicha ish haqi va ish soati</td><td>901Y052</td><td>Oylik</td></tr>
+<tr><td>r uchun material</td><td>Depozit banklarining kredit foizi</td><td>121Y006</td><td>Oylik</td></tr>
+<tr><td>Qarish darajasi</td><td>Hisobiy aholi va keksalar ulushi</td><td>901Y028</td><td>Yillik</td></tr>
+</tbody></table>
+
+<h3>Olishda uchraydigan toʻrt narsa</h3>
+
+<p><b>Bir. Nomlar turlicha.</b> Formulada "mehnat" deyilgan, statistikada esa "iqtisodiy faol aholi" yoki "bandlar soni" deyilgan. Qaysi nom formuladagi qaysi harfga toʻgʻri kelishini jadval qilib yozmasak, keyin chalkashadi.</p>
+
+<p><b>Ikki. Nominal va real aralash.</b> Bir xil YIM uchun nominal va real qiymatlar alohida boʻladi. Narx oshgan qismi kirgan-kirmaganligi farq qiladi. Ishlab chiqarishni oʻlchash uchun real qiymat kerak. Nominal olsak, narx oshishi ishlab chiqarish oʻsishi sifatida chiqib qoladi.</p>
+
+<p><b>Uch. Bazaviy yil aralashadi.</b> Real maʼlumot qaysi yil narxlari bazaviy qilib olinganiga qarab qiymati oʻzgaradi. 2015 bazasi va 2020 bazasi aralashsa, oʻrtada qator uziladi.</p>
+
+<p><b>To'rt. Eʼlon qilinishi kechikadigan maʼlumotlar bor.</b> Kapital zaxirasi odatda taxminan 2 yil kechikib chiqadi. 2026 maʼlumotini olmoqchi boʻlsangiz ham 2024 dan keyingisi boʻsh boʻlishi mumkin. Shunda namuna oxirini oldinga surish yoki boʻsh davrni qanday hal qilishni oldindan belgilash kerak.</p>
+
+<h3>Bir xil raqam, boshqa qiymat boʻlishi mumkin</h3>
+<p>Oxirgi narsa: <strong>bir xil jadvalni boshqa kuni olsangiz qiymat boshqacha boʻlishi mumkin.</strong></p>
+<p>Aholi bashorati yangi tadqiqot natijasi chiqsa, oʻtgan yillarning raqamlarini ham tuzatib eʼlon qiladi. Kapital zaxirasi ham bazani oʻzgartirsa orqaga qarab tuzatiladi. Shuning uchun "901Y028 ni oldim" deyish qaysi raqamni ishlatganingizni aniq koʻrsatmaydi.</p>
+<p>Shuning uchun bu tadqiqotda maʼlumotni olganda quyidagilar yozib qoʻyiladi.</p>
+<ul>
+<li>Olingan sana</li>
+<li>Bazaviy yil</li>
+<li>Fayl barmoq izi (bir xil faylligini tekshiradigan qiymat)</li>
+<li>Namunaning boshi va oxiri</li>
+</ul>
+<p>Buni yozib qoʻymasak, bir necha oydan keyin xuddi shu kodni ishga tushirganda boshqa natija chiqsa, nima uchunligini bilib boʻlmaydi.</p>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Maʼlumotni olib hisobladim. Oʻtgan yil hisoblaganimdan natija biroz farq qildi, lekin o'xshash ekan, bo'ldi.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Kodni oʻzgartirmagan boʻlsangiz-u natija oʻzgargan boʻlsa, demak maʼlumot oʻzgargan-da?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Olingan sanani yozmagan boʻlsangiz, qaysi tomon oʻzgarganini ham bilmaysiz. Maʼlumot qayta tuzatilganmi yoki oʻzingiz boshqa koʻrsatkich tanlaganmisiz?</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Eng xavfli gap "oʻxshash, demak boʻldi". Nima uchun oʻzgargani tushuntirilmasa, ikkala natijaning birortasiga ishonish uchun asos yoʻq. Maʼlumot olingan sanani yozish 10 soniya ketadi.</p></div></div>
+</div>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Kerakli maʼlumotlarning koʻpi Koreya banki iqtisodiy statistika tizimida jadval raqami bilan bor.</li>
+<li>Formuladagi harflar va jadval nomlari boshqacha boʻlgani uchun moslashtirish jadvali tuziladi.</li>
+<li>Nominal va realni, bazaviy yilni, eʼlon kechikishini tekshirish kerak.</li>
+<li>Bir xil raqam boʻlsa ham, olingan sana boshqa boʻlsa qiymat farq qilishi mumkin, shuning uchun olingan sana va bazaviy yil yoziladi.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Real YaIM oʻrniga nominal YaIM olinsa nima notoʻgʻri boʻladi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Narx oshgan qismi ishlab chiqarish oshgani deb hisoblanadi. Aslida bir xil miqdorda non yasalgan boʻlishi mumkin, faqat non narxi oshgani uchun summa katta boʻlgan. Shunda mehnat oshmagan boʻlsa ham ishlab chiqarish oshgandek koʻrinadi va texnologiya darajasi A oshgan deb notoʻgʻri hisoblanadi. Ish haqi ham narx oshishini ayirib koʻrilishi kerak.</p></details>
+
+<hr>
+<span id="ch18" class="anc"></span>
+<h2 id="s25">18-bob. Chastotasi turli maʼlumotlarni moslashtirish <a class="alt" href="dialogue.html#ch18">suhbat orqali koʻring →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>17-bobdagi jadvalga qarasak, chastotalar har xil. Qarish darajasi yiliga bir marta, YIM uch oyda bir marta, bandlar soni oyda bir marta chiqadi. Bularni bitta jadvalga qanday joylashtiramiz?</p>
+
+<h3>Kichik raqamlar bilan koʻrish</h3>
+<p>2010 yil yanvardan 2026 yil martgacha qaraymiz. Har bir maʼlumotda soni boshqa.</p>
+
+<table><thead><tr><th>Maʼlumot</th><th>Davr</th><th>Kuzatuvlar soni</th></tr></thead><tbody>
+<tr><td>Qarish darajasi</td><td>Yillik</td><td>17 ta</td></tr>
+<tr><td>Real YaIM</td><td>Chorak</td><td>65 ta</td></tr>
+<tr><td>Bandlar soni</td><td>Oylik</td><td>195 ta</td></tr>
+</tbody></table>
+
+<p>17 ta, 65 ta va 195 ta qatorni bitta jadvalga yonma-yon qoʻyib boʻlmaydi. Moslashtirish kerak.</p>
+
+<h3>Ikki usul</h3>
+
+<p><b>1-usul. Uzun tomonga moslashtirish (oyga cho'zish)</b></p>
+<p>Yillik maʼlumotning bitta qiymatini oʻsha yilning 12 oyiga bir xil yozamiz. Choraklik maʼlumotning bitta qiymatini oʻsha chorakning 3 oyiga bir xil yozamiz. Shunda jami 195 qator boʻladi.</p>
+
+<table><thead><tr><th>Oy-yil</th><th>Qarish darajasi (yillik)</th><th>YaIM (chorak)</th><th>Bandlar soni (oylik)</th></tr></thead><tbody>
+<tr><td>2010-01</td><td>11.0</td><td>278</td><td>2,320</td></tr>
+<tr><td>2010-02</td><td>11.0</td><td>278</td><td>2,335</td></tr>
+<tr><td>2010-03</td><td>11.0</td><td>278</td><td>2,380</td></tr>
+<tr><td>2010-04</td><td>11.0</td><td>285</td><td>2,405</td></tr>
+</tbody></table>
+
+<p>Chapdagi ikki qator qiymatlarni takrorlaydi. Qarish darajasi oʻn ikki oy davomida bir xil, YaIM esa uch oy davomida bir xil. Faqat oʻngdagisi har oy oʻzgaradi.</p>
+
+<p><b>2-usul. Qisqa tomonga moslashtirish (chorak yoki yilga kamaytirish)</b></p>
+<p>Oylik maʼlumotni uchtadan oʻrtacha olib choraklikka aylantiramiz. Shunda 65 qator boʻladi. Qatorlar kamayadi, lekin takrorlangan qiymat yoʻq.</p>
+
+<h3>Qaysi biri yaxshi</h3>
+<table><thead><tr><th></th><th>Oylikka aylantirish</th><th>Chorakka qisqartirish</th></tr></thead><tbody>
+<tr><td>Qatorlar soni</td><td>195 ta</td><td>65 ta</td></tr>
+<tr><td>Oylik maʼlumotning harakati</td><td>Tirik qoladi</td><td>Oʻrtachada yoʻqoladi</td></tr>
+<tr><td>Takrorlanadigan qiymat</td><td>Koʻp</td><td>Yoʻq</td></tr>
+<tr><td>Standart xato</td><td><b>Soxta kichrayadi</b></td><td>Toʻgʻri chiqadi</td></tr>
+</tbody></table>
+
+<p>Oxirgi qator muammo. Oyga cho'zsak qatorlar 195 ta boʻladi, lekin qarish darajasining haqiqiy maʼlumoti hamon 17 ta. Bir xil qiymatni oʻn ikki marta yozib qoʻyilgan xolos.</p>
+<p>Lekin statistik dastur buni bilmaydi. 195 qator kirsa, 195 ta turli kuzatuv deb hisoblaydi. Shunda nima boʻladi? 19-bobda koʻramiz.</p>
+
+<h3>Bu tadqiqot tanlagan usul</h3>
+<p>Oyga cho'zamiz. Lekin ikki narsani birga bajaramiz.</p>
+<ol>
+<li>Standart xatoni tuzatish usulini ishlatamiz (19-bob)</li>
+<li>Har bir natija jadvalida <b>qatorlar soni va haqiqiy kuzatuvlar sonini</b> birga yozamiz</li>
+</ol>
+<p>Ikkinchisi muhim. Faqat "195 kuzatuv" deb yozilsa, oʻquvchi aldanadi. "195 qator, qarish darajasining haqiqiy kuzatuvi 17 ta" deb yozish kerak.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Yillik, choraklik va oylik maʼlumotni bitta jadvalga joylashtirish uchun chastotani moslashtirish kerak.</li>
+<li>Uzun tomonga moslashsak (oyga) qatorlar koʻpayadi, lekin qiymatlar takrorlanadi.</li>
+<li>Qisqa tomonga moslashsak (choraklikka) qatorlar kamayadi, lekin takror yoʻq.</li>
+<li>Oyga cho'zganda standart xatoni tuzatish va haqiqiy kuzatuv sonini yozish majburiy.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Chorak YaIM ni oylikka aylantirganda, uch oyga bir xil qiymat yozishdan boshqa usul yoʻqmi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Oraliq qiymatlarni silliq bogʻlab yaratish usuli ham bor. 1-chorak bilan 2-chorak orasini yumshoq bogʻlash. Lekin shunday yaratilgan oraliq qiymat kuzatilgan emas, yasalgan. Shuning uchun axborot koʻpaymaydi. Va yaratish usuliga qarab qiymatlar farq qiladi, bu yana bir tanlov boʻladi. Bu tadqiqot oddiy takrorlash usulini tanladi va buni ochiq yozdi.</p></details>
+
+<hr>
+<span id="ch19" class="anc"></span>
+<h2 id="s26">19-bob. 195 qator 195 ta maʼlumot emasligi sababi <a class="alt" href="dialogue.html#ch19">suhbat orqali koʻring →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>18-bobda maʼlumotni oyga cho'zib 195 qator yasadik. Statistik dasturga kiritsak "195 kuzatuv" chiqadi. Bunga shunchaki ishonsak boʻladimi?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Nega</span>nega bu bob alohida kerak</h4>
+<p><b>Holat</b> Maʼlumotni cho'zsak statistik natija yaxshi koʻrinadi. Ehtimollik qiymati kichrayadi va "statistik jihatdan ahamiyatli" degan gap chiqadi.</p>
+<p><b>Muammo</b> Bu yaxshilanish haqiqiy emas. Xuddi shu qiymat nusxalangan, ammo dastur uni yangi ma'lumot sifatida hisoblaydi.</p>
+<p><b>Nega xavfli</b> Noto'g'ri natija chiqmaydi, balki <b>noto'g'ri bo'lsa-da to'g'ri ko'rinadigan natija</b> chiqadi. Bu ko'proq xavflidir, chunki e'tiborni tortmaydi.</p>
+<p><b>Shuning uchun</b> sonlarni o'lchashdan oldin bu tuzoqni ko'rib chiqish kerak.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Formula</span>Belgilarni qiynalgan Haru buni soʻraydi</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Standart xato nima? Xatoning oʻzimi?</p></div></div>
+<p><b>Avval so'z bilan</b> baholangan qiymat qanchalik tebranishi mumkinligini ko'rsatadigan kenglik. Ma'lumotni qayta yig'ib qayta hisoblasak, qiymat ozgina o'zgaradi — mana shu o'zgarish kengligi.</p>
+<table><thead><tr><th>Soʻz</th><th>Ma’nosi</th></tr></thead><tbody>
+<tr><td>Taxmin</td><td>Maʼlumotdan hisoblangan qiymat. Masalan: σ = 0.9</td></tr>
+<tr><td>Standart xato</td><td>Bu qiymat tebranish kengligi. Masalan: 0.1</td></tr>
+<tr><td>Muhim</td><td>Tebranishni hisobga olsak ham 0 emas deb ayta olamiz</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Kenglik kichik boʻlsa, ishonch bilan gapirish mumkin. Kenglik soxta kichrasa esa katta xavf boʻladi.</p></div></div>
+</div>
+</div>
+
+<h3>O'zim sinab ko'raman</h3>
+<p>So'z bilan aytish yetarli emas, shuning uchun hech qanday aloqasi bo'lmagan ikki raqam yaratib tekshirib ko'raman.</p>
+<ol>
+<li>Bir-biri bilan hech qanday aloqasi yo'q ikki qator raqamni har biri 17 tadan yarataman (yillik ma'lumot kabi)</li>
+<li>Biri ikkinchisini tushuntiradimi, hisoblaymiz → aloqa boʻlmasligi kerak</li>
+<li>Xuddi shu qatorlarni o'n ikki martadan nusxalab 204 taga yetkazamiz (oyga cho'zilgan holat)</li>
+<li>Qayta hisoblaymiz</li>
+<li>Buni 4 000 marta takrorlab o'rtacha qiymatini olaman</li>
+</ol>
+
+<h3>Natija</h3>
+<table><thead><tr><th></th><th>Yillik 17 ta</th><th>Oylik 204 ta</th></tr></thead><tbody>
+<tr><td>Standart xato (tebranish kengligi)</td><td>0.2592</td><td><b>0.0706</b></td></tr>
+<tr><td>boshlang‘ich holatga nisbatan</td><td>—</td><td>3.67 marta kichrayadi</td></tr>
+<tr><td><b>Aloqa yoʻq boʻlsa ham "bor" deb notoʻgʻri chiqqan ulush</b></td><td>6.7%</td><td><b>61.0%</b></td></tr>
+</tbody></table>
+
+<p>Quyidagi qatorga qarang. Ikki raqam o'rtasida hech qanday bog'liqlik yo'q. Lekin oylik qilib kengaytirilgan ma'lumotda <strong>o'nta holatning oltitasida</strong> "bog'liqlik bor" deb hukm chiqardi. Odatda bu yigirmata holatda bir (5%) bo'lishi kerak edi.</p>
+
+<div class="rest"><b>Nega 3.67 marta</b>
+<p>Maʼlumot sonini oshirsak, standart xato odatda sonning kvadrat ildiziga teskari proporsional kichrayadi. 12 marta koʻpaytirilgani uchun √12 = 3.46 marta kichrayadi. Haqiqatda 3.67 chiqdi.</p>
+<p>Muammo shundaki, bu kichrayish <b>haqiqiy axborot ko'paygani uchun emas</b>. Xuddi shu qiymat o'n ikki marta yozilgan, lekin dastur uni o'n ikkita yangi kuzatuv deb sanaydi.</p>
+</div>
+
+<details class="code"><summary>Oʻzingiz ishga tushirib koʻrmoqchi boʻlsangiz (bilmasangiz ham boʻladi)</summary>
+<pre>python src/00b_standard_error_demo.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Repozitoriydagi quyidagi buyruqni bajarsangiz, yuqoridagi jadvaldagi raqamlar aynan chiqadi. Tasodifiy urugʻ belgilangan, shuning uchun necha marta ishga tushirmang, bir xil natija chiqadi.</p>
+</details>
+
+<h3>Buning oldini qanday olish mumkin</h3>
+<p>Ikki yo'l bor.</p>
+<ol>
+<li><b>Standart xatoni to'g'rilash</b> — qo'shni qiymatlar bir-biriga o'xshashligini hisobga olib kenglikni qayta hisoblash usuli bor. Takrorlangan qiymatlar ko'p bo'lsa, u kenglikni o'zi kattaroq qilib beradi.</li>
+<li><b>Davrni kamaytirish</b> — choraklik yoki yillik qilib moslashtiramiz. Qatorlar kamayadi, lekin soxta ma'lumot qolmaydi.</li>
+</ol>
+<p>Qaysi yo'lni tanlamang, natijalar jadvalida <strong>qatorlar soni va haqiqiy kuzatuvlar sonini birga</strong> yozing.</p>
+
+<div class="ai"><h4>SI hukm bo‘limi</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Sinab koʻrdim, p-qiymat 0.001 chiqdi. Juda ishonchli. Kuzatuv ham 195 ta-ku.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Oʻsha 195 tadan nechta xilma-xil qiymat bor?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Qarish darajasi boʻyicha 17 ta. Qolgan 178 tasi nusxa. Oʻsha 0.001 nusxalar tufayli chiqqan raqam boʻlishi mumkin.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Statistika dasturi ham, AI ham "bu qator nusxa" deb aytib bermaydi. Berilganicha sanaydi. P-qiymat juda kichik chiqqanda xursand boʻlishdan oldin kuzatuv haqiqatan shuncha ekanini tekshiring.</p></div></div>
+</div>
+
+<h3>Talqin</h3>
+<p>Bu bobning saboqi bitta statistik usul emas. Bu — <strong>natija yaxshi ko'ringanda shubhalanish odati</strong>.</p>
+<p>Ma'lumotni ko'paytirsak raqamlar chiroyli bo'lib ko'rinadi: p-qiymat kichrayadi, yulduzcha qo'yiladi, maqolaga yozish qulay bo'ladi. Lekin bu chiroylilik ma'lumotdan kelganmi yoki uni ishlash usulidanmi, alohida tekshirish kerak.</p>
+
+<h3>Xulosa</h3>
+<ul>
+<li>Qatorlarni ko'paytirsak axborot ko'paymaydi. Bu faqat bir xil qiymatning nusxasi.</li>
+<li>Lekin statistik dastur nusxalarni yangi kuzatuv deb sanab, standart xatoni soxta kamaytiradi.</li>
+<li>Modelda hech qanday bog'liqlik yo'qligi holda ham 61% holatda "ahamiyatli" deb hukm chiqardi.</li>
+<li>Standart xatoni to'g'rilash yoki davrni kamaytirish kerak, qatorlar soni va haqiqiy kuzatuvlar sonini birga yozish kerak.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Biror maqolada "kuzatuv 2 400 ta" deb yozilgan. Shu oʻzi bilan maʼlumot yetarli deb aytish mumkinmi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Yoʻq. 20 mamlakatning 10 yillik yillik maʼlumotini oylikka aylantirsak 20 × 10 × 12 = 2 400 boʻladi. Haqiqiy axborot esa 200 ta. Raqamning oʻziga emas, qanday davrli maʼlumot qanday moslanganiga qarash kerak. Bir hududni bir necha marta sanaganda ham shunga oʻxshash muammo chiqadi.</p></details>
+
+<hr>
+<span id="ch20" class="anc"></span>
+<h2 id="s27">20-bob. Qanday baholaymiz <a class="alt" href="dialogue.html#ch20">suhbat ko'rinishida →</a></h2>
+
+<h3>Bu bobning savoli</h3>
+<p>Ma'lumot tayyor. Endi σ ni qanday topamiz?</p>
+
+<h3>Eng oddiy usul</h3>
+<p>8-bobda olingan formulani yana ko'rib chiqaylik.</p>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup></div>
+
+<p>Bu formulada topmoqchi bo'lgan σ daraja ko'rsatkichida turibdi. Daraja ichida bo'lsa, bilan ishlash qiyin. Shuning uchun ikki tomonning logarifmini olamiz.</p>
+
+<div class="rest"><b>30 soniyalik eslatma — logarifm olsak</b>
+<p>Logarifm darajani oldinga chiqaradi. 3<sup>2</sup> ning logarifmi 2 × (3 ning logarifmi) boʻladi. Koʻpaytma yigʻindiga, daraja esa koʻpaytmaga aylanadi.</p>
+<p>Shuning uchun darajada yashirin turgan qiymatni olish kerak boʻlganda logarifm olinadi.</p>
+</div>
+
+<div class="eq">ln(K/L) = doimiy + σ · ln(w/r)
+<small>σ daraja ichidan chiqib, koʻpaytuvchi boʻlib keldi.</small></div>
+
+<h3>Bu formula nimani anglatadi</h3>
+<p>Bu to'g'ri chiziq tenglamasi. Abstsissa o'qiga ln(w/r), ordinata o'qiga ln(K/L) qo'ysak, <strong>og'ish burchagi tangensi σ</strong> bo'ladi.</p>
+<p>Endi qilish kerak bo'lgan ish shu: har oy ikki qiymatni nuqta qilib belgilaymiz, nuqtalardan eng yaxshi o'tadigan to'g'ri chiziq o'tkazamiz va uning og'ishini o'qiymiz. Bu og'ish σ.</p>
+
+<table><thead><tr><th>joy</th><th>Nima</th></tr></thead><tbody>
+<tr><td>Abssissa</td><td>ln(w/r) — odam narxi mashina narxiga nisbatan qanchalik qimmat</td></tr>
+<tr><td>Ordinata</td><td>ln(K/L) — bir odamga nechta mashina toʻgʻri keladi</td></tr>
+<tr><td>Burchak koeffitsiyenti</td><td><b>σ — bu tadqiqot topmoqchi boʻlgan qiymat</b></td></tr>
+<tr><td>Kesishish</td><td>Bu yerdan α teskari hisoblanadi</td></tr>
+</tbody></table>
+
+<h3>Bu holda nega ishlamaydi: uchta sabab</h3>
+
+<p><b>Birinchi. Tendentsiya aralashadi.</b> Texnologiya rivojlansa, narxlar nisbati o'zgarmagan bo'lsa ham mashina tomon siljiydi. Bu harakat ham σ deb olinsa, σ shishib ketadi. Shuning uchun vaqtga bog'liq yana bir had qo'shamiz.</p>
+
+<p><b>Ikkinchi. Ish haqi va bandlik bir-birini belgilaydi.</b> Ish haqi oshgani uchun odamlar kamayishi mumkin, lekin odam yetishmagani uchun ish haqi oshishi ham mumkin. Bu 13-bobdagi teskari sabab bilan bir xil muammo. Faqat bir tomonga ishlaydigan o'zgarish topib ishlatish kerak.</p>
+
+<p><b>Uchinchi. Birliklarga qarab qiymatlar aralashadi.</b> α va σ bir-biriga bog'lanib qolgan, qaysi birlikda o'lchanganiga qarab ikkisi turlicha ajraladi. Bunda davrlar o'rtasida solishtirib bo'lmaydi. Bu tadqiqot 2015 yildan keyin σ oshdimi yoki yo'q, shuni ko'rmoqchi, shuning uchun solishtira olmasak, muammo bo'ladi.</p>
+
+<h3>Uchinchi muammoni yechish usuli</h3>
+<p>Imkoniyat bor: namunaning o'rtasidagi nuqtani asos qilib, barcha qiymatlarni shu nuqtaga nisbatan o'zgartirib o'lchash. Shunda α va σ ajraladi va davrlarni solishtirish mumkin bo'ladi.</p>
+<p>Buni qilmasak, "2010-yillar boshida σ 0,8, oxirida 1,1" deb yozsak ham, ikki raqamni yonma-yon qo'yib bo'lmaydi. Chunki turli birlikdagi o'lchov asboblaridan foydalanilgan bo'ladi.</p>
+
+<h3>Tadqiqot qadamlari tartibi</h3>
+<ol>
+<li><b>Avval oddiy usul bilan</b> — yuqoridagi to'g'ri chiziq formulasi bilan σ ni topamiz. Standart xatoni 19-bobdagi usul bilan to'g'rilaymiz.</li>
+<li><b>Tayanch nuqta bilan qayta</b> — davrlarni solishtirish mumkin boʻlishi uchun qayta hisoblaymiz.</li>
+<li><b>Teskari sababni hal qilamiz</b> — 13-bobdagi asbob oʻzgaruvchidan foydalanamiz.</li>
+<li><b>Davrni boʻlamiz</b> — 2015 yildan oldin va keyin, 2022 yildan oldin va keyin alohida hisoblaymiz.</li>
+<li><b>Silkitib koʻramiz</b> — mehnatni faqat odam soni bilan oʻlchasak, chorakka moslasak, koronavirus davrini chiqarib tashlasak natija oʻzgaradimi, tekshiramiz.</li>
+</ol>
+<p>Beshinchi band muhim. Sozlamani biroz o'zgartirganda xulosa teskarisiga aylansa, bu xulosa ma'lumotdan emas, sozlamadan kelgan bo'ladi.</p>
+
+<h3>Hozircha qayerdamiz</h3>
+<p>Ochiq aytaman. Bu kitob yozilayotgan paytda <strong>ma'lumotni hali to'liq yig'a olmadik.</strong> Shuning uchun σ qancha ekanini aytib bo'lmaydi.</p>
+<p>Bu izohdagi barcha raqamlar tushuntirish uchun yaratilgan. 100 ta non, 6,83 kishi, σ = 0,667 — hammasi shunday. Koreyaning haqiqiy σ ini ma'lumot yig'ib o'lchagandan keyin bilamiz.</p>
+<p>5-qism natijalar uchun joy. Hozircha bo'sh.</p>
+
+<div class="rest"><b>Nega boʻshligicha eʼlon qilinadi</b>
+<p>Natija chiqqach, bir vaqtda eʼlon qilish ham mumkin. Lekin shunda oʻquvchi formula va natijani birdaniga oladi, natija qaysi taxminda chiqqanini kuzatish qiyin boʻladi.</p>
+<p>Formula va taxminni oldindan yozib qoʻysak, keyin chiqqan raqam shu taxmindan kelganini tekshirish mumkin. Natijaga qarab taxminni oʻzgartirish xavfi ham kamayadi.</p>
+</div>
+
+<h3>Xulosa</h3>
+<ul>
+<li>8-bobdagi formulaning logarifmini olsak to'g'ri chiziq tenglamasi chiqadi, og'ish σ bo'ladi.</li>
+<li>To'g'ridan-to'g'ri ishlatsak tendentsiya, teskari sabab va birlik muammolari aralashadi.</li>
+<li>Tendentsiya hadini qo'shish, asbob o'zgaruvchi ishlatish va asos nuqtasini belgilab qayta o'lchash kerak.</li>
+<li>Sozlamani o'zgartirganda ham xulosa saqlanib qolishini tekshirib ko'rish kerak.</li>
+<li>Bu kitob yozilayotgan paytda ma'lumot hammasi yig'ilmagan, 5-qism bo'sh.</li>
+</ul>
+
+<h3>Tekshiruv savoli</h3>
+<p>Toʻgʻri chiziq tortdik, burchak 1.3 chiqdi. Shunda "Koreyaning σ 1.3" deb yozsak boʻladimi?</p>
+<details class="ans"><summary>Javob ko‘rish</summary><p>Hali erta. Kamida uchtasini tekshirish kerak. Birinchi, standart xato tuzatilganmi. Tuzatilmagan boʻlsa, 1.3 ning nolga teng emasligi haqidagi hukmga ishonib boʻlmaydi. Ikkinchi, tendensiya hadi kiritilganmi. Kiritilmagan boʻlsa, texnologiya oʻsishi σ ga aralashib ketgan boʻlishi mumkin. Uchinchi, sozlama oʻzgarsa ham 1.3 atrofida chiqadimi. Mehnat taʼrifi oʻzgarganda 0.7 chiqsa, 1.3 maʼlumotdan emas, taʼrifdan kelgan boʻladi.</p></details>
+
+<h1 id="s28">Shu yerga qanday kelindi</h1>
+<p>To'rtinchi qismgacha formula va ma'lumot uchrashdi.</p>
+<ol>
+<li>0-bob — Koreya ishlay oladigan odamlar yetishmasligidan xavotirda. Savol yoʻnalishi gʻarbdan farq qiladi.</li>
+<li>1-bob — his-tuygʻu bilan emas, aniq gapirish uchun kiritish va chiqarishni bogʻlaydigan tenglama kerak.</li>
+<li>2-bob — asosiy gap: bir xil mahsulot chiqaradigan kombinatsiyalar egri chizigʻi qanchalik egilgan.</li>
+<li>3-bob — eng keng tarqalgan Kobb-Duglas bu qiymatni 1 ga qotirib qoʻyadi.</li>
+<li>4-bob — CES bu joyni ρ harfi bilan boʻsh qoldiradi.</li>
+<li>5-bob — ρ ni oʻqish qulay qilib oʻzgartirilgani almashtirish egiluvchanligi σ.</li>
+<li>6-bob — qiymatlar kiritilgach, zavod eng arzon kombinatsiyani tanlaydi.</li>
+<li>7-bob — saqlanishi kerak boʻlgan narsani tenglamaga kiritib, bitta masalaga aylantiramiz.</li>
+<li>8-bob — ikki shartni ajratsak, optimal kiritish nisbati chiqadi.</li>
+<li>9-bob — nisbatga ishlab chiqarish cheklovini qoʻshsak, odam soni chiqadi.</li>
+<li>10-bob — ish haqi oshganda odam soni σ ga mashina ulushini koʻpaytirgan darajada kamayadi.</li>
+<li>11-bob — qarish ikki yoʻl bilan kiradi: boshi soni va samarali mehnat.</li>
+<li>12-bob — AI ba'zi ishlarda siqib chiqaradi, ba'zilarida koʻpaytiradi.</li>
+<li>13-bob — qarish avtomatlashtirishning sababi boʻlishi mumkin. Oʻq yoʻnalishini faqat maʼlumot bilan aniqlab boʻlmaydi.</li>
+<li>14-bob — xorijiy mehnatni birga olamizmi ajratamizmi, xulosani shu belgilaydi.</li>
+<li>15-bob — omillarni koʻpaytirishning oʻzi kifoya emas, tenglamalarni ustma-ust qurish kerak.</li>
+<li>16-bob — Y, L, K, w ni olamiz, r ni hisoblaymiz, σ ni baholaymiz.</li>
+<li>17-bob — Koreya bankining jadval raqami bilan olamiz, olingan sanani yozamiz.</li>
+<li>18-bob — turli davrli maʼlumotlarni bitta jadvalga moslaymiz.</li>
+<li>19-bob — qatorni koʻpaytirish axborotni koʻpaytirmaydi. Standart xatoni tuzatish kerak.</li>
+<li>20-bob — logarifm olsak toʻgʻri chiziq chiqadi, uning burchagi σ.</li>
+</ol>
+
+<h3>3- va 4-qismlar nimani qoldirdi</h3>
+<p>3-qismda yangi formula deyarli yo'q. Buning o'rniga <strong>belgilanishi kerak bo'lgan narsalar</strong> ko'paydi.</p>
+<table><thead><tr><th>belgilanishi kerak</th><th>Qaysi bob</th><th>Aniqlanmasa nima boʻladi</th></tr></thead><tbody>
+<tr><td>Odamni boshi soni bilanmi, ishlagan miqdor bilanmi sanaymiz</td><td>11-bob</td><td>Qarish ta'siri faqat yarmi koʻrinadi</td></tr>
+<tr><td>AI ni uskuna bilan birgalikdami, alohidami</td><td>12-bob</td><td>Siqib chiqarish va koʻpaytirish ta'siri bir-birini yoʻqqa chiqaradi</td></tr>
+<tr><td>Qarish va avtomatlashtirish oʻrtasidagi oʻq yoʻnalishi</td><td>13-bob</td><td>Korrelyatsiyani sabab deb notoʻgʻri oʻqiymiz</td></tr>
+<tr><td>Xorijiy mehnatni birga olamizmi, ajratamizmi</td><td>14-bob</td><td>Ish haqi ta'sirining belgisi teskari boʻlib qoladi</td></tr>
+<tr><td>Qaysi ishni qaysi guruhga kiritamiz</td><td>15-bob</td><td>Ustma-ust tenglama qurib boʻlmaydi</td></tr>
+</tbody></table>
+<p>Bu beshtasini ham ma'lumot o'zi belgilab bermaydi. Tadqiqotchi tanlaydi va bu tanlov xulosani o'zgartiradi. 4-qismda bunga ma'lumot tomonidagi tanlovlar ham qo'shildi.</p>
+
+<table><thead><tr><th>belgilanishi kerak</th><th>Qaysi bob</th><th>Aniqlanmasa nima boʻladi</th></tr></thead><tbody>
+<tr><td>Kapital narxi r ni qanday hosil qilamiz</td><td>16-bob</td><td>Narxlar nisbati ikki baravardan ortiq buziladi</td></tr>
+<tr><td>Davrni oylikka koʻpaytiramizmi, chorakka qisqartiramizmi</td><td>18-bob</td><td>Standart xato soxta kichrayadi</td></tr>
+<tr><td>Standart xatoni tuzatamizmi</td><td>19-bob</td><td>Yoʻq bogʻliqlik ham ahamiyatli chiqadi</td></tr>
+<tr><td>Tayanch nuqta olamizmi</td><td>20-bob</td><td>Davrlarni bir-biri bilan solishtirib boʻlmaydi</td></tr>
+</tbody></table>
+
+<h3>5-qismga nima kiradi</h3>
+<p>5-qism baholash natijalari uchun joy. Hozircha bo'sh, chunki ma'lumot hali to'liq yig'ilmagan.</p>
+<p>Unga kiradigan mazmun oldindan belgilab qo'yilgan.</p>
+<ul>
+<li>σ bahosi va uning standart xatosi, qator soni va haqiqiy kuzatuv soni</li>
+<li>Davrlar boʻyicha σ — 2015 yil atrofi, 2022 yil atrofi</li>
+<li>Qarish darajasi bilan unumdorlik va kapital zichligi munosabati</li>
+<li>Sozlama oʻzgarganda xulosa saqlanadimi</li>
+</ul>
+<p>Jadval qatorlarining nomlari ham oldindan yozilgan, shuning uchun baholash tugagach faqat raqamlarni qo'yish yetarli bo'ladi.</p>
+
+<div class="say"><img class="av" src="images/chars/doctor_E16.webp" alt="Doktor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doktor</div><p>Bular raqamlarni hisoblashdan oldin belgilab olinishi kerak bo'lgan narsalar. To'qqizta chiqdi. Ko'p ko'rinadi, lekin agar bularni yozib qo'ymay, avval raqamlarni hisoblasak, oxirgi xulosa ma'lumotdan kelganmi yoki taxminlardanmi, ajratib bo'lmaydi.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Pashsha" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Pashsha</div><p>Yana 19-bobni qayta oʻqing. Natija chiroyli koʻringanda eng xavfli.</p></div></div>
+
+<div class="pager"><span><a href="practice/index.html">Oxirgi bob · Amaliy mashq maydoni →</a></span><span>5-qism maʼlumotlar toʻliq yigʻilgach toʻldiriladi · <a href="index.html#map">Holatni koʻrish</a></span></div>
+
+</main></div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "textbook", "nodes": [{"id": "lab:concept/production-function", "type": "Concept", "label": {"ko": "생산함수", "en": "production function"}, "page": "textbook", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수."}}, {"id": "lab:concept/standard-error", "type": "Concept", "label": {"ko": "표준오차", "en": "standard error", "uz": "Standart xato"}, "page": "textbook", "anchor": "#s26", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다."}}, {"id": "lab:term/assumption", "type": "Term", "label": {"ko": "가정", "en": "assumption"}, "page": "textbook", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석을 위해 단순하게 정한 조건."}}, {"id": "lab:term/relationship", "type": "Concept", "label": {"ko": "관계", "en": "relationship", "uz": "Munosabat"}, "page": "textbook", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "개체와 개체 사이의 연관. ERD에서 마름모."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "textbook", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/cost-of-capital", "type": "Concept", "label": {"ko": "자본비용", "en": "Cost of capital", "uz": "Kapital narxi"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "uz": "Burchak koeffitsiyenti"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "uz": "Holati"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "demand"}, "page": "textbook", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계."}}, {"id": "lab:concept/policy-table", "type": "Concept", "label": {"ko": "정책(받기·서기 표)", "en": "Policy table"}, "page": "textbook", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "상황 200개마다 받기·서기를 정한 표."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "textbook", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/depreciation", "type": "Concept", "label": {"ko": "감가상각", "en": "depreciation"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "textbook", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/optimization", "type": "Concept", "label": {"ko": "최적화(최솟값 찾기)", "en": "Optimization"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가장 좋은(여기서는 가장 낮은) 곳을 찾는 일."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "textbook", "anchor": "#s19", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/nominal-vs-real", "type": "Concept", "label": {"ko": "명목과 실질", "en": "nominal vs real"}, "page": "textbook", "anchor": "#s24", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양."}}, {"id": "lab:term/lagrange-multiplier", "type": "Concept", "label": {"ko": "라그랑주 승수", "en": "Lagrange multiplier"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "제약을 1 늘릴 때 최적값의 변화. 비용최소화에서는 한계비용."}}, {"id": "lab:topic/production-function", "type": "Topic", "label": {"ko": "생산함수", "en": "Production function"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/sampling-distribution-mean", "type": "Topic", "label": {"ko": "표본평균의 분포", "en": "Sampling distribution of the mean"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/economic-models-assumptions", "type": "Topic", "label": {"ko": "모형과 가정", "en": "Economic models and assumptions"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cost-of-capital", "type": "Topic", "label": {"ko": "자본비용", "en": "Cost of capital", "uz": "Kapital narxi"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "uz": "rekurrent neyron tarmoq"}, "page": "textbook", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/demand-supply-curves", "type": "Topic", "label": {"ko": "수요·공급 곡선", "en": "Demand and supply curves"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/reward", "type": "Topic", "label": {"ko": "보상", "en": "Reward"}, "page": "textbook", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/depreciation", "type": "Topic", "label": {"ko": "감가상각", "en": "Depreciation"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/nominal-real", "type": "Topic", "label": {"ko": "명목과 실질", "en": "Nominal and real"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/lagrange-multipliers", "type": "Topic", "label": {"ko": "라그랑주 승수", "en": "Lagrange multipliers"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/production-function", "p": "lab:broader", "o": "lab:topic/production-function", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/standard-error", "p": "lab:broader", "o": "lab:topic/sampling-distribution-mean", "anchor": "#s26", "confidence": "medium"}, {"s": "lab:term/assumption", "p": "lab:broader", "o": "lab:topic/economic-models-assumptions", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:term/relationship", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/cost-of-capital", "p": "lab:broader", "o": "lab:topic/cost-of-capital", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/demand-supply-curves", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:concept/policy-table", "p": "lab:broader", "o": "lab:topic/reward", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/depreciation", "p": "lab:broader", "o": "lab:topic/depreciation", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/optimization", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s19", "confidence": "medium"}, {"s": "lab:concept/nominal-vs-real", "p": "lab:broader", "o": "lab:topic/nominal-real", "anchor": "#s24", "confidence": "medium"}, {"s": "lab:term/lagrange-multiplier", "p": "lab:broader", "o": "lab:topic/lagrange-multipliers", "anchor": "#s12", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"친절한 기본서 — 일할 사람이 줄어든다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"일할 사람이 줄어든다","schema:about":[{"@id":"lab:concept/production-function"},{"@id":"lab:concept/standard-error"},{"@id":"lab:term/assumption"},{"@id":"lab:term/relationship"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/production-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"production function","@language":"en"}],"skos:definition":[{"@value":"투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/production-function"}],"skos:broader":[{"@id":"lab:topic/production-function"}]},{"@id":"lab:concept/standard-error","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준오차","@language":"ko"},{"@value":"standard error","@language":"en"}],"skos:definition":[{"@value":"같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s26","lab:broader":[{"@id":"lab:topic/sampling-distribution-mean"}],"skos:broader":[{"@id":"lab:topic/sampling-distribution-mean"}]},{"@id":"lab:term/assumption","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"가정","@language":"ko"},{"@value":"assumption","@language":"en"}],"skos:definition":[{"@value":"분석을 위해 단순하게 정한 조건.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/economic-models-assumptions"}],"skos:broader":[{"@id":"lab:topic/economic-models-assumptions"}]},{"@id":"lab:term/relationship","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"관계","@language":"ko"},{"@value":"relationship","@language":"en"}],"skos:definition":[{"@value":"개체와 개체 사이의 연관. ERD에서 마름모.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/cost-of-capital","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/cost-of-capital"}],"skos:broader":[{"@id":"lab:topic/cost-of-capital"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"demand","@language":"en"}],"skos:definition":[{"@value":"일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/demand-supply-curves"}],"skos:broader":[{"@id":"lab:topic/demand-supply-curves"}]},{"@id":"lab:concept/policy-table","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정책(받기·서기 표)","@language":"ko"},{"@value":"Policy table","@language":"en"}],"skos:definition":[{"@value":"상황 200개마다 받기·서기를 정한 표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/reward"}],"skos:broader":[{"@id":"lab:topic/reward"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/depreciation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"depreciation","@language":"en"}],"skos:definition":[{"@value":"유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/depreciation"}],"skos:broader":[{"@id":"lab:topic/depreciation"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/optimization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최적화(최솟값 찾기)","@language":"ko"},{"@value":"Optimization","@language":"en"}],"skos:definition":[{"@value":"가장 좋은(여기서는 가장 낮은) 곳을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s19","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/nominal-vs-real","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"nominal vs real","@language":"en"}],"skos:definition":[{"@value":"명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s24","lab:broader":[{"@id":"lab:topic/nominal-real"}],"skos:broader":[{"@id":"lab:topic/nominal-real"}]},{"@id":"lab:term/lagrange-multiplier","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라그랑주 승수","@language":"ko"},{"@value":"Lagrange multiplier","@language":"en"}],"skos:definition":[{"@value":"제약을 1 늘릴 때 최적값의 변화. 비용최소화에서는 한계비용.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/lagrange-multipliers"}],"skos:broader":[{"@id":"lab:topic/lagrange-multipliers"}]},{"@id":"lab:topic/production-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"Production function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/sampling-distribution-mean","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"표본평균의 분포","@language":"ko"},{"@value":"Sampling distribution of the mean","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/economic-models-assumptions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"모형과 가정","@language":"ko"},{"@value":"Economic models and assumptions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/cost-of-capital","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/demand-supply-curves","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"수요·공급 곡선","@language":"ko"},{"@value":"Demand and supply curves","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/reward","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Reward","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/depreciation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"Depreciation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/nominal-real","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"Nominal and real","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/lagrange-multipliers","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"라그랑주 승수","@language":"ko"},{"@value":"Lagrange multipliers","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Oddiy darslik — Odamlar kamayib bormoqda", "number": "04", "series": "Ishlaydigan odam kamayadi", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:concept/standard-error", "lab:term/assumption", "lab:term/relationship", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/textbook.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 친절한 기본서 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "친절한 기본서 — 일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 친절한 기본서 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["uz"], "translationOf": "textbook.html"}</script>
+<!-- /lab-kg:body -->
+<footer>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · M-Robo kompaniyasi rahbari<br><small>Personaj rasmlari: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<script>(()=>{let moved=false;addEventListener('wheel',()=>moved=true,{once:true});addEventListener('touchmove',()=>moved=true,{once:true});const go=()=>{if(moved||!location.hash)return;const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()};addEventListener('load',()=>{go();setTimeout(go,600)})})();</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

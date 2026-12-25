@@ -1,0 +1,1614 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "textbook.html", "en": "textbook.en.html", "zh": "textbook.zh.html", "ja": "textbook.ja.html", "uz": "textbook.uz.html", "ru": "textbook.ru.html", "vi": "textbook.vi.html"}, "cur": "vi", "auto": true, "key": "aging_ai_labor_research_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản cơ bản dễ hiểu — Người làm việc đang giảm đi</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="Từ đầu, bằng những con số nhỏ: hàm sản xuất và độ co giãn thay thế. Khi người giảm, xem máy và AI có thể bù được bao nhiêu.">
+<meta property="og:title" content="Bản cơ bản dễ hiểu — Người làm việc đang giảm đi"><meta property="og:image" content="images/og.jpg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.why2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;max-width:860px}
+.wbox{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.wbox.q{border-color:#cfd9e6;background:#f7fafd}
+.wbox h4{margin:0 0 10px;font-size:15px}
+.wbox h4 .tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:7px;padding:1px 8px;margin-right:7px;vertical-align:2px}
+.wbox.q h4 .tag{background:#1D9E75}
+.wbox p{margin:6px 0;font-size:14.5px;line-height:1.75;max-width:none}
+.wbox ol,.wbox ul{margin:6px 0;padding-left:20px;font-size:14.5px;line-height:1.75}
+.wbox li{max-width:none}
+.wbox table{font-size:13.5px;margin:8px 0}
+.eq{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:16px;line-height:1.9;text-align:center;max-width:760px;overflow-x:auto}
+.eq small{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.rest{border-left:4px solid #9fd3b5;background:#f6fbf8;margin:16px 0;padding:10px 16px;border-radius:0 8px 8px 0;max-width:760px}
+.rest b{font-size:14px}
+.rest p{margin:4px 0;font-size:14.5px}
+.ai h4{margin:10px 0 4px;font-size:15px}
+.ai p{font-size:14.5px}
+@media(max-width:860px){.why2{grid-template-columns:1fr}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Bản cơ bản dễ hiểu — Người làm việc đang giảm đi">
+<meta name="dc.title" content="Bản cơ bản dễ hiểu — Người làm việc đang giảm đi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Fewer people are available for work">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="textbook.html"><link rel="alternate" hreflang="en" href="textbook.en.html"><link rel="alternate" hreflang="zh-CN" href="textbook.zh.html"><link rel="alternate" hreflang="ja" href="textbook.ja.html"><link rel="alternate" hreflang="uz" href="textbook.uz.html"><link rel="alternate" hreflang="ru" href="textbook.ru.html"><link rel="alternate" hreflang="vi" href="textbook.vi.html"><link rel="alternate" hreflang="x-default" href="textbook.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<header class="top"><div class="in"><b>Số người lao động giảm dần</b><nav>
+<a href="index.html">Trang chủ</a><a href="textbook.html" class="on">Bản cơ bản dễ hiểu</a><a href="dialogue.html">Đối thoại của các thành viên viện</a>
+<a href="practice/index.html">Sân luyện thực hành</a><a href="docs/research_protocol.md">Sổ tay nghiên cứu</a></nav></div></header>
+
+<div class="wrap"><aside class="toc">
+<a class="part" href="#s1">Người làm việc đang giảm đi — Bản cơ bản dễ hiểu</a>
+<a href="#s2">Lời mở đầu: cách đọc cuốn sách này</a>
+<a href="#s3">Chương 0. Người làm việc đang giảm đi</a>
+<a class="part" href="#s4">Phần 1. Công cụ gọi là hàm sản xuất</a>
+<a href="#s5">Chương 1. Hàm sản xuất là gì</a>
+<a href="#s6">Chương 2. Có thể thay người bằng máy không</a>
+<a href="#s7">Chương 3. Cobb-Douglas định sẵn điều gì</a>
+<a href="#s8">Chương 4. Đọc hàm CES</a>
+<a href="#s9">Chương 5. Độ co giãn thay thế — một con số nói gì</a>
+<a class="part" href="#s10">Phần 2. Số người được quyết định thế nào</a>
+<a href="#s11">Chương 6. Doanh nghiệp quyết định gì</a>
+<a href="#s12">Chương 7. Tối ưu hóa có ràng buộc</a>
+<a href="#s13">Chương 8. Tìm tỷ lệ đầu vào tối ưu</a>
+<a href="#s14">Chương 9. Hoàn thiện hàm cầu lao động</a>
+<a href="#s15">Chương 10. Khi lương tăng 1%</a>
+<a class="part" href="#s16">Phần 3. Khi đưa già hóa, AI và nhập cư vào</a>
+<a href="#s17">Chương 11. Vì sao già hóa làm giảm năng suất</a>
+<a href="#s18">Chương 12. AI là thay thế hay bổ trợ</a>
+<a href="#s19">Chương 13. Già hóa lại kéo theo AI</a>
+<a href="#s20">Chương 14. Có nên coi nhập cư là cùng loại lao động không</a>
+<a href="#s21">Chương 15. Vấn đề khi tăng lên bốn yếu tố</a>
+<a class="part" href="#s22">Phần 4. Lấy số liệu ở đâu</a>
+<a href="#s23">Chương 16. Cần đo cái gì</a>
+<a href="#s24">Chương 17. Lấy dữ liệu từ Ngân hàng Trung ương</a>
+<a href="#s25">Chương 18. Ghép dữ liệu khác chu kỳ</a>
+<a href="#s26">Chương 19. Vì sao 195 dòng không phải 195 thông tin</a>
+<a href="#s27">Chương 20. Ước lượng thế nào</a>
+<a class="part" href="#s28">Đường đi đến đây</a>
+<a class="part" href="practice/index.html">Chương cuối · Sân luyện thực hành</a>
+</aside><main>
+
+<figure class="cover"><img src="images/cover.webp" alt="Phòng nghiên cứu sáng sủa. Trên bảng trắng có các biểu tượng người từ góc trên bên trái đi xuống, nối với các biểu tượng cánh tay máy theo một đường cong thoải. AbaBot nhấc một biểu tượng người lên, Nhà nghiên cứu Ruồi giấm chỉ vào chỗ cong của đường, Haru đặt thêm một biểu tượng máy, Tiến sĩ khoanh tay quan sát." width="1600" height="900"></figure>
+
+<section class="hero"><div class="eyebrow">Người làm việc đang giảm đi · Bản cơ bản dễ hiểu</div>
+<h1>Friendly textbook</h1>
+<p>Mỗi chương trình bày theo thứ tự: câu hỏi → con số nhỏ → nguyên lý → công thức → tính tay → diễn giải → câu hỏi kiểm tra.</p></section>
+
+<section class="three"><h2>Gửi bạn mới đến — trang này trong 3 dòng</h2><ol>
+<li><b>Nội dung</b>: Khi người lao động giảm, có thể bù đắp bằng máy móc và AI đến mức nào — đo bằng một công cụ duy nhất là hàm sản xuất.</li>
+<li><b>Vì sao quan trọng</b>: Thảo luận về AI ở phương Tây lo thất nghiệp, còn Hàn Quốc thiếu chính người lao động. Câu hỏi đi theo hướng ngược lại.</li>
+<li><b>Trong công việc</b>: Với câu hỏi "đã đưa AI vào rồi thì có thể giảm người không?", bạn sẽ học cách trả lời bằng một con số thay vì cảm tính.</li></ol>
+<p class="free">Không cần biết công thức hay mã lệnh. Mọi giải thích đều dùng số nhỏ như 100 chiếc bánh, 10 người trước. Giải thích chữ viết tắt: CES = Constant Elasticity of Substitution (hàm sản xuất có độ co giãn thay thế không đổi), GDP = tổng sản phẩm quốc nội.</p></section>
+
+<h1 id="s1">Người làm việc đang giảm đi — Bản cơ bản dễ hiểu</h1>
+
+<h2 id="s2">Lời mở đầu: cách đọc cuốn sách này</h2>
+<p>Viết cho người không học chuyên ngành kinh tế. Dù bạn hơi chùn khi thấy công thức, hay tính được nhưng vướng ở "nghĩa là gì?", bạn vẫn có thể theo đến cuối.</p>
+<p>Cuốn sách này giải thích theo một quy tắc.</p>
+<blockquote><p>Mỗi thuật ngữ mới được giới thiệu theo thứ tự <strong>vì sao cần → thấy qua con số nhỏ → đặt tên</strong>. Không giải thích thuật ngữ này bằng thuật ngữ chưa được giải thích.</p></blockquote>
+<p>Vì vậy những tên như "hàm sản xuất" và "độ co giãn thay thế" chỉ xuất hiện sau khi thấy con số đó cần thiết để làm gì. Nếu bị vướng giữa chừng cũng không sao. Chỗ vướng chính là câu hỏi mà chương sau sẽ giải.</p>
+
+<h3>Ví dụ dùng trong sách</h3>
+<p>Chỉ dùng một xưởng bánh xuyên suốt. 10 người và 5 máy làm 100 chiếc bánh. Chọn số nhỏ để có thể tính tay theo.</p>
+<p>Các con số này là giá trị tạo ra để giải thích, không phải số đo thực tế. Việc đo bằng dữ liệu Hàn Quốc thật được đề cập ở Phần 4.</p>
+
+<div class="rest"><b>Ký hiệu sẽ dùng trước trong sách</b>
+<p>Mỗi chương sẽ giải thích lại khi xuất hiện lần đầu, nhưng gom lại đây để tiện. Không cần học thuộc.</p>
+<table><thead><tr><th>Ký hiệu</th><th>Cách đọc</th><th>Nghĩa</th></tr></thead><tbody>
+<tr><td>Y</td><td>Y, i-grék</td><td>Sản lượng (số chiếc bánh)</td></tr>
+<tr><td>L</td><td>L</td><td>Đầu vào lao động (số người)</td></tr>
+<tr><td>K</td><td>K</td><td>Đầu vào vốn (số máy)</td></tr>
+<tr><td>A</td><td>A, a</td><td>Technology level</td></tr>
+<tr><td>α</td><td>Alpha</td><td>Tỷ trọng của người trong sản xuất</td></tr>
+<tr><td>ρ</td><td>rho</td><td>Mức độ khó thay thế nhau</td></tr>
+<tr><td>σ</td><td>sigma</td><td>Mức thay thế (tính từ ρ)</td></tr>
+<tr><td>w</td><td>w</td><td>tiền công (giá trị của một người lao động)</td></tr>
+<tr><td>r</td><td>r</td><td>chi phí vốn (giá trị của một máy móc)</td></tr>
+</tbody></table></div>
+
+<hr>
+<span id="ch0" class="anc"></span>
+<h2 id="s3">Chương 0. Số người làm việc sẽ giảm <a class="alt" href="dialogue.html#ch0">Xem dưới dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Dân số từ 15 đến 64 tuổi ở Hàn Quốc đạt đỉnh vào năm 2019 và đã giảm kể từ đó. Nhóm tuổi này được gọi là <strong>dân số trong độ tuổi lao động</strong>. Nghĩa là nhóm tuổi có thể đi làm.</p>
+<p>Vậy thì một câu hỏi nảy sinh.</p>
+<blockquote><p>Khi số người đi làm giảm, sản lượng có giảm tương ứng không? Nếu có thể bù đắp bằng máy móc và AI, thì bù được đến mức nào?</p></blockquote>
+
+<h3>Hai mối lo có chiều hướng khác nhau</h3>
+<p>Khi nói về AI, mối lo thường nghe là "AI sẽ làm mất việc làm". Nhưng điều đang diễn ra ở Hàn Quốc hiện nay gần với chiều ngược lại.</p>
+<table><thead><tr><th></th><th>Lo ngại điều gì</th><th>Hỏi điều gì</th></tr></thead><tbody>
+<tr><td>Thảo luận AI thông thường</td><td>Sợ người lao động dư thừa</td><td>Việc làm bị cướp bao nhiêu</td></tr>
+<tr><td>Tình hình Hàn Quốc</td><td>Sợ thiếu người lao động</td><td>Có bù được phần thiếu không</td></tr>
+</tbody></table>
+<p>Cùng một công nghệ nhưng câu hỏi lại ngược nhau. Vì thế khó lấy nguyên kết quả nghiên cứu nước ngoài áp dụng trực tiếp. Phải đo lại bằng dữ liệu của chúng ta.</p>
+
+<h3>Cách cuốn sách này sử dụng</h3>
+<p>Nếu chỉ nói "có thể bù được" hay "không thể" bằng cảm tính thì sẽ không có hồi kết. Vì vậy cuốn sách này đi theo hướng tìm ra một con số.</p>
+<ol>
+<li>Lập một công thức cho ra sản lượng khi cho người và máy vào (Chương 1–4)</li>
+<li>Từ công thức đó, hãy rút ra một con số duy nhất cho "mức độ thay thế được" (Chương 5).</li>
+<li>Tính doanh nghiệp thực tế sẽ thuê bao nhiêu người (Chương 6–10)</li>
+<li>Đưa già hóa, AI và nhập cư vào công thức (Chương 11–15)</li>
+<li>Đo con số đó bằng dữ liệu Hàn Quốc (Chương 16–20)</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/doctor_E16.webp" alt="Tiến sĩ" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Tiến sĩ</div><p>Khi hết Phần 1, bạn sẽ có trong tay một con số. Với con số đó, câu hỏi "có nên giảm người không" sẽ có đáp án. Ta sẽ đi chậm rãi.</p></div></div>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Dân số trong độ tuổi lao động của Hàn Quốc đã giảm kể từ đỉnh năm 2019.</li>
+<li>Các bàn luận về AI ở phương Tây lo người dân thừa, còn Hàn Quốc lo người dân thiếu.</li>
+<li>Cuốn sách này đi theo con đường tìm ra một con số duy nhất cho câu hỏi "bù được bao nhiêu".</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Lo AI làm mất việc và lo thiếu người đi làm có thể ứng phó bằng cùng một chính sách không? — Chúng ta sẽ xây dựng đáp án từ Chương 1.</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Không thể bằng cùng một chính sách. Khi người lao động dư thừa, việc giữ việc làm là gấp; khi thiếu người, việc nâng năng suất là gấp. Tuy nhiên, hai lo ngại có thể xuất hiện đồng thời ở các ngành khác nhau trong cùng một nước. Vì vậy không nên chỉ nhìn một trung bình chung, mà phải xem con số thuộc ngành nào và thời kỳ nào.</p></details>
+
+<h1 id="s4">Phần 1. Hàm sản xuất như một công cụ</h1>
+<blockquote><p>Tóm tắt: <strong>Chương 0 Đặt vấn đề</strong> → Phần 1 Chọn công cụ → Phần 2 Tính số người → Phần 3 Đưa ba yếu tố vào → Phần 4 Đo số liệu</p></blockquote>
+<figure class="scene"><img src="images/part1_bakery.webp" alt="Trên bàn làm việc có các hình người bằng gỗ xếp thành hàng, bên cạnh là các mô hình máy móc, mũi tên và khay bánh. Haru nhấc một hình người lên, hàng xuất hiện chỗ trống chấm chấm, Ruồi giấm chỉ về phía máy, AbaBot cầm bàn tính bên khay bánh." width="1200" height="675" loading="lazy"></figure>
+
+<hr>
+<span id="ch1" class="anc"></span>
+<h2 id="s5">Chương 1. Hàm sản xuất là gì <a class="alt" href="dialogue.html#ch1">Xem dưới dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Để nói sản lượng giảm bao nhiêu khi người lao động giảm, trước hết phải viết ra "đưa vào bao nhiêu người và máy móc thì thu được bao nhiêu". Viết điều đó thế nào?</p>
+
+<h3>Xem với ví dụ nhỏ</h3>
+<p>Có một xưởng bánh mì. Tình trạng hiện tại như sau.</p>
+<table><thead><tr><th>Đầu vào</th><th>Bao nhiêu</th></tr></thead><tbody>
+<tr><td>Người</td><td>10 người</td></tr>
+<tr><td>Máy</td><td>5 máy</td></tr>
+</tbody></table>
+<p>Vì vậy mỗi ngày làm ra 100 chiếc bánh. Cái đưa vào gọi là <strong>đầu vào</strong>, cái làm ra gọi là <strong>đầu ra</strong>. Từng thứ đưa vào như người và máy móc gọi là <strong>yếu tố sản xuất</strong>.</p>
+
+<h3>Nguyên lý</h3>
+<p>Thay đổi đầu vào thì đầu ra cũng thay đổi. Nếu giảm người xuống 9 thì bánh sẽ ít hơn 100 chiếc. Nếu tăng máy lên 6 chiếc thì sẽ nhiều hơn 100 chiếc.</p>
+<p>Việc ghi "thay đổi thì sẽ ra sao" bằng một công thức duy nhất chính là <strong>hàm sản xuất</strong>. Đây là công thức nhập số người và số máy thì ra sản lượng.</p>
+
+<div class="eq">Sản lượng = (một biểu thức được xác định bởi số người và số máy)
+<small>Chưa xác định hình dạng cụ thể. Sẽ định ở Chương 2–4.</small></div>
+
+<h3>Vì sao cần công thức này</h3>
+<p>Nếu không có công thức, cuộc trò chuyện sẽ không thoát khỏi vòng lặp.</p>
+<ul>
+<li>"Người giảm đi cũng không sao, cứ dùng máy móc thay thế là được."</li>
+<li>"Nếu được thì đã làm từ lâu rồi chứ."</li>
+</ul>
+<p>Cả hai đều không có căn cứ. Có công thức thì có thể trả lời bằng số "khi giảm 1 người thì cần thêm bao nhiêu máy". Đáp số là 0,5 máy hay 5 máy sẽ quyết định chính sách khác nhau.</p>
+
+<h3>Diễn giải</h3>
+<p>Hàm sản xuất không sao chép y nguyên hình dạng thực tế của nhà máy. Nó chỉ rút gọn mối quan hệ "thay đổi đầu vào đến mức này thì đầu ra thay đổi đến mức này". Ở đây giữ cho đơn giản. Chi phí nguyên liệu, vị trí nhà máy, không khí làm việc, v.v. tạm thời được loại bỏ.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Cái đưa vào là đầu vào, cái ra là đầu ra, từng mục đầu vào là yếu tố sản xuất.</li>
+<li>Hàm sản xuất là công thức: đưa đầu vào vào thì ra đầu ra.</li>
+<li>Có công thức thì mới trả lời bằng số được "khi giảm 1 người thì bao nhiêu máy".</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Nếu ở nhà máy này giữ nguyên 10 công nhân và chỉ tăng máy từ 5 lên 10 chiếc, thì số bánh có thành 200 cái từ 100 cái không?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Thường thì không như vậy. Dù máy tăng gấp đôi, người vận hành vẫn là 10 người. Nếu chỉ tăng một bên, sản lượng thường không tăng tương ứng. Cách công thức thể hiện tính chất này sẽ xem ở Chương 4.</p></details>
+
+<hr>
+<span id="ch2" class="anc"></span>
+<h2 id="s6">Chương 2. Có thể thay thế người bằng máy móc không <a class="alt" href="dialogue.html#ch2">Xem dưới dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Chương 1 đã đi đến chỗ cần có công thức. Nhưng để định hình công thức, trước hết phải trả lời một điều: người và máy có phải là mối quan hệ có thể thay thế cho nhau không?</p>
+
+<h3>Xem với ví dụ nhỏ</h3>
+<p>Giả sử giảm số người từ 10 xuống 9 mà vẫn làm đủ 100 chiếc bánh. Phải tăng máy lên bao nhiêu? Mỗi xưởng có đáp số khác nhau.</p>
+<table><thead><tr><th>Xưởng</th><th>Máy cần khi có 9 người</th><th>Tình huống thế nào</th></tr></thead><tbody>
+<tr><td>Xưởng Ga</td><td>5,2 máy</td><td>Tăng máy một chút là bù được</td></tr>
+<tr><td>Xưởng Na</td><td>6,5 máy</td><td>Phải tăng khá nhiều mới bù được</td></tr>
+<tr><td>Xưởng Da</td><td>Không bù được</td><td>Dù tăng máy bao nhiêu vẫn còn việc phải có người làm</td></tr>
+</tbody></table>
+<p>Các con số này là giá trị đặt ra để giải thích. Điều quan trọng không phải là bản thân giá trị, mà là sự thật rằng <strong>mỗi xưởng có đáp số khác nhau</strong>.</p>
+
+<h3>Nguyên lý</h3>
+<p>Cách làm ra 100 chiếc bánh không chỉ có một. Có thể dùng nhiều người ít máy, cũng có thể ngược lại. Nếu nối các tổ hợp cho cùng một sản lượng lại thành đường, sẽ được một đường cong. Đường cong trên bìa sách chính là như vậy.</p>
+<p>Đường cong đó cong đến mức nào là trọng tâm của chương này.</p>
+<ul>
+<li>Nếu đường cong <strong>thoải</strong>: giảm người một chút và tăng máy một chút là bù được. Dễ thay thế.</li>
+<li>Nếu đường cong <strong>gập nhiều</strong>: giảm người một chút là phải tăng máy nhiều. Khó thay thế.</li>
+</ul>
+
+<h3>Vì sao câu hỏi này quan trọng</h3>
+<p>Chính sách ứng phó già hóa sẽ rẽ hướng tại đây.</p>
+<table><thead><tr><th>Thay thế được</th><th>Khi người giảm</th><th>Phải làm gì</th></tr></thead><tbody>
+<tr><td>Nếu dễ</td><td>Đầu tư máy móc và AI bù được phần lớn</td><td>Hỗ trợ đầu tư, xúc tiến tự động hóa</td></tr>
+<tr><td>Nếu khó</td><td>Chỉ đầu tư thì không đủ bù</td><td>Cũng phải tăng người (nhập cư, kéo dài sự nghiệp)</td></tr>
+</tbody></table>
+<p>Vì vậy cuốn sách này đi đến chỗ đo bằng số "cong đến mức nào".</p>
+
+<h3>Diễn giải</h3>
+<p>Cần lưu ý điều này. Việc thay thế dễ hay khó là đặc tính của nhà máy, không phải tốt hay xấu. Nhà máy khó thay thế không phải là nhà máy xấu. Điều đó cũng có thể có nghĩa là nhiều công việc cần sự phán đoán của con người.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Có nhiều tổ hợp người và máy cho cùng một sản lượng, nối lại sẽ thành đường cong.</li>
+<li>Đường cong thoai thoải thì dễ thay thế, gấp khúc thì khó thay thế.</li>
+<li>Tùy theo nó thuộc loại nào mà chính sách ứng phó già hóa khác nhau.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Giữa công việc điều dưỡng bệnh viện và việc bốc vác trong kho, việc nào dễ thay người bằng máy hơn?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Nói chung, kho hàng dễ thay thế hơn. Việc chuyển hàng khá dễ dùng máy. Điều dưỡng có phần theo dõi và phán đoán tình trạng bệnh nhân, nên khó thay thế hơn nhiều. Tuy nhiên, trong cùng ngành điều dưỡng, việc ghi chép thì dễ thay thế hơn. Vì vậy nên nhìn theo từng công việc chứ không chỉ theo ngành; điều này sẽ được nói ở Phần 3.</p></details>
+
+<hr>
+<span id="ch3" class="anc"></span>
+<h2 id="s7">Chương 3. Cobb-Douglas đã cố định sẵn điều gì <a class="alt" href="dialogue.html#ch3">Xem dưới dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Chương 2 đã đến chỗ "độ cong của đường cong" là trọng tâm. Vậy khi lập công thức, làm sao đưa độ cong đó vào? Trước hết hãy xem công thức được dùng nhiều nhất trong kinh tế học.</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Vì sao</span>Vì sao xem công thức này trước</h4>
+<p><b>Tình huống</b> Định lập hàm sản xuất nhưng có nhiều dạng. Phải quyết định xem xét cái nào trước.</p>
+<p><b>Được dùng nhiều nhất</b> Công thức Cobb-Douglas được dùng rộng rãi nhất trong sách giáo khoa và thực tế. Dễ xử lý và tính toán gọn gàng.</p>
+<p><b>Hạn chế</b> Tuy nhiên công thức này lại cố định sẵn "độ cong" mà Chương 2 đã nói là trọng tâm. Nó không để dành chỗ cho dữ liệu trả lời.</p>
+<p><b>Vì vậy</b> Nếu xem trước chỗ nào của công thức đang bị tắc, thì sẽ rõ vì sao cần công thức ở chương sau.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Công thức</span>Ha-ru, người ngại ký hiệu, sẽ hỏi thay</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Công thức có tới năm chữ cái, hãy giải thích từng cái một.</p></div></div>
+<p><b>Nhìn theo toán học phổ thông</b> Đây là quy tắc lũy thừa. Ví dụ 2³ = 8, tức là lấy cơ số nhân với chính nó theo số mũ. Ngay cả khi số mũ là số thập phân như 0,6, quy tắc vẫn như vậy.</p>
+<table><thead><tr><th>Ký hiệu</th><th>Cách đọc</th><th>Nghĩa</th></tr></thead><tbody>
+<tr><td>Y</td><td>Y, i-grék</td><td>Sản lượng</td></tr>
+<tr><td>A</td><td>A, a</td><td>Trình độ kỹ thuật. Với cùng đầu vào, làm được bao nhiêu</td></tr>
+<tr><td>L</td><td>L</td><td>Số người</td></tr>
+<tr><td>K</td><td>K</td><td>Số máy</td></tr>
+<tr><td>α</td><td>Alpha</td><td>Tỷ trọng người trong sản xuất. Nằm giữa 0 và 1</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Nếu alpha là 0,6 thì phía người chiếm 6 phần. Hiểu rồi.</p></div></div>
+</div>
+</div>
+
+<h3>Công thức</h3>
+<p>Nói bằng lời trước: lấy số người mũ 0,6, lấy số máy mũ 0,4, nhân hai kết quả lại, rồi nhân với mức công nghệ. Đó là sản lượng.</p>
+
+<div class="eq">Y = A · L<sup>α</sup> · K<sup>1−α</sup>
+<small>Hàm sản xuất Cobb-Douglas. Với α = 0,6 thì số mũ là 0,6 và 0,4.</small></div>
+
+<h3>Điều công thức này cố định sẵn</h3>
+<p>Công thức này không có chỗ để điều chỉnh "độ cong" đã nói ở Chương 2. Thay đổi alpha thì tỉ trọng người và máy thay đổi, nhưng độ cong không đổi. Luôn bị cố định ở cùng một giá trị.</p>
+<p>Giá trị cố định đó là gì sẽ xuất hiện cùng tên ở Chương 5. Ở đây chỉ cần nhớ việc "bị cố định ở một giá trị".</p>
+<p>Vấn đề là các nhà máy A, B, C ở Chương 2 đều có tính chất khác nhau nhưng công thức này không thể ghi lại sự khác biệt đó. Sẽ phải tính toán như thể nhà máy chip bán dẫn và viện dưỡng lão có cùng tính chất.</p>
+
+<div class="ai"><h4>Góc phán đoán AI</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Đã chạy thử với Cobb-Douglas. Khớp khá tốt nhỉ? Dùng cái này là được.</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Ruồi giấm" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Ruồi giấm</div><p>Khớp và lập đúng không phải là một. Cái cậu định đo là "độ cong", còn công thức đó đã cố định nó trước khi đo.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Tiến sĩ" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Tiến sĩ</div><p>Nếu chỉ nhìn điểm phù hợp mà chương trình đưa ra thì sẽ bỏ sót điều này. Khi nhận kết quả, hãy hỏi trước "công thức này đã cố định điều gì".</p></div></div>
+</div>
+
+<h3>Diễn giải</h3>
+<p>Cobb-Douglas không phải công thức sai. Với những câu hỏi không cần xem xét độ cong, nó vẫn được dùng tốt. Chỉ là không khớp với câu hỏi của cuốn sách này. Vì điều chúng ta muốn đo chính là chỗ cố định đó.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Hàm sản xuất Cobb-Douglas có thể thay đổi tỉ trọng người và máy (α) nhưng cố định mức độ thay thế ở một giá trị.</li>
+<li>Vì vậy không thể ghi lại các tính chất khác nhau theo ngành và thời kỳ.</li>
+<li>Điều chúng ta muốn đo chính là chỗ cố định đó, nên cần một công thức khác.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Trong công thức Cobb-Douglas, đổi alpha từ 0,6 sang 0,7 thì thay đổi gì?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Tỷ trọng người lớn hơn. Khi số người thay đổi, sản lượng phản ứng nhạy hơn. Nhưng tính chất "một người thay bằng bao nhiêu máy" thì không đổi. Alpha chỉ điều chỉnh tỷ trọng, không điều chỉnh mức độ thay thế.</p></details>
+
+<hr>
+<span id="ch4" class="anc"></span>
+<h2 id="s8">Chương 4. Đọc hàm CES <a class="alt" href="dialogue.html#ch4">Xem dưới dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Nếu không muốn cố định độ cong, thì phải có chỗ riêng trong công thức để chứa mức độ đó. Công thức như vậy trông thế nào?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Vì sao</span>Vì sao dùng công thức này</h4>
+<p><b>Tình huống</b> Điều Chương 2 muốn đo là "đường cong cong đến mức nào".</p>
+<p><b>Hạn chế của công thức trước</b> Cobb-Douglas đã cố định giá trị đó. Không thể ghi lại tính chất khác nhau theo ngành.</p>
+<p><b>Lời giải</b> Đưa mức độ cong vào công thức bằng một chữ cái. Tùy theo số nào được đưa vào chữ đó mà hình dạng đường cong thay đổi. Giá trị được xác định từ dữ liệu.</p>
+<p><b>Tên gọi</b> Công thức này gọi là hàm sản xuất CES. Viết tắt của Constant Elasticity of Substitution, nghĩa là hàm sản xuất có độ co giãn thay thế không đổi. "Không đổi" có nghĩa là "mức độ đó không thay đổi dù sản lượng tăng hay giảm", không có nghĩa là "mọi nhà máy đều giống nhau".</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Công thức</span>Ha-ru, người ngại ký hiệu, sẽ hỏi thay</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Số mũ có dấu trừ. Đọc thế nào?</p></div></div>
+<p><b>Nhìn theo toán học phổ thông</b> Đây là số mũ âm. Như 2<sup>−1</sup> = 1/2, khi trong số mũ có dấu trừ thì thành nghịch đảo. 10<sup>−0,5</sup> là 10 chia cho căn bậc hai, tức 0,316.</p>
+<table><thead><tr><th>Ký hiệu</th><th>Cách đọc</th><th>Nghĩa</th></tr></thead><tbody>
+<tr><td>L<sup>−ρ</sup></td><td>L mũ âm rho</td><td>Nghịch đảo của số người mũ rho</td></tr>
+<tr><td>ρ</td><td>rho</td><td>Thay thế khó đến mức nào. Càng lớn càng khó</td></tr>
+<tr><td>α</td><td>Alpha</td><td>Tỷ trọng người</td></tr>
+<tr><td>[ ]<sup>−1/ρ</sup></td><td>Dấu trừ trong ngoặc vuông, mũ là −1/rho</td><td>Chỗ đưa giá trị cộng lại về đơn vị ban đầu</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Có ba chỗ có log. Đều là cùng một log đúng không? Vâng, hiểu rồi.</p></div></div>
+</div>
+</div>
+
+<h3>Công thức</h3>
+<p>Nói bằng lời trước: lấy số người và số máy nâng lên lũy thừa log, lấy nghịch đảo, nhân với tỉ trọng rồi cộng lại, rồi đưa về lại và nhân với mức công nghệ.</p>
+
+<div class="eq">Y = A · [ α · L<sup>−ρ</sup> + (1−α) · K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>Hàm sản xuất CES. Giá trị đặt vào ρ quyết định hình dạng đường cong.</small></div>
+
+<h3>Thử tính bằng số</h3>
+<p>Thử đưa vào xưởng bánh mì thật. Giá trị được đặt như sau.</p>
+<table><thead><tr><th>Ký hiệu</th><th>Giá trị</th><th>Vì sao giá trị này</th></tr></thead><tbody>
+<tr><td>α</td><td>0.6</td><td>Đặt tỉ trọng phía người là 6 phần</td></tr>
+<tr><td>ρ</td><td>0.5</td><td>Giá trị chọn để giải thích</td></tr>
+<tr><td>A</td><td>13.588</td><td>Giá trị điều chỉnh để khi có 10 người và 5 máy thì đúng 100 chiếc bánh</td></tr>
+</tbody></table>
+
+<p>Đưa vào 10 người và 5 máy.</p>
+<ol>
+<li>10<sup>−0,5</sup> = 0,3162 → nhân 0,6 được 0,1897</li>
+<li>5<sup>−0,5</sup> = 0,4472 → nhân 0,4 được 0,1789</li>
+<li>Cộng hai số được 0,3686</li>
+<li>0,3686 mũ −2 (−1/0,5 = −2) được 7,360</li>
+<li>Nhân 13,588 được <strong>100,0</strong></li>
+</ol>
+<p>Ra 100 chiếc bánh. Giờ thử giảm đi một người.</p>
+
+<table><thead><tr><th>Người</th><th>Máy</th><th>Bánh</th></tr></thead><tbody>
+<tr><td>10 người</td><td>5 máy</td><td>100,0 chiếc</td></tr>
+<tr><td>9 người</td><td>5 máy</td><td>94,7 chiếc</td></tr>
+<tr><td>8 người</td><td>5 máy</td><td>88,9 chiếc</td></tr>
+<tr><td><b>9 người</b></td><td><b>5,63 máy</b></td><td><b>100,0 chiếc</b> ← tăng máy để bù</td></tr>
+</tbody></table>
+
+<p>Khi giảm một người, bánh giảm từ 100 xuống 94,7 chiếc. Tăng máy từ 5 lên 5,63 máy thì lại được 100 chiếc. Tức là 1 người đã được đổi lấy 0,63 máy.</p>
+
+<details class="code"><summary>Nếu muốn tự kiểm tra phép tính (không biết cũng được)</summary>
+<pre>python src/00_verify_examples.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Chạy lệnh này trong kho mã nguồn sẽ ra đúng các số trong bảng trên. Mọi số trong phần chính đều là giá trị đã kiểm chứng bằng phép tính này.</p>
+</details>
+
+<h3>Diễn giải</h3>
+<p>Ra số "1 người = 0,63 máy". Tuy nhiên giá trị này có được là do đặt ρ bằng 0,5. Nếu đưa ρ khác đi thì ra giá trị khác với 0,63.</p>
+<p>Vậy câu hỏi tiếp theo là: ρ thực tế phải là số nào. Và phải đọc con số đó như thế nào. Điều này sẽ được xử lý ở Chương 5.</p>
+
+<div class="rest"><b>Có thể dừng lại ở đây</b>
+<p>Công thức có dấu trừ trong số mũ thường khiến người mới phải nhìn lâu. Ở bước này, điều cần nắm không phải là thuộc công thức, mà là <b>ký hiệu rho quyết định hình dạng đường cong</b>. Chỉ cần giữ điều đó rồi sang Chương 5.</p>
+</div>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Hàm sản xuất CES giữ lại mức độ thay thế trong một chữ cái ρ trong công thức.</li>
+<li>Tùy theo giá trị của ρ mà hình dạng đường cong các tổ hợp cho cùng sản lượng thay đổi.</li>
+<li>Trong ví dụ xưởng bánh mì, 1 người được đổi lấy 0,63 máy. Giá trị này có được là do đặt ρ bằng 0,5.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Trong bảng trên, khi người giảm từ 10 xuống 9, bánh giảm 5,3 chiếc (100,0 → 94,7). Từ 9 xuống 8, bánh giảm 5,8 chiếc (94,7 → 88,9). Vì sao phía sau giảm nhiều hơn?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Vì số người càng ít thì phần của mỗi người càng lớn. Máy vẫn là 5, chỉ người giảm nên người còn lại gánh phần lớn hơn. Dù cùng giảm 1 người, về sau tác động càng nặng. Hàm sản xuất thể hiện đúng tính chất này.</p></details>
+
+<hr>
+<span id="ch5" class="anc"></span>
+<h2 id="s9">Chương 5. Độ co giãn thay thế — một con số nói lên điều gì <a class="alt" href="dialogue.html#ch5">Xem dưới dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Chương 4 đã đến chỗ ρ quyết định hình dạng đường cong. Nhưng khi nghe giá trị ρ = 0,5 thì không biết lớn hay nhỏ. Phải đọc giá trị này thế nào?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Vì sao</span>Vì sao phải tạo thêm một con số</h4>
+<p><b>Tình huống</b> Chỉ với giá trị ρ = 0,5 thì không diễn giải được. Không đọc ngay được 0,5 là "dễ thay thế" hay "khó thay thế".</p>
+<p><b>Hạn chế</b> ρ chỉ là chỗ đặt vào để dễ lập công thức, không phải dạng có thể đọc ngay ý nghĩa.</p>
+<p><b>Lời giải</b> Biến đổi ρ một lần để thành con số đọc là hiểu ngay. Làm cho con số đó có nghĩa là <b>"khi tỉ giá yếu tố thay đổi 1% thì tỉ lệ đầu vào thay đổi bao nhiêu %"</b>.</p>
+<p><b>Tên gọi</b> Con số đó gọi là <b>độ co giãn thay thế</b>, ký hiệu là σ (sigma).</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Công thức</span>Ha-ru, người ngại ký hiệu, sẽ hỏi thay</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Tỷ lệ giá tương đối là gì ạ? Em chưa nghe bao giờ.</p></div></div>
+<p><b>Nói bằng lời trước</b> Giá trị để dùng một người là tiền công w, giá trị để dùng một máy là chi phí vốn r. Lấy tỉ số của hai đại lượng này (w/r) là tỉ giá yếu tố. Nghĩa là "giá một người gấp bao nhiêu lần giá một máy".</p>
+<table><thead><tr><th>Ký hiệu</th><th>Cách đọc</th><th>Nghĩa</th></tr></thead><tbody>
+<tr><td>w</td><td>w</td><td>Lương. Giá dùng một người</td></tr>
+<tr><td>r</td><td>r</td><td>Chi phí vốn. Giá dùng một máy</td></tr>
+<tr><td>w/r</td><td>w chia r</td><td>Tỷ lệ giá tương đối</td></tr>
+<tr><td>K/L</td><td>K chia L</td><td>Tỷ lệ đầu vào. Mỗi người có bao nhiêu máy</td></tr>
+<tr><td>σ</td><td>sigma</td><td>Độ co giãn thay thế</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Giá người đắt lên thì tăng máy là tự nhiên. Sigma cho biết tăng bao nhiêu.</p></div></div>
+</div>
+</div>
+
+<h3>Công thức</h3>
+<p>Công thức tìm σ từ ρ rất đơn giản.</p>
+
+<div class="eq">sigma = 1 / (1 + rho)
+<small>Với rho = 0,5 thì sigma = 1/1,5 = 0,667.</small></div>
+
+<h3>Thử tính bằng số</h3>
+<p>Hãy kiểm tra xem σ có đúng là "khi tỉ giá yếu tố tăng 1% thì tỉ lệ đầu vào tăng bao nhiêu %" không. Thử tăng tỉ giá yếu tố từ 3 lên 3,3, tức tăng 10%.</p>
+
+<table><thead><tr><th>σ</th><th>Tỷ lệ đầu vào ban đầu</th><th>Sau khi tăng 10%</th><th>Thay đổi</th></tr></thead><tbody>
+<tr><td>0.667</td><td>1.587</td><td>1.692</td><td>+6.6%</td></tr>
+<tr><td>1.0</td><td>2.000</td><td>2.200</td><td>+10.0%</td></tr>
+<tr><td>1.5</td><td>2.828</td><td>3.263</td><td>+15.4%</td></tr>
+</tbody></table>
+
+<p>Khi tăng tỉ giá yếu tố 10%, nếu σ là 0,667 thì tỉ lệ đầu vào tăng 6,6%, nếu σ là 1,5 thì tăng 15,4%. Gần bằng 10% nhân với σ. Đọc σ như vậy là được.</p>
+
+<h3>Đọc theo ba khoảng</h3>
+<table><thead><tr><th>σ</th><th>Nghĩa</th><th>Khi người giảm</th></tr></thead><tbody>
+<tr><td>σ &gt; 1</td><td>Dễ thay thế (quan hệ thay thế)</td><td>Đầu tư máy móc và AI bù được phần lớn</td></tr>
+<tr><td>σ = 1</td><td>Trở thành Cobb-Douglas</td><td>Tình huống như công thức Chương 3</td></tr>
+<tr><td>σ &lt; 1</td><td>Khó thay thế (quan hệ bổ trợ)</td><td>Chỉ đầu tư thì không đủ bù</td></tr>
+</tbody></table>
+<p>Giá trị mà Chương 3 nói "Cobb-Douglas cố định một giá trị" chính là σ. Cobb-Douglas luôn đặt σ bằng 1. CES để trống chỗ đó và hỏi dữ liệu.</p>
+
+<div class="ai"><h4>Góc phán đoán AI</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Ước lượng thì σ là 1,2. Lớn hơn 1 nên giảm người vẫn bù được bằng máy. Giảm nhân sự được rồi.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Con số 1,2 đó là của thời kỳ nào, ngành nào vậy?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Ruồi giấm" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Ruồi giấm</div><p>Nếu đó là giá trị trung bình cho toàn bộ thì sự khác biệt giữa các ngành bị gộp hết. Không biết công ty của bạn nằm ở phía trung bình hay ở phía ngoài bằng con số đó.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Tiến sĩ" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Tiến sĩ</div><p>Khi nhận một sigma, hãy hỏi kèm ba điều: thời kỳ nào, phạm vi nào, và ước lượng từ bao nhiêu quan sát. Tại sao điều thứ ba quan trọng sẽ nói ở Chương 19.</p></div></div>
+</div>
+
+<h3>Diễn giải</h3>
+<p>σ là giá trị tóm tắt tính chất của nhà máy bằng một con số. Tùy theo con số này lớn hơn hay nhỏ hơn 1 mà hướng ứng phó già hóa rẽ khác nhau.</p>
+<p>Tuy nhiên ở đây có điều được xem đơn giản. Cho đến giờ chỉ bàn về hai yếu tố: người và máy. Thực tế thì đáp án thay đổi theo loại người (tuổi tác, công việc) và loại máy (thiết bị thông thường hay AI). Ở Phần 3 sẽ mở rộng các yếu tố.</p>
+
+<h3>Trong công việc</h3>
+<p>Khi công ty hỏi "đầu tư tự động hóa có thể giảm bao nhiêu nhân sự", thì đáp án cuối cùng chính là hỏi σ. Ước lượng σ theo từng công việc thì có thể quyết định thứ tự đầu tư. Tự động hóa trước công việc có σ lớn, và giữ người cho công việc có σ nhỏ.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Độ co giãn thay thế σ cho biết khi tỉ giá yếu tố thay đổi 1% thì tỉ lệ đầu vào thay đổi bao nhiêu %.</li>
+<li>Tính bằng σ = 1/(1+ρ). Nếu ρ = 0,5 thì σ = 0,667.</li>
+<li>σ &gt; 1 thì dễ thay thế, σ &lt; 1 thì khó thay thế. σ = 1 thì giống Cobb-Douglas.</li>
+<li>Khi nhận một giá trị σ thì phải hỏi thêm: giai đoạn nào, phạm vi nào, bao nhiêu quan sát.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Sigma của một ngành ước lượng được là 0,4. Trong ngành này khi lương tăng thì doanh nghiệp làm gì?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Sigma 0,4 nghĩa là khó thay thế. Dù lương tăng 10%, mức thay bằng máy chỉ khoảng 4%. Máy khó thay nên phần lớn chi phí tăng phải tự gánh. Doanh nghiệp sẽ tăng giá sản phẩm, giảm sản lượng, hoặc cắt chi phí ở nơi khác. Lựa chọn thay người bằng máy không giúp được nhiều.</p></details>
+
+<h1 id="s10">Phần 2. Số người được tính thế nào</h1>
+<blockquote><p>Tóm tắt: Chương 0 Đặt vấn đề → Phần 1 Chọn công cụ → <strong>Phần 2 Tính số người</strong> → Phần 3 Đưa ba yếu tố vào → Phần 4 Đo số liệu</p></blockquote>
+<figure class="scene"><img src="images/part2_cost.webp" alt="Trên bảng trắng có đường cong hình chữ U đi xuống rồi đi lên, với một chấm nhỏ ở điểm thấp nhất. Tiến sĩ chỉ vào điểm đó bằng que chỉ. Trên cân một bên có ba hình người, bên kia có hai máy, đều có nhãn giá trống. Sia nhấc một hình người, Moa đặt máy lên." width="1200" height="675" loading="lazy"></figure>
+<p>Ở Phần 1 mới chỉ biết các tổ hợp có thể làm được. Tức là có nhiều cách làm 100 chiếc bánh. Ở Phần 2 sẽ tính xem nhà máy thực tế chọn tổ hợp nào. Khi có chi phí, đáp án sẽ được xác định một cách duy nhất.</p>
+
+<hr>
+<span id="ch6" class="anc"></span>
+<h2 id="s11">Chương 6. Doanh nghiệp quyết định điều gì <a class="alt" href="dialogue.html#ch6">Xem dưới dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Ở Phần 1 đã thấy có nhiều tổ hợp làm ra 100 chiếc bánh. Vậy nhà máy sẽ chọn tổ hợp nào trong đó?</p>
+
+<h3>Xem với ví dụ nhỏ</h3>
+<p>Phải có giá trị thì mới so sánh được. Giả sử một người dùng một tháng tốn 200.000 won, một máy dùng một tháng tốn 100.000 won. Hãy ghi chi phí của các tổ hợp làm ra 100 chiếc bánh.</p>
+
+<table><thead><tr><th>Người</th><th>Máy</th><th>Chi phí</th></tr></thead><tbody>
+<tr><td>19,0 người</td><td>3 máy</td><td>4.098 triệu won</td></tr>
+<tr><td>12,7 người</td><td>4 máy</td><td>2.932 triệu won</td></tr>
+<tr><td>10,0 người</td><td>5 máy</td><td>2.500 triệu won</td></tr>
+<tr><td>8,5 người</td><td>6 máy</td><td>2.308 triệu won</td></tr>
+<tr><td>7,6 người</td><td>7 máy</td><td>2.223 triệu won</td></tr>
+<tr><td><b>6,8 người</b></td><td><b>8,3 máy</b></td><td><b>2.194 triệu won</b> ← thấp nhất</td></tr>
+<tr><td>6,5 người</td><td>9 máy</td><td>2.201 triệu won</td></tr>
+<tr><td>6,1 người</td><td>10 máy</td><td>2.228 triệu won</td></tr>
+</tbody></table>
+
+<p>Chi phí giảm rồi lại tăng. Ít nhất ở máy 8,3 và người 6,8.</p>
+
+<div class="rest"><b>Nhìn lại tổ hợp đã dùng ở Phần 1</b>
+<p>Ở dòng thứ ba của bảng, có 10 người và 5 máy. Đây là tổ hợp mà bạn đã dùng suốt Phần 1. Chi phí là 2.500.000 won.</p>
+<p>Nhưng tổ hợp ít tốn kém nhất là 2.194.000 won. <b>Tổ hợp đã dùng ở Phần 1 tuy làm được 100 chiếc bánh, nhưng không phải là cách rẻ nhất.</b> Phần 1 chỉ xét "có làm được hay không", chưa xét "làm với giá bao nhiêu".</p>
+</div>
+
+<h3>Nguyên lý</h3>
+<p>Nhà máy sẽ chọn tổ hợp có chi phí thấp nhất để làm cùng 100 chiếc bánh. Việc này gọi là <strong>tối thiểu hóa chi phí</strong>.</p>
+<p>Vì sao chỉ nhìn theo hướng giảm chi phí? Vì sản lượng đã được cố định. Nếu quyết định bán 100 chiếc bánh thì doanh thu đã cố định. Khi doanh thu đã cố định thì giảm chi phí là cách tăng lợi nhuận.</p>
+
+<h3>Vì sao chi phí giảm rồi lại tăng</h3>
+<p>Trong lúc tăng máy từ 3 lên 8 chiếc, ta dùng ít người đắt tiền (200.000 won) hơn và dùng thêm máy rẻ (100.000 won). Vì vậy chi phí giảm xuống.</p>
+<p>Nhưng khi máy vượt quá 8 thì khác. Người đã giảm xuống dưới 7, nên để giảm thêm một người thì phải tăng máy rất nhiều. Đây là tính chất đã thấy ở câu hỏi kiểm tra Chương 4. Vì vậy chi phí lại tăng.</p>
+
+<h3>Diễn giải</h3>
+<p>Nhìn bảng này có thể kết luận "vậy làm 8,3 máy là được". Nhưng để lập bảng phải tính từng tổ hợp. Mỗi khi giá trị thay đổi phải lập lại bảng, và khi yếu tố tăng lên bốn (như sẽ xảy ra ở Phần 3) thì bảng không đủ sức.</p>
+<p>Vì vậy cần một cách tìm đáp án bằng công thức, không phải bằng bảng. Chương 7 sẽ xem cách đó.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Trong các tổ hợp cho cùng sản lượng, chọn tổ hợp có chi phí thấp nhất chính là tối thiểu hóa chi phí.</li>
+<li>Trong ví dụ xưởng bánh, 6,8 người và 8,3 máy, chi phí 2.194.000 won là thấp nhất.</li>
+<li>Tổ hợp 10 người và 5 máy đã dùng ở Phần 1 làm được 100 chiếc bánh nhưng không phải rẻ nhất.</li>
+<li>Cách so sánh bằng bảng không dùng được khi yếu tố tăng lên. Cần công thức.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Nếu giá máy móc giảm từ 10 vạn xuống 5 vạn won, tổ hợp rẻ nhất sẽ dịch chuyển về phía nào?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Nó dịch sang phía dùng nhiều máy hơn, ít người hơn. Máy đã rẻ đi nên tăng máy trở nên có lợi. Mức dịch chuyển nhiều hay ít do σ ở chương 5 quyết định: σ lớn thì dịch nhiều, σ nhỏ thì chỉ dịch ít.</p></details>
+
+<hr>
+<span id="ch7" class="anc"></span>
+<h2 id="s12">Chương 7. Tối ưu hóa có ràng buộc <a class="alt" href="dialogue.html#ch7">Xem dưới dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Đã nói hướng giảm chi phí. Nhưng nếu chỉ giảm chi phí thì tốt nhất là 0 người và 0 máy. Vì chi phí là 0 won. Dĩ nhiên bánh cũng là 0 chiếc. Vậy làm sao xử lý cả hai cùng lúc?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Vì sao</span>Vì sao dùng cách này</h4>
+<p><b>Tình huống</b> Cái cần giảm (chi phí) và cái phải giữ (100 chiếc bánh) là hai thứ riêng biệt.</p>
+<p><b>Hạn chế của cách dùng bảng</b> Như Chương 6, có thể tính từng tổ hợp và so sánh. Nhưng mỗi khi giá trị thay đổi phải làm lại, và khi có bốn yếu tố thì tổ hợp quá nhiều.</p>
+<p><b>Lời giải</b> Đưa cái phải giữ vào công thức để biến thành một bài toán chỉ có việc giảm. Khi đó có đáp án ngay mà không cần bảng.</p>
+<p><b>Tên gọi</b> Cách này gọi là <b>phương pháp nhân tử Lagrange</b>. Số nhân được đưa vào công thức gọi là nhân tử, ký hiệu λ (lambda).</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Công thức</span>Ha-ru, người ngại ký hiệu, sẽ hỏi thay</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Lambda là con số biểu thị cái gì vậy ạ? Có vẻ không phải người hay máy.</p></div></div>
+<p><b>Nói bằng lời trước</b> Chi phí phải bỏ thêm bao nhiêu để làm thêm một chiếc bánh. Lập công thức khi chưa biết giá trị này rồi làm cho nó biến mất ở cuối.</p>
+<table><thead><tr><th>Ký hiệu</th><th>Cách đọc</th><th>Nghĩa</th></tr></thead><tbody>
+<tr><td>wL</td><td>W L</td><td>Tiền trả cho người (tiền lương × số người)</td></tr>
+<tr><td>rK</td><td>A R K</td><td>Tiền trả cho máy (chi phí vốn × số máy)</td></tr>
+<tr><td>λ</td><td>Lambda</td><td>Chi phí thêm để làm thêm một cái bánh</td></tr>
+<tr><td>ℒ</td><td>L</td><td>Công thức gộp chi phí và ràng buộc</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Hay quá, biến mất ở cuối nên không cần biết giá trị lambda cũng được.</p></div></div>
+</div>
+</div>
+
+<h3>Công thức</h3>
+<p>Nói bằng lời trước: cộng chi phí dành cho người và chi phí dành cho máy, rồi cộng thêm "số bánh thiếu × lambda".</p>
+
+<div class="eq">ℒ = wL + rK + λ · [ 100 − (hàm sản xuất) ]
+<small>Phần trong ngoặc vuông là "số bánh mục tiêu − số bánh thực sản xuất". Khi vừa khớp thì bằng 0.</small></div>
+
+<p>Khi phần trong ngoặc vuông bằng 0 thì ràng buộc được thỏa mãn. Đó là trạng thái làm đủ 100 chiếc bánh. Tìm số người và số máy làm cho công thức này nhỏ nhất thì đó chính là đáp án đã tìm bằng bảng ở Chương 6.</p>
+
+<h3>Nguyên lý — tìm điểm nhỏ nhất bằng cách nào</h3>
+<p>Cần ở đây là độ dốc của tiếp tuyến, tức đạo hàm.</p>
+
+<div class="rest"><b>Ôn nhanh 30 giây — độ dốc của tiếp tuyến</b>
+<p>Khi đổi một giá trị một chút mà kết quả thay đổi bao nhiêu thì gọi là độ dốc. Độ dốc dương thì còn đi lên, âm thì đi xuống.</p>
+<p>Ở điểm thấp nhất, độ dốc bằng 0. Đi thêm thì tăng, đi bớt cũng tăng, nên đó là đáy. Chính là điểm chi phí giảm rồi tăng ở bảng Chương 6.</p>
+</div>
+
+<p>Vì vậy làm như sau. Tìm điểm mà khi thay đổi số người một chút thì ℒ không đổi, và điểm mà khi thay đổi số máy một chút thì ℒ không đổi. Điểm thỏa cả hai điều kiện cùng lúc là đáp án.</p>
+<p>Hai điều kiện này gọi là <strong>điều kiện bậc nhất</strong>. Ra được hai điều kiện.</p>
+
+<h3>Diễn giải</h3>
+<p>Phương pháp nhân tử Lagrange không phải là cách "bỏ ràng buộc". Đó là cách đưa ràng buộc vào trong công thức để có thể giải như bài toán không ràng buộc. Sau khi giải, ràng buộc vẫn được giữ.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Là cách dùng khi có cái cần giảm (chi phí) và cái phải giữ (sản lượng) tách biệt.</li>
+<li>Đưa cái phải giữ vào công thức bằng cách nhân với λ, để tạo ra một công thức ℒ.</li>
+<li>Điểm mà ℒ nhỏ nhất là nơi độ dốc bằng 0, và sẽ ra hai điều kiện.</li>
+<li>λ là "chi phí thêm để làm thêm một chiếc bánh", và sẽ biến mất ở chương sau.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Nếu không đưa ràng buộc vào, chỉ làm chi phí nhỏ nhất thì đáp án là gì?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>0 người và 0 máy. Chi phí là 0 won nên nhỏ nhất. Dĩ nhiên bánh cũng là 0 chiếc nên vô dụng. Đây là lý do cần ràng buộc. Phải đưa vào "nhất định làm 100 chiếc bánh" thì đáp án mới có ý nghĩa.</p></details>
+
+<hr>
+<span id="ch8" class="anc"></span>
+<h2 id="s13">Chương 8. Tính tỉ lệ đầu vào tối ưu <a class="alt" href="dialogue.html#ch8">Xem dưới dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Ở Chương 7 đã ra hai điều kiện. Từ hai điều kiện đó có thể rút ra điều gì?</p>
+
+<h3>Nguyên lý — tách hai điều kiện</h3>
+<p>Hai điều kiện có dạng như sau. Bên trái là giá trị yếu tố, bên phải là thứ được nhân với λ.</p>
+
+<div class="eq">Phía người: w = λ × (bánh tăng thêm khi đưa thêm một người)<br>
+Phía máy: r = λ × (bánh tăng thêm khi đưa thêm một máy)
+<small>Cả hai công thức đều có λ.</small></div>
+
+<p>Chia hai công thức cho nhau thì λ ở trên và dưới triệt tiêu và biến mất. Đây chính là chỗ "biến mất ở cuối" đã nói ở Chương 7.</p>
+
+<div class="eq">w / r = (bánh tăng thêm khi tăng một người) / (bánh tăng thêm khi tăng một máy)
+<small>Tỉ số giá trị = tỉ số hiệu quả. Đây là điều kiện của điểm tối ưu.</small></div>
+
+<p>Nói bằng lời: nếu người đắt gấp đôi máy, thì một người phải làm thêm bánh gấp đôi một máy mới đáng dùng. Nếu không thì nên giảm người và tăng máy.</p>
+
+<h3>Công thức</h3>
+<p>Đưa hàm sản xuất CES vào và rút gọn, phía phải được rút gọn gọn gàng thành tỉ số giữa số người và số máy.</p>
+
+<div class="eq">w / r = [ α / (1−α) ] · (K/L)<sup>1/σ</sup>
+<small>Những gì ở hai bên đều là giá trị đã biết hoặc giá trị cần tìm.</small></div>
+
+<p>Vì cần tìm K/L nên đảo lại và rút gọn.</p>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup>
+<small>Tỷ lệ đầu vào tối ưu. Mỗi người nên đi kèm bao nhiêu máy thì rẻ nhất.</small></div>
+
+<p>Ở Chương 5 đã định nghĩa σ là "khi tỉ giá yếu tố thay đổi 1% thì tỉ lệ đầu vào thay đổi bao nhiêu %". Nhìn công thức này sẽ thấy rõ tại sao. Vì w/r nằm ở vị trí lũy thừa σ.</p>
+
+<h3>Thử tính bằng số</h3>
+<p>Thay các giá trị của thẻ 6 vào: α = 0,6, σ = 0,667, người 200.000 won, máy 100.000 won.</p>
+<ol>
+<li>(1−α)/α = 0.4/0.6 = 0.6667</li>
+<li>w/r = 20/10 = 2</li>
+<li>Nhân hai cái lại được 1.3333</li>
+<li>Lấy 1.3333 mũ 0.667 được <strong>1.2114</strong></li>
+</ol>
+<p>Điều này có nghĩa là với mỗi người thì 1,21 máy là rẻ nhất.</p>
+
+<p>Tổ hợp rẻ nhất tìm được ở bảng Chương 6 là người 6,83 và máy 8,28. Hãy chia thử.</p>
+
+<div class="eq">8,28 ÷ 6,83 = 1,2114
+<small>Bằng giá trị tính từ công thức. Ra đáp án mà không cần lập bảng.</small></div>
+
+<details class="code"><summary>Nếu muốn tự kiểm tra phép tính (không biết cũng được)</summary>
+<pre>python src/00_verify_examples.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Chạy lệnh này trong kho mã nguồn sẽ ra đúng bảng Chương 6 và con số 1,2114 của chương này.</p>
+</details>
+
+<h3>Diễn giải</h3>
+<p>Việc lập bảng và so sánh từng dòng đã được thay bằng một công thức. Khi giá trị thay đổi chỉ cần thay vào công thức.</p>
+<p>Nhưng chưa hết. Công thức này chỉ cho biết <strong>tỉ lệ</strong>. Đã biết mỗi người tương ứng 1,21 máy, nhưng chưa biết có bao nhiêu người. Với người 6,83 và máy 8,28 thì tỉ lệ là 1,21; với người 68,3 và máy 82,8 thì tỉ lệ cũng là 1,21.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Khi chia hai điều kiện, λ biến mất và còn lại điều kiện tỉ số giá trị bằng tỉ số hiệu quả.</li>
+<li>Tóm lại tỉ lệ đầu vào tối ưu là K/L = [((1−α)/α)·(w/r)]<sup>σ</sup>.</li>
+<li>Trong ví dụ xưởng bánh mì ra 1,2114, bằng giá trị tìm được từ bảng Chương 6.</li>
+<li>Mới chỉ ra được tỉ lệ, chưa biết số người. Sẽ tính ở Chương 9.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Trong công thức này, nếu σ bằng 0 thì sao ạ?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Số nào lũy thừa 0 cũng bằng 1, nên K/L luôn bằng 1. Nghĩa là dù giá trị thay đổi thế nào, tỷ lệ đầu vào cũng không nhúc nhích. Tức là người và máy chỉ dùng được theo tỷ lệ cố định. Nhà máy làm đinh ở chương 2 gần với trường hợp này.</p></details>
+
+<hr>
+<span id="ch9" class="anc"></span>
+<h2 id="s14">Chương 9. Hoàn thiện hàm cầu lao động <a class="alt" href="dialogue.html#ch9">Xem dưới dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Ở Chương 8 đã đến chỗ tỉ lệ là 1,21. Vậy số người là bao nhiêu?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Vì sao</span>Vì sao cần thêm một công thức</h4>
+<p><b>Tình huống</b> Có vô số tổ hợp thỏa tỉ lệ 1,21. Người 6,83 và máy 8,28 cũng vậy, người 68,3 và máy 82,8 cũng có cùng tỉ lệ.</p>
+<p><b>Hạn chế</b> Chỉ với tỉ lệ thì không xác định được kích thước.</p>
+<p><b>Lời giải</b> Còn một điều kiện chưa dùng. Đó là ràng buộc đưa vào công thức ở Chương 7, tức "làm 100 chiếc bánh". Dùng đồng thời tỉ lệ và ràng buộc này thì kích thước được xác định.</p>
+<p><b>Kết quả</b> Công thức nhận được gọi là <b>hàm cầu lao động</b>. Nhập sản lượng, tiền công và chi phí vốn thì ra số người.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Công thức</span>Ha-ru, người ngại ký hiệu, sẽ hỏi thay</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Công thức dài quá. Chia thành từng khối ra xem có được không ạ?</p></div></div>
+<p><b>Nói bằng lời trước</b> Là tích của ba phần. ① Làm ra bao nhiêu ② Người đắt đến mức nào ③ Hiệu chỉnh khi xét chung giá của người và máy.</p>
+<table><thead><tr><th>Khối</th><th>Nghĩa</th><th>Tăng lên</th></tr></thead><tbody>
+<tr><td>Y/A</td><td>Sản lượng chia cho công nghệ</td><td>Cần thêm người</td></tr>
+<tr><td>w<sup>−σ</sup></td><td>Giá trị nhỏ dần khi lương đắt hơn</td><td>Dùng ít người hơn</td></tr>
+<tr><td>[ … ]<sup>σ/(1−σ)</sup></td><td>Giá trị điều chỉnh xét cả hai</td><td>Khớp quy mô tổng thể</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Chia làm ba phần thì dễ xem. Tiền công nằm ở số mũ có dấu trừ, nên đắt lên thì giảm đi.</p></div></div>
+</div>
+</div>
+
+<h3>Công thức</h3>
+<p>Nói bằng lời trước: lấy sản lượng chia cho công nghệ, nhân với giá trị giảm khi tiền công cao, rồi nhân với hiệu chỉnh xét chung giá trị của hai yếu tố.</p>
+
+<div class="eq">L = (Y/A) · α<sup>σ</sup> · w<sup>−σ</sup> · [ α<sup>σ</sup>·w<sup>1−σ</sup> + (1−α)<sup>σ</sup>·r<sup>1−σ</sup> ]<sup>σ/(1−σ)</sup>
+<small>Hàm cầu lao động có điều kiện. "Có điều kiện" nghĩa là đã cố định sản lượng.</small></div>
+
+<h3>Thử tính bằng số</h3>
+<p>Nhập 100 chiếc bánh, người 200.000 won, máy 100.000 won, ta được <strong>6,83 người</strong>. Đây đúng là giá trị bạn đã tìm được bằng bảng ở thẻ 6.</p>
+
+<table><thead><tr><th>Cách tính</th><th>Số người</th></tr></thead><tbody>
+<tr><td>Chương 6 — so sánh từng tổ hợp</td><td>6.83 người</td></tr>
+<tr><td>Chương 9 — thay số vào công thức tính luôn</td><td>6.83 người</td></tr>
+</tbody></table>
+
+<p>Cho cùng đáp án. Từ giờ khi giá trị thay đổi không cần lập lại bảng.</p>
+
+<div class="rest"><b>Sửa công thức của dữ liệu gốc</b>
+<p>Trong bản tháng 11 năm 2026 của tài liệu hướng dẫn nghiên cứu làm nền cho phần giải thích này, công thức này được ghi khác. Một số mũ và một hệ số sai, và có một số hạng bị lặp.</p>
+<p>Phần giải thích này dùng công thức đã được tái suy ra và sửa lại. Đã kiểm chứng bằng hai cách. ① Giải lại từ Lagrange xem có ra cùng công thức không ② Tính từng giá trị ở bảng chương 6 và so với giá trị của công thức. Chi tiết được ghi trong chú thích N8 của tài liệu hướng dẫn.</p>
+</div>
+
+<h3>Diễn giải</h3>
+<p>Nhìn công thức sẽ thấy có ba yếu tố quyết định số người.</p>
+<ol>
+<li><b>Làm ra bao nhiêu</b> — Sản lượng Y tăng thì số người cũng tăng.</li>
+<li><b>Mức công nghệ</b> — A tăng thì làm cùng lượng với ít người hơn.</li>
+<li><b>Quan hệ giá trị</b> — Tiền công w tăng thì giảm người, chi phí vốn r tăng thì tăng người.</li>
+</ol>
+<p>Già hóa, AI, nhập cư sẽ đi vào ba yếu tố này theo cách nào? Sẽ xử lý ở Phần 3.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Kết hợp tỉ lệ với ràng buộc về sản lượng thì số người được xác định.</li>
+<li>Công thức đó là hàm cầu lao động. Nhập sản lượng, công nghệ, tiền công, chi phí vốn thì ra số người.</li>
+<li>Trong ví dụ xưởng bánh mì ra 6,83 người, trùng với giá trị tìm bằng bảng ở Chương 6.</li>
+<li>Công thức trong dữ liệu gốc có lỗi, nên phần giải thích này dùng công thức đã được sửa.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Nếu làm 200 cái bánh thay vì 100 thì số người là bao nhiêu?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>13.66 người, đúng gấp đôi. Vì Y được nhân trực tiếp ở đầu công thức. Sản lượng tăng gấp đôi thì người và máy cũng gấp đôi, tỷ lệ vẫn là 1.21. Nhưng đây là vì hàm sản xuất này giả định "đầu vào gấp đôi thì đầu ra gấp đôi". Trong nhà máy thật, khi quy mô lớn lên hiệu quả có thể khác đi. Ở đây tạm xét đơn giản.</p></details>
+
+<hr>
+<span id="ch10" class="anc"></span>
+<h2 id="s15">Chương 10. Nếu tiền lương tăng 1% <a class="alt" href="dialogue.html#ch10">Xem bằng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Công thức đã hoàn thành, giờ có thể đặt câu hỏi. Nếu tiền lương tăng 1%, số người lao động giảm bao nhiêu phần trăm?</p>
+
+<h3>Xem với ví dụ nhỏ</h3>
+<p>Thử tăng giá một người lao động từ 200.000 won lên 202.000 won (tăng 1%).</p>
+
+<table><thead><tr><th></th><th>Lương 200.000 đồng</th><th>Lương 202.000 đồng</th><th>Thay đổi</th></tr></thead><tbody>
+<tr><td>Người</td><td>6.831 người</td><td>6.814 người</td><td>−0.250%</td></tr>
+<tr><td>Máy</td><td>8.28 máy</td><td>8.31 máy</td><td>+0.4%</td></tr>
+</tbody></table>
+
+<p>Người lao động giảm, máy móc tăng. Chiều hướng đúng như dự đoán. Nhưng xét về độ lớn có thể khác với suy nghĩ.</p>
+
+<h3>Vì sao không phải 0,667%</h3>
+<p>Ở chương 5 chúng ta đã có σ = 0,667. Vậy có vẻ khi tiền lương tăng 1% thì người lao động sẽ giảm 0,667%. Nhưng thực tế chỉ giảm 0,250%.</p>
+<p>Lý do là thế này. σ là giá trị cho biết <strong>tỷ lệ đầu vào</strong> phản ứng mạnh đến đâu. Nó không cho biết bản thân số người phản ứng mạnh đến đâu.</p>
+<p>100 chiếc bánh vẫn phải làm đủ như cũ. Giảm người thì phải tăng máy móc tương ứng, mà tăng máy móc cũng tốn tiền. Vì vậy số người không thể thay đổi nhiều bằng tỷ lệ.</p>
+
+<h3>Công thức</h3>
+<p>Mức độ thay đổi được xác định như sau.</p>
+
+<div class="eq">Tỷ lệ thay đổi số người = −σ × (phần máy móc chiếm trong tổng chi phí)
+<small>Phần máy móc càng lớn thì càng có nhiều chỗ để giảm người.</small></div>
+
+<h3>Thử tính bằng số</h3>
+<ol>
+<li>Tiền trả cho người: 20 vạn × 6.831 người = 136.6 vạn won</li>
+<li>Tiền trả cho máy: 10 vạn × 8.28 máy = 82.8 vạn won</li>
+<li>Tổng 2.194.000 đồng, phần máy: 82,8 ÷ 219,4 = <strong>0,377</strong></li>
+<li>−0.667 × 0.377 = <strong>−0.251%</strong></li>
+</ol>
+<p>Gần bằng −0,250% tính trực tiếp từ bảng trên. Sự khác biệt nhỏ ở chữ số thập phân thứ ba là vì bảng là giá trị khi thực sự làm thay đổi 1%, còn công thức là giá trị dựa trên thay đổi rất nhỏ.</p>
+
+<h3>Công thức này nói gì</h3>
+<p>Nếu phần của máy móc gần 0, tức là xưởng gần như chỉ dùng người, thì dù tiền lương tăng số người hầu như không giảm. Vì không có chỗ để chuyển sang.</p>
+<p>Phần máy móc càng lớn, dư địa chuyển sang máy móc để thay người càng lớn.</p>
+
+<div class="ai"><h4>Góc phán đoán AI</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>σ ra 0,667, vậy nếu lương tối thiểu tăng 10%, việc làm sẽ giảm 6,7%. Xong.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Chương 10 chẳng phải đã nói không phải vậy sao? Phải nhân với phần chi phí máy móc chứ.</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Ruồi giấm" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Ruồi giấm</div><p>Đúng là vậy, và còn một điều nữa. Công thức này giả định "vẫn sản xuất 100 cái bánh". Lương tăng thì giá tăng, bánh có thể bán chậm hơn. Điều đó không có trong công thức này.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Tiến sĩ" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Tiến sĩ</div><p>Cả hai đều đúng. Công thức này là đáp án khi đã cố định sản lượng, nên có tên là "có điều kiện". Trường hợp sản lượng cũng thay đổi nằm ngoài phạm vi của cuốn sách này. Khi nhận con số do AI đưa ra, nhất định phải kiểm tra "đã cố định cái gì để ra con số này".</p></div></div>
+</div>
+
+<h3>Trong công việc</h3>
+<p>Khi chi phí nhân công tăng, có thể đo được khả năng ứng phó bằng tự động hóa đến đâu. Cần hai thứ: σ của công việc đó và phần thiết bị chiếm trong tổng chi phí. Nếu cả hai đều nhỏ thì khả năng ứng phó bằng tự động hóa cũng nhỏ.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Tiền lương tăng thì người giảm, máy móc tăng.</li>
+<li>Tốc độ thay đổi số người = −σ × phần máy móc. Chỉ σ thì chưa đủ.</li>
+<li>Trong ví dụ xưởng bánh, lương tăng 1% dẫn đến số người giảm 0,25%.</li>
+<li>Công thức này là đáp án khi sản lượng được cố định. Trường hợp sản lượng cũng thay đổi thì chưa xử lý.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Có một công ty mà chi phí nhân công chiếm 90% tổng chi phí, và một công ty mà chiếm 50%. Với cùng σ, khi lương tăng, công ty nào sẽ cắt giảm việc làm nhiều hơn?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Công ty có 50%. Vì phần máy chiếm 50% khá lớn nên có nhiều chỗ để giảm người và chuyển sang máy. Công ty có 90% nhân công chỉ có 10% là máy, gần như không có chỗ để chuyển. Có vẻ công ty có tỷ trọng nhân công cao sẽ nhạy cảm hơn với lương tăng, nhưng nếu chỉ nhìn phản ứng về việc làm thì ngược lại. Họ chịu gánh nặng chi phí lớn hơn nhưng lại không thể giảm người.</p></details>
+
+<h1 id="s16">Phần 3. Khi đưa già hóa, AI và nhập cư vào</h1>
+<blockquote><p>Tổng quan: Chương 0 đặt vấn đề → Phần 1 chọn công cụ → Phần 2 tính số người → <strong>Phần 3 đưa vào ba yếu tố</strong> → Phần 4 đo bằng số</p></blockquote>
+<figure class="scene"><img src="images/part3_split.webp" alt="Bên trái bàn làm việc là đống hình người và máy trộn lẫn chất đầy. Bên phải có bốn khay. Mỗi khay chứa người tay không, người cầm dụng cụ, con chip phát sáng, và máy nặng nề. Haru cầm một hình người và treo dấu hỏi, Tiến sĩ chỉ tay vào ranh giới giữa các khay, nhà nghiên cứu Ruồi giấm chỉ vào một khay." width="1200" height="675" loading="lazy"></figure>
+<p>Đến Phần 2, "người lao động" là một khối. 10 người là 10, không phân biệt tuổi hay việc làm. "Máy móc" cũng là một khối, lẫn lộn thiết bị thông thường và AI. Phần 3 tách các khối đó. Hơn là công thức mới, phần lớn là bàn về <strong>nên gộp cái gì với cái gì</strong>. Lựa chọn đó làm thay đổi kết luận.</p>
+
+<hr>
+<span id="ch11" class="anc"></span>
+<h2 id="s17">Chương 11. Già hóa dân số làm giảm năng suất như thế nào <a class="alt" href="dialogue.html#ch11">Xem bằng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Ở chương 0 đã nói số người đi làm đang giảm. Nhưng già hóa còn một yếu tố nữa ngoài việc số người giảm. Cơ cấu tuổi của những người còn lại cũng thay đổi. Đưa điều này vào công thức như thế nào?</p>
+
+<h3>Điều chưa được đưa vào</h3>
+<p>Đến Phần 2, L là số người. 10 người là 10. Nhưng cách đếm này coi mọi người như nhau. Người làm một việc 25 năm và người mới vào hôm qua đều là 1.</p>
+<p>Thực tế, mỗi người làm được lượng việc khác nhau trong một giờ. Để phản ánh khác biệt đó, phải đếm theo <strong>lượng công việc đã làm</strong>, không phải số đầu người.</p>
+
+<h3>Xem với ví dụ nhỏ</h3>
+<p>Xưởng bánh có 10 người. Giữ nguyên số đầu người, chỉ thử đếm khác nhau lượng việc mỗi người làm được. Đặt người trẻ là 1,0, người lớn tuổi là 0,85.</p>
+
+<table><thead><tr><th>Tỷ lệ cao tuổi</th><th>Cách đếm</th><th>Lượng công việc</th><th>Bánh</th></tr></thead><tbody>
+<tr><td>0%</td><td>10 × 1.0</td><td>10.00 người-công</td><td>100,0 chiếc</td></tr>
+<tr><td>20%</td><td>8 × 1.0 + 2 × 0.85</td><td>9.70 người-công</td><td>98.4 cái</td></tr>
+<tr><td>40%</td><td>6 × 1.0 + 4 × 0.85</td><td>9.40 người-công</td><td>96.8 cái</td></tr>
+<tr><td>60%</td><td>4 × 1.0 + 6 × 0.85</td><td>9.10 người-công</td><td>95.2 cái</td></tr>
+</tbody></table>
+
+<p>Số đầu người vẫn là 10. Nhưng bánh giảm từ 100 xuống 95,2 chiếc. Người không giảm mà sản lượng lại giảm.</p>
+
+<div class="rest"><b>Về con số 0,85</b>
+<p>Giá trị này được chọn để giải thích, không phải giá trị đo được. Con số thực tế phải đo bằng dữ liệu, việc đó sẽ được bàn ở Phần 4.</p>
+<p>Và cách tính này nói về trung bình chứ không nói về từng cá nhân. Với một số công việc, kinh nghiệm tích lũy làm tăng lượng việc làm được. Những việc cần phán đoán hay đối mặt với con người là như vậy. Trung bình giảm không có nghĩa là mọi người lao động lớn tuổi đều như vậy.</p>
+</div>
+
+<h3>Nguyên lý</h3>
+<p>Lao động được tính có phản ánh phần đóng góp khác nhau của từng người như vậy gọi là <strong>lao động hiệu quả</strong>. Đó là giá trị đếm theo lượng việc, không phải số đầu người.</p>
+<p>Già hóa đi vào hàm cầu lao động theo hai nhánh.</p>
+<ol>
+<li><b>Số đầu người giảm</b> — bản thân số người có thể dùng giảm</li>
+<li><b>Lao động hiệu quả giảm với cùng số người</b> — cơ cấu tuổi của người còn lại tăng lên</li>
+</ol>
+
+<h3>Nghiên cứu trước đây đã tách như thế nào</h3>
+<p>Maestas, Mullen, Powell (2023) đã tách hai nhánh này bằng dữ liệu theo bang của Mỹ. Khi dân số từ 60 tuổi trở lên tăng 10%, sản lượng trên đầu người giảm 5,5%, trong đó khoảng 2/3 là nhánh ②. Nghĩa là <strong>cơ cấu của những người còn lại</strong> đóng vai trò lớn hơn số người.</p>
+<p>Nếu kết quả này đúng, thì chính sách chỉ bổ sung số người bằng nhập cư chỉ giải quyết một nửa. Nửa còn lại là nâng cao lao động hiệu quả, tức công nghệ và giáo dục.</p>
+
+<h3>Diễn giải</h3>
+<p>Có điều cần cẩn thận. Không được đọc thành "lao động lớn tuổi có năng suất thấp". Con số này là trung bình, và trung bình xóa đi sự khác biệt bên trong. Ngay trong nhóm 60 tuổi, sự khác biệt tùy theo công việc là rất lớn.</p>
+<p>Và mức giảm của lao động hiệu quả có thể thay đổi nhờ công nghệ. AI đi vào đúng vị trí đó. Sẽ xem ở chương 12.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Lao động đếm theo lượng việc thực làm được gọi là lao động hiệu quả.</li>
+<li>Già hóa đi vào theo hai đường: giảm số đầu người, và giảm lao động hiệu quả với cùng số người.</li>
+<li>Trong nghiên cứu trước, đường thứ hai chiếm khoảng 2/3.</li>
+<li>Đó là nói về trung bình, không phải về từng cá nhân.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Nếu nhập cư thêm 2 người trẻ để nâng số người lên 12, thì vấn đề già hóa có được giải quyết không?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Chỉ giải quyết được một nửa. Số người được bù nhưng xu hướng nhóm tuổi của 10 người cũ tăng lên vẫn như cũ. Nếu nghiên cứu trên đúng thì đường số người chiếm khoảng một phần ba. Phần còn lại phải đi theo hướng nâng lao động hiệu dụng. Và việc có thể gộp lao động nhập cư với lao động hiện có vào cùng một yếu tố hay không, tự nó đã là một tranh luận. Chúng ta sẽ bàn ở chương 14.</p></details>
+
+<hr>
+<span id="ch12" class="anc"></span>
+<h2 id="s18">Chương 12. AI là thay thế hay bổ sung <a class="alt" href="dialogue.html#ch12">Xem bằng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Đến Phần 2, K là số máy móc. Bên trong có cả băng chuyền và AI. Có thể gộp một khối không?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Vì sao</span>Vì sao phải tách máy móc</h4>
+<p><b>Tình huống</b> Trong công thức Phần 2, khi K tăng thì L luôn giảm. Quan hệ được đặt như máy móc và người đẩy nhau.</p>
+<p><b>Giới hạn</b> Nhưng AI thì không phải lúc nào cũng vậy. Có công việc AI đẩy người đi, có công việc AI làm tăng lượng việc người đó làm được. Nếu gộp một khối thì hai hiệu ứng này trộn lẫn thành trung bình và mất đi.</p>
+<p><b>Giải pháp</b> Tách theo công việc. Đếm riêng phần bị đẩy đi và phần được tăng lên.</p>
+<p><b>Nghiên cứu nền</b> Điểm xuất phát là Autor, Levy, Murnane (2003), tách công việc thành loại có quy trình xác định và loại không có.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Công thức</span>Ha-ru, người ngại ký hiệu, sẽ hỏi thay</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Nếu thêm yếu tố thì chữ cũng nhiều lên à? Nhìn L với K thôi đã rối rồi.</p></div></div>
+<p><b>Nói bằng lời trước</b> Gắn nhãn cho chữ. Cùng là L, nhưng dùng chỉ số dưới để phân biệt thuộc loại công việc nào.</p>
+<table><thead><tr><th>Ký hiệu</th><th>Cách đọc</th><th>Nghĩa</th></tr></thead><tbody>
+<tr><td>L<sub>old</sub></td><td>L cũ</td><td>Lao động của công việc có quy trình cố định</td></tr>
+<tr><td>L<sub>new</sub></td><td>L mới</td><td>Lao động của công việc có sản lượng tăng khi dùng AI</td></tr>
+<tr><td>AI</td><td>A I</td><td>Đầu vào AI. Tách ra khỏi vốn</td></tr>
+<tr><td>K</td><td>K</td><td>Phần thiết bị còn lại, trừ AI</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>L chia thành hai, K cũng chia thành hai. Thành bốn rồi.</p></div></div>
+</div>
+</div>
+
+<h3>Cùng là AI mà sao khác nhau</h3>
+<p>Hãy so sánh việc kho hàng và việc chăm sóc điều dưỡng. Đây là so sánh đã xuất hiện ở câu hỏi kiểm tra chương 2.</p>
+
+<table><thead><tr><th>Công việc</th><th>AI làm gì</th><th>Đối với người</th></tr></thead><tbody>
+<tr><td>Đếm số lượng hàng tồn kho</td><td>Đếm thay</td><td>Người làm việc đó bị đẩy ra</td></tr>
+<tr><td>Ghi chép trạng thái bệnh nhân</td><td>Ghi giúp</td><td>Có thời gian hơn để khám bệnh nhân</td></tr>
+<tr><td>Tìm điều khoản hợp đồng</td><td>Tìm giúp</td><td>Có thời gian hơn để phán đoán</td></tr>
+</tbody></table>
+
+<p>Dòng đầu là phần đẩy người đi. Dòng thứ hai và thứ ba là phần làm tăng. Cùng là AI nhưng khác công việc thì chiều hướng ngược nhau.</p>
+
+<h3>Vì sao điều này quan trọng</h3>
+<p>Gộp một khối thì hai hiệu ứng cộng lại thành một trung bình. Nếu trung bình đó gần 0 thì sẽ có kết luận "AI không ảnh hưởng đến việc làm". Nhưng bên trong có thể một bên bị đẩy đi và bên kia được tăng lên.</p>
+<p>Xét về chính sách thì đây là câu chuyện hoàn toàn khác. Không ảnh hưởng gì khác với lẫn lộn người bị đẩy đi và người được tăng lên, việc cần làm khác nhau.</p>
+
+<div class="ai"><h4>Góc phán đoán AI</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Chạy lại trên dữ liệu việc làm toàn bộ thấy việc đưa AI vào gần như không liên quan đến việc làm. Vậy là không ảnh hưởng.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Dữ liệu đó là đã xem riêng từng công việc, hay là gộp tất cả lại xem?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Ruồi giấm" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Ruồi giấm</div><p>Nếu gộp lại thì con số 0 đó không có nghĩa là "không có gì xảy ra", mà có thể là "dương và âm triệt tiêu nhau". Hai điều đó hoàn toàn khác nhau.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Tiến sĩ" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Tiến sĩ</div><p>Khi ra số 0 là lúc phải cẩn thận nhất. Phải phân biệt trước là 0 vì không có ảnh hưởng, hay 0 vì hai chiều ngược nhau bù trừ.</p></div></div>
+</div>
+
+<h3>Diễn giải</h3>
+<p>Tách yếu tố thành bốn có vẻ chính xác hơn. Nhưng ngay khi tách ra, một vấn đề mới xuất hiện: ai quyết định công việc nào thuộc bên nào. Và công thức tách thành bốn cũng không tự động chuyển động như ta mong muốn. Sẽ bàn ở chương 15.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>AI tùy công việc có thể đẩy người đi, cũng có thể tăng lượng việc người làm được.</li>
+<li>Gộp một khối thì hai chiều trộn lẫn, chỉ còn một trung bình.</li>
+<li>Vì vậy tách lao động thành hai và vốn thành hai, nhìn thành bốn.</li>
+<li>Nếu dữ liệu tổng thể cho hiệu quả bằng 0, cần kiểm tra trước xem có phải là các hiệu ứng bù trừ nhau hay không.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Có một công ty sau khi dùng AI, tổng số nhân viên vẫn không đổi. Có thể nói là "AI không ảnh hưởng đến việc làm" không?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Chỉ bằng điều đó thì chưa kết luận được. Dù cùng là 100 người, thành phần bên trong có thể đã thay đổi. Nếu 20 người bị mất việc ở nhóm bị đẩy ra và 20 người mới được tuyển ở nhóm được tăng, thì tổng vẫn không đổi nhưng thực tế 20 người đã mất việc và 20 người khác vào thay. Phải xem thay đổi số người theo từng công việc, không chỉ tổng số nhân viên.</p></details>
+
+<hr>
+<span id="ch13" class="anc"></span>
+<h2 id="s19">Chương 13. Già hóa lại kéo theo AI <a class="alt" href="dialogue.html#ch13">Xem bằng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Cho đến nay chỉ nhìn theo một chiều. Già hóa làm giảm năng suất, AI làm thay đổi lao động. Nhưng nếu đảo mũi tên ngược lại thì sao? Phải chăng già hóa lại kéo theo AI?</p>
+
+<h3>Nguyên lý — giải thích được bằng những gì đã học</h3>
+<p>Không cần lý thuyết mới. Công thức đã có từ Phần 2 cho ra câu trả lời.</p>
+<ol>
+<li>Người lao động giảm → người trở nên hiếm → <b>tiền lương tăng</b></li>
+<li>Công thức ở chương 8: K/L = [((1−α)/α) · (w/r)]<sup>σ</sup></li>
+<li>w tăng thì w/r tăng, K/L tăng → <b>chuyển sang máy móc, AI</b></li>
+</ol>
+<p>Tức là già hóa trở thành <strong>nguyên nhân</strong> của tự động hóa.</p>
+
+<h3>Thử tính bằng số</h3>
+<p>Thử đưa vào tình huống tiền lương tăng vì người trở nên hiếm. Giá máy móc vẫn là 100.000 won.</p>
+
+<table><thead><tr><th>Lương</th><th>Máy trên mỗi người</th><th>So với ban đầu</th></tr></thead><tbody>
+<tr><td>200.000 đồng</td><td>1.2114 máy</td><td>—</td></tr>
+<tr><td>220.000 đồng (+10%)</td><td>1.2909 máy</td><td>+6.6%</td></tr>
+<tr><td>240.000 đồng (+20%)</td><td>1.3680 máy</td><td>+12.9%</td></tr>
+<tr><td>260.000 đồng (+30%)</td><td>1.4430 máy</td><td>+19.1%</td></tr>
+</tbody></table>
+
+<p>Tiền lương càng tăng thì càng nghiêng về máy móc. Không phải vì xưởng thích AI, mà vì người đã trở nên đắt đỏ.</p>
+
+<h3>Nghiên cứu đầu tiên chỉ ra hướng này</h3>
+<p>Acemoglu và Restrepo đã cho thấy các nước già hóa nhanh hơn đưa robot công nghiệp vào nhiều hơn. Thường người ta nói "robot cướp việc", nhưng điều đó có nghĩa là các nước thiếu người làm việc đã đưa robot vào trước.</p>
+
+<h3>Điều này làm cho phân tích khó khăn</h3>
+<p>Ở đây có một vấn đề phiền phức. Xem dữ liệu, nơi già hóa nhanh cũng là nơi tự động hóa nhiều. Vậy cái nào là nguyên nhân?</p>
+
+<table><thead><tr><th>Hướng đọc</th><th>Câu chuyện</th></tr></thead><tbody>
+<tr><td>Già hóa → tự động hóa</td><td>Thiếu người nên đưa máy vào</td></tr>
+<tr><td>Tự động hóa → già hóa</td><td>Máy vào làm nên người trẻ đi chỗ khác</td></tr>
+</tbody></table>
+
+<p>Khi hai chiều tồn tại đồng thời, chỉ nhìn số liệu thì không thể tách được. Đây gọi là vấn đề <strong>nhân quả ngược</strong>.</p>
+
+<h3>Làm thế nào để tách</h3>
+<p>Tìm một biến chỉ chạy theo một chiều và dùng nó. Ví dụ tỷ lệ già hóa hiện nay gần như đã được quyết định bởi số trẻ sinh ra 20 năm trước. Số trẻ sinh 20 năm trước không thể bị đầu tư AI hôm nay thay đổi. Vì không thể tác động ngược thời gian.</p>
+<p>Vì vậy, nếu chỉ dùng "tỷ lệ già hóa dự báo từ số trẻ sinh 20 năm trước" để xem quan hệ với tự động hóa, thì chỉ còn một mũi tên. Biến dùng theo cách này gọi là <strong>biến công cụ</strong>.</p>
+
+<div class="rest"><b>Có thể dừng lại ở đây</b>
+<p>Biến công cụ lúc đầu khó hiểu vì sao lại được dùng. Bây giờ chỉ cần nắm ý là <b>"tìm một thay đổi chỉ tác động lên phía nguyên nhân mà không tác động trực tiếp lên kết quả"</b>. Cách dùng cụ thể sẽ xuất hiện lại ở phần 4.</p>
+</div>
+
+<div class="ai"><h4>Góc phán đoán AI</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Thử chạy cùng tỷ lệ già hóa và số robot. Hệ số tương quan ra cao. Vậy là do già hóa mà robot tăng.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Vậy ngược lại có thể đọc là do robot mà già hóa tăng không? Cùng một con số mà.</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Ruồi giấm" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Ruồi giấm</div><p>Có thể đọc như vậy. Nên chỉ với hệ số tương quan thì không xác định được gì. Còn khả năng thứ ba: vì là nước giàu nên vừa già hóa nhanh vừa nhiều robot.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Tiến sĩ" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Tiến sĩ</div><p>Di chuyển cùng nhau khác với việc cái này gây ra cái kia. Dù là AI hay phần mềm thống kê, hệ số tương quan chỉ cho ra con số, không cho biết chiều mũi tên. Chiều phải được thiết kế bởi nhà nghiên cứu.</p></div></div>
+</div>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Người trở nên hiếm thì tiền lương tăng, tiền lương tăng thì nghiêng về máy móc, AI.</li>
+<li>Tức là già hóa có thể là nguyên nhân của tự động hóa, không chỉ là kết quả.</li>
+<li>Khi hai chiều tồn tại đồng thời, chỉ xem dữ liệu không thể tách. Đây là vấn đề nhân quả ngược.</li>
+<li>Phải tìm và dùng một biến chỉ chạy theo một chiều (biến công cụ).</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Có một tài liệu cho thấy "ngành đầu tư AI nhiều thì tốc độ tăng việc làm thấp". Có thể kết luận AI làm giảm việc làm không?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Chưa được. Có thể chiều ngược lại đúng. Có thể ngành đó khó tuyển người nên đầu tư AI nhiều, hoặc ngành đó vốn khó tăng việc làm. Hoặc đó là ngành đang suy thoái nên việc làm giảm và đầu tư AI để sống sót. Muốn biết là chiều nào thì phải tìm thay đổi chỉ tác động đến đầu tư AI mà không tác động trực tiếp đến việc làm.</p></details>
+
+<hr>
+<span id="ch14" class="anc"></span>
+<h2 id="s20">Chương 14. Có nên coi nhập cư là cùng loại lao động không <a class="alt" href="dialogue.html#ch14">Xem bằng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Người lao động thiếu nên có ý kiến lấp đầy bằng nhập cư. Nhưng để đưa vào công thức phải quyết định trước. Có coi lao động nhập cư là <strong>cùng một L</strong> với lao động bản địa không, hay tách thành ký hiệu khác?</p>
+<p>Đây là lựa chọn gây tranh cãi nhất trong cuốn sách này.</p>
+
+<h3>Nếu gộp thì sao</h3>
+<p>Thử gộp cùng L. Xưởng bánh ở Phần 2 có 6,83 người. Thêm 2 lao động nhập cư vào.</p>
+
+<table><thead><tr><th></th><th>Người</th><th>Bánh</th><th>Bánh do một người thêm tạo ra</th></tr></thead><tbody>
+<tr><td>Trước nhập cư</td><td>6.83 người</td><td>100,0 chiếc</td><td>9.12 cái</td></tr>
+<tr><td>Sau nhập cư</td><td>8.83 người</td><td>116.9 cái</td><td><b>7.84 cái</b> (−14.0%)</td></tr>
+</tbody></table>
+
+<p>Bánh tăng. Từ 100 lên 116,9 chiếc. Nhưng hãy nhìn mục thứ tư. Phần bánh một người thêm tạo ra giảm từ 9,12 xuống 7,84, tức giảm 14%.</p>
+<p>Nhớ lại điều kiện ở chương 8, tiền lương được xác định theo "phần bánh người đó làm thêm". Phần đó giảm 14% nên <strong>tiền lương cũng giảm.</strong> Đó là tiền lương của những người đang làm việc sẵn.</p>
+<p>Đây là con đường Borjas (2003) đã nêu. Nếu số người trong cùng nhóm kỹ năng tăng thì tiền lương của nhóm đó giảm.</p>
+
+<h3>Nếu tách thì sao</h3>
+<p>Lần này đặt chữ khác. Coi lao động trong nước và lao động nhập cư không hoàn toàn làm cùng một việc.</p>
+<p>Khi đó phép tính trên không đứng được. Dù lao động nhập cư tăng, phần bánh lao động trong nước làm thêm không giảm tương ứng, vì họ ở vị trí khác nhau. Thậm chí nếu bổ trợ lẫn nhau, tiền lương phía trong nước có thể tăng.</p>
+<p>Đây là quan điểm Ottaviano và Peri (2012) đã nêu.</p>
+
+<h3>Cùng dữ liệu, khác đáp án</h3>
+<table><thead><tr><th></th><th>Phía Borjas</th><th>Phía Ottaviano·Peri</th></tr></thead><tbody>
+<tr><td>Lao động nhập cư được</td><td>Gộp vào cùng L</td><td>Tách ra thành ký hiệu khác</td></tr>
+<tr><td>Căn cứ</td><td>Cùng trình độ học vấn·kinh nghiệm thì làm cùng việc</td><td>Ngôn ngữ·chứng chỉ·mạng lưới khác nhau nên việc làm khác nhau</td></tr>
+<tr><td>Lương hiện có</td><td>Giảm xuống</td><td>Hầu như không giảm hoặc tăng</td></tr>
+<tr><td>Về chính sách</td><td>Thận trọng</td><td>Tích cực</td></tr>
+</tbody></table>
+
+<p>Cùng một nước, cùng dữ liệu mà kết luận khác nhau. Không phải do dữ liệu khác mà do <strong>cách gộp khác nhau</strong>.</p>
+
+<h3>Diễn giải</h3>
+<p>Vậy cái nào đúng? Cuốn sách này không khẳng định bên nào đúng. Thay vào đó, việc cần làm trong nghiên cứu là như sau.</p>
+<ol>
+<li><b>Nói rõ</b> đã gộp theo cách nào</li>
+<li>Tính thử theo cách ngược lại</li>
+<li>Ghi lại kết luận có thay đổi không</li>
+</ol>
+<p>Nếu kết luận bị đảo ngược tùy cách gộp, thì chính sự việc đó là kết quả quan trọng. Vấn đề là giấu đi và chỉ đưa ra một phía.</p>
+
+<div class="rest"><b>Lựa chọn này có ý nghĩa gì với Hàn Quốc</b>
+<p>Hàn Quốc có kinh nghiệm nhập cư ngắn nên dữ liệu để tham khảo ít. Vì vậy hay mang nghiên cứu nước ngoài về dùng, và kết luận mang về sẽ khác nhau tùy vào cách gộp của nghiên cứu đó.</p>
+<p>Việc cùng lúc trích dẫn "nhập cư làm giảm lương" và "hầu như không ảnh hưởng" thường là do hai nghiên cứu đặt thiết lập khác nhau.</p>
+</div>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Việc gộp lao động nhập cư với lao động trong nước cùng chữ hay tách ra quyết định kết luận.</li>
+<li>Nếu gộp, phần bánh một người thêm tạo ra giảm, tiền lương giảm (Borjas).</li>
+<li>Nếu tách, hai bên bổ trợ nhau nên tiền lương gần như không giảm hoặc tăng (Ottaviano·Peri).</li>
+<li>Trong nghiên cứu phải nói rõ đã gộp theo cách nào, và tính thử theo cách ngược lại.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>Ở công trường xây dựng, lao động nước ngoài tăng nhưng lương người bản địa lại tăng. Gần với thiết lập nào hơn?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Gần với cách tách ra hơn. Có thể đọc là hai bên đảm nhận công việc khác nhau và bổ sung cho nhau. Ví dụ lao động nước ngoài làm việc hiện trường còn người bản địa chuyển sang giám sát, an toàn, thiết bị, khi đó giá trị công việc của người bản địa có thể tăng. Nhưng cũng có cách giải thích khác: giai đoạn đó xây dựng phát triển nên lương chung tăng. Khó quyết định chỉ bằng một điều này.</p></details>
+
+<hr>
+<span id="ch15" class="anc"></span>
+<h2 id="s21">Chương 15. Vấn đề phát sinh khi tách yếu tố thành bốn <a class="alt" href="dialogue.html#ch15">Xem bằng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Từ chương 11 đến 14 đã tích lũy kết luận rằng phải tách các yếu tố. Lao động thành hai, vốn thành hai, tức bốn. Vậy có nên thêm hai chỗ vào công thức ở chương 4 không?</p>
+
+<h3>Thử mở rộng</h3>
+<p>Nếu đưa thêm yếu tố vào công thức chương 4 thì như sau.</p>
+
+<div class="eq">Y = A · [ α<sub>1</sub>·L<sub>old</sub><sup>−ρ</sup> + α<sub>2</sub>·L<sub>new</sub><sup>−ρ</sup> + α<sub>3</sub>·AI<sup>−ρ</sup> + α<sub>4</sub>·K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>Số chỗ đã tăng. Nhưng ρ vẫn chỉ có một.</small></div>
+
+<p>Thêm chỗ thì không khó. Vấn đề là ρ. Dù đã tách thành bốn, ρ vẫn chỉ là một.</p>
+
+<h3>Ý nghĩa của việc ρ chỉ có một</h3>
+<p>Ở chương 5 đã nói một ρ quyết định một σ. Vậy trong công thức này <strong>σ của mọi cặp yếu tố sẽ bằng nhau.</strong></p>
+
+<table><thead><tr><th>Cặp nào</th><th>Giá trị thực mong muốn</th><th>Giá trị công thức cho</th></tr></thead><tbody>
+<tr><td>Công việc có quy trình ↔ AI</td><td>Phải cao (dễ thay thế)</td><td>0.667</td></tr>
+<tr><td>Công việc bổ sung AI ↔ AI</td><td>Phải thấp (không thay thế được)</td><td>0.667</td></tr>
+<tr><td>Thiết bị thông thường ↔ AI</td><td>Ở khoảng giữa</td><td>0.667</td></tr>
+</tbody></table>
+
+<p>Điều đã nói ở chương 12 bị sụp đổ. Đã nói "AI có việc thay thế, có việc bổ trợ", nhưng trong công thức mọi thứ bị ràng buộc ở cùng mức thay thế.</p>
+<p>Tách thành bốn nhưng lý do tách thành bốn đã mất.</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Vì sao</span>Vì sao phải xếp chồng</h4>
+<p><b>Tình huống</b> Cần σ khác nhau cho từng cặp yếu tố.</p>
+<p><b>Giới hạn</b> Một công thức với một ρ thì cũng chỉ có một σ.</p>
+<p><b>Giải pháp</b> Xếp chồng công thức. Công thức bên trong dùng một ρ, công thức bên ngoài dùng một ρ khác. Như vậy có hai σ.</p>
+<p><b>Tên gọi</b> Công thức xếp chồng như vậy gọi là <b>CES lồng nhau</b> (nested CES).</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Công thức</span>Ha-ru, người ngại ký hiệu, sẽ hỏi thay</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Công thức nằm trong công thức à? Đọc thế nào ạ?</p></div></div>
+<p><b>Nếu nhìn bằng toán học phổ thông</b> Là hàm hợp. Giống f(g(x)): kết quả trong ngoặc lại đưa vào công thức bên ngoài.</p>
+<table><thead><tr><th>Vị trí</th><th>Cái gì được trộn</th><th>σ</th></tr></thead><tbody>
+<tr><td>Bên trong</td><td>Công việc có quy trình ↔ AI</td><td>σ<sub>trong</sub> (cao)</td></tr>
+<tr><td>Bên ngoài</td><td>Nhóm bên trong ↔ công việc bổ sung AI ↔ thiết bị</td><td>σ<sub>ngoài</sub> (thấp)</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Vậy là gộp trước hai cái dễ thay đổi cho nhau, rồi trộn cục đó với phần còn lại ở bên ngoài.</p></div></div>
+</div>
+</div>
+
+<h3>Công thức</h3>
+<p>Nói bằng lời trước thì thế này. Gộp trước công việc có quy trình và AI thành một. Rồi trộn cục đó với phần còn lại.</p>
+
+<div class="eq">Y = F( G(L<sub>cũ</sub>, AI), L<sub>mới</sub>, K )
+<small>G là nhóm bên trong, F là bên ngoài. Mỗi cái có σ khác nhau.</small></div>
+
+<p>Nếu σ bên trong lớn thì công việc có quy trình dễ chuyển sang AI. Nếu σ bên ngoài nhỏ thì cục đó và các việc khác khó chuyển cho nhau. Điều đã muốn nói ở chương 12 giờ đưa được vào công thức.</p>
+
+<h3>Không phải miễn phí</h3>
+<p>Xếp chồng thì những gì đưa vào mô hình được nhiều hơn. Nhưng số giá trị phải ước lượng cũng nhiều lên.</p>
+
+<table><thead><tr><th></th><th>CES hai yếu tố</th><th>CES lồng nhau</th></tr></thead><tbody>
+<tr><td>Giá trị cần tính</td><td>Một σ, một α</td><td>Hai σ, ba α trở lên</td></tr>
+<tr><td>Dữ liệu cần có</td><td>Y, K, L, w, r</td><td>Việc làm và lương theo từng công việc</td></tr>
+<tr><td>Cần quyết định</td><td>Không có</td><td>Công việc nào đưa vào nhóm nào</td></tr>
+</tbody></table>
+
+<p>Dòng cuối đặc biệt phiền phức. Việc đưa công việc nào vào "bên có quy trình" không do dữ liệu quyết định. Nhà nghiên cứu phải chọn. Và lựa chọn đó làm thay đổi kết quả. Cùng cấu trúc với vấn đề nhập cư ở chương 14.</p>
+
+<h3>Nghiên cứu này thực sự làm được gì</h3>
+<p>Xin thẳng thắn ghi lại. Để ước lượng CES lồng nhau đúng cách cần dữ liệu theo từng công việc, mà dữ liệu vĩ mô của Hàn Quốc không đủ. Vì vậy nghiên cứu này đi theo cách sau.</p>
+<ol>
+<li>Trước tiên dùng CES hai yếu tố để tính đúng một σ (phần 4)</li>
+<li>CES lồng nhau chỉ thử ở mức dữ liệu cho phép</li>
+<li>Phần nào không làm được thì ghi rõ là không làm được</li>
+</ol>
+<p>Không nói to hơn những gì có thể làm được, đó là ranh giới mà cuốn sách này muốn giữ.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Tách yếu tố thành bốn nhưng nếu ρ chỉ có một thì σ của mọi cặp yếu tố sẽ bằng nhau.</li>
+<li>Khi đó câu chuyện "AI có việc thay thế, có việc bổ trợ" biến mất khỏi công thức.</li>
+<li>Nếu xếp chồng công thức thì có thể dùng hai σ trở lên.</li>
+<li>Đổi lại, giá trị cần ước lượng và dữ liệu cần có tăng lên, và nhà nghiên cứu phải quyết định đặt công việc nào vào đâu.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>With the nested CES, what changes if the inner bundle is (routine tasks, AI) to (AI, equipment) instead of (routine tasks, AI)?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Treating AI as a kind of equipment rather than something that pushes out labor leads somewhere quite different. When AI grows, the first thing displaced is existing equipment, not people, so the conclusions change too. This shows that the grouping itself is an assumption. So state how you group, and also calculate under other groupings.</p></details>
+
+<h1 id="s22">Part 4. Where to get the numbers</h1>
+<blockquote><p>Overview: Ch.0 Raising the question → Part 1 Choosing a tool → Part 2 Finding headcount → Part 3 Adding the three factors → <strong>Part 4 Measuring the numbers</strong></p></blockquote>
+<figure class="scene"><img src="images/part4_data.webp" alt="Three stacks of record sheets of different thickness hang on the wall. AbaBot has put a single sheet into the copier and is piling up identical copies, and the Fruit Fly Researcher points at the stack with a suspicious look. Sia counts the originals on her fingers, while the Doctor watches with arms crossed." width="1200" height="675" loading="lazy"></figure>
+<p>Đến Phần 3, công thức đã hoàn thành. Giờ phải điền số thực tế vào các chữ. Phần 4 bàn về việc đó. Lấy gì từ Ngân hàng Trung ương Hàn Quốc, ghép dữ liệu có chu kỳ khác nhau thế nào, và xem cạm bẫy của dữ liệu có vẻ nhiều nhưng thực ra ít.</p>
+
+<hr>
+<span id="ch16" class="anc"></span>
+<h2 id="s23">Chương 16. Phải đo cái gì <a class="alt" href="dialogue.html#ch16">Xem bằng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Hàm cầu lao động ở chương 9 có nhiều chữ. Y, A, L, K, w, r, α, σ. Trong đó cái nào lấy từ dữ liệu, cái nào phải tính ra?</p>
+
+<h3>Chia thành hai nhóm</h3>
+<table><thead><tr><th>Symbol</th><th>Nghĩa</th><th>How to obtain</th></tr></thead><tbody>
+<tr><td>Y</td><td>Sản lượng</td><td>From the data</td></tr>
+<tr><td>L</td><td>Labor input</td><td>From the data</td></tr>
+<tr><td>K</td><td>Capital input</td><td>From the data</td></tr>
+<tr><td>w</td><td>Lương</td><td>From the data</td></tr>
+<tr><td>r</td><td>Cost of capital</td><td><b>Must be constructed directly</b></td></tr>
+<tr><td>α</td><td>Labor share</td><td>Estimated</td></tr>
+<tr><td>σ</td><td>Độ co giãn thay thế</td><td><b>Estimated — the target of this study</b></td></tr>
+<tr><td>A</td><td>Technology level</td><td>Obtained as a residual</td></tr>
+</tbody></table>
+<p>Bốn cái trên lấy từ dữ liệu là được. Bốn cái dưới là việc phải làm. Trong đó r là khó nhất.</p>
+
+<h3>Lao động đếm bằng gì</h3>
+<p>Bắt đầu với L. Ở chương 11 đã nói phải đếm bằng lượng việc làm, không phải số đầu người. Nhưng dữ liệu có hai thứ riêng.</p>
+<ul>
+<li>Số người có việc làm — bao nhiêu người đang làm việc</li>
+<li>Số giờ làm việc — mỗi người làm bao nhiêu giờ</li>
+</ul>
+<p>Phải nhân hai thứ này mới ra lượng việc. Nếu chỉ dùng số người có việc làm thì sẽ bỏ qua hoàn toàn sự thay đổi số giờ làm. Giai đoạn giảm giờ làm như chế độ 52 giờ/tuần thì khác biệt rất lớn.</p>
+
+<div class="eq">L = số người có việc làm × số giờ làm việc trung bình tháng
+<small>Cả hai đều lấy được từ Ngân hàng Trung ương Hàn Quốc.</small></div>
+
+<h3>Tạo chi phí vốn r</h3>
+<p>r là "chi phí dùng một chiếc máy trong một năm". Nhưng bảng thống kê không có mục đó. Phải tự tạo.</p>
+<p>Nghĩ kỹ thì chi phí dùng máy một năm gồm ba thứ.</p>
+<ol>
+<li><b>Lãi vay</b> — nếu đi vay tiền mua máy thì trả lãi</li>
+<li><b>Trừ phần giá tăng</b> — giá tăng thì giá máy cũng tăng, lợi ích tương ứng</li>
+<li><b>Giá trị hao mòn</b> — máy móc hao mòn mỗi năm</li>
+</ol>
+
+<div class="eq">r = lãi suất danh nghĩa − lạm phát kỳ vọng + tỷ lệ khấu hao
+<small>Cộng và trừ ba thứ để tạo ra.</small></div>
+
+<h3>Thử tính bằng số</h3>
+<p>Giả sử lãi suất danh nghĩa 5%, lạm phát kỳ vọng 2%, tỷ lệ khấu hao 8%.</p>
+<ol>
+<li>5% − 2% = 3% (lãi suất thực)</li>
+<li>3% + 8% = <strong>11%</strong></li>
+</ol>
+
+<div class="rest"><b>What happens if you use only the interest rate</b>
+<p>Nếu đặt thẳng lãi suất 5% vào chỗ r, thì sẽ đo sai xuống còn khoảng <b>45%</b> so với 11% thực tế.</p>
+<p>Khi đó tỷ lệ giá các yếu tố w/r cũng sai. Khi tiền lương là 200.000 won, đo đúng ra 1,82 còn nếu chỉ dùng lãi suất ra 4,00. <b>Chênh lệch 2,2 lần</b>.</p>
+<p>In Ch.8 we said K/L responds to w/r raised to the power σ. If the input is off by 2.2 times, the result is off by the same amount. If you construct r carelessly, the σ estimate is entirely wrong.</p>
+</div>
+
+<h3>Điều phát hiện trong nghiên cứu này</h3>
+<p>Khi lập danh sách dữ liệu ban đầu đã bỏ sót r. Chọn 10 bảng thống kê của Ngân hàng Trung ương Hàn Quốc thì có Y, K, L, w nhưng không có r.</p>
+<p>Không có r thì không tạo được tỷ lệ giá yếu tố, không có tỷ lệ đó thì không ước lượng được σ. Tức là <strong>ngay cả CES cơ bản cũng không ước lượng được</strong>. Đã bổ sung bằng lãi suất cho vay ngân hàng làm mục thứ 11.</p>
+<p>Chuyện này rất thường gặp. Chữ có trong công thức nhưng luôn có một chữ bị thiếu trong danh sách dữ liệu.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Y, L, K, w lấy từ dữ liệu, r tự tạo, α, σ, A thì ước lượng.</li>
+<li>Lao động không chỉ là số người có việc làm mà phải nhân với số giờ làm việc mới ra lượng việc.</li>
+<li>Chi phí vốn r = lãi suất danh nghĩa − lạm phát kỳ vọng + tỷ lệ khấu hao.</li>
+<li>Chỉ dùng lãi suất thì tỷ lệ giá yếu tố sai hơn 2 lần, ước lượng σ sai hoàn toàn.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>If you use 4% instead of 8% for the depreciation rate, what happens to r and to the factor price ratio?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>r = 5% − 2% + 4% = 7%. The factor price ratio becomes 20 ÷ 7 = 2.86, larger than the 1.82 from the proper calculation. Machines look cheaper than they are, so the data appear to say "you should have used more machines." Depreciation rates differ by asset type, so state which value you use and also calculate with other values.</p></details>
+
+<hr>
+<span id="ch17" class="anc"></span>
+<h2 id="s24">Chương 17. Lấy dữ liệu từ Ngân hàng Trung ương Hàn Quốc <a class="alt" href="dialogue.html#ch17">Xem bằng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Đã quyết định phải đo cái gì. Vậy những con số đó nằm ở đâu?</p>
+
+<h3>Lấy ở đâu</h3>
+<p>Phần lớn nằm trong Hệ thống thống kê kinh tế của Ngân hàng Trung ương Hàn Quốc. Mỗi bảng có một mã số, tìm bằng mã đó.</p>
+
+<table><thead><tr><th>Symbol in this book</th><th>Statistical table</th><th>Code</th><th>Frequency</th></tr></thead><tbody>
+<tr><td>Y (output)</td><td>GDP by economic activity (real)</td><td>200Y106</td><td>Quý</td></tr>
+<tr><td>K (capital)</td><td>Net capital stock by asset (real)</td><td>291Y502</td><td>Năm</td></tr>
+<tr><td>L (headcount)</td><td>Economically active population</td><td>901Y027</td><td>Tháng</td></tr>
+<tr><td>L (hours worked)</td><td>Wages and working hours by industry and firm size</td><td>901Y052</td><td>Tháng</td></tr>
+<tr><td>w (wage)</td><td>Wages and working hours by industry and firm size</td><td>901Y052</td><td>Tháng</td></tr>
+<tr><td>Ingredients of r</td><td>Bank loan interest rate</td><td>121Y006</td><td>Tháng</td></tr>
+<tr><td>Aging rate</td><td>Dân số ước tính · Tỷ lệ dân số cao tuổi</td><td>901Y028</td><td>Năm</td></tr>
+</tbody></table>
+
+<h3>Bốn điều vướng khi lấy dữ liệu</h3>
+
+<p><b>One: the names differ.</b> The equation says "labor," but the tables say "economically active population" or "number employed." If you don't write down which item corresponds to which symbol, you'll get confused later.</p>
+
+<p><b>Thứ hai. Danh nghĩa và thực tế lẫn nhau.</b> Cùng một GDP nhưng có bản danh nghĩa và bản thực tế riêng. Khác nhau ở chỗ có tính phần giá tăng hay không. Để đo sản lượng phải dùng giá thực tế. Dùng giá danh nghĩa thì lạm phát bị nhầm thành tăng sản lượng.</p>
+
+<p><b>Thứ ba. Năm gốc lẫn lộn.</b> Dữ liệu thực tế thay đổi giá trị tùy theo năm nào được chọn làm gốc giá. Nếu lẫn lộn năm gốc 2015 và 2020 thì chuỗi sẽ bị đứt giữa chừng.</p>
+
+<p><b>Thứ tư. Có dữ liệu công bố chậm.</b> Quy mô vốn thường công bố chậm khoảng 2 năm. Dù muốn lấy dữ liệu năm 2026 thì giai đoạn sau 2024 có thể trống. Khi đó phải quyết định rút ngắn đầu cuối mẫu, hoặc xử lý đoạn trống thế nào.</p>
+
+<h3>Cùng mã nhưng giá trị có thể khác</h3>
+<p>Còn một điều nữa. <strong>Nếu tải cùng một bảng vào ngày khác thì giá trị có thể khác.</strong></p>
+<p>Dự báo dân số khi có kết quả điều tra mới thường sửa lại cả số liệu quá khứ. Quy mô vốn cũng vậy, đổi chuẩn là sửa ngược. Vì vậy chỉ ghi "đã tải 901Y028" thì không xác định được đã dùng con số nào.</p>
+<p>Vì vậy nghiên cứu này ghi lại các mục sau mỗi lần tải dữ liệu.</p>
+<ul>
+<li>Ngày tải</li>
+<li>Năm gốc</li>
+<li>Dấu vân tay tệp (giá trị xác nhận là cùng một tệp)</li>
+<li>Điểm đầu và điểm cuối của mẫu</li>
+</ul>
+<p>Nếu không ghi lại, vài tháng sau chạy lại cùng mã mà kết quả khác thì không biết vì sao.</p>
+
+<div class="ai"><h4>Góc phán đoán AI</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>I got the data and ran it. Results were a bit different from last year's run, but they're similar, so it's fine.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>If you didn't change the code and the results changed, didn't the data change?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Ruồi giấm" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Ruồi giấm</div><p>If you didn't record the download date, you won't even know which side changed. Was the data revised, or did I pick a different item?</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Tiến sĩ" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Tiến sĩ</div><p>Câu nguy hiểm nhất là "gần giống nên được rồi". Nếu không giải thích được vì sao khác thì không có căn cứ tin kết quả nào trong hai cái. Ghi ngày tải dữ liệu chỉ mất 10 giây.</p></div></div>
+</div>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Phần lớn dữ liệu cần thiết nằm trong Hệ thống thống kê kinh tế của Ngân hàng Trung ương Hàn Quốc theo mã bảng thống kê.</li>
+<li>Chữ trong công thức và tên mục trong bảng thống kê khác nhau nên phải lập bảng đối chiếu.</li>
+<li>Phải kiểm tra danh nghĩa và thực tế, năm gốc, và độ trễ công bố.</li>
+<li>Cùng mã nhưng ngày tải khác có thể khác giá trị, nên ghi ngày tải và năm gốc.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>What goes wrong if you use nominal GDP instead of real GDP?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>The part due to price increases is counted as production growth. In reality, you may have produced the same amount of bread, and only the bread price rose, inflating the amount. Then output looks like it grew without labor growing, and technology level A gets miscalculated as having risen. Wages must likewise be taken net of price increases.</p></details>
+
+<hr>
+<span id="ch18" class="anc"></span>
+<h2 id="s25">Chương 18. Ghép dữ liệu có chu kỳ khác nhau <a class="alt" href="dialogue.html#ch18">Xem bằng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Nhìn lại bảng ở chương 17 thì chu kỳ khác nhau. Tỷ lệ già hóa mỗi năm một lần, GDP ba tháng một lần, số người có việc làm mỗi tháng một lần. Đưa tất cả vào một bảng bằng cách nào?</p>
+
+<h3>Xem với ví dụ nhỏ</h3>
+<p>Xem từ tháng 1 năm 2010 đến tháng 3 năm 2026. Số lượng quan sát của mỗi dữ liệu khác nhau.</p>
+
+<table><thead><tr><th>Data</th><th>Frequency</th><th>Number of observations</th></tr></thead><tbody>
+<tr><td>Aging rate</td><td>Năm</td><td>17</td></tr>
+<tr><td>Real GDP</td><td>Quý</td><td>65</td></tr>
+<tr><td>Employment count</td><td>Tháng</td><td>195</td></tr>
+</tbody></table>
+
+<p>Không thể đặt 17, 65, 195 vào một bảng cạnh nhau. Phải căn chỉnh.</p>
+
+<h3>Hai cách</h3>
+
+<p><b>Cách 1. Theo bên dài (kéo ra theo tháng)</b></p>
+<p>Một dữ liệu năm được ghi giống nhau cho cả 12 tháng của năm đó. Một dữ liệu quý được ghi giống nhau cho 3 tháng của quý đó. Như vậy tất cả thành 195 hàng.</p>
+
+<table><thead><tr><th>Year-month</th><th>Aging rate (annual)</th><th>GDP (quarterly)</th><th>Employment (monthly)</th></tr></thead><tbody>
+<tr><td>2010-01</td><td>11.0</td><td>278</td><td>2,320</td></tr>
+<tr><td>2010-02</td><td>11.0</td><td>278</td><td>2,335</td></tr>
+<tr><td>2010-03</td><td>11.0</td><td>278</td><td>2,380</td></tr>
+<tr><td>2010-04</td><td>11.0</td><td>285</td><td>2,405</td></tr>
+</tbody></table>
+
+<p>Hai mục bên trái có giá trị lặp lại. Tỷ lệ già hóa không đổi suốt mười hai tháng, và GDP không đổi suốt ba tháng. Chỉ có bên phải thay đổi theo từng tháng.</p>
+
+<p><b>Cách 2. Theo bên ngắn (thu về quý hay năm)</b></p>
+<p>Lấy trung bình dữ liệu tháng theo 3 tháng để làm dữ liệu quý. Như vậy thành 65 hàng. Số hàng giảm nhưng không có giá trị lặp lại.</p>
+
+<h3>Cách nào tốt hơn</h3>
+<table><thead><tr><th></th><th>Expand to monthly</th><th>Compress to quarterly</th></tr></thead><tbody>
+<tr><td>Number of rows</td><td>195</td><td>65</td></tr>
+<tr><td>Monthly movements</td><td>Preserved</td><td>Smoothed out by averaging</td></tr>
+<tr><td>Repeated values</td><td>Many</td><td>None</td></tr>
+<tr><td>Sai số chuẩn</td><td><b>Falsely shrink</b></td><td>Come out right</td></tr>
+</tbody></table>
+
+<p>Dòng cuối là vấn đề. Kéo ra theo tháng thì thành 195 dòng, nhưng thông tin thực của tỷ lệ già hóa vẫn chỉ có 17 cái. Chỉ là ghi cùng giá trị mười hai lần.</p>
+<p>Tuy nhiên phần mềm thống kê không biết điều đó. Khi 195 hàng được đưa vào, nó đếm như 195 quan sát khác nhau. Khi đó chuyện gì xảy ra? Sẽ xem ở chương 19.</p>
+
+<h3>Cách nghiên cứu này chọn</h3>
+<p>Kéo ra theo tháng. Nhưng làm cùng hai việc.</p>
+<ol>
+<li>Dùng phương pháp hiệu chỉnh sai số chuẩn (chương 19)</li>
+<li>Ghi <b>số hàng và số quan sát thực tế</b> cùng nhau trong mọi bảng kết quả</li>
+</ol>
+<p>Điều thứ hai quan trọng. Chỉ ghi "195 quan sát" thì người đọc sẽ bị hiểu nhầm. Phải ghi "195 hàng, quan sát thực tế của tỷ lệ già hóa là 17".</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Để đưa dữ liệu hàng năm, quý, tháng vào một bảng, phải căn chỉnh chu kỳ.</li>
+<li>Theo bên dài (kéo ra theo tháng) thì hàng tăng nhưng giá trị lặp lại.</li>
+<li>Theo bên ngắn (thu về quý) thì hàng giảm nhưng không có lặp lại.</li>
+<li>Khi kéo theo tháng nhất định phải hiệu chỉnh sai số chuẩn và ghi số quan sát thực tế.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>When expanding quarterly GDP to monthly, is there any method besides writing the same value for three months?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>You can also create intermediate values by smoothly connecting them, interpolating between Q1 and Q2. But these intermediate values are constructed, not observed, so no information has actually been added. And different construction methods give different values, adding another choice. This study uses the simple repeat-the-value approach and discloses that fact.</p></details>
+
+<hr>
+<span id="ch19" class="anc"></span>
+<h2 id="s26">Chương 19. Vì sao 195 hàng không phải 195 thông tin <a class="alt" href="dialogue.html#ch19">Xem bằng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Ở chương 18 đã kéo dữ liệu theo tháng thành 195 hàng. Đưa vào phần mềm thống kê thì ra "195 quan sát". Cứ tin vậy có được không?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">Vì sao</span>Vì sao chương này cần riêng</h4>
+<p><b>Tình huống</b> Kéo dữ liệu ra thì kết quả thống kê có vẻ tốt. Xác suất ý nghĩa nhỏ đi, và có thể gắn nhãn "có ý nghĩa thống kê".</p>
+<p><b>Vấn đề</b> Sự cải thiện đó không có thật. Chương trình đang đếm các bản sao của cùng một giá trị như thể là thông tin mới.</p>
+<p><b>Vì sao nguy hiểm</b> Kết quả không sai một cách dễ thấy, mà là <b>kết quả sai nhưng trông đúng</b>. Vì vậy nó nguy hiểm hơn. Vì không ai nhận ra.</p>
+<p><b>Do đó</b> Trước khi đo lường gì, cần nhìn trước cái bẫy này.</p>
+</div>
+<div class="wbox q"><h4><span class="tag">Công thức</span>Ha-ru, người ngại ký hiệu, sẽ hỏi thay</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>What is a standard error? Is it different from an error?</p></div></div>
+<p><b>Nói trước đã</b> Đó là độ rộng cho thấy giá trị ước lượng có thể dao động đến đâu. Nếu thu thập lại dữ liệu và đo lại, con số sẽ hơi khác đi. Đó chính là độ rộng của sự khác biệt ấy.</p>
+<table><thead><tr><th>Term</th><th>Nghĩa</th></tr></thead><tbody>
+<tr><td>Estimate</td><td>Value computed from the data. E.g., σ = 0.9</td></tr>
+<tr><td>Sai số chuẩn</td><td>The wobble in that value. E.g., 0.1</td></tr>
+<tr><td>Significant</td><td>Even allowing for the wobble, we can say it is not zero</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>So the narrower the width, the more confident you can be. Then if the width falsely shrinks, that would be a serious problem.</p></div></div>
+</div>
+</div>
+
+<h3>Hãy tự làm thử</h3>
+<p>Chỉ nói bằng lời thì khó hình dung, nên tôi sẽ tạo hai dãy số không liên quan gì đến nhau để kiểm chứng.</p>
+<ol>
+<li>Tạo hai dãy số ngẫu nhiên không liên quan, mỗi dãy 17 số (giống như dữ liệu hằng năm)</li>
+<li>Compute whether one explains the other → there should obviously be no relationship</li>
+<li>Duplicate each number twelve times, making 204 (as if expanded to monthly)</li>
+<li>Compute again</li>
+<li>Lặp lại việc này 4.000 lần và xem trung bình</li>
+</ol>
+
+<h3>Kết quả</h3>
+<table><thead><tr><th></th><th>17 annual</th><th>204 monthly</th></tr></thead><tbody>
+<tr><td>Standard error (width of wobble)</td><td>0.2592</td><td><b>0.0706</b></td></tr>
+<tr><td>So với ban đầu</td><td>—</td><td>Shrinks by 3.67×</td></tr>
+<tr><td><b>Rate of wrongly declaring a "relationship" where none exists</b></td><td>6.7%</td><td><b>61.0%</b></td></tr>
+</tbody></table>
+
+<p>Xem dòng dưới đây. Giữa hai dãy số hoàn toàn không có quan hệ gì. Thế nhưng với dữ liệu tăng lên theo tháng, cứ <strong>mười lần thì sáu lần</strong> nó lại kết luận là "có quan hệ". Bình thường đáng lẽ chỉ khoảng một trên hai mươi lần (5%).</p>
+
+<div class="rest"><b>Why 3.67 times</b>
+<p>When you expand the data, the standard error generally shrinks in proportion to the inverse square root of the count. Expanding 12 times gives about √12 = 3.46 times smaller. The result was 3.67.</p>
+<p>The problem is that this shrinkage is <b>not from real information increasing</b>. You only wrote the same value twelve times, but the program counts them as twelve new observations.</p>
+</div>
+
+<details class="code"><summary>If you want to run it yourself (not required)</summary>
+<pre>python src/00b_standard_error_demo.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Running this command in the repository reproduces the numbers in the table above. The random seed is fixed, so you get the same values every time.</p>
+</details>
+
+<h3>Làm sao để ngăn chặn</h3>
+<p>Có hai cách.</p>
+<ol>
+<li><b>Hiệu chỉnh sai số chuẩn</b> — Có phương pháp tính lại độ rộng, có xét đến việc các giá trị liền kề thường giống nhau. Khi có nhiều giá trị lặp lại, độ rộng sẽ tự động được nới ra.</li>
+<li><b>Giảm tần suất</b> — Chuyển ngay sang dữ liệu theo quý hoặc theo năm. Số dòng giảm đi nhưng không còn thông tin giả.</li>
+</ol>
+<p>Và dù chọn cách nào, cần ghi <strong>số dòng và số quan sát thực tế</strong> cạnh nhau trong bảng kết quả.</p>
+
+<div class="ai"><h4>Góc phán đoán AI</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>I ran it and the p-value is 0.001. Very certain. And there are 195 observations.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Of those 195, how many distinct values are there?</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Ruồi giấm" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Ruồi giấm</div><p>For the aging rate, 17. The other 178 are copies. That 0.001 may come from those copies.</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="Tiến sĩ" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Tiến sĩ</div><p>Neither the statistics program nor AI will tell you "this row is a copy." It counts what you feed it. When a p-value comes out very small, check whether the observations really number that many before you celebrate.</p></div></div>
+</div>
+
+<h3>Diễn giải</h3>
+<p>Bài học của chương này không phải là một kỹ thuật thống kê cụ thể. Đó là <strong>thói quen nghi ngờ khi kết quả trông quá đẹp</strong>.</p>
+<p>Khi tăng dữ liệu, con số trở nên đẹp hơn. Giá trị xác suất nhỏ đi, có dấu sao, trông thuận tiện để đưa vào bài báo. Nhưng cần kiểm tra riêng xem sự đẹp lên đó đến từ dữ liệu, hay đến từ cách xử lý dữ liệu.</p>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Tăng số dòng không làm tăng thông tin. Đó chỉ là sao chép cùng một giá trị.</li>
+<li>Vậy mà phần mềm thống kê đếm các bản sao như quan sát mới và làm sai số chuẩn nhỏ đi một cách giả tạo.</li>
+<li>Trong mô phỏng, dù hoàn toàn không có quan hệ, vẫn kết luận "có ý nghĩa" trong 61% trường hợp.</li>
+<li>Phải hiệu chỉnh sai số chuẩn hoặc giảm tần suất, đồng thời ghi số dòng và số quan sát thực tế cạnh nhau.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>A paper says "2,400 observations." Can we conclude the data are sufficient from that alone?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>We can't. Expanding 10 years of annual data for 20 countries to monthly gives 20 × 10 × 12 = 2,400. The real information is 200. You need to look at what frequency the data had and how it was aligned, not just the number. Similar problems arise when the same region is counted several times.</p></details>
+
+<hr>
+<span id="ch20" class="anc"></span>
+<h2 id="s27">Chương 20. Ước lượng như thế nào <a class="alt" href="dialogue.html#ch20">Xem dạng hội thoại →</a></h2>
+
+<h3>Câu hỏi của chương này</h3>
+<p>Dữ liệu đã sẵn sàng. Bây giờ làm sao để tính σ?</p>
+
+<h3>Cách đơn giản nhất</h3>
+<p>Hãy xem lại công thức đã có ở Chương 8.</p>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup></div>
+
+<p>Trong công thức này, σ mà ta muốn tìm nằm trong số mũ. Khi nó nằm trong số mũ thì khó xử lý. Vì vậy ta lấy logarit hai vế.</p>
+
+<div class="rest"><b>30-second review — taking logs</b>
+<p>Logs pull the exponent out front. The log of 3<sup>2</sup> is 2 × (log of 3). Multiplication becomes addition, and exponents become multiplication.</p>
+<p>So when you want a value hidden in an exponent, you take the log.</p>
+</div>
+
+<div class="eq">ln(K/L) = constant + σ · ln(w/r)
+<small>σ has come down out of the exponent and now multiplies.</small></div>
+
+<h3>Ý nghĩa của công thức này</h3>
+<p>Đây là phương trình của một đường thẳng. Nếu đặt ln(w/r) trên trục hoành và ln(K/L) trên trục tung, thì <strong>độ dốc chính là σ</strong>.</p>
+<p>Việc cần làm là thế này. Mỗi tháng vẽ hai giá trị thành một điểm, kẻ đường thẳng đi sát nhất qua các điểm đó, rồi đọc độ dốc. Độ dốc đó chính là σ.</p>
+
+<table><thead><tr><th>Vị trí</th><th>What is it?</th></tr></thead><tbody>
+<tr><td>Horizontal axis</td><td>ln(w/r) — how expensive labor is relative to machines</td></tr>
+<tr><td>Vertical axis</td><td>ln(K/L) — how many machines per worker</td></tr>
+<tr><td>Slope</td><td><b>σ — the value this study wants</b></td></tr>
+<tr><td>Intercept</td><td>α is recovered from this in reverse</td></tr>
+</tbody></table>
+
+<h3>Ba lý do mà cách này chưa đủ</h3>
+
+<p><b>Thứ nhất: xu hướng xen vào.</b> Khi công nghệ phát triển, ngay cả khi tỷ lệ giá các yếu tố không đổi thì doanh nghiệp vẫn nghiêng về máy móc. Nếu cả sự dịch chuyển đó cũng được tính vào σ thì σ bị thổi phồng. Vì vậy cần đưa thêm một hạng tử thay đổi theo thời gian.</p>
+
+<p><b>Thứ hai: lương và việc làm quyết định lẫn nhau.</b> Lương tăng có thể làm giảm số người lao động, nhưng cũng có thể lương tăng vì thiếu người. Đây là vấn đề nhân quả ngược như ở Chương 13. Phải tìm một biến động chỉ tác động theo một chiều.</p>
+
+<p><b>Thứ ba: giá trị bị trộn lẫn theo đơn vị.</b> α và σ đan vào nhau, nên tùy theo đơn vị đo mà hai đại lượng này được tách ra khác nhau. Khi đó không thể so sánh các thời kỳ với nhau. Nghiên cứu này muốn xem σ có tăng sau năm 2015 hay không, nên nếu không so sánh được thì sẽ gặp rắc rối.</p>
+
+<h3>Cách giải quyết vấn đề thứ ba</h3>
+<p>Có một cách: lấy điểm trung tâm của mẫu làm mốc và đo tất cả các giá trị theo độ lệch so với điểm đó. Khi đó α và σ được tách riêng và các thời kỳ có thể so sánh được.</p>
+<p>Nếu không làm vậy, dù có ghi "σ nửa đầu thập niên 2010 là 0,8, nửa sau là 1,1", cũng không thể đặt hai con số này cạnh nhau. Vì đã dùng thước có đơn vị khác nhau.</p>
+
+<h3>Thứ tự nghiên cứu</h3>
+<ol>
+<li><b>Bắt đầu bằng cách đơn giản</b> — Tính σ bằng công thức đường thẳng ở trên. Hiệu chỉnh sai số chuẩn theo phương pháp ở Chương 19.</li>
+<li><b>Then re-estimate around a reference point</b> — so the periods can be compared.</li>
+<li><b>Handle reverse causality</b> — use the instrumental variables from Ch.13.</li>
+<li><b>Split the periods</b> — estimate separately around 2015 and around 2022.</li>
+<li><b>Shake it</b> — check whether results change if labor is measured only as headcount, if we align to quarterly, or if the COVID period is dropped.</li>
+</ol>
+<p>Điểm thứ năm rất quan trọng. Nếu chỉ thay đổi nhẹ thiết lập mà kết luận bị đảo ngược, thì kết luận đó đến từ thiết lập chứ không đến từ dữ liệu.</p>
+
+<h3>Đến đâu rồi</h3>
+<p>Xin nói thẳng. Vào thời điểm viết cuốn sách này, <strong>dữ liệu vẫn chưa được thu thập đầy đủ.</strong> Vì vậy chưa thể nói σ là bao nhiêu.</p>
+<p>Các con số trong phần giải thích này đều được tạo ra để minh họa. 100 chiếc bánh, 6,83 người, σ = 0,667 đều như vậy. σ thực tế của Hàn Quốc phải thu thập dữ liệu và đo mới biết được.</p>
+<p>Phần 5 là chỗ để đặt kết quả đó. Hiện tại vẫn còn trống.</p>
+
+<div class="rest"><b>Why leave it blank and disclose it that way</b>
+<p>You could present everything at once after the results. But then readers get the equations and results together, and it's hard to trace what assumptions the results came from.</p>
+<p>If you write the equations and assumptions down first, you can later confirm that the numbers came from those assumptions. It also prevents changing assumptions after seeing the results.</p>
+</div>
+
+<h3>Tóm tắt</h3>
+<ul>
+<li>Lấy logarit hai vế của công thức Chương 8 sẽ được phương trình đường thẳng, và độ dốc chính là σ.</li>
+<li>Nếu dùng nguyên như vậy, các vấn đề xu hướng, nhân quả ngược và đơn vị sẽ xen vào.</li>
+<li>Cần thêm hạng tử xu hướng, dùng biến công cụ, và chọn điểm mốc để đo lại.</li>
+<li>Cần thử thay đổi thiết lập và xem kết luận có giữ nguyên không.</li>
+<li>Vào thời điểm viết cuốn sách này, dữ liệu chưa được thu thập đủ, và Phần 5 còn trống.</li>
+</ul>
+
+<h3>Câu hỏi kiểm tra</h3>
+<p>I drew the line and got a slope of 1.3. Can I write "Korea's σ is 1.3" right away?</p>
+<details class="ans"><summary>Xem đáp án</summary><p>Still too early. You need to check at least three things. First, did you correct the standard errors? If not, you can't trust the judgment that 1.3 differs from zero. Second, did you include a trend term? If not, the technology effect may have been captured as σ. Third, does a value near 1.3 come out when you change the setup? If changing the definition of labor gives 0.7, then 1.3 came from the definition, not the data.</p></details>
+
+<h1 id="s28">How we got here</h1>
+<p>Đi đến Phần 4, công thức và dữ liệu đã gặp nhau.</p>
+<ol>
+<li>Ch.0 — Korea worries about a shortage of workers. The direction of the question differs from the West.</li>
+<li>Ch.1 — To avoid speaking by feel, we need an equation linking inputs and outputs.</li>
+<li>Ch.2 — The key is how curved the isoquant is: how much the combinations giving the same output bend.</li>
+<li>Ch.3 — The widely used Cobb-Douglas fixes that value at 1.</li>
+<li>Ch.4 — CES leaves that spot open, marked with the symbol ρ.</li>
+<li>Ch.5 — The substitution elasticity σ is ρ rewritten in an easier-to-read form.</li>
+<li>Ch.6 — Once values are supplied, the firm chooses the combination with lowest cost.</li>
+<li>Ch.7 — Put what must be respected into the equation, making one problem.</li>
+<li>Ch.8 — Separating the two conditions yields the optimal input ratio.</li>
+<li>Ch.9 — Combining the ratio with the output constraint gives the headcount.</li>
+<li>Ch.10 — When wages rise, headcount falls by σ times the machine share.</li>
+<li>Ch.11 — Aging enters through two channels: headcount and effective labor.</li>
+<li>Ch.12 — AI sometimes displaces tasks and sometimes augments them.</li>
+<li>Ch.13 — Aging may cause automation. Data alone can't settle the direction of the arrow.</li>
+<li>Ch.14 — Whether immigrant labor is grouped together or separated decides the result.</li>
+<li>Ch.15 — Adding more factors isn't enough; the equations must be nested.</li>
+<li>Ch.16 — Take Y, L, K, and w from data, construct r, and estimate σ.</li>
+<li>Ch.17 — Pull from Bank of Korea table codes, recording the download date.</li>
+<li>Ch.18 — Align data of different frequencies in one table.</li>
+<li>Ch.19 — More rows don't add information. Correct the standard errors.</li>
+<li>Ch.20 — Taking logs makes it a straight line, and its slope is σ.</li>
+</ol>
+
+<h3>Những gì Phần 3 và Phần 4 để lại</h3>
+<p>Phần 3 hầu như không có công thức mới. Thay vào đó, <strong>số việc cần quyết định</strong> đã tăng lên.</p>
+<table><thead><tr><th>Cần quyết định</th><th>Chapter</th><th>If not settled</th></tr></thead><tbody>
+<tr><td>Count people as heads or as work done?</td><td>Ch.11</td><td>Only half the aging effect is captured</td></tr>
+<tr><td>Bundle AI with equipment or keep it separate?</td><td>Ch.12</td><td>Displacing and augmenting effects cancel out</td></tr>
+<tr><td>Direction of the arrow between aging and automation</td><td>Ch.13</td><td>Misreading correlation as causation</td></tr>
+<tr><td>Group immigrant labor together or separate?</td><td>Ch.14</td><td>Sign of the wage effect flips</td></tr>
+<tr><td>Which tasks go into which bundle?</td><td>Ch.15</td><td>Can't set up the nested equation</td></tr>
+</tbody></table>
+<p>Cả năm điều này dữ liệu đều không tự quyết định được. Nhà nghiên cứu phải chọn, và lựa chọn đó làm thay đổi kết luận. Ở Phần 4, các lựa chọn về phía dữ liệu được thêm vào.</p>
+
+<table><thead><tr><th>Cần quyết định</th><th>Chapter</th><th>If not settled</th></tr></thead><tbody>
+<tr><td>How to construct the cost of capital r?</td><td>Ch.16</td><td>Factor price ratio off by more than 2×</td></tr>
+<tr><td>Expand to monthly or compress to quarterly?</td><td>Ch.18</td><td>Standard errors falsely shrink</td></tr>
+<tr><td>Correct the standard errors?</td><td>Ch.19</td><td>Nonexistent relationship shows as significant</td></tr>
+<tr><td>Pick a reference point?</td><td>Ch.20</td><td>Periods can't be compared</td></tr>
+</tbody></table>
+
+<h3>Nội dung sẽ đưa vào Phần 5</h3>
+<p>Phần 5 là chỗ đặt kết quả ước lượng. Hiện tại vẫn còn trống vì dữ liệu chưa thu thập đủ.</p>
+<p>Nội dung sẽ đưa vào đã được xác định trước.</p>
+<ul>
+<li>The σ estimate and its standard error; number of rows and actual number of observations</li>
+<li>σ by period — around 2015, around 2022</li>
+<li>Relationship between the aging rate and productivity / capital intensity</li>
+<li>Whether the conclusion holds when the setup changes</li>
+</ul>
+<p>Tên các mục trong bảng đã được ghi sẵn, nên khi ước lượng xong chỉ cần điền số vào.</p>
+
+<div class="say"><img class="av" src="images/chars/doctor_E16.webp" alt="Tiến sĩ" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Tiến sĩ</div><p>Đến đây là những điều cần quyết định trước khi đo lường. Đã có chín điều. Nghe thì nhiều, nhưng nếu không ghi lại mà đo ngay, thì khi có kết luận sẽ không phân biệt được kết luận đó đến từ dữ liệu hay đến từ giả định.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Ruồi giấm" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Ruồi giấm</div><p>And reread Ch.19. The moments when results look prettiest are the most dangerous.</p></div></div>
+
+<div class="pager"><span><a href="practice/index.html">Final chapter · Practice workbook →</a></span><span>Part 5 gets filled in after all the data are collected · <a href="index.html#map">See progress</a></span></div>
+
+</main></div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "textbook", "nodes": [{"id": "lab:concept/production-function", "type": "Concept", "label": {"ko": "생산함수", "en": "production function"}, "page": "textbook", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수."}}, {"id": "lab:concept/standard-error", "type": "Concept", "label": {"ko": "표준오차", "en": "standard error", "vi": "Sai số chuẩn"}, "page": "textbook", "anchor": "#s26", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다."}}, {"id": "lab:term/assumption", "type": "Term", "label": {"ko": "가정", "en": "assumption"}, "page": "textbook", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석을 위해 단순하게 정한 조건."}}, {"id": "lab:term/relationship", "type": "Concept", "label": {"ko": "관계", "en": "relationship", "vi": "Quan hệ"}, "page": "textbook", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "개체와 개체 사이의 연관. ERD에서 마름모."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "textbook", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/cost-of-capital", "type": "Concept", "label": {"ko": "자본비용", "en": "Cost of capital", "vi": "Cost of capital"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "vi": "Slope"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "vi": "Trạng thái"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "demand"}, "page": "textbook", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계."}}, {"id": "lab:concept/policy-table", "type": "Concept", "label": {"ko": "정책(받기·서기 표)", "en": "Policy table"}, "page": "textbook", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "상황 200개마다 받기·서기를 정한 표."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "textbook", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/depreciation", "type": "Concept", "label": {"ko": "감가상각", "en": "depreciation"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "textbook", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/optimization", "type": "Concept", "label": {"ko": "최적화(최솟값 찾기)", "en": "Optimization"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가장 좋은(여기서는 가장 낮은) 곳을 찾는 일."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "textbook", "anchor": "#s19", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/nominal-vs-real", "type": "Concept", "label": {"ko": "명목과 실질", "en": "nominal vs real"}, "page": "textbook", "anchor": "#s24", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양."}}, {"id": "lab:term/lagrange-multiplier", "type": "Concept", "label": {"ko": "라그랑주 승수", "en": "Lagrange multiplier"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "제약을 1 늘릴 때 최적값의 변화. 비용최소화에서는 한계비용."}}, {"id": "lab:topic/production-function", "type": "Topic", "label": {"ko": "생산함수", "en": "Production function"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/sampling-distribution-mean", "type": "Topic", "label": {"ko": "표본평균의 분포", "en": "Sampling distribution of the mean"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/economic-models-assumptions", "type": "Topic", "label": {"ko": "모형과 가정", "en": "Economic models and assumptions"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cost-of-capital", "type": "Topic", "label": {"ko": "자본비용", "en": "Cost of capital", "vi": "Cost of capital"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "vi": "mạng nơ-ron hồi quy"}, "page": "textbook", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/demand-supply-curves", "type": "Topic", "label": {"ko": "수요·공급 곡선", "en": "Demand and supply curves"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/reward", "type": "Topic", "label": {"ko": "보상", "en": "Reward"}, "page": "textbook", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/depreciation", "type": "Topic", "label": {"ko": "감가상각", "en": "Depreciation"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/nominal-real", "type": "Topic", "label": {"ko": "명목과 실질", "en": "Nominal and real"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/lagrange-multipliers", "type": "Topic", "label": {"ko": "라그랑주 승수", "en": "Lagrange multipliers"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/production-function", "p": "lab:broader", "o": "lab:topic/production-function", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/standard-error", "p": "lab:broader", "o": "lab:topic/sampling-distribution-mean", "anchor": "#s26", "confidence": "medium"}, {"s": "lab:term/assumption", "p": "lab:broader", "o": "lab:topic/economic-models-assumptions", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:term/relationship", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/cost-of-capital", "p": "lab:broader", "o": "lab:topic/cost-of-capital", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/demand-supply-curves", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:concept/policy-table", "p": "lab:broader", "o": "lab:topic/reward", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/depreciation", "p": "lab:broader", "o": "lab:topic/depreciation", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/optimization", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s19", "confidence": "medium"}, {"s": "lab:concept/nominal-vs-real", "p": "lab:broader", "o": "lab:topic/nominal-real", "anchor": "#s24", "confidence": "medium"}, {"s": "lab:term/lagrange-multiplier", "p": "lab:broader", "o": "lab:topic/lagrange-multipliers", "anchor": "#s12", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"친절한 기본서 — 일할 사람이 줄어든다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"일할 사람이 줄어든다","schema:about":[{"@id":"lab:concept/production-function"},{"@id":"lab:concept/standard-error"},{"@id":"lab:term/assumption"},{"@id":"lab:term/relationship"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/production-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"production function","@language":"en"}],"skos:definition":[{"@value":"투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/production-function"}],"skos:broader":[{"@id":"lab:topic/production-function"}]},{"@id":"lab:concept/standard-error","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준오차","@language":"ko"},{"@value":"standard error","@language":"en"}],"skos:definition":[{"@value":"같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s26","lab:broader":[{"@id":"lab:topic/sampling-distribution-mean"}],"skos:broader":[{"@id":"lab:topic/sampling-distribution-mean"}]},{"@id":"lab:term/assumption","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"가정","@language":"ko"},{"@value":"assumption","@language":"en"}],"skos:definition":[{"@value":"분석을 위해 단순하게 정한 조건.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/economic-models-assumptions"}],"skos:broader":[{"@id":"lab:topic/economic-models-assumptions"}]},{"@id":"lab:term/relationship","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"관계","@language":"ko"},{"@value":"relationship","@language":"en"}],"skos:definition":[{"@value":"개체와 개체 사이의 연관. ERD에서 마름모.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/cost-of-capital","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/cost-of-capital"}],"skos:broader":[{"@id":"lab:topic/cost-of-capital"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"demand","@language":"en"}],"skos:definition":[{"@value":"일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/demand-supply-curves"}],"skos:broader":[{"@id":"lab:topic/demand-supply-curves"}]},{"@id":"lab:concept/policy-table","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정책(받기·서기 표)","@language":"ko"},{"@value":"Policy table","@language":"en"}],"skos:definition":[{"@value":"상황 200개마다 받기·서기를 정한 표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/reward"}],"skos:broader":[{"@id":"lab:topic/reward"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/depreciation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"depreciation","@language":"en"}],"skos:definition":[{"@value":"유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/depreciation"}],"skos:broader":[{"@id":"lab:topic/depreciation"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/optimization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최적화(최솟값 찾기)","@language":"ko"},{"@value":"Optimization","@language":"en"}],"skos:definition":[{"@value":"가장 좋은(여기서는 가장 낮은) 곳을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s19","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/nominal-vs-real","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"nominal vs real","@language":"en"}],"skos:definition":[{"@value":"명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s24","lab:broader":[{"@id":"lab:topic/nominal-real"}],"skos:broader":[{"@id":"lab:topic/nominal-real"}]},{"@id":"lab:term/lagrange-multiplier","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라그랑주 승수","@language":"ko"},{"@value":"Lagrange multiplier","@language":"en"}],"skos:definition":[{"@value":"제약을 1 늘릴 때 최적값의 변화. 비용최소화에서는 한계비용.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/lagrange-multipliers"}],"skos:broader":[{"@id":"lab:topic/lagrange-multipliers"}]},{"@id":"lab:topic/production-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"Production function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/sampling-distribution-mean","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"표본평균의 분포","@language":"ko"},{"@value":"Sampling distribution of the mean","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/economic-models-assumptions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"모형과 가정","@language":"ko"},{"@value":"Economic models and assumptions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/cost-of-capital","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/demand-supply-curves","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"수요·공급 곡선","@language":"ko"},{"@value":"Demand and supply curves","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/reward","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Reward","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/depreciation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"Depreciation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/nominal-real","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"Nominal and real","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/lagrange-multipliers","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"라그랑주 승수","@language":"ko"},{"@value":"Lagrange multipliers","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Bản cơ bản dễ hiểu — Người làm việc đang giảm đi", "number": "04", "series": "Fewer people are available for work", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:concept/standard-error", "lab:term/assumption", "lab:term/relationship", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/textbook.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 친절한 기본서 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "친절한 기본서 — 일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 친절한 기본서 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["vi"], "translationOf": "textbook.html"}</script>
+<!-- /lab-kg:body -->
+<footer>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo<br><small>Character illustrations: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<script>(()=>{let moved=false;addEventListener('wheel',()=>moved=true,{once:true});addEventListener('touchmove',()=>moved=true,{once:true});const go=()=>{if(moved||!location.hash)return;const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()};addEventListener('load',()=>{go();setTimeout(go,600)})})();</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "aging_ai_labor_research_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>実践演習場 ――働く人が減っていく</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="パン工場・コスト担当・人口統計室・資料室の四か所を直接運営し、代替弾力性と標準誤差の罠を体で覚えます。">
+<meta property="og:title" content="実践演習場 ――働く人が減っていく"><meta property="og:image" content="../images/og.jpg">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.pw{max-width:1040px;margin:0 auto;padding:24px 20px 60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0;border-bottom:2px solid var(--line)}
+.tabs button{appearance:none;border:1px solid var(--line);border-bottom:none;background:#f6f8fa;
+  border-radius:10px 10px 0 0;padding:9px 15px;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);border-color:var(--line);
+  box-shadow:inset 0 3px 0 var(--blue);margin-bottom:-2px;padding-bottom:11px}
+.panel[hidden]{display:none}
+.panel{padding-top:20px}
+.sit{border-left:4px solid var(--blue);background:#f3f8fe;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 20px}
+.sit p{margin:4px 0;font-size:15px;line-height:1.7;max-width:none}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.ctl{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.ctl h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:7px}
+.ctl h4 i{width:11px;height:11px;border-radius:3px;display:inline-block;font-style:normal}
+.ctl.env h4 i{background:#1D9E75}.ctl.mine h4 i{background:#257de0}
+.ctl .note{margin:0 0 10px;font-size:12.5px;color:var(--ink3)}
+.row{margin:11px 0}
+.row label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:3px}
+.row label b{font-variant-numeric:tabular-nums;font-size:14.5px}
+.row input[type=range]{width:100%;accent-color:#257de0}
+.ctl.env .row input[type=range]{accent-color:#1D9E75}
+.seg{display:flex;gap:5px;margin-top:4px}
+.seg button{flex:1;appearance:none;border:1px solid var(--line);background:#fff;border-radius:8px;
+  padding:6px 4px;font-size:13px;cursor:pointer;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:#257de0;border-color:#257de0;color:#fff;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff}
+.card .k{font-size:12.5px;color:var(--ink2);margin-bottom:3px}
+.card .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.card .s{font-size:12px;color:var(--ink3);margin-top:2px}
+.card.good .v{color:#1D9E75}.card.bad .v{color:#D85A30}.card.warn .v{color:#C77700}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.chart{border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px;background:#fff}
+.chart h4{margin:0 0 2px;font-size:14px}
+.chart .cap{margin:0 0 6px;font-size:12.5px;color:var(--ink3)}
+.chart svg{display:block;width:100%;height:auto}
+.crew{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.crew .c{display:flex;gap:8px;align-items:flex-start}
+.crew img{width:36px;height:36px;border-radius:50%;border:2px solid;background:#fff;flex:none}
+.crew .t{font-size:12.5px;line-height:1.55;background:#fff;border:1px solid var(--line);
+  border-radius:4px 10px 10px 10px;padding:6px 9px;color:var(--ink2);flex:1}
+.crew .t b{display:block;font-size:12px;margin-bottom:1px}
+.miss{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;margin-bottom:16px}
+.miss h4{margin:0 0 10px;font-size:15px}
+.miss ol{margin:0;padding-left:0;list-style:none}
+.miss li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.65}
+.miss li:first-of-type{border-top:none}
+.badge{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:700;background:#e6e9ec;color:#8b949e;margin-top:1px}
+.badge.on{background:#1D9E75;color:#fff}
+.miss li.done{color:var(--ink)}
+.back{font-size:13.5px;color:var(--ink2)}
+.back a{margin-right:4px}
+.wrapup{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#f8fafb;margin-top:30px}
+.wrapup h3{margin:0 0 8px;font-size:17px}
+.wrapup p{font-size:14.5px;line-height:1.75;max-width:none}
+.wrapup .lim{font-size:13px;color:var(--ink2);border-top:1px solid var(--line);margin-top:12px;padding-top:11px}
+@media(max-width:900px){.board,.charts{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.crew{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.crew{grid-template-columns:1fr}}
+</style><!-- lab-kg:head -->
+<meta name="citation_title" content="実践演習場 ――働く人が減っていく">
+<meta name="dc.title" content="実践演習場 ――働く人が減っていく">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Fewer people to do the work">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<header class="top"><div class="in"><b>働く人が減っていく</b><nav>
+<a href="../index.html">トップ</a><a href="../textbook.html">やさしいテキスト</a><a href="../dialogue.html">研究所の仲間たちの対話</a>
+<a href="index.html" class="on">実践演習場</a></nav></div></header>
+<div class="pw">
+
+<section class="hero"><div class="eyebrow">最後の章</div>
+<h1>実践の練習帳</h1>
+<p>読んだ内容を直接動かしてみます。四か所を運営しながら、各部で学んだことを手で確かめます。</p></section>
+
+<section class="three"><h2>初めての方へ — このページを3行で</h2><ol>
+<li><b>何を</b>：バーを動かすと数字と図が一緒に変わります。読むだけだったものを自分で作ってみます。</li>
+<li><b>どうやって</b>：緑のバーは変えられない環境、青のバーは自分が下す決定です。</li>
+<li><b>目標</b>：各場所にミッションが三つずつあります。条件を満たすと自動で表示されます。</li></ol>
+<p class="free">ここの数字はすべて教育用の例です。実際の韓国の統計で測った値ではなく、経営や投資の判断の根拠には使えません。</p></section>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="t-bakery" aria-controls="p-bakery" aria-selected="true">① パン工場</button>
+  <button role="tab" id="t-cost" aria-controls="p-cost" aria-selected="false">② コスト担当</button>
+  <button role="tab" id="t-demo" aria-controls="p-demo" aria-selected="false">③ 人口統計室</button>
+  <button role="tab" id="t-data" aria-controls="p-data" aria-selected="false">④ 資料室</button>
+</div>
+
+<!-- ===================================================== ① 빵 공장 -->
+<section class="panel" id="p-bakery" role="tabpanel" aria-labelledby="t-bakery">
+<div class="sit"><p><b>状況</b> ――パンを100個作らなければなりません。人を減らすなら、機械を増やして埋める必要があります。</p>
+<p>どれだけ増やす必要があるかは工場の性質、つまり<b>代替弾力性σ</b>が決めます。σを変えながら、同じ人員削減で機械が何台必要になるか見てください。</p></div>
+
+<div class="board">
+  <div class="ctl env"><h4><i></i>変えられない環境</h4><p class="note">工場の性質です。経営者が決めるものではありません。</p>
+    <div class="row"><label>代替弾力性σ <b id="b-sig-v">0.67</b></label>
+      <input type="range" id="b-sig" min="0.25" max="2" step="0.01" value="0.67"></div>
+    <div class="row"><label>労働の比率α <b id="b-alp-v">0.60</b></label>
+      <input type="range" id="b-alp" min="0.35" max="0.80" step="0.01" value="0.60"></div>
+  </div>
+  <div class="ctl mine"><h4><i></i>自分の決定</h4><p class="note">人を何人置くかを決めます。機械はパン100個を合わせるように付いてきます。</p>
+    <div class="row"><label>人の数 <b id="b-lab-v">10.0人</b></label>
+      <input type="range" id="b-lab" min="5" max="12" step="0.1" value="10"></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card" id="b-c1"><div class="k">必要な機械</div><div class="v">—</div><div class="s">パン100個を作るには</div></div>
+  <div class="card" id="b-c2"><div class="k">人1人あたりの機械</div><div class="v">—</div><div class="s">投入比率</div></div>
+  <div class="card" id="b-c3"><div class="k">基準より増やした機械</div><div class="v">—</div><div class="s">10人・5台から出発</div></div>
+  <div class="card" id="b-c4"><div class="k">1人減らすと</div><div class="v">—</div><div class="s">追加で必要な機械</div></div>
+</div>
+
+<div class="charts">
+  <div class="chart"><h4>同じ量を作る組み合わせ</h4><p class="cap">曲線上のどこでもパン100個です。点が今の自分の選択です。</p><svg id="b-g1" viewBox="0 0 440 280"></svg></div>
+  <div class="chart"><h4>σによって変わる負担</h4><p class="cap">今の人数まで減らしたときに必要な機械です。</p><svg id="b-g2" viewBox="0 0 440 280"></svg></div>
+</div>
+
+<div class="crew" id="b-crew"></div>
+
+<div class="miss"><h4>ミッション</h4><ol>
+  <li id="b-m1"><span class="badge">1</span><span>σを1.4以上に上げ、人を7人以下に減らしてみてください。置き換えやすい工場では機械があまり要りません。</span></li>
+  <li id="b-m2"><span class="badge">2</span><span>σを0.4以下に下げ、人を減らしてみてください。<b>機械をいくら増やしても埋められない地点</b>が現れます。その場所を探してみてください。</span></li>
+  <li id="b-m3"><span class="badge">3</span><span>αを0.45未満と0.75超に変えてみてください。それでも「σが大きいほど機械が少なくて済む」が保たれるか確かめてください。</span></li>
+</ol></div>
+<p class="back">学んだ箇所をもう一度 — <a href="../textbook.html#ch4">4章 CES関数の読み方</a> · <a href="../textbook.html#ch5">5章 代替弾力性</a></p>
+</section>
+
+<!-- ===================================================== ② 비용 담당 -->
+<section class="panel" id="p-cost" role="tabpanel" aria-labelledby="t-cost" hidden>
+<div class="sit"><p><b>状況</b> ――パン100個はそのまま作りつつ、費用をできるだけ少なく抑えたいです。</p>
+<p>機械を何台置くかを決めると、人の数が付いてきます。費用が最も少ない地点を探してください。</p></div>
+
+<div class="board">
+  <div class="ctl env"><h4><i></i>変えられない環境</h4><p class="note">市場で決まる値です。</p>
+    <div class="row"><label>人1人の値段 <b id="c-w-v">20万ウォン</b></label>
+      <input type="range" id="c-w" min="10" max="45" step="0.5" value="20"></div>
+    <div class="row"><label>機械1台の値段 <b id="c-r-v">10万ウォン</b></label>
+      <input type="range" id="c-r" min="5" max="25" step="0.5" value="10"></div>
+    <div class="row"><label>代替弾力性σ <b id="c-sig-v">0.67</b></label>
+      <input type="range" id="c-sig" min="0.3" max="1.8" step="0.01" value="0.67"></div>
+  </div>
+  <div class="ctl mine"><h4><i></i>自分の決定</h4><p class="note">機械の台数を決めます。人はパン100個を合わせるように付いてきます。</p>
+    <div class="row"><label>機械の台数 <b id="c-k-v">5.0台</b></label>
+      <input type="range" id="c-k" min="2" max="24" step="0.1" value="5"></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card" id="c-c1"><div class="k">人数</div><div class="v">—</div><div class="s">パン100個を作るには</div></div>
+  <div class="card" id="c-c2"><div class="k">総費用</div><div class="v">—</div><div class="s">人の費用＋機械の費用</div></div>
+  <div class="card" id="c-c3"><div class="k">最も安い組み合わせより</div><div class="v">—</div><div class="s">余計に使っているお金</div></div>
+  <div class="card" id="c-c4"><div class="k">機械の取り分</div><div class="v">—</div><div class="s">総費用のうち</div></div>
+</div>
+
+<div class="charts">
+  <div class="chart"><h4>機械の台数と総費用は</h4><p class="cap">下がってから上がります。底が最も安い組み合わせです。</p><svg id="c-g1" viewBox="0 0 440 280"></svg></div>
+  <div class="chart"><h4>人の値段が上がると雇用は</h4><p class="cap">値段ごとに、最も安い組み合わせでの人の数です。</p><svg id="c-g2" viewBox="0 0 440 280"></svg></div>
+</div>
+
+<div class="crew" id="c-crew"></div>
+
+<div class="miss"><h4>ミッション</h4><ol>
+  <li id="c-m1"><span class="badge">1</span><span>今の値段で最も安い組み合わせを探してください。余計に使っているお金が<b>1万ウォン未満</b>になれば達成です。</span></li>
+  <li id="c-m2"><span class="badge">2</span><span>人の値段を40万ウォンまで上げ、もう一度最も安い組み合わせを合わせてください。人の値段は2倍になりましたが、雇用は半分にはなりません。<b>どれくらい減ったか</b>を確かめてください。</span></li>
+  <li id="c-m3"><span class="badge">3</span><span>機械の値段を5万ウォンと25万ウォンに変えてみてください。それでも「人の値段が上がると雇用が減る」が保たれるか確かめてください。</span></li>
+</ol></div>
+<p class="back">学んだ箇所をもう一度 — <a href="../textbook.html#ch6">6章 企業は何を決めるのか</a> · <a href="../textbook.html#ch10">10章 賃金が1%上がると</a></p>
+</section>
+
+<!-- ===================================================== ③ 인구 통계실 -->
+<section class="panel" id="p-demo" role="tabpanel" aria-labelledby="t-demo" hidden>
+<div class="sit"><p><b>状況</b> ――働く人は10人のままですが、年齢層が上がっています。パンの量が減り始めました。</p>
+<p>二つの対策があります。<b>AI</b>で今いる人たちがこなせる量を増やすか、<b>移民</b>で人を増やすか。総産出量だけでなく、<b>一人当たりの産出</b>も一緒に見てください。</p></div>
+
+<div class="board">
+  <div class="ctl env"><h4><i></i>変えられない環境</h4><p class="note">人口構成は政策ですぐには変わりません。</p>
+    <div class="row"><label>高齢の割合 <b id="d-sh-v">50%</b></label>
+      <input type="range" id="d-sh" min="0" max="70" step="1" value="50"></div>
+    <div class="row"><label>高齢の方の基本的な取り分 <b id="d-ef-v">0.85</b></label>
+      <input type="range" id="d-ef" min="0.70" max="1.00" step="0.01" value="0.85"></div>
+  </div>
+  <div class="ctl mine"><h4><i></i>自分の決定</h4><p class="note">二つの対策をどれだけ使うかを決めます。</p>
+    <div class="row"><label>AI投資 <b id="d-ai-v">0</b></label>
+      <input type="range" id="d-ai" min="0" max="100" step="1" value="0"></div>
+    <div class="row"><label>移民の流入 <b id="d-im-v">0.0人</b></label>
+      <input type="range" id="d-im" min="0" max="5" step="0.1" value="0"></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card" id="d-c1"><div class="k">有効労働</div><div class="v">—</div><div class="s">頭数ではなく働いた量</div></div>
+  <div class="card" id="d-c2"><div class="k">総産出</div><div class="v">—</div><div class="s">目標100個</div></div>
+  <div class="card" id="d-c3"><div class="k">頭数</div><div class="v">—</div><div class="s">国内の人＋移民</div></div>
+  <div class="card" id="d-c4"><div class="k">一人当たりの産出</div><div class="v">—</div><div class="s">出発点 10.00</div></div>
+</div>
+
+<div class="charts">
+  <div class="chart"><h4>高齢の割合と有効労働</h4><p class="cap">頭数は同じなのに、働いた量が減ります。</p><svg id="d-g1" viewBox="0 0 440 280"></svg></div>
+  <div class="chart"><h4>対策を上げるとどうなるか</h4><p class="cap">総産出と一人当たりの産出が同じ方向に進むとは限りません。</p><svg id="d-g2" viewBox="0 0 440 280"></svg></div>
+</div>
+
+<div class="crew" id="d-crew"></div>
+
+<div class="miss"><h4>ミッション</h4><ol>
+  <li id="d-m1"><span class="badge">1</span><span>移民だけを使って総産出を100個に戻してください。AIは0のままにします。戻っていきます。</span></li>
+  <li id="d-m2"><span class="badge">2</span><span>その状態で<b>一人当たりの産出</b>を見てください。出発点10.00より低いです。総産出は満たしたのに、一人当たりは下がった状態です。</span></li>
+  <li id="d-m3"><span class="badge">3</span><span>移民を0に戻し、AIだけを上げてください。総産出と一人当たりの産出が<b>ともに</b>上がります。一人当たり9.85を超えてみてください。</span></li>
+</ol></div>
+<p class="back">学んだ箇所をもう一度 — <a href="../textbook.html#ch11">11章 高齢化はなぜ生産性を下げるのか</a> · <a href="../textbook.html#ch14">14章 移民を同じ労働と見てよいか</a></p>
+</section>
+
+<!-- ===================================================== ④ 자료실 -->
+<section class="panel" id="p-data" role="tabpanel" aria-labelledby="t-data" hidden>
+<div class="sit"><p><b>状況</b> ――資料を一つの表にまとめなければなりません。高齢化率は年に一度出ますが、就業者数は月に一度出ます。</p>
+<p>周期をどこに合わせるかを選んでください。そして<b>二つの変数の間に何の関係もないとき</b>、プログラムが「関係がある」と誤って言う割合を確かめてください。</p></div>
+
+<div class="board">
+  <div class="ctl env"><h4><i></i>変えられない環境</h4><p class="note">資料がもともといくつあるかは、自分では決められません。</p>
+    <div class="row"><label>年間の観測値の数 <b id="x-n-v">17個</b></label>
+      <input type="range" id="x-n" min="8" max="40" step="1" value="17"></div>
+  </div>
+  <div class="ctl mine"><h4><i></i>自分の決定</h4><p class="note">周期をどこに合わせるか、標準誤差を補正するかを決めます。</p>
+    <div class="row"><label>周期を合わせる</label>
+      <div class="seg" id="x-freq">
+        <button data-m="1" aria-pressed="true">年のまま</button>
+        <button data-m="4" aria-pressed="false">四半期に増やす</button>
+        <button data-m="12" aria-pressed="false">月に増やす</button>
+      </div></div>
+    <div class="row"><label>標準誤差の補正</label>
+      <div class="seg" id="x-hac">
+        <button data-h="0" aria-pressed="true">オフ</button>
+        <button data-h="1" aria-pressed="false">オン</button>
+      </div></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card" id="x-c1"><div class="k">表に入った行</div><div class="v">—</div><div class="s">プログラムが数える数</div></div>
+  <div class="card" id="x-c2"><div class="k">実際の観測値</div><div class="v">—</div><div class="s">異なる値の数</div></div>
+  <div class="card" id="x-c3"><div class="k">標準誤差</div><div class="v">—</div><div class="s">年のままの場合との比較</div></div>
+  <div class="card" id="x-c4"><div class="k">偽陽性率</div><div class="v">—</div><div class="s">関係がないのにあると言う</div></div>
+</div>
+
+<div class="charts">
+  <div class="chart"><h4>行を増やすと標準誤差が</h4><p class="cap">情報は同じなのに幅だけ狭くなります。</p><svg id="x-g1" viewBox="0 0 440 280"></svg></div>
+  <div class="chart"><h4>偽陽性率</h4><p class="cap">関係が全くない二つの数字で測った値です。5%が正常です。</p><svg id="x-g2" viewBox="0 0 440 280"></svg></div>
+</div>
+
+<div class="crew" id="x-crew"></div>
+
+<div class="miss"><h4>ミッション</h4><ol>
+  <li id="x-m1"><span class="badge">1</span><span>補正を切ったまま月に増やしてください。偽陽性率が<b>50%を超えます。</b>関係が全くない二つの数字なのにそうなります。</span></li>
+  <li id="x-m2"><span class="badge">2</span><span>その状態で補正を入れてください。5%付近に戻ります。</span></li>
+  <li id="x-m3"><span class="badge">3</span><span>補正をもう一度切り、年間の観測値を35個以上に増やしてください。資料が2倍になっても<b>偽陽性率はほとんど同じ</b>です。観測値を増やすことでは解決しません。</span></li>
+</ol></div>
+<p class="back">学んだ箇所をもう一度 — <a href="../textbook.html#ch18">18章 周期の違うデータを揃える</a> · <a href="../textbook.html#ch19">19章 195行が195の情報ではない理由</a></p>
+</section>
+
+<section class="wrapup"><h3>四か所が共に問いかけること</h3>
+<p>四か所をすべて回ってみると、一つのことが重なって見えるはずです。<b>数字を変えたのは私ではなく、設定だった</b>という点です。</p>
+<p>パン工場ではσを、コスト担当では要素価格を、人口統計室では何を成果と見るかを、資料室では周期を選びました。四回とも、データが決めてくれたのではなく自分が選んだもので、選び方によって結論が変わりました。</p>
+<p>だから研究では、数字より先に<b>何をどう選んだか</b>を書き残します。本文3・4部の終わりにある「決めるべきこと」の表がその一覧です。</p>
+<p class="lim"><b>この演習場の限界</b> ――生産量を100個に固定しており、価格が変わっても売れる量は同じだと見ています。実際には価格が上がると売れ行きは落ちます。高齢の方の取り分を一つの数字にまとめており、仕事によって違うという点は含めていません。移民の労働を国内の人と同じ要素としてまとめていますが、14章で見たとおり、これ自体が一つの選択です。ここの数字はすべて教育用の例で、実際の韓国の統計で測った値ではありません。経営や投資の判断の根拠には使えません。</p>
+</section>
+
+<div class="pager"><span><a href="../textbook.html#s28">← テキスト4部の終わりへ</a></span><span><a href="../index.html#map">進捗を見る →</a></span></div>
+
+</div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice__index", "nodes": [{"id": "lab:term/false-positive", "type": "Term", "label": {"ko": "거짓 양성", "en": "false positive"}, "page": "practice__index", "anchor": "#x-c4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실제로는 정상인데 이상이라고 판정한 경우. 과잉 경보."}}, {"id": "lab:concept/standard-error", "type": "Concept", "label": {"ko": "표준오차", "en": "standard error", "ja": "標準誤差"}, "page": "practice__index", "anchor": "#x-c4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다."}}, {"id": "lab:term/relationship", "type": "Concept", "label": {"ko": "관계", "en": "relationship", "ja": "関係"}, "page": "practice__index", "anchor": "#p-data", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "개체와 개체 사이의 연관. ERD에서 마름모."}}, {"id": "lab:term/assumption", "type": "Term", "label": {"ko": "가정", "en": "assumption"}, "page": "practice__index", "anchor": "#p-bakery", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석을 위해 단순하게 정한 조건."}}, {"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "Practice room", "ja": "実践の練習帳"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ja": "状態"}, "page": "practice__index", "anchor": "#d-m2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/demographic-data", "type": "Concept", "label": {"ko": "인구통계", "en": "demographic data"}, "page": "practice__index", "anchor": "#c-m3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "나이·성별·학력·소득처럼 고객이 \"어떤 사람인지\"를 나타내는 열."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "practice__index", "anchor": "#x-m3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:topic/type-i-ii-errors", "type": "Topic", "label": {"ko": "오류 두 종류", "en": "Type I and type II errors"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/sampling-distribution-mean", "type": "Topic", "label": {"ko": "표본평균의 분포", "en": "Sampling distribution of the mean"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "practice__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/economic-models-assumptions", "type": "Topic", "label": {"ko": "모형과 가정", "en": "Economic models and assumptions"}, "page": "practice__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "practice__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "page": "practice__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/fintech-data", "type": "Topic", "label": {"ko": "금융 데이터 분석", "en": "Financial data analytics"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "practice__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/false-positive", "p": "lab:broader", "o": "lab:topic/type-i-ii-errors", "anchor": "#x-c4", "confidence": "medium"}, {"s": "lab:concept/standard-error", "p": "lab:broader", "o": "lab:topic/sampling-distribution-mean", "anchor": "#x-c4", "confidence": "medium"}, {"s": "lab:term/relationship", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#p-data", "confidence": "medium"}, {"s": "lab:term/assumption", "p": "lab:broader", "o": "lab:topic/economic-models-assumptions", "anchor": "#p-bakery", "confidence": "medium"}, {"s": "lab:concept/practice-room", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#d-m2", "confidence": "medium"}, {"s": "lab:concept/demographic-data", "p": "lab:broader", "o": "lab:topic/fintech-data", "anchor": "#c-m3", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#x-m3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실전 연습장 — 일할 사람이 줄어든다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"일할 사람이 줄어든다","schema:about":[{"@id":"lab:term/false-positive"},{"@id":"lab:concept/standard-error"},{"@id":"lab:term/relationship"},{"@id":"lab:term/assumption"},{"@id":"lab:concept/practice-room"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/false-positive","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"거짓 양성","@language":"ko"},{"@value":"false positive","@language":"en"}],"skos:definition":[{"@value":"실제로는 정상인데 이상이라고 판정한 경우. 과잉 경보.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#x-c4","lab:broader":[{"@id":"lab:topic/type-i-ii-errors"}],"skos:broader":[{"@id":"lab:topic/type-i-ii-errors"}]},{"@id":"lab:concept/standard-error","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준오차","@language":"ko"},{"@value":"standard error","@language":"en"}],"skos:definition":[{"@value":"같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#x-c4","lab:broader":[{"@id":"lab:topic/sampling-distribution-mean"}],"skos:broader":[{"@id":"lab:topic/sampling-distribution-mean"}]},{"@id":"lab:term/relationship","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"관계","@language":"ko"},{"@value":"relationship","@language":"en"}],"skos:definition":[{"@value":"개체와 개체 사이의 연관. ERD에서 마름모.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#p-data","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:term/assumption","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"가정","@language":"ko"},{"@value":"assumption","@language":"en"}],"skos:definition":[{"@value":"분석을 위해 단순하게 정한 조건.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#p-bakery","lab:broader":[{"@id":"lab:topic/economic-models-assumptions"}],"skos:broader":[{"@id":"lab:topic/economic-models-assumptions"}]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"Practice room","@language":"en"}],"skos:definition":[{"@value":"드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#d-m2","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/demographic-data","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"인구통계","@language":"ko"},{"@value":"demographic data","@language":"en"}],"skos:definition":[{"@value":"나이·성별·학력·소득처럼 고객이 \"어떤 사람인지\"를 나타내는 열.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#c-m3","lab:broader":[{"@id":"lab:topic/fintech-data"}],"skos:broader":[{"@id":"lab:topic/fintech-data"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#x-m3","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:topic/type-i-ii-errors","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"오류 두 종류","@language":"ko"},{"@value":"Type I and type II errors","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/sampling-distribution-mean","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"표본평균의 분포","@language":"ko"},{"@value":"Sampling distribution of the mean","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/economic-models-assumptions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"모형과 가정","@language":"ko"},{"@value":"Economic models and assumptions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/fintech-data","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"금융 데이터 분석","@language":"ko"},{"@value":"Financial data analytics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "実践演習場 ――働く人が減っていく", "number": "03", "series": "Fewer people to do the work", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/false-positive", "lab:concept/standard-error", "lab:term/relationship", "lab:term/assumption", "lab:concept/practice-room"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 실전 연습장 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "실전 연습장 — 일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 실전 연습장 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About</a>) · CEO, M-Robo Co., Ltd.<br><small>Character art: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+
+<script>
+"use strict";
+/* ===================== 공통 ===================== */
+const L0 = 10, K0 = 5, Y0 = 100;              // 기준점: 사람 10명·기계 5대에서 빵 100개
+const C = {  // 캐릭터 (테두리 색과 그림)
+  doc:["博士","#444444","doctor_E16"], docC:["博士","#444444","doctor_E13"],
+  fly:["ショウジョウバエ","#D85A30","fruitfly_E09"], bot:["アバボット","#378ADD","jupanbot_E07"],
+  haru:["ハル","#1D9E75","haru_E10"], sia:["シア","#D4537E","sia_E04"], moa:["モア","#7F77DD","moa_E09"]
+};
+const fmt = (x,d=2)=> (Math.round(x*10**d)/10**d).toFixed(d);
+
+/* 정규화 CES — 투입을 기준점 대비로 재고 섞는다(20장의 기준점 잡기).
+   그래서 sigma 를 바꿔도 기준점은 늘 빵 100개로 고정된다. */
+function ces(L,K,a,sig){
+  const l=L/L0, k=K/K0;
+  if(Math.abs(sig-1)<1e-9) return Y0*Math.pow(l,a)*Math.pow(k,1-a);
+  const rho=1/sig-1;
+  return Y0*Math.pow(a*Math.pow(l,-rho)+(1-a)*Math.pow(k,-rho), -1/rho);
+}
+/* sigma<1 이면 기계를 아무리 늘려도 넘을 수 없는 천장이 있다. */
+function ceiling(L,a,sig){
+  if(sig>=1) return Infinity;
+  const rho=1/sig-1;
+  return Y0*Math.pow(a,-1/rho)*(L/L0);
+}
+function solveK(L,target,a,sig){
+  if(ceiling(L,a,sig)<=target) return null;           // 메울 수 없음
+  let lo=1e-4, hi=4000;
+  for(let i=0;i<200;i++){ const m=(lo+hi)/2; if(ces(L,m,a,sig)<target) lo=m; else hi=m; }
+  return lo;
+}
+function solveL(K,target,a,sig){
+  let lo=1e-4, hi=4000;
+  for(let i=0;i<200;i++){ const m=(lo+hi)/2; if(ces(m,K,a,sig)<target) lo=m; else hi=m; }
+  return lo;
+}
+function crew(host, lines){
+  host.innerHTML = lines.map(([who,txt])=>{
+    const [nm,col,img]=C[who];
+    return `<div class="c"><img src="../images/chars/${img}.webp" alt="${nm}" width="36" height="36" style="border-color:${col}">`+
+           `<div class="t"><b style="color:${col}">${nm}</b>${txt}</div></div>`;
+  }).join("");
+}
+function mark(id, ok){
+  const li=document.getElementById(id); if(!li) return;
+  li.classList.toggle("done", ok);
+  li.querySelector(".badge").classList.toggle("on", ok);
+}
+function card(id, val, sub, cls){
+  const el=document.getElementById(id);
+  el.querySelector(".v").textContent=val;
+  if(sub!==undefined) el.querySelector(".s").textContent=sub;
+  el.className="card"+(cls?" "+cls:"");
+}
+
+/* ---- 아주 작은 SVG 그리개 (외부 라이브러리 없음) ---- */
+function plot(svg, opt){
+  const W=440,H=280, m={l:46,r:14,t:22,b:34};
+  const xs=v=>m.l+(v-opt.x0)/(opt.x1-opt.x0)*(W-m.l-m.r);
+  const ys=v=>H-m.b-(v-opt.y0)/(opt.y1-opt.y0)*(H-m.t-m.b);
+  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  const tick=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+  tick(opt.y0,opt.y1,4).forEach(v=>{
+    s+=`<line x1="${m.l}" y1="${ys(v)}" x2="${W-m.r}" y2="${ys(v)}" stroke="#eceff1"/>`;
+    s+=`<text x="${m.l-6}" y="${ys(v)+4}" font-size="10" fill="#8b949e" text-anchor="end">${opt.yf?opt.yf(v):fmt(v,1)}</text>`;});
+  (opt.xticks||tick(opt.x0,opt.x1,4)).forEach(v=>{
+    s+=`<text x="${xs(v)}" y="${H-m.b+15}" font-size="10" fill="#8b949e" text-anchor="middle">${opt.xf?opt.xf(v):fmt(v,1)}</text>`;});
+  s+=`<line x1="${m.l}" y1="${H-m.b}" x2="${W-m.r}" y2="${H-m.b}" stroke="#8c959f"/>`;
+  s+=`<line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H-m.b}" stroke="#8c959f"/>`;
+  (opt.bars||[]).forEach(b=>{
+    const w=(W-m.l-m.r)/((opt.x1-opt.x0)+1)*0.56;
+    s+=`<rect x="${xs(b.x)-w/2}" y="${ys(b.y)}" width="${w}" height="${H-m.b-ys(b.y)}" fill="${b.c}" rx="3"/>`;
+    s+=`<text x="${xs(b.x)}" y="${ys(b.y)-5}" font-size="10.5" fill="${b.c}" text-anchor="middle" font-weight="600">${b.t}</text>`;});
+  (opt.lines||[]).forEach(L=>{
+    const pts=L.p.filter(p=>isFinite(p[1])).map(p=>`${xs(p[0]).toFixed(1)} ${ys(Math.max(opt.y0,Math.min(opt.y1,p[1]))).toFixed(1)}`);
+    if(pts.length>1) s+=`<path d="M${pts.join(" L")}" fill="none" stroke="${L.c}" stroke-width="${L.w||2.5}" stroke-dasharray="${L.d||""}" stroke-linecap="round"/>`;});
+  (opt.marks||[]).forEach(k=>{
+    s+=`<circle cx="${xs(k.x)}" cy="${ys(Math.max(opt.y0,Math.min(opt.y1,k.y)))}" r="${k.r||5}" fill="${k.c}" stroke="#fff" stroke-width="2"/>`;
+    if(k.t) s+=`<text x="${xs(k.x)}" y="${ys(k.y)-11}" font-size="10.5" fill="${k.c}" text-anchor="middle" font-weight="600">${k.t}</text>`;});
+  (opt.notes||[]).forEach(n=>{ s+=`<text x="${n.px||xs(n.x)}" y="${n.py||ys(n.y)}" font-size="10.5" fill="${n.c||"#8b949e"}" text-anchor="${n.a||"middle"}">${n.t}</text>`;});
+  svg.innerHTML=s;
+}
+
+/* ===================== ① 빵 공장 ===================== */
+const B={touched:false, m1:false, m2:false, aLo:false, aHi:false};
+function bakery(){
+  const sig=+bSig.value, a=+bAlp.value, L=+bLab.value;
+  bSigV.textContent=fmt(sig); bAlpV.textContent=fmt(a); bLabV.textContent=fmt(L,1)+"人";
+  const K=solveK(L,Y0,a,sig);
+  const Knext=solveK(L-1,Y0,a,sig);
+  if(K===null){
+    card("b-c1","埋められない","機械を増やしても100個に届かない","bad");
+    card("b-c2","—",""); card("b-c3","—",""); card("b-c4","—","");
+  }else{
+    card("b-c1",fmt(K,2)+"台","パン100個を作るには", K>12?"warn":"");
+    card("b-c2",fmt(K/L,3),"投入比率");
+    card("b-c3","+"+fmt(K-K0,2)+"台","10人・5台から出発", K-K0>6?"warn":"");
+    card("b-c4", Knext===null?"埋められない":"+"+fmt(Knext-K,2)+"台","追加で必要な機械", Knext===null?"bad":"");
+  }
+  // 그림 1 — 등량곡선
+  const pts=[]; for(let x=5;x<=16;x+=0.1){ const k=solveK(x,Y0,a,sig); if(k!==null&&k<=30) pts.push([x,k]); }
+  plot(bG1,{x0:5,x1:16,y0:0,y1:30,xf:v=>fmt(v,0),yf:v=>fmt(v,0),
+    lines:[{p:pts,c:"#257de0"}],
+    marks:[{x:L0,y:K0,c:"#8b949e",r:4,t:"基準"}].concat(K!==null&&K<=30?[{x:L,y:K,c:"#D85A30",t:"今"}]:[]),
+    notes:[{px:240,py:272,t:"人の数（人）"},{px:6,py:12,t:"機械",a:"start"}]});
+  // 그림 2 — sigma 별 필요한 기계
+  const cur=[]; for(let s2=0.25;s2<=2.001;s2+=0.01){ const k=solveK(L,Y0,a,s2); cur.push([s2,k===null?NaN:k]); }
+  const here=K===null?NaN:K;
+  plot(bG2,{x0:0.25,x1:2,y0:0,y1:30,xf:v=>fmt(v,1),yf:v=>fmt(v,0),
+    lines:[{p:cur,c:"#1D9E75"}],
+    marks:isFinite(here)&&here<=30?[{x:sig,y:here,c:"#D85A30",t:fmt(here,1)+"台"}]:[],
+    notes:[{px:240,py:272,t:"代替弾力性σ"},{px:6,py:12,t:"機械",a:"start"},
+           {px:434,py:12,t:K===null?"今の設定では埋められない":"",c:"#D85A30",a:"end"}]});
+  // 대사
+  const lines=[];
+  if(K===null){
+    lines.push(["fly","機械をどれだけ増やしてもパン100個が出ません。この工場には、人にしかできない仕事があるということです。"]);
+    lines.push(["docC","σが小さいとこうした区間が生まれます。自動化では埋められない場所です。"]);
+    lines.push(["bot","計算が終わりません。天井に当たりました。"]);
+    lines.push(["haru","では人を増やし直さないといけませんね。"]);
+  }else if(sig>=1.3){
+    lines.push(["bot","人を1人減らすのに機械を "+fmt(Knext===null?0:Knext-K,2)+"台増やせばいいです。簡単ですね。"]);
+    lines.push(["fly","σが大きいからそうなるんです。あなたの工場が本当にこの値かどうかは、別に測ってみないといけません。"]);
+    lines.push(["doc","置き換えやすい方です。自動化投資がよく効く工場です。"]);
+    lines.push(["haru","同じ人員削減なのに、さっきよりずっと少なく済みますね。"]);
+  }else if(sig<=0.6){
+    lines.push(["haru","機械が "+fmt(K,1)+"台も必要です。さっきよりずっと多いです。"]);
+    lines.push(["fly","置き換えにくい工場だね。悪い工場という意味ではないけど。"]);
+    lines.push(["doc","人の判断が必要な仕事が多いという意味かもしれません。"]);
+    lines.push(["bot","ここまで来ると機械の値段がかさみそうですね。"]);
+  }else{
+    lines.push(["haru","人 "+fmt(L,1)+"人に機械 "+fmt(K,2)+"台です。"]);
+    lines.push(["bot","基準より機械が "+fmt(K-K0,2)+"台増えたね。"]);
+    lines.push(["doc","σを両端に動かしてみると、違いがよく分かります。"]);
+    lines.push(["fly","αも変えてみて。結論が保たれるかが大事だよ。"]);
+  }
+  crew(bCrew, lines);
+  // 미션
+  if(B.touched){
+    if(sig>=1.4 && L<=7 && K!==null) B.m1=true;
+    if(sig<=0.4 && K===null) B.m2=true;
+    if(a<=0.45) B.aLo=true; if(a>=0.75) B.aHi=true;
+  }
+  mark("b-m1",B.m1); mark("b-m2",B.m2); mark("b-m3",B.aLo&&B.aHi);
+}
+
+/* ===================== ② 비용 담당 ===================== */
+const Cs={touched:false, m1:false, m2:false, rLo:false, rHi:false};
+function bestK(w,r,a,sig){
+  let lo=0.3, hi=120;
+  const cost=K=>w*solveL(K,Y0,a,sig)+r*K;
+  for(let i=0;i<160;i++){ const m1=lo+(hi-lo)/3, m2=hi-(hi-lo)/3;
+    if(cost(m1)<cost(m2)) hi=m2; else lo=m1; }
+  return (lo+hi)/2;
+}
+function costTab(){
+  const w=+cW.value, r=+cR.value, sig=+cSig.value, K=+cK.value, a=0.6;
+  cWV.textContent=fmt(w,1)+"万ウォン"; cRV.textContent=fmt(r,1)+"万ウォン";
+  cSigV.textContent=fmt(sig); cKV.textContent=fmt(K,1)+"台";
+  const L=solveL(K,Y0,a,sig), total=w*L+r*K;
+  const Kb=bestK(w,r,a,sig), Lb=solveL(Kb,Y0,a,sig), best=w*Lb+r*Kb;
+  const waste=total-best, share=r*K/total;
+  card("c-c1",fmt(L,2)+"人","パン100個を作るには");
+  card("c-c2",fmt(total,1)+"万ウォン","人の費用＋機械の費用");
+  card("c-c3",waste<0.05?"最も安い":"+"+fmt(waste,1)+"万ウォン", waste<0.05?"これ以上減らせる所はありません":"余計に使っているお金",
+       waste<1?"good":(waste>20?"bad":"warn"));
+  card("c-c4",fmt(share*100,1)+"%","総費用のうち");
+  // 그림 1 — 비용 곡선
+  const cur=[]; for(let k=2;k<=24;k+=0.2) cur.push([k, w*solveL(k,Y0,a,sig)+r*k]);
+  const lo=Math.min(...cur.map(p=>p[1])), hi=Math.max(...cur.map(p=>p[1]));
+  plot(cG1,{x0:2,x1:24,y0:Math.max(0,lo-30),y1:hi+20,xf:v=>fmt(v,0),yf:v=>fmt(v,0),
+    lines:[{p:cur,c:"#257de0"}],
+    marks:[{x:Kb,y:best,c:"#1D9E75",r:5,t:"最も安い"},{x:K,y:total,c:"#D85A30",t:"今"}],
+    notes:[{px:240,py:272,t:"機械の台数"},{px:6,py:12,t:"万ウォン",a:"start"}]});
+  // 그림 2 — 임금별 최적 고용
+  const dem=[]; for(let ww=10;ww<=45;ww+=1){ dem.push([ww, solveL(bestK(ww,r,a,sig),Y0,a,sig)]); }
+  const dlo=Math.min(...dem.map(p=>p[1])), dhi=Math.max(...dem.map(p=>p[1]));
+  plot(cG2,{x0:10,x1:45,y0:Math.max(0,dlo-1),y1:dhi+1,xf:v=>fmt(v,0),yf:v=>fmt(v,1),
+    lines:[{p:dem,c:"#1D9E75"}],
+    marks:[{x:w,y:Lb,c:"#D85A30",t:fmt(Lb,2)+"人"}],
+    notes:[{px:240,py:272,t:"人1人の値段（万ウォン）"},{px:6,py:12,t:"人",a:"start"}]});
+  // 대사
+  const lines=[];
+  if(waste<1){
+    lines.push(["doc","最も安い組み合わせです。ここではこれ以上減らせる所はありません。"]);
+    lines.push(["bot","機械 "+fmt(Kb,2)+"台、人 "+fmt(Lb,2)+"人。費用 "+fmt(best,1)+"万ウォン。"]);
+    lines.push(["sia","この組み合わせがなぜ一番安いんですか？"]);
+    lines.push(["fly","値段の比と効果の比がぴったり合う地点だよ。8章で見た条件だね。"]);
+  }else if(K<Kb){
+    lines.push(["moa","機械が足りないみたいです。人を "+fmt(L,1)+"人も使っています。"]);
+    lines.push(["bot","機械を増やすと費用が "+fmt(waste,1)+"万ウォン下がるよ。"]);
+    lines.push(["doc","人の値段が機械の値段より高ければ、機械の方へ寄るほうが有利です。"]);
+    lines.push(["sia","どこまで増やせばいいんですか？"]);
+  }else{
+    lines.push(["sia","機械を入れすぎたみたいです。"]);
+    lines.push(["fly","人がもう少なくなっているから、さらに1人減らすには機械が大量に要る。だからまた高くなるんだ。"]);
+    lines.push(["doc","費用の曲線が下がってから上がるのはこのためです。"]);
+    lines.push(["bot","今 "+fmt(waste,1)+"万ウォン多く使っているよ。"]);
+  }
+  crew(cCrew, lines);
+  if(Cs.touched){
+    if(waste<1) Cs.m1=true;
+    if(w>=39 && waste<1) Cs.m2=true;
+    if(r<=6) Cs.rLo=true; if(r>=24) Cs.rHi=true;
+  }
+  mark("c-m1",Cs.m1); mark("c-m2",Cs.m2); mark("c-m3",Cs.rLo&&Cs.rHi);
+}
+
+/* ===================== ③ 인구 통계실 ===================== */
+const D={touched:false, m1:false, m2:false, m3:false};
+const HEAD=10, AI_MAX=0.97, IMM_EFF=0.75;
+function demoCalc(share, baseEff, ai, imm){
+  const old=HEAD*share, young=HEAD-old;
+  const eff=baseEff+(AI_MAX-baseEff)*(ai/100);
+  const L=young+old*eff+imm*IMM_EFF;
+  const heads=HEAD+imm, Y=ces(L,K0,0.6,2/3);
+  return {L,Y,heads,pp:Y/heads};
+}
+function demoTab(){
+  const share=+dSh.value/100, baseEff=+dEf.value, ai=+dAi.value, imm=+dIm.value;
+  dShV.textContent=(+dSh.value)+"%"; dEfV.textContent=fmt(baseEff);
+  dAiV.textContent=ai; dImV.textContent=fmt(imm,1)+"人";
+  const o=demoCalc(share,baseEff,ai,imm);
+  card("d-c1",fmt(o.L,2)+"人","頭数ではなく働いた量");
+  card("d-c2",fmt(o.Y,1)+"個","目標100個", o.Y>=99.95?"good":(o.Y<96?"bad":"warn"));
+  card("d-c3",fmt(o.heads,1)+"人","国内の人 "+HEAD+" ＋ 移民 "+fmt(imm,1));
+  card("d-c4",fmt(o.pp,2),"出発点 10.00", o.pp>=9.85?"good":(o.pp<9.2?"bad":"warn"));
+  // 그림 1 — 고령 비중과 유효노동
+  const c1=[],c2=[];
+  for(let s=0;s<=0.70001;s+=0.01){ c1.push([s*100, demoCalc(s,baseEff,0,0).L]); c2.push([s*100, demoCalc(s,baseEff,ai,imm).L]); }
+  plot(dG1,{x0:0,x1:70,y0:6,y1:14,xf:v=>fmt(v,0),yf:v=>fmt(v,0),
+    lines:[{p:c1,c:"#D85A30",d:"5 4",w:2},{p:c2,c:"#257de0"}],
+    marks:[{x:share*100,y:o.L,c:"#257de0",t:fmt(o.L,1)}],
+    notes:[{px:240,py:272,t:"高齢の割合（%）"},{px:6,py:12,t:"有効労働",a:"start"},
+           {px:434,py:12,t:"点線 ＝ 対策なし",c:"#D85A30",a:"end"}]});
+  // 그림 2 — 대책별 총산출과 1인당
+  const tot=[],per=[];
+  for(let v=0;v<=100;v+=2){
+    const useAi=imm<=0.05;                         // 이민이 0이면 AI 축, 아니면 이민 축
+    const q = useAi ? demoCalc(share,baseEff,v,0) : demoCalc(share,baseEff,ai,v/100*5);
+    tot.push([v,q.Y]); per.push([v,q.pp*10]);      // 1인당은 10배로 겹쳐 그린다
+  }
+  const axisName = imm<=0.05 ? "AI投資" : "移民の流入（最大5人まで）";
+  plot(dG2,{x0:0,x1:100,y0:80,y1:120,xf:v=>fmt(v,0),yf:v=>fmt(v,0),
+    lines:[{p:tot,c:"#257de0"},{p:per,c:"#7F77DD",d:"5 4"}],
+    marks:[{x:imm<=0.05?ai:imm/5*100,y:o.Y,c:"#257de0",r:4},
+           {x:imm<=0.05?ai:imm/5*100,y:o.pp*10,c:"#7F77DD",r:4}],
+    notes:[{px:240,py:272,t:axisName},{px:6,py:12,t:"産出",a:"start"},
+           {px:434,py:12,t:"実線 総産出 ・ 点線 一人当たり（×10）",c:"#8b949e",a:"end"}]});
+  // 대사
+  const lines=[];
+  if(o.Y>=99.95 && o.pp<9.6){
+    lines.push(["bot","総産出が100を超えました！ 目標達成です。"]);
+    lines.push(["sia","でも一人当たりは "+fmt(o.pp,2)+"です。出発点10.00より低いですね。"]);
+    lines.push(["fly","人を増やして総量を埋めたからね。一人が作る量はむしろ減ったんだ。"]);
+    lines.push(["doc","扶養の負担という面では、こちらが重要です。総量と一人当たりを一緒に見る必要があります。"]);
+  }else if(ai>=70 && imm<=0.05){
+    lines.push(["doc","AIは今いる人たちがこなす量を増やします。だから一人当たりも一緒に上がるんです。"]);
+    lines.push(["haru","一人当たりが "+fmt(o.pp,2)+"まで来ました。"]);
+    lines.push(["fly","代わりに総産出は100をかろうじて超えないね。頭数そのものが増えていないからね。"]);
+    lines.push(["bot","両方を一緒に使うとどうなるか試してごらん。"]);
+  }else if(share>=0.4 && ai<10 && imm<0.5){
+    lines.push(["haru","人は10人のままなのに、パンが "+fmt(o.Y,1)+"個に減りました。"]);
+    lines.push(["doc","頭数は同じでも、働いた量が減ったということです。これが11章の二つ目の経路です。"]);
+    lines.push(["fly","移民で頭数だけ埋めると、この部分は解決しないよ。"]);
+    lines.push(["bot","二つのバーを動かしてみてください。"]);
+  }else{
+    lines.push(["haru","有効労働 "+fmt(o.L,2)+"人、総産出 "+fmt(o.Y,1)+"個です。"]);
+    lines.push(["sia","一人当たりは "+fmt(o.pp,2)+"です。"]);
+    lines.push(["doc","二つの数字が同じ方向に動くか見てください。いつもそうとは限りません。"]);
+    lines.push(["fly","移民だけ上げてみて、次はAIだけ上げてみて。違う動き方をするよ。"]);
+  }
+  crew(dCrew, lines);
+  if(D.touched){
+    if(ai<=2 && imm>0.05 && o.Y>=99.95) D.m1=true;
+    if(D.m1 && ai<=2 && o.Y>=99.95 && o.pp<10) D.m2=true;
+    if(imm<=0.05 && o.pp>=9.85) D.m3=true;
+  }
+  mark("d-m1",D.m1); mark("d-m2",D.m2); mark("d-m3",D.m3);
+}
+
+/* ===================== ④ 자료실 ===================== */
+const X={touched:false, m1:false, m2:false, m3:false, m:1, hac:0};
+/* 불완전 베타 — t 분포 꼬리 확률을 구하는 데 쓴다 (Numerical Recipes 방식) */
+function lgamma(x){
+  const c=[76.18009172947146,-86.50532032941677,24.01409824083091,
+           -1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+  let y=x, t=x+5.5; t-=(x+0.5)*Math.log(t);
+  let s=1.000000000190015;
+  for(let j=0;j<6;j++) s+=c[j]/++y;
+  return -t+Math.log(2.5066282746310005*s/x);
+}
+function betacf(a,b,x){
+  const EPS=3e-12, FPMIN=1e-300;
+  let qab=a+b, qap=a+1, qam=a-1, c=1, d=1-qab*x/qap;
+  if(Math.abs(d)<FPMIN) d=FPMIN; d=1/d; let h=d;
+  for(let m=1;m<=300;m++){
+    const m2=2*m;
+    let aa=m*(b-m)*x/((qam+m2)*(a+m2));
+    d=1+aa*d; if(Math.abs(d)<FPMIN) d=FPMIN;
+    c=1+aa/c; if(Math.abs(c)<FPMIN) c=FPMIN;
+    d=1/d; h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));
+    d=1+aa*d; if(Math.abs(d)<FPMIN) d=FPMIN;
+    c=1+aa/c; if(Math.abs(c)<FPMIN) c=FPMIN;
+    d=1/d; const del=d*c; h*=del;
+    if(Math.abs(del-1)<EPS) break;
+  }
+  return h;
+}
+function betai(a,b,x){
+  if(x<=0) return 0; if(x>=1) return 1;
+  const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));
+  return x<(a+1)/(a+b+2) ? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b;
+}
+/* 자유도 df 인 t 분포에서 |T| > t 일 확률 */
+const tTail=(t,df)=> betai(df/2, 0.5, df/(df+t*t));
+/* 같은 값을 m 번 복제했을 때 표준오차가 줄어드는 비율 */
+const seRatio=(n,m)=> Math.sqrt((n-2)/(n*m-2));
+/* 참 관계가 0인데 '유의하다'고 할 확률. 보정하면 제자리로 돌아온다. */
+function falsePos(n,m,hac){ return hac ? tTail(1.96,n-2) : tTail(1.96*seRatio(n,m), n-2); }
+
+function dataTab(){
+  const n=+xN.value, m=X.m, hac=X.hac;
+  xNV.textContent=n+"個";
+  const rows=n*m, ratio=seRatio(n,m), fp=falsePos(n,m,hac);
+  card("x-c1",rows+"行","プログラムが数える数", m>1?"warn":"");
+  card("x-c2",n+"個","異なる値の数", m>1?"bad":"good");
+  card("x-c3",hac?"補正あり":"×"+fmt(ratio,3), hac?"隣り合う値が似ていることを考慮":fmt(1/ratio,2)+"倍に狭まる",
+       hac?"good":(m>1?"bad":""));
+  card("x-c4",fmt(fp*100,1)+"%","関係がないのにあると言う",
+       fp>0.3?"bad":(fp>0.12?"warn":"good"));
+  // 그림 1 — 복제 배수와 표준오차
+  const cur=[]; for(let mm=1;mm<=12;mm+=0.25) cur.push([mm, hac?1:seRatio(n,mm)]);
+  plot(xG1,{x0:1,x1:12,y0:0,y1:1.1,xf:v=>fmt(v,0),yf:v=>fmt(v,1),
+    lines:[{p:cur,c:hac?"#1D9E75":"#D85A30"}],
+    marks:[{x:m,y:hac?1:ratio,c:"#257de0",t:hac?"補正あり":"×"+fmt(ratio,2)}],
+    notes:[{px:240,py:272,t:"同じ値を何回複製したか"},{px:6,py:12,t:"標準誤差",a:"start"}]});
+  // 그림 2 — 주기별 거짓 양성률
+  plot(xG2,{x0:-0.5,x1:2.5,y0:0,y1:70,xticks:[0,1,2],xf:v=>["四半期","年","月"][v],yf:v=>fmt(v,0),
+    bars:[1,4,12].map((mm,i)=>({x:i,y:falsePos(n,mm,hac)*100,
+      c:(mm===m)?"#257de0":"#c9d1d9", t:fmt(falsePos(n,mm,hac)*100,0)+"%"})),
+    lines:[{p:[[-0.5,5],[2.5,5]],c:"#1D9E75",d:"5 4",w:2}],
+    notes:[{px:240,py:272,t:"周期をどこに合わせたか"},{px:6,py:12,t:"%",a:"start"},
+           {px:434,py:12,t:"緑の点線 ＝ 正常な5%",c:"#1D9E75",a:"end"}]});
+  // 대사
+  const lines=[];
+  if(!hac && m>=12){
+    lines.push(["bot","行が "+rows+"個もある！ p値もすごく小さい。確かな結果だね。"]);
+    lines.push(["sia","その "+rows+"個のうち、異なる値はいくつですか？"]);
+    lines.push(["fly",n+"個だけ。残りは "+(rows-n)+"個は複製で、関係がないのに "+fmt(fp*100,0)+"%で「ある」と言ってしまうんだ。"]);
+    lines.push(["docC","ここで喜んではいけません。観測値が本当にその数かを先に確かめてください。"]);
+  }else if(hac){
+    lines.push(["docC","補正を入れると、隣り合う値が似ていることを見込んで幅を取り直します。"]);
+    lines.push(["haru",fmt(fp*100,1)+"%に戻りました。正常な範囲ですね。"]);
+    lines.push(["fly","複製が何個あっても判定は揺れないんだよ。"]);
+    lines.push(["bot","さっきの小さなp値は何だったんだ…"]);
+  }else if(m===1){
+    lines.push(["docC","年の資料をそのまま使うと、行と観測値は同じです。偽陽性率も正常です。"]);
+    lines.push(["haru","ただし行は "+rows+"個だけです。"]);
+    lines.push(["fly","少なくとも嘘はつかないね。周期を増やしてみて、何が変わるか見てごらん。"]);
+    lines.push(["sia","増やせばよさそうに見えるのに、なぜだめなんですか？"]);
+  }else{
+    lines.push(["haru","四半期に増やすと、偽陽性率が "+fmt(fp*100,0)+"%になりました。"]);
+    lines.push(["fly","月に増やすと、さらにひどくなるよ。やってみて。"]);
+    lines.push(["docC","増やすほど悪くなります。増やした分だけ情報が増えたわけではないからです。"]);
+    lines.push(["bot","補正のボタンも押してみて。"]);
+  }
+  crew(xCrew, lines);
+  if(X.touched){
+    if(!hac && m>=12 && fp>0.5) X.m1=true;
+    if(X.m1 && hac && fp<0.08) X.m2=true;
+    if(!hac && n>=35 && m>=12 && fp>0.4) X.m3=true;
+  }
+  mark("x-m1",X.m1); mark("x-m2",X.m2); mark("x-m3",X.m3);
+}
+
+/* ===================== 묶기 ===================== */
+const $=id=>document.getElementById(id);
+const bSig=$("b-sig"),bAlp=$("b-alp"),bLab=$("b-lab"),bSigV=$("b-sig-v"),bAlpV=$("b-alp-v"),
+      bLabV=$("b-lab-v"),bG1=$("b-g1"),bG2=$("b-g2"),bCrew=$("b-crew");
+const cW=$("c-w"),cR=$("c-r"),cSig=$("c-sig"),cK=$("c-k"),cWV=$("c-w-v"),cRV=$("c-r-v"),
+      cSigV=$("c-sig-v"),cKV=$("c-k-v"),cG1=$("c-g1"),cG2=$("c-g2"),cCrew=$("c-crew");
+const dSh=$("d-sh"),dEf=$("d-ef"),dAi=$("d-ai"),dIm=$("d-im"),dShV=$("d-sh-v"),dEfV=$("d-ef-v"),
+      dAiV=$("d-ai-v"),dImV=$("d-im-v"),dG1=$("d-g1"),dG2=$("d-g2"),dCrew=$("d-crew");
+const xN=$("x-n"),xNV=$("x-n-v"),xG1=$("x-g1"),xG2=$("x-g2"),xCrew=$("x-crew");
+
+[[bSig,B],[bAlp,B],[bLab,B]].forEach(([el,st])=>el.addEventListener("input",()=>{st.touched=true;bakery();}));
+[[cW,Cs],[cR,Cs],[cSig,Cs],[cK,Cs]].forEach(([el,st])=>el.addEventListener("input",()=>{st.touched=true;costTab();}));
+[[dSh,D],[dEf,D],[dAi,D],[dIm,D]].forEach(([el,st])=>el.addEventListener("input",()=>{st.touched=true;demoTab();}));
+xN.addEventListener("input",()=>{X.touched=true;dataTab();});
+$("x-freq").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return;
+  X.m=+b.dataset.m; X.touched=true;
+  [...e.currentTarget.children].forEach(c=>c.setAttribute("aria-pressed", c===b));
+  dataTab();});
+$("x-hac").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return;
+  X.hac=+b.dataset.h; X.touched=true;
+  [...e.currentTarget.children].forEach(c=>c.setAttribute("aria-pressed", c===b));
+  dataTab();});
+
+const TABS=[["t-bakery","p-bakery","bakery"],["t-cost","p-cost","cost"],
+            ["t-demo","p-demo","demo"],["t-data","p-data","data"]];
+function show(name, push){
+  const hit=TABS.find(t=>t[2]===name)||TABS[0];
+  TABS.forEach(([tid,pid])=>{
+    const on = tid===hit[0];
+    $(tid).setAttribute("aria-selected", on);
+    $(pid).hidden = !on;
+  });
+  if(push && location.hash.slice(1)!==hit[2]) history.replaceState(null,"","#"+hit[2]);
+}
+TABS.forEach(([tid,,name])=>$(tid).addEventListener("click",()=>show(name,true)));
+addEventListener("hashchange",()=>show(location.hash.slice(1),false));
+
+bakery(); costTab(); demoTab(); dataTab();
+show(location.hash.slice(1)||"bakery", false);
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

@@ -1,0 +1,1399 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "dialogue.html", "en": "dialogue.en.html", "zh": "dialogue.zh.html", "ja": "dialogue.ja.html", "uz": "dialogue.uz.html", "ru": "dialogue.ru.html", "vi": "dialogue.vi.html"}, "cur": "en", "auto": true, "key": "aging_ai_labor_research_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Lab Conversations — Fewer Hands to Work</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="Sia, Moa, and Haru ask; AbaBot, the Fruit Fly Researcher, and the Doctor answer. Production functions and the elasticity of substitution, from the start, with small numbers.">
+<meta property="og:title" content="Research Lab Conversations — Fewer Hands to Work"><meta property="og:image" content="images/og.jpg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.eq{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:16px;line-height:1.9;text-align:center;max-width:760px;overflow-x:auto}
+.eq small{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.rest{border-left:4px solid #9fd3b5;background:#f6fbf8;margin:16px 0;padding:10px 16px;border-radius:0 8px 8px 0;max-width:760px}
+.rest b{font-size:14px}.rest p{margin:4px 0;font-size:14.5px}
+.ai h4{margin:10px 0 4px;font-size:15px}
+.qline{font-size:15px;color:var(--ink2);margin:18px 0 6px;font-weight:600}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Research Lab Conversations — Fewer Hands to Work">
+<meta name="dc.title" content="Research Lab Conversations — Fewer Hands to Work">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="When people shrink, labor demand falls">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="dialogue.html"><link rel="alternate" hreflang="en" href="dialogue.en.html"><link rel="alternate" hreflang="zh-CN" href="dialogue.zh.html"><link rel="alternate" hreflang="ja" href="dialogue.ja.html"><link rel="alternate" hreflang="uz" href="dialogue.uz.html"><link rel="alternate" hreflang="ru" href="dialogue.ru.html"><link rel="alternate" hreflang="vi" href="dialogue.vi.html"><link rel="alternate" hreflang="x-default" href="dialogue.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<header class="top"><div class="in"><b>Fewer hands to work</b><nav>
+<a href="index.html">Home</a><a href="textbook.html">Friendly Textbook</a><a href="dialogue.html" class="on">Lab Conversations</a>
+<a href="practice/index.html">Practice Workbook</a><a href="docs/research_protocol.md">Research Protocol</a></nav></div></header>
+
+<div class="wrap"><aside class="toc">
+<a class="part" href="#s1">Fewer Hands to Work — Lab Conversations</a>
+<a href="#s2">Who's Who</a>
+<a href="#s3">Ch. 0. Fewer hands to work</a>
+<a class="part" href="#s4">Part 1. The production function as a tool</a>
+<a href="#s5">Ch. 1. What is a production function?</a>
+<a href="#s6">Ch. 2. Can people and machines substitute?</a>
+<a href="#s7">Ch. 3. What Cobb-Douglas fixes in advance</a>
+<a href="#s8">Ch. 4. Reading the CES function</a>
+<a href="#s9">Ch. 5. The elasticity of substitution — what one number says</a>
+<a class="part" href="#s10">Part 2. How headcount comes out</a>
+<a href="#s11">Ch. 6. What the firm decides</a>
+<a href="#s12">Ch. 7. Constrained optimization</a>
+<a href="#s13">Ch. 8. Finding the optimal input mix</a>
+<a href="#s14">Ch. 9. Completing the labor demand function</a>
+<a href="#s15">Ch. 10. When wages rise 1%</a>
+<a class="part" href="#s16">Part 3. Adding aging, AI, and immigration</a>
+<a href="#s17">Ch. 11. Why aging lowers productivity</a>
+<a href="#s18">Ch. 12. Is AI a substitute or a complement?</a>
+<a href="#s19">Ch. 13. Aging pushes toward AI</a>
+<a href="#s20">Ch. 14. Treating immigration as the same labor?</a>
+<a href="#s21">Ch. 15. The problems when you add a fourth input</a>
+<a class="part" href="#s22">Part 4. Where the numbers come from</a>
+<a href="#s23">Ch. 16. What should we measure?</a>
+<a href="#s24">Ch. 17. Getting data from the Bank of Korea</a>
+<a href="#s25">Ch. 18. Matching data with different frequencies</a>
+<a href="#s26">Ch. 19. Why 195 rows aren't 195 pieces of information</a>
+<a href="#s27">Ch. 20. How do we estimate?</a>
+<a class="part" href="#s28">The road we've taken</a>
+<a class="part" href="practice/index.html">Final chapter · Practice Workbook</a>
+</aside><main>
+
+<figure class="cover"><img src="images/cover.webp" alt="A bright lab. On the whiteboard, human figures descend from the upper left and connect to robotic-arm icons along a gentle curve. AbaBot lifts one human figure, the Fruit Fly Researcher points at the bent part of the curve, Haru places one more machine icon, and the Doctor watches with arms crossed." width="1600" height="900"></figure>
+
+<section class="hero"><div class="eyebrow">Fewer Hands to Work · Lab Conversations</div>
+<h1>Lab Conversations</h1>
+<p>Sia, Moa, and Haru ask; AbaBot, the Fruit Fly Researcher, and the Doctor answer. Same chapter numbers and same numbers as the textbook.</p></section>
+
+<section class="three"><h2>For first-time visitors — this page in three lines</h2><ol>
+<li><b>What</b>: How much can machines and AI make up when people are fewer? We weigh it with one tool, the production function.</li>
+<li><b>Why it matters</b>: Western AI debates worry about unemployment, but Korea lacks people to work at all. The question points the other way.</li>
+<li><b>At work</b>: When someone asks "We bought AI, so can we cut headcount?" you learn to answer with one number, not a feeling.</li></ol>
+<p class="free">You don't need code or formulas. Every explanation first shows small numbers like 100 breads and 10 workers. Abbreviations: CES = Constant Elasticity of Substitution (a production function with constant substitutability), GDP = gross domestic product.</p></section>
+
+<div class="cast">
+<div><b><img class="av" src="images/chars/sia_E13.webp" alt="Sia" width="48" height="48" style="border-color:#D4537E">Sia</b>asks "why do we need this?"</div>
+<div><b><img class="av" src="images/chars/moa_E13.webp" alt="Moa" width="48" height="48" style="border-color:#7F77DD">Moa</b>checks terms and definitions</div>
+<div><b><img class="av" src="images/chars/haru_E13.webp" alt="Haru" width="48" height="48" style="border-color:#1D9E75">Haru</b>checks numbers and steps</div>
+<div><b><img class="av" src="images/chars/jupanbot_E13.webp" alt="AbaBot" width="48" height="48" style="border-color:#378ADD">AbaBot</b>calculations and tables</div>
+<div><b><img class="av" src="images/chars/fruitfly_E13.webp" alt="Fruit Fly" width="48" height="48" style="border-color:#D85A30">Fruit Fly Researcher</b>doubts and counterexamples</div>
+<div><b><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="48" height="48" style="border-color:#444444">Doctor</b>summaries and term standards</div>
+<div><b><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="48" height="48" style="border-color:#878787">X1</b>calculation</div>
+<div><b><img class="av" src="images/chars/x2_E13.webp" alt="X2" width="48" height="48" style="border-color:#878787">X2</b>charts</div>
+<div><b><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="48" height="48" style="border-color:#878787">X3</b>records</div>
+</div>
+
+<h1 id="s1">Fewer Hands to Work — Lab Conversations</h1>
+
+<h2 id="s2">Who's Who</h2>
+<table><thead><tr><th>Name</th><th>Role</th></tr></thead><tbody>
+<tr><td>Sia</td><td>Questioner. Asks "why do we need this?"</td></tr>
+<tr><td>Moa</td><td>Questioner. Checks terms and definitions closely</td></tr>
+<tr><td>Haru</td><td>Questioner. Checks numbers and steps directly</td></tr>
+<tr><td>AbaBot</td><td>Answerer. Answers with calculations and tables. Sometimes jumps to conclusions too fast</td></tr>
+<tr><td>Fruit Fly</td><td>Answerer. Doubts and raises counterexamples</td></tr>
+<tr><td>Doctor</td><td>Answerer. Sets term standards and organizes interpretation</td></tr>
+<tr><td>X1·X2·X3</td><td>Support. Handles calculations, charts, and records</td></tr>
+</tbody></table>
+<p>The numbers in this conversation are values made up for explanation. Measuring with real Korean data is covered in Part 4.</p>
+
+<hr>
+<span id="ch0" class="anc"></span>
+<h2 id="s3">Ch. 0. Fewer hands to work <a class="alt" href="textbook.html#ch0">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Doctor, in the news I hear both "AI takes jobs" and "there aren't enough workers." Are both right?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Both are said, but the worries point in opposite directions. In Korea, the population aged 15 to 64 is called the working-age population; it peaked in 2019 and has been shrinking since.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>What exactly is the working-age population? Is it the number of people actually working?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>No, it's the population of working age, not those actually working. Those who actually work are counted separately, and that number is called employment. It's better not to mix the two.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>In a table, it splits like this.</p></div></div>
+
+<table><thead><tr><th></th><th>The worry</th><th>The question</th></tr></thead><tbody>
+<tr><td>Common AI debate</td><td>When there are too many people</td><td>How many jobs will be taken?</td></tr>
+<tr><td>Korea's situation</td><td>When there aren't enough people</td><td>Can we make up the shortfall?</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>So we can't just import foreign research as is?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Not as is. The question is reversed, so importing the answer gets it wrong. We have to measure again with our own data.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>But how do you measure "can make up / can't"? People probably disagree.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>That's what this book aims to do. If you argue by feel, it never ends, so we aim for one number. The order is this.</p></div></div>
+
+<ol>
+<li>Write an equation where inputs of people and machines give output (Ch. 1–4)</li>
+<li>From that equation, extract one number for "how easily they substitute" (Ch. 5)</li>
+<li>Calculate how many people a firm actually uses (Ch. 6–10)</li>
+<li>Put aging, AI, and immigration into the equation (Ch. 11–15)</li>
+<li>Measure that number with Korean data (Ch. 16–20)</li>
+</ol>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>By the end of Part 1 you have one number in hand. With it, the question "can we cut people?" gets an answer. We'll go slowly.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>Can the worry that AI eliminates jobs and the worry that there aren't enough workers be handled with the same policy?</p>
+<details class="ans"><summary>Answer</summary><p>Not with the same policy. When people are in surplus, protecting jobs is urgent; when people are short, raising productivity is urgent. Still, both worries can show up at once across industries within one country. So you can't look at one overall average; you have to see which industry and which period the figure is for.</p></details>
+
+<h1 id="s4">Part 1. The production function as a tool</h1>
+<blockquote><p>Summary: <strong>Ch. 0 the question</strong> → Part 1 choosing a tool → Part 2 finding headcount → Part 3 adding three things → Part 4 measuring numbers</p></blockquote>
+<figure class="scene"><img src="images/part1_bakery.webp" alt="On the lab workbench, wooden person figures stand in a row beside machine models, arrows, and a tray of bread. Haru lifts one figure, leaving a dotted gap in the row; the Fruit Fly Researcher points at the machines, and AbaBot holds an abacus beside the bread tray." width="1200" height="675" loading="lazy"></figure>
+
+<hr>
+<span id="ch1" class="anc"></span>
+<h2 id="s5">Ch. 1. What is a production function? <a class="alt" href="textbook.html#ch1">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>You said we'd write an equation. What does the equation write?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Take a bread factory. Put in 10 workers and 5 machines, and it makes 100 loaves a day.</p></div></div>
+
+<table><thead><tr><th>Inputs</th><th>How many</th></tr></thead><tbody>
+<tr><td>Workers</td><td>10</td></tr>
+<tr><td>Machines</td><td>5</td></tr>
+<tr><td>Bread out</td><td>100</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Let's fix terms first. What goes in is called inputs; what comes out is output. Each input item like people or machines is called a factor of production.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>If I cut workers to 9, bread output would come out below 100, right?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Right. The production function is the equation that records "what happens when you change this." It's an equation where worker count and machine count go in and output comes out.</p></div></div>
+
+<div class="eq">Output = (some expression determined by worker count and machine count)
+<small>We haven't fixed its concrete shape yet. We decide that in Ch. 2–4.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Do we really have to write such an equation? Can't we just say "fill it with machines"?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Then you can't get out of this kind of conversation. "Machines can fill it" / "If that worked, they'd have done it already." Neither has any basis.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>With an equation you can answer "how many machines are needed when one worker leaves" with a number. Whether that answer is 0.5 machines or 5 decides the policy.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Noted. At this stage I left out things like material costs and factory location.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Right, we're simplifying here. A production function isn't a copy of the factory; it extracts only the input-output relationship.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>In this factory, if I keep 10 workers and double machines from 5 to 10, does bread go from 100 to 200?</p>
+<details class="ans"><summary>Answer</summary><p>Usually not. Even if machines double, the people running them are the same. Often adding just one side doesn't raise output by the same amount. How the equation captures this property is covered in Ch. 4.</p></details>
+
+<hr>
+<span id="ch2" class="anc"></span>
+<h2 id="s6">Ch. 2. Can people and machines substitute? <a class="alt" href="textbook.html#ch2">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>You said there's a question to answer before settling the shape of the equation. What is it?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Whether people and machines are substitutable. To keep 100 loaves while cutting workers from 10 to 9, how many machines must you add?</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>One less worker, so about half a machine?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>It differs by factory. I compared three.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>Illustrative made-up numbers.</p></div></div>
+
+<table><thead><tr><th>Factory</th><th>Machines needed with 9 workers</th><th>Situation</th></tr></thead><tbody>
+<tr><td>Factory A</td><td>5.2</td><td>Gets made up with a slight machine increase</td></tr>
+<tr><td>Factory B</td><td>6.5</td><td>Must add a lot before it's made up</td></tr>
+<tr><td>Factory C</td><td>Can't be made up</td><td>No matter how many machines you add, some work needs people</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>All three factories differ. How do you write that difference down?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>If you connect the combinations that make 100 loaves, you get a curve. The curve on the cover is that. How much it bends is what makes the difference.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x2_E13.webp" alt="X2" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X2</div><p>Look at the cover: there are three curves — flat, middle, and sharply bent.</p></div></div>
+
+<ul>
+<li>If the curve is <strong>flat</strong>: cut people slightly and add machines slightly, and it's made up. Substitution is easy.</li>
+<li>If the curve is <strong>sharply bent</strong>: cut people even slightly and you must add many machines. Substitution is hard.</li>
+</ul>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Why is this so important?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Because aging policy splits right here.</p></div></div>
+
+<table><thead><tr><th>Substitution is</th><th>When people fall</th><th>What must be done?</th></tr></thead><tbody>
+<tr><td>Easy</td><td>Largely made up with machine and AI investment</td><td>Investment support, promote automation</td></tr>
+<tr><td>Hard</td><td>Investment alone won't make it up</td><td>Also increase people (immigration, extend careers)</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>One point: hard-to-substitute factories aren't bad factories. It may just mean many jobs need human judgment.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>Between nursing work in a hospital and carrying goods in a warehouse, which is easier to substitute people with machines?</p>
+<details class="ans"><summary>Answer</summary><p>Generally the warehouse is easier. Moving goods is relatively easy to do with machines. Nursing includes assessing and judging patient condition, which is much harder to replace. Still, within nursing, tasks like record-keeping are easier to replace. So looking at the task level rather than the industry level is what Part 3 covers.</p></details>
+
+<hr>
+<span id="ch3" class="anc"></span>
+<h2 id="s7">Ch. 3. What Cobb-Douglas fixes in advance <a class="alt" href="textbook.html#ch3">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Then why not just look at the equation that captures the bend? Why start with another one?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>If you first see what the most widely used equation fixes in advance, it becomes clear why the next one is needed. It's called Cobb-Douglas.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>That one. It's everywhere in textbooks and practice, and the calculation is clean.</p></div></div>
+
+<div class="eq">Y = A · L<sup>α</sup> · K<sup>1−α</sup>
+<small>Cobb-Douglas production function. With α = 0.6, the exponents are 0.6 and 0.4.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>There are five symbols. Please explain each.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>In school math, it's the rule of exponents. Like 2³ = 8: multiply the base by itself exponent times. Even with a decimal exponent like 0.6, the rule is the same. The symbols are these.</p></div></div>
+
+<table><thead><tr><th>Symbol</th><th>How to read</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Y</td><td>Y (why)</td><td>Output</td></tr>
+<tr><td>A</td><td>A (ay)</td><td>Technology level. How much you make with the same inputs</td></tr>
+<tr><td>L</td><td>L (el)</td><td>Number of workers</td></tr>
+<tr><td>K</td><td>K (kay)</td><td>Number of machines</td></tr>
+<tr><td>α</td><td>α (alpha)</td><td>Share of production attributable to workers, between 0 and 1</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>알파가 0.6이면 사람 쪽이 6할이라는 거군요. 말로 풀면 사람 수를 0.6제곱하고 기계 대수를 0.4제곱해서 곱한다, 맞죠?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Exactly. Multiply by the technology level A and you get output.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>But where in this equation is "how much it bends"? I don't see it.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Good catch. It's not there. The equation has no slot for it. Changing α changes the weight of people and machines, but the bending always stays at one fixed value.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>What fixed value is it?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>I'll explain its name in Ch. 5. For now, just carry "it's fixed at one value."</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>The problem is the three factories A, B, C have different properties, but this equation can't express that difference. It treats a semiconductor plant and a nursing home as having the same properties.</p></div></div>
+
+<div class="ai"><h4>AI judgment corner</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>But I ran it with Cobb-Douglas and it fit well. Let's just use this.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Fitting well and setting it up correctly are different. What you wanted to measure was "how much it bends," and that equation fixed it before you could measure it.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>If you only look at the fit score a program gives, you miss this. When you get a result, first ask "what did this equation fix in advance?"</p></div></div>
+</div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Cobb-Douglas isn't a wrong equation. It's still widely used for questions where you don't need to measure bending. It just doesn't fit our question, because what we want to measure is exactly that fixed slot.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>In Cobb-Douglas, if I change α from 0.6 to 0.7, what changes?</p>
+<details class="ans"><summary>Answer</summary><p>The weight of people grows, so output responds more sharply to changes in worker count. But the property of "how many machines can replace one worker" doesn't change. α adjusts the weight; it doesn't adjust how easily they substitute.</p></details>
+
+<hr>
+<span id="ch4" class="anc"></span>
+<h2 id="s8">Ch. 4. Reading the CES function <a class="alt" href="textbook.html#ch4">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>So what does an equation that captures the bend look like?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>It puts that degree into the equation as a single symbol. Which number goes into that symbol changes the curve's shape, and you determine its value from data. It's the CES production function.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>What does CES mean?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Constant Elasticity of Substitution — a production function where the degree of substitutability stays constant. "Constant" means the degree doesn't change as output rises or falls; it doesn't mean every factory is the same.</p></div></div>
+
+<div class="eq">Y = A · [ α · L<sup>−ρ</sup> + (1−α) · K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>CES production function. Which number goes into ρ changes the curve's shape.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>There's a minus sign on the exponent. How do I read that?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>In school math, it's a negative exponent. Like 2<sup>−1</sup> = 1/2: with a minus sign on the exponent, you get the reciprocal. 10<sup>−0.5</sup> is 1 divided by the square root of 10, which is 0.316.</p></div></div>
+
+<table><thead><tr><th>Symbol</th><th>How to read</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>L<sup>−ρ</sup></td><td>L to the negative rho</td><td>Reciprocal of the number of workers raised to rho</td></tr>
+<tr><td>ρ</td><td>rho</td><td>How hard substitution is. Larger means harder</td></tr>
+<tr><td>α</td><td>α (alpha)</td><td>Share of workers</td></tr>
+<tr><td>[ ]<sup>−1/ρ</sup></td><td>Bracket, minus one divided by rho</td><td>The place that returns the sum inside to the original unit</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Rho appears in three places, all the same rho, right? Yes, got it. I want to plug in numbers.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Here's what I set. Alpha 0.6, rho 0.5, and A is 13.588, calibrated so that 10 workers and 5 machines give exactly 100 loaves.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>Writing the calculation steps.</p></div></div>
+
+<ol>
+<li>10<sup>−0.5</sup> = 0.3162 → multiply by 0.6 gives 0.1897</li>
+<li>5<sup>−0.5</sup> = 0.4472 → multiply by 0.4 gives 0.1789</li>
+<li>Adding the two gives 0.3686</li>
+<li>Raise 0.3686 to the −2 power (−1/0.5 = −2) gives 7.360</li>
+<li>Multiply by 13.588 to get <strong>100.0</strong></li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>We got 100 loaves. Now let's cut one worker.</p></div></div>
+
+<table><thead><tr><th>Workers</th><th>Machines</th><th>Bread</th></tr></thead><tbody>
+<tr><td>10</td><td>5</td><td>100.0</td></tr>
+<tr><td>9 workers</td><td>5</td><td>94.7</td></tr>
+<tr><td>8 workers</td><td>5</td><td>88.9</td></tr>
+<tr><td><b>9 workers</b></td><td><b>5.63 machines</b></td><td><b>100.0 loaves</b> ← made up by adding machines</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>So one worker swapped for 0.63 machines. Doesn't that answer it?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>No. That 0.63 came from setting rho to 0.5. Put a different rho in and you get a different value.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>So the next questions are two: what number should rho actually take, and how should we read that number? Ch. 5 covers it.</p></div></div>
+
+<div class="rest"><b>It's fine to pause here</b>
+<p>Everyone stares a while at an equation with a minus sign in the exponent. At this stage you don't need to memorize the equation; you just need to grasp that <b>one symbol, rho, determines the curve's shape</b>. Carry just that into Ch. 5.</p>
+</div>
+
+<div class="qline">Check question</div>
+<p>In the table above, when workers go from 10 to 9, bread drops by 5.3 (100.0 → 94.7). From 9 to 8, it drops by 5.8 (94.7 → 88.9). Why does the later drop cost more?</p>
+<details class="ans"><summary>Answer</summary><p>Because as workers get fewer, each remaining worker carries a bigger share. Machines stay at 5, so as workers drop, the one left carries more and more. So the same single person leaving hits harder further along. The production function captures this property.</p></details>
+
+<hr>
+<span id="ch5" class="anc"></span>
+<h2 id="s9">Ch. 5. The elasticity of substitution — what one number says <a class="alt" href="textbook.html#ch5">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Even hearing rho is 0.5, I can't tell if it's big or small.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>That's right, it isn't readable at a glance. Rho is a slot placed to make the equation easy to write, not a form whose meaning you can read directly. So we convert it once.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Convert it into what?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Into a number whose meaning reads out directly: "if the factor price ratio changes 1%, by what percent does the input ratio change?" That number is the elasticity of substitution, written σ.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>What is the factor price ratio? I haven't heard that term.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>The value of employing one worker is wage w; the value of one machine is capital cost r. Dividing them gives the factor price ratio: how many times the cost of one worker is compared to one machine.</p></div></div>
+
+<table><thead><tr><th>Symbol</th><th>How to read</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>w</td><td>w</td><td>Wage. The price of one worker</td></tr>
+<tr><td>r</td><td>r</td><td>Capital cost. The price of one machine</td></tr>
+<tr><td>w/r</td><td>w divided by r</td><td>Factor price ratio</td></tr>
+<tr><td>K/L</td><td>K divided by L</td><td>Input ratio. How many machines per worker</td></tr>
+<tr><td>σ</td><td>sigma</td><td>Elasticity of substitution</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>When the worker's price gets pricier, firms naturally add machines. Sigma tells how much they add.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Exactly. The formula for sigma from rho is simple.</p></div></div>
+
+<div class="eq">σ = 1 / (1 + ρ)
+<small>With ρ = 0.5, σ = 1/1.5 = 0.667.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>I want to check that's really how it reads. Show me numbers.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>I raised the factor price ratio from 3 to 3.3, a 10% rise. Let's vary sigma across three values.</p></div></div>
+
+<table><thead><tr><th>σ</th><th>Initial input ratio</th><th>After a 10% rise</th><th>Change</th></tr></thead><tbody>
+<tr><td>0.667</td><td>1.587</td><td>1.692</td><td>+6.6%</td></tr>
+<tr><td>1.0</td><td>2.000</td><td>2.200</td><td>+10.0%</td></tr>
+<tr><td>1.5</td><td>2.828</td><td>3.263</td><td>+15.4%</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>It's nearly equal to 10% times sigma. Times 0.667 gives 6.67%, the table says 6.6%. Times 1.5 gives 15%, the table says 15.4%.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>That's how to read it. With a big move like 10%, it diverges a bit in the first decimal place; with a small move like 1%, it matches almost exactly.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>So a sigma above 1 is good and below is bad?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>It's not good or bad; it's a property. Read it in three ranges.</p></div></div>
+
+<table><thead><tr><th>σ</th><th>Meaning</th><th>When people fall</th></tr></thead><tbody>
+<tr><td>σ &gt; 1</td><td>Easy to substitute (substitutes)</td><td>Largely made up with machine and AI investment</td></tr>
+<tr><td>σ = 1</td><td>Same as Cobb-Douglas</td><td>The situation of the equation in Ch. 3</td></tr>
+<tr><td>σ &lt; 1</td><td>Hard to substitute (complements)</td><td>Investment alone won't make it up</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>So sigma is the value Cobb-Douglas fixed at one in Ch. 3.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Right. Cobb-Douglas always sets sigma to 1. CES leaves that slot open and asks the data.</p></div></div>
+
+<div class="ai"><h4>AI judgment corner</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>I estimated sigma at 1.2. It's above 1, so even if we cut workers, machines will make it up. Let's cut headcount.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>What period and which industry is that 1.2 for?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>If it's a single average, the differences across industries are all lumped together. From that figure alone you can't tell whether your company is near the average or on the outside.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>When you get a sigma, ask three things: what period, what range, and how many observations it's based on. Why the third matters is covered in Ch. 19.</p></div></div>
+</div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>How would a company use this?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>When asking "how many jobs can automation investment cut?", the question is really asking about sigma. Estimating sigma by task lets you set the order of investment: automate tasks with high sigma first, and keep people on tasks with low sigma.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>But so far we've only looked at people and machines. We haven't looked at which kind of person or which kind of machine. Part 3 adds factors.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>A certain industry's sigma is estimated at 0.4. If wages rise in this industry, what will firms do?</p>
+<details class="ans"><summary>Answer</summary><p>With sigma at 0.4, substitution is hard. Even if wages rise 10%, the shift toward machines is only about 4%. Since machines are hard to use, the firm absorbs much of the cost increase. It goes toward raising prices, cutting output, or saving costs elsewhere. Swapping workers for machines doesn't help much.</p></details>
+
+<h1 id="s10">Part 2. How headcount comes out</h1>
+<blockquote><p>Summary: Ch. 0 the question → Part 1 choosing a tool → <strong>Part 2 finding headcount</strong> → Part 3 adding three things → Part 4 measuring numbers</p></blockquote>
+<figure class="scene"><img src="images/part2_cost.webp" alt="On the whiteboard, a U-shaped curve goes down then back up, with a small dot at the lowest point. The Doctor points at the dot with a pointer. On a scale in front, three human figures sit on one side and two machines on the other, all with blank price tags. Sia lifts one figure while Moa sets a machine down." width="1200" height="675" loading="lazy"></figure>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>We've finished Part 1. So now we can directly see how many people are used?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Not yet. So far we know which combinations are possible, but not which one to pick. In Part 2 costs come in. Once you know the price of a worker and the price of a machine, it gets decided.</p></div></div>
+
+<hr>
+<span id="ch6" class="anc"></span>
+<h2 id="s11">Ch. 6. What the firm decides <a class="alt" href="textbook.html#ch6">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>You said several combinations make 100 loaves. How does the factory pick among them?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>You have to attach prices. Say one worker costs 200,000 won a month and one machine costs 100,000 won. I calculated the cost of every combination.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>Illustrative made-up values.</p></div></div>
+
+<table><thead><tr><th>Workers</th><th>Machines</th><th>Cost</th></tr></thead><tbody>
+<tr><td>19.0 workers</td><td>3 machines</td><td>4.098 million won</td></tr>
+<tr><td>12.7 workers</td><td>4 machines</td><td>2.932 million won</td></tr>
+<tr><td>10.0 workers</td><td>5</td><td>2.500 million won</td></tr>
+<tr><td>8.5 workers</td><td>6 machines</td><td>2.308 million won</td></tr>
+<tr><td>7.6 workers</td><td>7 machines</td><td>2.223 million won</td></tr>
+<tr><td><b>6.8 workers</b></td><td><b>8.3 machines</b></td><td><b>2.194 million won</b> ← lowest</td></tr>
+<tr><td>6.5 workers</td><td>9 machines</td><td>2.201 million won</td></tr>
+<tr><td>6.1 workers</td><td>10 machines</td><td>2.228 million won</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Wait. The third row is 10 workers and 5 machines, the combination we've been using since Part 1. It's 2.5 million won, but below there's 2.194 million won.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Good catch. The combination from Part 1 does make 100 loaves, but it wasn't the cheapest way. In Part 1 we only asked "can we make it?" and didn't ask "at what cost?"</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>That's why Part 2 is needed. To make the same 100 loaves, choose the combination with the lowest cost. This is called cost minimization.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Why only cost? Selling more matters too.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Because output is already fixed. If you've decided to sell 100 loaves, revenue is fixed. Then lowering cost is how you raise profit.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>But why does cost go back up after falling? If machines are cheap, why not keep adding them?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Up to 8 machines, it's a gain because you're swapping expensive workers for cheap machines. But by then you're already below 7 workers. To cut one more worker, you'd have to add a huge number of machines.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>That's the property we saw in the Ch. 4 check question. The fewer workers, the bigger the share each remaining one carries.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Then we can just make a table and get the answer.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>And if the prices change? You'd have to redo the table. In Part 3 there will be four factors — will you still use a table then?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>We need a method that finds it with an equation, not a table. We look at that in Ch. 7.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>If the price of machines drops from 100,000 won to 50,000 won, which way does the cheapest combination move?</p>
+<details class="ans"><summary>Answer</summary><p>It moves toward using more machines and fewer people. Since machines have become cheaper, adding machines becomes advantageous. How much it moves is set by σ in Chapter 5: a large σ means a large shift, a small σ means only a small one.</p></details>
+
+<hr>
+<span id="ch7" class="anc"></span>
+<h2 id="s12">Chapter 7. Constrained optimization <a class="alt" href="textbook.html#ch7">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>You said we minimize cost. Isn't zero people and zero machines the best? Cost would be zero won.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Then bread is also zero. That's the problem of this chapter: one thing to minimize (cost), one thing to keep (100 loaves of bread). We have to handle both together.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>How do we handle both together?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>We put the thing we must keep into the equation. Then it becomes one minimization problem. This is called the Lagrange multiplier method. The number we multiply by when putting the constraint into the equation is called the multiplier, written λ (lambda).</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>What does the number λ mean? It doesn't seem to be people or machines.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>It is how much more cost it takes to make one more loaf of bread. For now we leave it unknown, and in the next chapter it disappears.</p></div></div>
+
+<table><thead><tr><th>Symbol</th><th>How to read</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>wL</td><td>w L</td><td>Money spent on people (wage × number of people)</td></tr>
+<tr><td>rK</td><td>r K</td><td>Money spent on machines (capital cost × number of machines)</td></tr>
+<tr><td>λ</td><td>λ (lambda)</td><td>Extra cost to make one more loaf of bread</td></tr>
+<tr><td>ℒ</td><td>L (el)</td><td>An equation combining cost and the constraint</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Good that it disappears later. So we don't need to know the value of λ?</p></div></div>
+
+<div class="eq">ℒ = wL + rK + λ · [ 100 − (production function) ]
+<small>The bracket is "target loaves − loaves actually produced." It becomes 0 when they match exactly.</small></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>How do we find the point where this equation is smallest?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Look at the slope. In the table from Chapter 6, cost went down and then up. The turning point is the bottom.</p></div></div>
+
+<div class="rest"><b>30-second review — slope of the tangent</b>
+<p>If you change a value slightly and see how much the result changes, that rate is called the slope. A positive slope means it goes up, a negative slope means it goes down.</p>
+<p>At the lowest point the slope is 0. Going further goes up, and going less also goes up, so that spot is the bottom.</p>
+</div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>A point where changing the number of people barely changes ℒ, and changing the number of machines also barely changes it. The point that satisfies both conditions at once is the answer. These two conditions are called the first-order conditions.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>So the constraint is gone?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Not removed, but moved into the equation. After solving, the constraint still holds.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>If we don't include the constraint and just minimize cost, what is the answer?</p>
+<details class="ans"><summary>Answer</summary><p>Zero people and zero machines. Cost is zero, so it's the smallest. But bread is also zero, so it's useless. That is why the constraint is needed.</p></details>
+
+<hr>
+<span id="ch8" class="anc"></span>
+<h2 id="s13">Chapter 8. Finding the optimal input ratio <a class="alt" href="textbook.html#ch8">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>You said we got two conditions. What do we do with them?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>The two conditions look like this. Both contain λ.</p></div></div>
+
+<div class="eq">People side: w = λ × (extra bread from one more person)<br>
+Machine side: r = λ × (extra bread from one more machine)</div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Both have λ... if we divide them, it cancels?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Exactly. It cancels top and bottom. That's the thing I said disappears in Chapter 7.</p></div></div>
+
+<div class="eq">w / r = (extra bread from one person) / (extra bread from one machine)
+<small>Ratio of prices = ratio of effects. This is the condition for the optimum.</small></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>What does that mean?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>If a person costs twice as much as a machine, then one person must add twice as much bread as one machine for it to be worth hiring. Otherwise it's better to cut people and add machines.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Now we put in the CES production function and simplify, and it becomes this.</p></div></div>
+
+<div class="eq">w / r = [ α / (1−α) ] · (K/L)<sup>1/σ</sup></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>We want K/L, so we just flip it.</p></div></div>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup>
+<small>The optimal input ratio: how many machines per person is cheapest.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Wait, σ is in the exponent here. So in Chapter 5 when σ was the response to the factor price ratio, this is what it meant.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Exactly. w/r sits in the σ-th power, so it reads that way. Let's plug in numbers.</p></div></div>
+
+<ol>
+<li>(1−α)/α = 0.4/0.6 = 0.6667</li>
+<li>w/r = 20/10 = 2</li>
+<li>Multiply the two: 1.3333</li>
+<li>1.3333 to the 0.667 power is <strong>1.2114</strong></li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>In the Chapter 6 table the cheapest was 6.83 people and 8.28 machines. Let me divide: 8.28 ÷ 6.83 = 1.2114. Same!</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>We got it without making a table. If the values change, just plug them into the equation again.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>So now we know how many people?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Not yet. This is a ratio. 6.83 people with 8.28 machines has a ratio of 1.21, and 68.3 people with 82.8 machines also has a ratio of 1.21. The size is not yet determined.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>What happens if σ is 0 in this equation?</p>
+<details class="ans"><summary>Answer</summary><p>Any number to the power 0 is 1, so K/L is always 1. No matter how the values change, the input ratio doesn't move. That's the case where people and machines can only be used in a fixed proportion. The 'da' factory in Chapter 2 is close to this.</p></details>
+
+<hr>
+<span id="ch9" class="anc"></span>
+<h2 id="s14">Chapter 9. Completing the labor demand function <a class="alt" href="textbook.html#ch9">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>If the ratio alone doesn't determine the size, what else do we need?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>There's one condition we haven't used yet: the constraint we put into the equation in Chapter 7, "make 100 loaves of bread." Using the ratio together with this constraint pins down the size.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>The equation got long. Can we look at it in chunks?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>It's a product of three chunks. How much is produced, how expensive people are, and an adjustment value that looks at both together.</p></div></div>
+
+<table><thead><tr><th>chunk</th><th>Meaning</th><th>grows</th></tr></thead><tbody>
+<tr><td>Y/A</td><td>production divided by technology</td><td>more people are needed</td></tr>
+<tr><td>w<sup>−σ</sup></td><td>a value that gets smaller as wages get more expensive</td><td>people are used less</td></tr>
+<tr><td>[ … ]<sup>σ/(1−σ)</sup></td><td>an adjustment value looking at both together</td><td>sets the overall size</td></tr>
+</tbody></table>
+
+<div class="eq">L = (Y/A) · α<sup>σ</sup> · w<sup>−σ</sup> · [ α<sup>σ</sup>·w<sup>1−σ</sup> + (1−α)<sup>σ</sup>·r<sup>1−σ</sup> ]<sup>σ/(1−σ)</sup>
+<small>Conditional labor demand function. "Conditional" means the output is fixed.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Wages appear with a minus sign in the exponent, so they shrink as wages rise. Let me plug in numbers.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>100 loaves, wage 200,000 won, machine 100,000 won. Plugging in gives 6.83 people.</p></div></div>
+
+<table><thead><tr><th>Method used</th><th>Number of workers</th></tr></thead><tbody>
+<tr><td>Chapter 6 — compare combinations one by one</td><td>6.83 people</td></tr>
+<tr><td>Chapter 9 — plug values into the formula and compute directly</td><td>6.83 people</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>The same answer!</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>We record it. The formula in the original source was changed.</p></div></div>
+
+<div class="rest"><b>We change the formula from the original source</b>
+<p>The November 2026 edition of the research procedure document on which this commentary is based wrote this formula differently. One exponent and one coefficient were wrong, and a term at the end was duplicated.</p>
+<p>This commentary uses the formula corrected by re-deriving it. We checked it two ways: ① solving again from Lagrange and seeing if the same formula comes out, ② computing the Chapter 6 table entries one by one and checking they match the formula's values. Details are in note N8 of the procedure document.</p>
+</div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>What are the things that determine the number of people in this formula?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Three: how much is produced, what the technology level is, and how the values of people and machines relate. Whether aging, AI, and immigration enter through these three is the story of Part 3.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>If we decide to make 200 loaves instead of 100, how many people do we need?</p>
+<details class="ans"><summary>Answer</summary><p>Exactly 13.66, which is exactly double. Because Y is simply multiplied at the front of the formula. If output doubles, both people and machines double, and the ratio stays at 1.21. But this follows from the assumption that the production function has the property "double the inputs, double the output." In real factories, efficiency may change as scale grows. Here we keep it simple.</p></details>
+
+<hr>
+<span id="ch10" class="anc"></span>
+<h2 id="s15">Chapter 10. If wages rise by 1%, <a class="alt" href="textbook.html#ch10">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Now that the formula is complete, let me ask: if wages rise 1%, by what percent do people fall?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>σ is 0.667, so it should fall by 0.667%. Let me plug it in.</p></div></div>
+
+<table><thead><tr><th></th><th>Wage 200,000 won</th><th>Wage 202,000 won</th><th>Change</th></tr></thead><tbody>
+<tr><td>Workers</td><td>6.831 people</td><td>6.814 people</td><td>−0.250%</td></tr>
+<tr><td>Machines</td><td>8.28 machines</td><td>8.31 machines</td><td>+0.4%</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>It's 0.250%, not 0.667%? That's less than half.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>σ measures how much the input ratio responds, not how much the number of people itself responds. We defined it that way in Chapter 5.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Why is there a difference?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Because the 100 loaves still have to be made. If you use fewer people, you need more machines, and machines cost money too. So the number of people can't move as much as the ratio does.</p></div></div>
+
+<div class="eq">Change in people = −σ × (machine share of total cost)
+<small>The larger the machine share, the more room there is to cut people.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Let me calculate the machine share.</p></div></div>
+
+<ol>
+<li>Money on people: 200,000 won × 6.831 = 1.366 million won</li>
+<li>Money spent on machines: 100,000 won × 8.28 = 828,000 won</li>
+<li>Machine share of the total 2,194,000 KRW: 82.8 ÷ 219.4 = <strong>0.377</strong></li>
+<li>−0.667 × 0.377 = <strong>−0.251%</strong></li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>That's almost the same as the −0.250% in the table. Only the third decimal differs.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>The table shows the actual result of moving by 1%, while the formula is based on a very small change, so they differ slightly.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>What happens if the machine share is zero?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>The number of people barely falls. It's a factory that uses almost only people, so there's nothing else to switch to. The larger the machine share, the more room there is to cut people and move to machines.</p></div></div>
+
+<div class="ai"><h4>AI judgment corner</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>So since σ is 0.667, if the minimum wage rises 10%, employment falls 6.7%. Done.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>You just said that's not right. You have to multiply by the machine share.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>That's true, and there's one more thing. This formula assumes "the same 100 loaves are still made." If wages rise and prices go up, bread may sell less. The formula doesn't include that.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>You're both right. This formula is an answer with output held fixed, which is why it's called "conditional." The case where output also moves is beyond the scope of this book. When you get a number from AI, always check "what was held fixed to get this value."</p></div></div>
+</div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>How would a company use this?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>You can gauge how much automation can respond when labor costs rise. You need two things: the σ of that task, and the share of equipment in total cost. If both are small, there's little room to respond with automation.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>One company has labor at 90% of total cost, and another has labor at 50%. With the same σ, which one will cut employment more when wages rise?</p>
+<details class="ans"><summary>Answer</summary><p>The company with 50%. Because the machine share is a large 50%, there is much room to cut people and move to machines. The company with 90% labor has only 10% machines, so there is almost nothing to switch to. You might think a company with high labor cost is more sensitive to wage increases, but looking only at how much employment falls, it's the opposite. They take a bigger cost burden and still can't cut people.</p></details>
+
+<h1 id="s16">Part 3. When we add aging, AI, and immigration</h1>
+<blockquote><p>Overview: Chapter 0 problem statement → Part 1 choosing tools → Part 2 finding the number of people → <strong>Part 3 adding three things</strong> → Part 4 measuring numbers</p></blockquote>
+<figure class="scene"><img src="images/part3_split.webp" alt="On the left of the workbench, a heap of mixed figures of people and machines is piled up. On the right, four trays sit side by side, each holding bare-handed people, people holding tools, glowing chips, and heavy machines. Haru holds a single human figure while a question mark floats above, the Doctor taps the boundary between the trays with a hand, and the Fruit Fly Researcher points at one tray." width="1200" height="675" loading="lazy"></figure>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Part 3 has almost no new formulas. Instead it is full of decisions about "what to group with what." That choice changes the conclusion.</p></div></div>
+
+<hr>
+<span id="ch11" class="anc"></span>
+<h2 id="s17">Chapter 11. Why aging lowers productivity <a class="alt" href="textbook.html#ch11">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>In Chapter 0 you said the number of working people goes down. So if we just reduce L, that's it, right?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>There's one more thing. The age mix of the people who remain changes. That doesn't show up in headcount.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Right now L is just the number of people. If there are 10 people, it's 10.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>That's the problem. A person who has done the same job for 25 years and someone who joined yesterday both count as 1. We have to count by the amount of work done, not by headcount.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>I counted it. Keep the headcount at 10, count younger workers as 1.0 and older workers as 0.85. Machines fixed at 5.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>The 0.85 is a hypothetical value for illustration.</p></div></div>
+
+<table><thead><tr><th>Share of older workers</th><th>Method</th><th>Amount of work</th><th>Bread</th></tr></thead><tbody>
+<tr><td>0%</td><td>10 × 1.0</td><td>10.00 person-equivalents</td><td>100.0</td></tr>
+<tr><td>20%</td><td>8 × 1.0 + 2 × 0.85</td><td>9.70 person-equivalents</td><td>98.4 loaves</td></tr>
+<tr><td>40%</td><td>6 × 1.0 + 4 × 0.85</td><td>9.40 person-equivalents</td><td>96.8 loaves</td></tr>
+<tr><td>60%</td><td>4 × 1.0 + 6 × 0.85</td><td>9.10 person-equivalents</td><td>95.2 loaves</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>The headcount is still 10, but bread output has fallen. People didn't decrease, but production did.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Labor counted this way is called effective labor. So aging comes in two ways: falling headcount, and falling effective labor at the same headcount.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Which of the two is bigger?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Maestas and colleagues split this using US state data. When the population aged 60 and over rose 10%, output per worker fell 5.5%, and about two-thirds of that came from the second path.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>So if you fill the headcount through immigration, that only solves a third of the problem?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>If that study holds, yes. The rest comes from raising effective labor, that is, technology and education.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>One caveat. This is an average. Don't read it as "older workers are less productive." For jobs that require judgment or dealing with people, productivity can actually increase with experience.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Right. And the size of the drop can change with technology. AI fits exactly into that spot. We'll look at it in Chapter 12.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>If we bring in 2 young immigrants to raise the headcount to 12, does the aging problem get solved?</p>
+<details class="ans"><summary>Answer</summary><p>Only half. The headcount is filled, but the existing 10 keep aging. If the study above is right, the headcount path is about a third of the total. The rest must go toward raising effective labor. Whether immigrant labor can be grouped with existing labor as the same factor is itself debated. We cover that in Chapter 14.</p></details>
+
+<hr>
+<span id="ch12" class="anc"></span>
+<h2 id="s18">Chapter 12. Is AI substitution or complementarity? <a class="alt" href="textbook.html#ch12">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>K is the number of machines, and it includes conveyor belts and AI together, right? Can we lump them?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Good question. In the Part 2 formula, whenever K rose, L fell. It was set up as a relation where they push each other out.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Is AI different?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>It depends on the task. Let me compare three.</p></div></div>
+
+<table><thead><tr><th>Task</th><th>What AI does</th><th>For people</th></tr></thead><tbody>
+<tr><td>Counting inventory</td><td>Counts instead</td><td>The person who used to do it gets pushed out</td></tr>
+<tr><td>Recording patient status</td><td>Transcribes for them</td><td>They spend the recording time seeing more patients</td></tr>
+<tr><td>Finding contract clauses</td><td>Finds them for them</td><td>They spend the search time making more judgments</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>The first row pushes people out, the bottom two increase them. Same AI, opposite directions.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>So if you lump them together, the two effects add up and only one average remains. You need to split the tasks. The starting point is Autor and colleagues splitting tasks into those with a set procedure and those without.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>When factors increase, do the letters get longer? I'll get confused if I only look at L and K.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>We attach a label to each letter. The same L is distinguished by a subscript.</p></div></div>
+
+<table><thead><tr><th>Symbol</th><th>How to read</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>L<sub>old</sub></td><td>L old</td><td>Labor in tasks with a set procedure</td></tr>
+<tr><td>L<sub>new</sub></td><td>L new</td><td>Labor in tasks where output increases when AI is used</td></tr>
+<tr><td>AI</td><td>AI</td><td>AI input, separated out from capital</td></tr>
+<tr><td>K</td><td>K (kay)</td><td>Other equipment, excluding AI</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>So L splits into two and K splits into two. That makes four.</p></div></div>
+
+<div class="ai"><h4>AI judgment corner</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>But when I ran it on the total employment data, AI adoption and employment were almost uncorrelated. Meaning no effect.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Did that data look at the tasks separately, or all combined?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>If it was combined, that zero may not mean "nothing happened", but "plus and minus canceled out". Those are completely different stories.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>A zero is the moment to be most careful. You first have to figure out whether it's zero because there's no effect, or because two opposite directions cancelled.</p></div></div>
+</div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>So if we split into four, is everything solved?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>As soon as you split, new problems appear. Who decides which task goes into which group, and whether the four-factor formula moves the way we want. We cover that in Chapter 15.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>At a company, total headcount stayed the same after AI adoption. Can I say "AI had no effect on employment"?</p>
+<details class="ans"><summary>Answer</summary><p>You can't tell from that alone. Even with the same 100 people, the composition inside may have changed. If 20 were laid off from the displaced side and 20 new hires came on the growing side, the total is unchanged, but 20 people lost jobs and 20 others came in. Look at headcount by task, not total headcount.</p></details>
+
+<hr>
+<span id="ch13" class="anc"></span>
+<h2 id="s19">Chapter 13. Aging can actually call AI into being <a class="alt" href="textbook.html#ch13">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>So far the arrows have pointed one way. Aging lowers productivity, AI changes labor. What if we reverse it?</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Reverse? You mean aging brings in AI?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>We don't need a new theory. The formula we derived in Part 2 gives the answer directly. When fewer people are available, people become scarce and wages rise. Then in the formula from Chapter 8, w/r rises and K/L rises.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Oh, so it tilts toward machines. I want to see it in numbers.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Keep the machine price at 100,000 won and only raise the wage.</p></div></div>
+
+<table><thead><tr><th>Wage</th><th>Machines per person</th><th>vs. start</th></tr></thead><tbody>
+<tr><td>200,000 won</td><td>1.2114 machines</td><td>—</td></tr>
+<tr><td>220,000 won (+10%)</td><td>1.2909 machines</td><td>+6.6%</td></tr>
+<tr><td>240,000 won (+20%)</td><td>1.3680 machines</td><td>+12.9%</td></tr>
+<tr><td>260,000 won (+30%)</td><td>1.4430 machines</td><td>+19.1%</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>It's not that factories like AI; it's that people have become expensive. Acemoglu and Restrepo showed that countries aging faster adopted more industrial robots.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>So it's not "robots take jobs" but "we brought in robots because there were no people".</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Both can be true. That's exactly the tricky part.</p></div></div>
+
+<table><thead><tr><th>Direction of reading</th><th>Story</th></tr></thead><tbody>
+<tr><td>Aging → automation</td><td>Machines were brought in because people were short</td></tr>
+<tr><td>Automation → aging</td><td>Machines came in and young people went elsewhere</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>When both directions are at work, numbers alone can't tell them apart. This is called the reverse causality problem.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>So how do we tell which one it is?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>We use a change that works in only one direction. Today's aging rate is nearly fixed by the number of children born 20 years ago. And the number of births 20 years ago cannot be changed by today's AI investment.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>We can't go back in time, so only one arrow remains.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Yes. A variable used this way is called an instrumental variable.</p></div></div>
+
+<div class="rest"><b>It's fine to pause here</b>
+<p>When you first see it, it's hard to grasp why that's allowed. For now, just keep the idea: <b>"find a change that affects the cause but has no direct effect on the outcome, and use it"</b>. The actual method comes back in Part 4.</p>
+</div>
+
+<div class="ai"><h4>AI judgment corner</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>I ran aging rates against the number of robots. The correlation came out high. Robots grew because of aging.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Then can we read it the other way, that aging happened because of robots? It's the same numbers.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>We can. There's a third possibility too. Maybe both aging and robots are high because the country is rich.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Moving together and one causing the other are different. Any AI or statistics program will give you a correlation, but it won't tell you the direction of the arrow. The direction must be built into the design by the researcher.</p></div></div>
+</div>
+
+<div class="qline">Check question</div>
+<p>There's data showing industries with more AI investment have lower employment growth. Can we conclude AI cut jobs?</p>
+<details class="ans"><summary>Answer</summary><p>Not yet. The reverse direction is possible. An industry might have invested more in AI because it was hard to hire people, and that industry may have been hard to grow employment in to begin with. Or it may be a declining industry where employment falls and it invested in AI to survive. To tell which, we need a change that affects AI investment but has no direct effect on employment.</p></details>
+
+<hr>
+<span id="ch14" class="anc"></span>
+<h2 id="s20">Chapter 14. Should immigrants be treated as the same kind of labor? <a class="alt" href="textbook.html#ch14">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>If people are short, we can just fill with immigration, right? How do we put that into the formula?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Before putting it in, there's something to decide: whether immigrant labor is grouped as the same L as domestic labor, or split into a different letter. This is the choice where the conclusions of this book differ most.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Isn't it just people, so we group them?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Let's calculate it grouped. The Part 2 factory had 6.83 people. Add 2 immigrants to the same L.</p></div></div>
+
+<table><thead><tr><th></th><th>Workers</th><th>Bread</th><th>Extra bread from one more person</th></tr></thead><tbody>
+<tr><td>Before immigration</td><td>6.83 people</td><td>100.0</td><td>9.12 loaves</td></tr>
+<tr><td>After immigration</td><td>8.83 people</td><td>116.9 loaves</td><td><b>7.84 loaves</b> (−14.0%)</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Bread went up… but the fourth item went down. From 9.12 to 7.84.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Remember the condition from Chapter 8. The wage is tied to the extra bread that person adds. That fell 14%, so wages fall too. These are the wages of the people already working.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>So immigration lowers wages.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>When grouped, yes. That's the path Borjas described. But when split, the story changes.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>When split?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>The calculation above doesn't hold. Since they occupy different positions, even if immigrant labor increases, the bread that domestic labor adds does not fall by the same amount. In fact, if they support each other, it may rise. This is the view Ottaviano and Peri argued.</p></div></div>
+
+<table><thead><tr><th></th><th>Borjas's view</th><th>Ottaviano·Peri's view</th></tr></thead><tbody>
+<tr><td>Immigrant labor is</td><td>grouped as the same L</td><td>split into a different letter</td></tr>
+<tr><td>Basis</td><td>People with the same education and experience do the same work</td><td>Language, credentials and networks differ, so the work they do differs</td></tr>
+<tr><td>Existing wages</td><td>go down</td><td>barely fall or rise</td></tr>
+<tr><td>As policy</td><td>cautious</td><td>active</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>Did the same country and same data really lead to different answers?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Yes. Not because the data differ, but because the way they chose to group them differs.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>So which one is right?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>This book does not declare either side correct. Instead, research has three jobs: state how you grouped it, compute the opposite grouping too, and record whether the conclusion changes.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>If the conclusion flips depending on how you group, that fact itself is an important result. The problem is hiding it and only presenting one side.</p></div></div>
+
+<div class="rest"><b>What this choice means for Korea</b>
+<p>Korea has little experience with immigration, so there is little data to refer to. That's why foreign studies are often brought in, and depending on how those studies grouped the labor, the conclusions brought in differ.</p>
+<p>When both "immigration lowers wages" and "almost no effect" are cited at once, it's often because the two studies used different setups.</p>
+</div>
+
+<div class="qline">Check question</div>
+<p>Foreign workers increased on construction sites while domestic wages actually rose. Which setup is closer?</p>
+<details class="ans"><summary>Answer</summary><p>The split one is closer. It can be read as the two taking on different jobs and supporting each other. For example, if foreign workers took on site labor and domestic workers moved to supervision, safety, and equipment, the value of domestic work could rise. But another explanation is also possible: construction was booming during that period and overall wages rose. It's hard to decide from this one fact alone.</p></details>
+
+<hr>
+<span id="ch15" class="anc"></span>
+<h2 id="s21">Chapter 15. Problems that arise when factors are split into four <a class="alt" href="textbook.html#ch15">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>We kept saying factors need to be split. So we just add two more slots in the Chapter 4 formula, right?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Easy. Like this.</p></div></div>
+
+<div class="eq">Y = A · [ α<sub>1</sub>·L<sub>old</sub><sup>−ρ</sup> + α<sub>2</sub>·L<sub>new</sub><sup>−ρ</sup> + α<sub>3</sub>·AI<sup>−ρ</sup> + α<sub>4</sub>·K<sup>−ρ</sup> ]<sup>−1/ρ</sup></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Wait. Now there are four slots, but how many ρ do we have?</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>One… oh. In Chapter 5 we said one ρ determines one σ.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Then in this formula, every factor pair ends up with the same σ.</p></div></div>
+
+<table><thead><tr><th>Which pair</th><th>What we actually want</th><th>What this formula gives</th></tr></thead><tbody>
+<tr><td>Tasks with procedure ↔ AI</td><td>should be high (easily substituted)</td><td>0.667</td></tr>
+<tr><td>AI-complementary tasks ↔ AI</td><td>should be low (not substitutable)</td><td>0.667</td></tr>
+<tr><td>General equipment ↔ AI</td><td>somewhere in between</td><td>0.667</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Everything from Chapter 12 falls apart. We said AI substitutes some things and complements others, but this formula forces everything to be substitutable at the same rate.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>We split the factors into four, but the reason for splitting them has disappeared.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>So can't we use multiple ρ?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>One formula takes one ρ. So we stack formulas. One ρ in the inner formula, another ρ in the outer. That gives two σs. This is called the nested CES.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>So a formula sits inside another formula? How do we read it?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>In school math, it's a composite function. Like f(g(x)): you put the result inside the parentheses into the outer formula.</p></div></div>
+
+<table><thead><tr><th>Slot</th><th>What is mixed</th><th>σ</th></tr></thead><tbody>
+<tr><td>Inner</td><td>Tasks with procedure ↔ AI</td><td>σ<sub>in</sub> (high)</td></tr>
+<tr><td>Outer</td><td>Inner group ↔ AI-complementary tasks ↔ equipment</td><td>σ<sub>out</sub> (low)</td></tr>
+</tbody></table>
+
+<div class="eq">Y = F( G(L<sub>old</sub>, AI), L<sub>new</sub>, K )
+<small>G is the inner group, F is the outer. Each has its own σ.</small></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>So we combine the two that substitute easily first, then mix that group with the rest outside. Now Chapter 12's point goes into the formula.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>So why not just do it this way from the start?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>It's not free. More values have to be estimated.</p></div></div>
+
+<table><thead><tr><th></th><th>Two-factor CES</th><th>Nested CES</th></tr></thead><tbody>
+<tr><td>Values to estimate</td><td>One σ, one α</td><td>Two σs, three or more αs</td></tr>
+<tr><td>Data needed</td><td>Y, K, L, w, r</td><td>Employment and wages by task</td></tr>
+<tr><td>Must decide</td><td>Nothing</td><td>Which task goes into which group</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>The last line is especially annoying. The data don't tell you which tasks belong in "the procedural side". The researcher decides, and that choice changes the result. It's the same structure as the immigration question in Chapter 14.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>So does this research go with the nested CES?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Let me be honest. To do it properly we'd need data split by task, and Korean macro data alone is not enough. So we proceed like this.</p></div></div>
+
+<ol>
+<li>First, pin down one σ properly with the two-factor CES (Part 4)</li>
+<li>Attempt the nested CES only as far as the data allow</li>
+<li>Write down clearly what can't be done</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>We record it. We don't claim more than we can do.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>In the nested CES, what changes if we group the inner bundle as (AI, equipment) instead of (routine tasks, AI)?</p>
+<details class="ans"><summary>Answer</summary><p>AI is no longer seen as something that pushes labor out, but as one kind of equipment. Then when AI grows, the first thing displaced is existing equipment, not people. That's a completely different story, and the results necessarily differ too. The grouping choice is itself an assumption, which shows up here as well. So state how you grouped, and compute the other grouping too.</p></details>
+
+<h1 id="s22">Part 4. Where the numbers come from</h1>
+<blockquote><p>Overview: Ch.0 Problem → Part 1 Choosing the tool → Part 2 Finding headcount → Part 3 Plugging in three factors → <strong>Part 4 Measuring the numbers</strong></p></blockquote>
+<figure class="scene"><img src="images/part4_data.webp" alt="Three ledger bundles of differing thickness hang on the wall. AbaBot has put a single sheet from the thinnest bundle into a copier and is stacking identical copies into a tall pile, while the Fruit Fly Researcher points at the stack with a suspicious look. Sia counts the original sheets with her finger, and the Doctor watches with arms folded." width="1200" height="675" loading="lazy"></figure>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>The equations are done. Now we must put real numbers into the letter slots. Part 4 deals with that.</p></div></div>
+
+<hr>
+<span id="ch16" class="anc"></span>
+<h2 id="s23">Ch.16. What should we measure? <a class="alt" href="textbook.html#ch16">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>The formula in Ch.9 had eight letters. Where do I get all of them?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Not all of them come from the data. They fall into three groups.</p></div></div>
+
+<table><thead><tr><th>Symbol</th><th>Meaning</th><th>How obtained</th></tr></thead><tbody>
+<tr><td>Y</td><td>Output</td><td>From the data</td></tr>
+<tr><td>L</td><td>Labor input</td><td>From the data</td></tr>
+<tr><td>K</td><td>Capital input</td><td>From the data</td></tr>
+<tr><td>w</td><td>Wage</td><td>From the data</td></tr>
+<tr><td>r</td><td>Cost of capital</td><td><b>Must be constructed directly</b></td></tr>
+<tr><td>α</td><td>Labor share</td><td>Estimated</td></tr>
+<tr><td>σ</td><td>Elasticity of substitution</td><td><b>Estimated — the goal of this study</b></td></tr>
+<tr><td>A</td><td>Technology level</td><td>Solved from the rest</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>For L, can't I just use the number of employed?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>No. In Ch.11 we said to count hours worked, not heads. If you use only employment, the change from shorter working hours disappears entirely.</p></div></div>
+
+<div class="eq">L = number employed × average monthly hours worked</div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Why must r be constructed? Isn't it in the statistics table?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>It isn't. There's no separate item for "the annual cost of using one machine," so we have to build it. Three components go in: the interest on borrowed money, the price change subtracted out, and depreciation.</p></div></div>
+
+<div class="eq">r = nominal interest rate − expected inflation + depreciation rate</div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Let's plug in 5% interest, 2% expected inflation, 8% depreciation. 5 − 2 + 8 = 11%.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Can't I just use the 5% interest rate? It's simpler.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>You'd be measuring the actual 11% as 5%. That's less than half. The factor price ratio then goes off.</p></div></div>
+
+<div class="rest"><b>What happens if only the interest rate is used</b>
+<p>With a wage of 200,000 won, measuring correctly gives a factor price ratio of 1.82, but using only the interest rate gives 4.00. That's a <b>2.2× difference</b>.</p>
+<p>In Ch.8 we said K/L responds to w/r raised to the power σ. If the input is off by 2.2×, the output is off by that much. If you construct r carelessly, the estimate of σ is entirely wrong.</p>
+</div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Let me record this. It really happened in this study.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>When I first listed the data, r was missing. I had picked 10 statistical tables, and Y, K, L, w were there, but r was not. With that list I couldn't even estimate the basic CES.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>So it was in the formula but missing from the list.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Common. One always goes missing. That's why you trace each letter of the formula and check it against the list.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>If the depreciation rate is 4% instead of 8%, what happens to r, and to the factor price ratio?</p>
+<details class="ans"><summary>Answer</summary><p>r = 5% − 2% + 4% = 7%. The factor price ratio becomes 20 ÷ 7 = 2.86, larger than the 1.82 from the correct setup. Machines look cheaper than they are, so the data seem to say "they should have used more machines." The depreciation rate differs by asset type, so state which value you used and compute with other values too.</p></details>
+
+<hr>
+<span id="ch17" class="anc"></span>
+<h2 id="s24">Ch.17. Getting data from the Bank of Korea <a class="alt" href="textbook.html#ch17">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Where are those numbers?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Mostly in the Bank of Korea's Economic Statistics System. Each statistical table has a number, and you look it up by that number.</p></div></div>
+
+<table><thead><tr><th>Symbol in this book</th><th>Table</th><th>Number</th><th>Frequency</th></tr></thead><tbody>
+<tr><td>Y (output)</td><td>GDP by economic activity (real)</td><td>200Y106</td><td>Quarterly</td></tr>
+<tr><td>K (capital)</td><td>Net capital stock by asset (real)</td><td>291Y502</td><td>Annual</td></tr>
+<tr><td>L (headcount)</td><td>Economically active population</td><td>901Y027</td><td>Monthly</td></tr>
+<tr><td>L (hours worked)</td><td>Wages and hours worked by industry and firm size</td><td>901Y052</td><td>Monthly</td></tr>
+<tr><td>w (wage)</td><td>Wages and hours worked by industry and firm size</td><td>901Y052</td><td>Monthly</td></tr>
+<tr><td>Ingredients of r</td><td>Bank lending rate</td><td>121Y006</td><td>Monthly</td></tr>
+<tr><td>Aging rate</td><td>Projected population and elderly population share</td><td>901Y028</td><td>Annual</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>So if I know the numbers, that's it?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>There are four traps. Let's look at each.</p></div></div>
+
+<p><b>One. The names differ.</b> The formula says "labor," but the tables say "economically active population" or "employed persons." If you don't write down a table mapping which item corresponds to which letter, you'll get confused later.</p>
+
+<p><b>Two. Nominal and real are mixed.</b> The same GDP has both nominal and real versions. To measure output, use real. Using nominal makes price rises look like production growth.</p>
+
+<p><b>Three. Base years are mixed.</b> If a 2015-based series and a 2020-based series are combined, the series breaks in the middle.</p>
+
+<p><b>Four. Some data are published late.</b> Capital stock is usually released about two years late. Data after 2024 may be missing.</p>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>If I just watch these, that should be fine.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>There's one more. The same table pulled on different days can give different values.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Really? Same number, though?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Population projections get revised: when new survey results come out, past figures are corrected too. Capital stock is also revised backward when the base changes. So a number alone doesn't pin down which figure you used.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>So each time you pull the data, record this: the date pulled, the base year, a fingerprint of the file, and the start and end of the sample.</p></div></div>
+
+<div class="ai"><h4>AI judgment corner</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>I pulled the data and ran it. Results differ a bit from last year, but they're similar, so it's fine.</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>If you didn't change the code and the results changed, didn't the data change?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>If you didn't record the date, you won't know which side changed. Whether the data were revised, or I picked a different item.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>"They're similar, so it's fine" is the most dangerous phrase. If you can't explain why it changed, you have no grounds to trust either result. Writing down the date takes ten seconds.</p></div></div>
+</div>
+
+<div class="qline">Check question</div>
+<p>What goes wrong if you use nominal GDP instead of real GDP?</p>
+<details class="ans"><summary>Answer</summary><p>The amount of price increase gets counted as output growth. In reality, you may have made the same amount of bread, and the amount only rose because bread got pricier. Then labor didn't grow but output seems to have, so technology level A is wrongly calculated as having risen. Wages too must be adjusted for inflation.</p></details>
+
+<hr>
+<span id="ch18" class="anc"></span>
+<h2 id="s25">Ch.18. Aligning data of different frequencies <a class="alt" href="textbook.html#ch18">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>In the Ch.17 table the frequencies all differ: annual, quarterly, monthly. How do I put them in one table?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Let's count first. From January 2010 to March 2026.</p></div></div>
+
+<table><thead><tr><th>Data</th><th>Frequency</th><th>Observations</th></tr></thead><tbody>
+<tr><td>Aging rate</td><td>Annual</td><td>17</td></tr>
+<tr><td>Real GDP</td><td>Quarterly</td><td>65</td></tr>
+<tr><td>Employed persons</td><td>Monthly</td><td>195</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>I can't line up 17 and 195 side by side.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>There are two ways: match to the longer one, or match to the shorter one.</p></div></div>
+
+<p><b>Method 1. Expand to monthly</b> — copy each annual value identically into all 12 months of its year. Copy each quarterly value identically into the 3 months of its quarter. This gives 195 rows.</p>
+
+<table><thead><tr><th>Year-month</th><th>Aging rate (annual)</th><th>GDP (quarterly)</th><th>Employed persons (monthly)</th></tr></thead><tbody>
+<tr><td>2010-01</td><td>11.0</td><td>278</td><td>2,320</td></tr>
+<tr><td>2010-02</td><td>11.0</td><td>278</td><td>2,335</td></tr>
+<tr><td>2010-03</td><td>11.0</td><td>278</td><td>2,380</td></tr>
+<tr><td>2010-04</td><td>11.0</td><td>285</td><td>2,405</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>The first two columns just repeat values. The aging rate is 11.0 for all twelve months.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E09.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Method 2 is the reverse. Average the monthly data over each three-month block to make quarterly data. That gives 65 rows.</p></div></div>
+
+<table><thead><tr><th></th><th>Expand to monthly</th><th>Compress to quarterly</th></tr></thead><tbody>
+<tr><td>Number of rows</td><td>195</td><td>65</td></tr>
+<tr><td>Monthly movements</td><td>Survive</td><td>Blurred by averaging</td></tr>
+<tr><td>Repeated values</td><td>Many</td><td>None</td></tr>
+<tr><td>Standard error</td><td><b>Falsely shrink</b></td><td>Come out right</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>What does that last line mean? "Standard errors falsely shrink"?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>The rows became 195, but the true information in the aging rate is still just 17 values. You pasted the same value twelve times. The statistics software doesn't know that.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>With 195 rows coming in, it counts them as 195 distinct observations. What happens then, I'll show you directly in Ch.19.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>So which way does this study go?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>We expand to monthly. But we do both: use a method that corrects the standard errors, and report the row count and the actual observation count in every result table.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>The second part matters. If you only write "195 observations," readers get fooled. Write "195 rows; actual aging-rate observations: 17."</p></div></div>
+
+<div class="qline">Check question</div>
+<p>When expanding quarterly GDP to monthly, is there any method other than copying the same value across three months?</p>
+<details class="ans"><summary>Answer</summary><p>You can also smooth the values in between, connecting the first and second quarter gently. But the intermediate values so made aren't observed values, they're constructed ones, so you haven't gained information. And since the value depends on the method, it becomes yet another choice. This study takes the simple route of copying the same value and states that fact.</p></details>
+
+<hr>
+<span id="ch19" class="anc"></span>
+<h2 id="s26">Ch.19. Why 195 rows aren't 195 pieces of information <a class="alt" href="textbook.html#ch19">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>What is a standard error? Is it different from error?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>It's the width showing how much the estimated value could wobble. If you collected the data again and measured again, the value would shift a little; that shift is the width.</p></div></div>
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Estimate</td><td>Value obtained from the data. E.g. σ = 0.9</td></tr>
+<tr><td>Standard error</td><td>The range within which the value fluctuates. Example: 0.1</td></tr>
+<tr><td>Significant</td><td>Even allowing for the wobble, we can say it's not zero</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>So the smaller the width, the more confidently you can speak. Then if the width falsely shrinks, that'd be a serious problem.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>That's exactly what happens. Words alone won't land, so let's do it directly.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Here's what I'll do. Make two columns of numbers, 17 each, that have nothing to do with each other. Numbers with no relationship at all.</p></div></div>
+
+<ol>
+<li>Make two columns of unrelated numbers, 17 each (like annual data)</li>
+<li>Compute whether one explains the other → it should of course show no relationship</li>
+<li>Replicate each number twelve times to make 204 (as if expanded to monthly)</li>
+<li>Compute again</li>
+<li>Repeat 4,000 times and take the average</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>Done computing. Here are the results.</p></div></div>
+
+<table><thead><tr><th></th><th>Annual 17</th><th>Monthly 204</th></tr></thead><tbody>
+<tr><td>Standard error (width of wobble)</td><td>0.2592</td><td><b>0.0706</b></td></tr>
+<tr><td>vs. start</td><td>—</td><td>3.67× smaller</td></tr>
+<tr><td><b>Rate of wrongly declaring a relationship "exists" when there's none</b></td><td>6.7%</td><td><b>61.0%</b></td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>61%? So six out of ten times it's wrong?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Even though the two numbers have no relationship at all. It should normally be about one in twenty, 5%.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Why exactly 3.67×?</p></div></div>
+
+<div class="rest"><b>Why 3.67×</b>
+<p>When you enlarge data, the standard error generally shrinks in proportion to the inverse square root of the count. Since it was expanded 12×, it shrinks by about √12 = 3.46×. The result came out at 3.67×.</p>
+<p>The problem is that this shrinkage is <b>not from real information growing</b>. You only wrote the same value twelve times, but the program counts it as twelve new observations.</p>
+</div>
+
+<details class="code"><summary>If you want to run it yourself (optional)</summary>
+<pre>python src/00b_standard_error_demo.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">Running this command in the repository reproduces the numbers above. The random seed is fixed, so you get the same values every run.</p>
+</details>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>How do we prevent it?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Two ways. Either account for the fact that neighboring values resemble each other and recompute the width, or simply reduce the frequency to quarterly. Either way, report the row count and actual observation count in the results table.</p></div></div>
+
+<div class="ai"><h4>AI judgment corner</h4>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>I ran it and the p-value is 0.001. Very certain. And there are 195 observations.</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Among those 195, how many distinct values are there?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>For the aging rate, 17. The other 178 are copies. That 0.001 may be a number produced thanks to copies.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Neither the statistics program nor AI tells you "this row is a copy." It counts exactly what you give it. When a p-value comes out very small, before you rejoice, check whether the observations really are that many.</p></div></div>
+</div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>The lesson of this chapter isn't one statistical technique. It's the habit of doubting when results look good. Enlarge the data and the numbers get prettier. You must separately check whether that prettiness comes from the data or from how you handled it.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>A paper says "2,400 observations." Can we judge the data sufficient from that alone?</p>
+<details class="ans"><summary>Answer</summary><p>We can't. Expanding 10 years of annual data for 20 countries to monthly gives 20 × 10 × 12 = 2,400. The real information is 200. Look at the frequency of data used and how it was aligned, not just the number. A similar problem arises when the same region is counted many times.</p></details>
+
+<hr>
+<span id="ch20" class="anc"></span>
+<h2 id="s27">Ch.20. How to estimate <a class="alt" href="textbook.html#ch20">Read in the textbook →</a></h2>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Once the data are ready, how do we get σ?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>We return to the formula from Ch.8.</p></div></div>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>σ is in the exponent. Isn't that hard to pull out?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="AbaBot" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">AbaBot</div><p>Take logs. Logs bring the exponent forward.</p></div></div>
+
+<div class="rest"><b>30-second review — taking logs</b>
+<p>A log brings the exponent forward. The log of 3<sup>2</sup> becomes 2 × (log of 3). Multiplication becomes addition, and exponents become multiplication.</p>
+<p>So when you want the value hidden in an exponent, you take logs.</p>
+</div>
+
+<div class="eq">ln(K/L) = constant + σ · ln(w/r)
+<small>σ has come down to the place where it multiplies.</small></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Isn't this a straight line? It looks like y = ax + b.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Exactly. And σ sits in the slope position.</p></div></div>
+
+<table><thead><tr><th>Slot</th><th>What is it?</th></tr></thead><tbody>
+<tr><td>Horizontal axis</td><td>ln(w/r) — how expensive labor is relative to machines</td></tr>
+<tr><td>Vertical axis</td><td>ln(K/L) — how many machines per worker</td></tr>
+<tr><td>Slope</td><td><b>σ — the value this study wants</b></td></tr>
+<tr><td>Intercept</td><td>Here α is backed out</td></tr>
+</tbody></table>
+
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>So each month you plot the two values as points, draw a line, and read the slope. Simple.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Not that simply. Three things intrude.</p></div></div>
+
+<p><b>One. Trends intrude.</b> As technology advances, even with factor prices unchanged, the economy shifts toward machines. If that movement is captured as σ, σ is inflated.</p>
+
+<p><b>Two. Wages and employment determine each other.</b> Wages rise and cut headcount, but when workers are scarce, wages also rise. That's the reverse causality of Ch.13.</p>
+
+<p><b>Three. Values mix depending on units.</b> α and σ are entangled, so depending on the unit you measure in, the two split differently.</p>
+
+<div class="say"><img class="av" src="images/chars/sia_E09.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>Why is the third a problem?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>This study wants to see whether σ rose after 2015. But if the unit differs across periods, you can't place the two numbers side by side. It's like using different rulers.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Take the midpoint of the sample as the reference point, rescale every value relative to it, and measure. Then α and σ separate and become comparable.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>So what's the order?</p></div></div>
+
+<ol>
+<li><b>First, the simple method</b> — estimate σ with a straight-line formula. Correct the standard errors with the Ch.19 method.</li>
+<li><b>Then re-estimate with a reference point</b> — so periods can be compared.</li>
+<li><b>Handle reverse causality</b> — use the Ch.13 instrumental variable.</li>
+<li><b>Split the periods</b> — estimate separately around 2015 and around 2022.</li>
+<li><b>Shake it</b> — check whether results change if labor is measured only as headcount, if we align quarterly, or if the COVID period is dropped.</li>
+</ol>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>The fifth is the most important. If you change the setup a bit and the conclusion flips, that conclusion came from the setup, not the data.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>So what's Korea's σ?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>I don't know yet. At the time of writing this book, I haven't gathered all the data. So I can't say.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="Haru" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">Haru</div><p>And the numbers we've seen so far? Like 100 bread and 6.83 people?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>All are values made for explanation. So is σ = 0.667. The real value for Korea must be measured from data. Part 5 is that place, and for now it's empty.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>Then can't we just publish everything at once once results come out?</p></div></div>
+
+<div class="rest"><b>Why leave it blank and publish openly</b>
+<p>You could publish everything at once after results come out. But then readers get equations and results together, and it's hard to trace under what assumptions the results arose.</p>
+<p>If you write down the equations and assumptions first, you can later confirm that the numbers came from those assumptions. And it prevents revising assumptions after seeing results.</p>
+</div>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Recording it: assumptions first, numbers later.</p></div></div>
+
+<div class="qline">Check question</div>
+<p>I drew a line and the slope is 1.3. Can I just write "Korea's σ is 1.3"?</p>
+<details class="ans"><summary>Answer</summary><p>Too early. At least three things need checking. First, were the standard errors corrected? If not, you can't trust the verdict that 1.3 differs from 0. Second, was a trend term included? If not, the technological-progress effect may have been captured as σ. Third, does a value near 1.3 still come out when the setup changes? If changing the definition of labor gives 0.7, then 1.3 came from the definition, not the data.</p></details>
+
+<h1 id="s28">The path so far</h1>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>Here is a record of Parts 1 through 4.</p></div></div>
+
+<ol>
+<li>Ch.0 — Korea worries about a shortage of workers. The question's direction differs from the West's.</li>
+<li>Ch.1 — To avoid speaking by feel, we need an equation linking inputs and output.</li>
+<li>Ch.2 — The key is how curved the isoquant is: how much the combinations producing the same output bend.</li>
+<li>Ch.3 — The widely used Cobb-Douglas fixes that value at 1.</li>
+<li>Ch.4 — CES leaves that spot open with the letter ρ.</li>
+<li>Ch.5 — The conversion of ρ into an easier-to-read form is the elasticity of substitution σ.</li>
+<li>Ch.6 — Once values come in, the factory picks the combination with least cost.</li>
+<li>Ch.7 — Put what must be kept into the equation to form one problem.</li>
+<li>Ch.8 — Separating the two conditions gives the optimal input ratio.</li>
+<li>Ch.9 — Combining the ratio with the output constraint yields headcount.</li>
+<li>Ch.10 — When wages rise, headcount falls by σ times the machine share.</li>
+<li>Ch.11 — Aging enters through two branches: headcount and effective labor.</li>
+<li>Ch.12 — AI sometimes pushes out work and sometimes boosts it, depending on the task.</li>
+<li>Ch.13 — Aging may cause automation. Data alone can't settle the direction of the arrow.</li>
+<li>Ch.14 — Whether immigrant labor is grouped together or separated changes the conclusion.</li>
+<li>Ch.15 — Adding inputs alone isn't enough; equations must be stacked.</li>
+<li>Ch.16 — Take Y, L, K, w; construct r; estimate σ.</li>
+<li>Ch.17 — Pull data by Bank of Korea table number, and record the date pulled.</li>
+<li>Ch.18 — Align data of different frequencies into one table.</li>
+<li>Ch.19 — Adding rows doesn't add information. Standard errors must be corrected.</li>
+<li>Ch.20 — Taking logs makes a straight line, and its slope is σ.</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="Sia" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">Sia</div><p>In Parts 3 and 4 it feels like we didn't settle much. It feels like we only added things to decide.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>Right. Instead, we gathered what must be decided. There are nine.</p></div></div>
+
+<table><thead><tr><th>Must decide</th><th>Chapter</th><th>If not decided</th></tr></thead><tbody>
+<tr><td>Count people as heads or as work done?</td><td>Ch.11</td><td>Only half the aging effect is captured</td></tr>
+<tr><td>Group AI with equipment, or keep separate?</td><td>Ch.12</td><td>Displacement and boosting effects cancel out</td></tr>
+<tr><td>Direction of the arrow between aging and automation</td><td>Ch.13</td><td>Misreading correlation as causation</td></tr>
+<tr><td>Group immigrant labor together or split?</td><td>Ch.14</td><td>The sign of the wage effect flips</td></tr>
+<tr><td>Which task goes into which bundle?</td><td>Ch.15</td><td>Cannot set up the nested equation</td></tr>
+<tr><td>How to construct the cost of capital r?</td><td>Ch.16</td><td>Factor price ratio is off by more than 2×</td></tr>
+<tr><td>Monthly or quarterly frequency?</td><td>Ch.18</td><td>Standard errors falsely shrink</td></tr>
+<tr><td>Correct the standard errors?</td><td>Ch.19</td><td>Non-existent relationship comes out significant</td></tr>
+<tr><td>Pick a reference point?</td><td>Ch.20</td><td>Periods cannot be compared</td></tr>
+</tbody></table>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>Data don't decide any of the nine. The researcher decides.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E13.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>If you measure numbers before settling these, you can't tell whether the eventual conclusion came from the data or from the assumptions.</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="Moa" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">Moa</div><p>So what goes into Part 5?</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/doctor_E16.webp" alt="Doctor" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">Doctor</div><p>The estimation results. We've already decided what goes in.</p></div></div>
+
+<ul>
+<li>σ estimate and its standard error, row count and actual observation count</li>
+<li>σ by period — around 2015, around 2022</li>
+<li>Relationship between aging rate and productivity / capital intensity</li>
+<li>Whether the conclusion holds when the setup is changed</li>
+</ul>
+
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>We've already written the table's item names in advance. Once estimation finishes, only the numbers need filling in.</p></div></div>
+
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="Fruit Fly" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">Fruit Fly</div><p>And reread Ch.19. The most dangerous moment is when the results look prettiest.</p></div></div>
+
+<div class="pager"><span><a href="practice/index.html">Final chapter · Practice workbook →</a></span><span>Part 5 will be filled in after the data is all gathered · <a href="index.html#map">See progress</a></span></div>
+
+</main></div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "dialogue", "nodes": [{"id": "lab:concept/production-function", "type": "Concept", "label": {"ko": "생산함수", "en": "production function"}, "page": "dialogue", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수."}}, {"id": "lab:term/assumption", "type": "Term", "label": {"ko": "가정", "en": "assumption"}, "page": "dialogue", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석을 위해 단순하게 정한 조건."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "dialogue", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/standard-error", "type": "Concept", "label": {"ko": "표준오차", "en": "standard error"}, "page": "dialogue", "anchor": "#s25", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다."}}, {"id": "lab:term/relationship", "type": "Concept", "label": {"ko": "관계", "en": "relationship"}, "page": "dialogue", "anchor": "#s26", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "개체와 개체 사이의 연관. ERD에서 마름모."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "dialogue", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "dialogue", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "demand"}, "page": "dialogue", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계."}}, {"id": "lab:concept/policy-table", "type": "Concept", "label": {"ko": "정책(받기·서기 표)", "en": "Policy table"}, "page": "dialogue", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "상황 200개마다 받기·서기를 정한 표."}}, {"id": "lab:concept/optimization", "type": "Concept", "label": {"ko": "최적화(최솟값 찾기)", "en": "Optimization"}, "page": "dialogue", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가장 좋은(여기서는 가장 낮은) 곳을 찾는 일."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "dialogue", "anchor": "#s19", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/depreciation", "type": "Concept", "label": {"ko": "감가상각", "en": "depreciation"}, "page": "dialogue", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차."}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation"}, "page": "dialogue", "anchor": "#s18", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이)."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state"}, "page": "dialogue", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/cost-of-capital", "type": "Concept", "label": {"ko": "자본비용", "en": "Cost of capital"}, "page": "dialogue", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/nominal-vs-real", "type": "Concept", "label": {"ko": "명목과 실질", "en": "nominal vs real"}, "page": "dialogue", "anchor": "#s24", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양."}}, {"id": "lab:concept/scalable-identity", "type": "Concept", "label": {"ko": "규모(대량 생산)", "en": "Scalable"}, "page": "dialogue", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "crime", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "신원을 공장처럼 만들고 시험·반복한다"}}, {"id": "lab:topic/production-function", "type": "Topic", "label": {"ko": "생산함수", "en": "Production function"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/economic-models-assumptions", "type": "Topic", "label": {"ko": "모형과 가정", "en": "Economic models and assumptions"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/sampling-distribution-mean", "type": "Topic", "label": {"ko": "표본평균의 분포", "en": "Sampling distribution of the mean"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/demand-supply-curves", "type": "Topic", "label": {"ko": "수요·공급 곡선", "en": "Demand and supply curves"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/reward", "type": "Topic", "label": {"ko": "보상", "en": "Reward"}, "page": "dialogue", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/depreciation", "type": "Topic", "label": {"ko": "감가상각", "en": "Depreciation"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network"}, "page": "dialogue", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cost-of-capital", "type": "Topic", "label": {"ko": "자본비용", "en": "Cost of capital"}, "page": "dialogue", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/nominal-real", "type": "Topic", "label": {"ko": "명목과 실질", "en": "Nominal and real"}, "page": "dialogue", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/ai-safety", "type": "Topic", "label": {"ko": "안전성", "en": "AI safety"}, "page": "dialogue", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/production-function", "p": "lab:broader", "o": "lab:topic/production-function", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:term/assumption", "p": "lab:broader", "o": "lab:topic/economic-models-assumptions", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/standard-error", "p": "lab:broader", "o": "lab:topic/sampling-distribution-mean", "anchor": "#s25", "confidence": "medium"}, {"s": "lab:term/relationship", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s26", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/demand-supply-curves", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:concept/policy-table", "p": "lab:broader", "o": "lab:topic/reward", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/optimization", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s19", "confidence": "medium"}, {"s": "lab:concept/depreciation", "p": "lab:broader", "o": "lab:topic/depreciation", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#s18", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/cost-of-capital", "p": "lab:broader", "o": "lab:topic/cost-of-capital", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/nominal-vs-real", "p": "lab:broader", "o": "lab:topic/nominal-real", "anchor": "#s24", "confidence": "medium"}, {"s": "lab:concept/scalable-identity", "p": "lab:broader", "o": "lab:topic/ai-safety", "anchor": "#s14", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"연구소 식구들의 대화 — 일할 사람이 줄어든다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"일할 사람이 줄어든다","schema:about":[{"@id":"lab:concept/production-function"},{"@id":"lab:term/assumption"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/standard-error"},{"@id":"lab:term/relationship"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/production-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"production function","@language":"en"}],"skos:definition":[{"@value":"투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/production-function"}],"skos:broader":[{"@id":"lab:topic/production-function"}]},{"@id":"lab:term/assumption","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"가정","@language":"ko"},{"@value":"assumption","@language":"en"}],"skos:definition":[{"@value":"분석을 위해 단순하게 정한 조건.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/economic-models-assumptions"}],"skos:broader":[{"@id":"lab:topic/economic-models-assumptions"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/standard-error","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준오차","@language":"ko"},{"@value":"standard error","@language":"en"}],"skos:definition":[{"@value":"같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s25","lab:broader":[{"@id":"lab:topic/sampling-distribution-mean"}],"skos:broader":[{"@id":"lab:topic/sampling-distribution-mean"}]},{"@id":"lab:term/relationship","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"관계","@language":"ko"},{"@value":"relationship","@language":"en"}],"skos:definition":[{"@value":"개체와 개체 사이의 연관. ERD에서 마름모.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s26","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"demand","@language":"en"}],"skos:definition":[{"@value":"일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/demand-supply-curves"}],"skos:broader":[{"@id":"lab:topic/demand-supply-curves"}]},{"@id":"lab:concept/policy-table","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정책(받기·서기 표)","@language":"ko"},{"@value":"Policy table","@language":"en"}],"skos:definition":[{"@value":"상황 200개마다 받기·서기를 정한 표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/reward"}],"skos:broader":[{"@id":"lab:topic/reward"}]},{"@id":"lab:concept/optimization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최적화(최솟값 찾기)","@language":"ko"},{"@value":"Optimization","@language":"en"}],"skos:definition":[{"@value":"가장 좋은(여기서는 가장 낮은) 곳을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s19","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/depreciation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"depreciation","@language":"en"}],"skos:definition":[{"@value":"유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/depreciation"}],"skos:broader":[{"@id":"lab:topic/depreciation"}]},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"skos:definition":[{"@value":"두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s18","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/cost-of-capital","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/cost-of-capital"}],"skos:broader":[{"@id":"lab:topic/cost-of-capital"}]},{"@id":"lab:concept/nominal-vs-real","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"nominal vs real","@language":"en"}],"skos:definition":[{"@value":"명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s24","lab:broader":[{"@id":"lab:topic/nominal-real"}],"skos:broader":[{"@id":"lab:topic/nominal-real"}]},{"@id":"lab:concept/scalable-identity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규모(대량 생산)","@language":"ko"},{"@value":"Scalable","@language":"en"}],"skos:definition":[{"@value":"신원을 공장처럼 만들고 시험·반복한다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dialogue","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/ai-safety"}],"skos:broader":[{"@id":"lab:topic/ai-safety"}]},{"@id":"lab:topic/production-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"Production function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/economic-models-assumptions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"모형과 가정","@language":"ko"},{"@value":"Economic models and assumptions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/sampling-distribution-mean","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"표본평균의 분포","@language":"ko"},{"@value":"Sampling distribution of the mean","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/demand-supply-curves","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"수요·공급 곡선","@language":"ko"},{"@value":"Demand and supply curves","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/reward","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Reward","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/depreciation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"Depreciation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/cost-of-capital","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/nominal-real","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"Nominal and real","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"},{"@id":"lab:topic/ai-safety","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"안전성","@language":"ko"},{"@value":"AI safety","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dialogue","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Research Lab Conversations — Fewer Hands to Work", "number": "01", "series": "When people shrink, labor demand falls", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:term/assumption", "lab:term/judgment", "lab:concept/standard-error", "lab:term/relationship"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/dialogue.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 연구소 식구들의 대화 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "연구소 식구들의 대화 — 일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 연구소 식구들의 대화 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["en"], "translationOf": "dialogue.html"}</script>
+<!-- /lab-kg:body -->
+<footer>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About</a>) · CEO, M-Robo Inc.<br><small>Character art: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<script>(()=>{let moved=false;addEventListener('wheel',()=>moved=true,{once:true});addEventListener('touchmove',()=>moved=true,{once:true});const go=()=>{if(moved||!location.hash)return;const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()};addEventListener('load',()=>{go();setTimeout(go,600)})})();</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

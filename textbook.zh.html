@@ -1,0 +1,1614 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "textbook.html", "en": "textbook.en.html", "zh": "textbook.zh.html", "ja": "textbook.ja.html", "uz": "textbook.uz.html", "ru": "textbook.ru.html", "vi": "textbook.vi.html"}, "cur": "zh", "auto": true, "key": "aging_ai_labor_research_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通俗基础读本——需要工作的人在减少</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="从生产函数与替代弹性讲起，用小数字一步步说明。人手减少时，机器与 AI 能弥补多少，我们来算一算。">
+<meta property="og:title" content="通俗基础读本——需要工作的人在减少"><meta property="og:image" content="images/og.jpg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.why2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;max-width:860px}
+.wbox{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.wbox.q{border-color:#cfd9e6;background:#f7fafd}
+.wbox h4{margin:0 0 10px;font-size:15px}
+.wbox h4 .tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:7px;padding:1px 8px;margin-right:7px;vertical-align:2px}
+.wbox.q h4 .tag{background:#1D9E75}
+.wbox p{margin:6px 0;font-size:14.5px;line-height:1.75;max-width:none}
+.wbox ol,.wbox ul{margin:6px 0;padding-left:20px;font-size:14.5px;line-height:1.75}
+.wbox li{max-width:none}
+.wbox table{font-size:13.5px;margin:8px 0}
+.eq{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:16px;line-height:1.9;text-align:center;max-width:760px;overflow-x:auto}
+.eq small{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.rest{border-left:4px solid #9fd3b5;background:#f6fbf8;margin:16px 0;padding:10px 16px;border-radius:0 8px 8px 0;max-width:760px}
+.rest b{font-size:14px}
+.rest p{margin:4px 0;font-size:14.5px}
+.ai h4{margin:10px 0 4px;font-size:15px}
+.ai p{font-size:14.5px}
+@media(max-width:860px){.why2{grid-template-columns:1fr}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="通俗基础读本——需要工作的人在减少">
+<meta name="dc.title" content="通俗基础读本——需要工作的人在减少">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="劳动力在减少">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="textbook.html"><link rel="alternate" hreflang="en" href="textbook.en.html"><link rel="alternate" hreflang="zh-CN" href="textbook.zh.html"><link rel="alternate" hreflang="ja" href="textbook.ja.html"><link rel="alternate" hreflang="uz" href="textbook.uz.html"><link rel="alternate" hreflang="ru" href="textbook.ru.html"><link rel="alternate" hreflang="vi" href="textbook.vi.html"><link rel="alternate" hreflang="x-default" href="textbook.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<header class="top"><div class="in"><b>需要的人手在减少</b><nav>
+<a href="index.html">首页</a><a href="textbook.html" class="on">通俗基础读本</a><a href="dialogue.html">研究所成员的对话</a>
+<a href="practice/index.html">实战练习场</a><a href="docs/research_protocol.md">研究方案书</a></nav></div></header>
+
+<div class="wrap"><aside class="toc">
+<a class="part" href="#s1">需要工作的人在减少——通俗基础读本</a>
+<a href="#s2">前言：如何阅读本书</a>
+<a href="#s3">第 0 章 需要工作的人在减少</a>
+<a class="part" href="#s4">第 1 部 生产函数这一工具</a>
+<a href="#s5">第 1 章 生产函数是什么</a>
+<a href="#s6">第 2 章 人和机器能互相替代吗</a>
+<a href="#s7">第 3 章 柯布-道格拉斯预先决定了什么</a>
+<a href="#s8">第 4 章 读懂 CES 函数</a>
+<a href="#s9">第 5 章 替代弹性——一个数字在说什么</a>
+<a class="part" href="#s10">第 2 部 人数是如何得出的</a>
+<a href="#s11">第 6 章 企业决定什么</a>
+<a href="#s12">第 7 章 有约束的最优化</a>
+<a href="#s13">第 8 章 求最优投入比例</a>
+<a href="#s14">第 9 章 完成劳动需求函数</a>
+<a href="#s15">第 10 章 工资涨 1% 会怎样</a>
+<a class="part" href="#s16">第 3 部 加入老龄化、AI 与移民</a>
+<a href="#s17">第 11 章 老龄化为什么会拉低生产率</a>
+<a href="#s18">第 12 章 AI 是替代还是互补</a>
+<a href="#s19">第 13 章 老龄化反而催生 AI</a>
+<a href="#s20">第 14 章 移民能否视为同质劳动</a>
+<a href="#s21">第 15 章 要素增加到四个会出现的问题</a>
+<a class="part" href="#s22">第 4 部 数字从哪里来</a>
+<a href="#s23">第 16 章 该测量什么</a>
+<a href="#s24">第 17 章 从韩国银行获取数据</a>
+<a href="#s25">第 18 章 对齐频率不同的数据</a>
+<a href="#s26">第 19 章 195 行为何不等于 195 条信息</a>
+<a href="#s27">第 20 章 如何估计</a>
+<a class="part" href="#s28">读到这里的路</a>
+<a class="part" href="practice/index.html">最后一章 · 实战练习场</a>
+</aside><main>
+
+<figure class="cover"><img src="images/cover.webp" alt="明亮的研究室。白板上画着从左上往下延伸、再连到机械手臂图标的平缓曲线，上面排列着人的图标。算盘宝举起一个人的图标，果蝇研究员指着曲线弯曲的部分，Haru再放上一个机器图标，博士双臂抱胸在一旁观看。" width="1600" height="900"></figure>
+
+<section class="hero"><div class="eyebrow">需要工作的人在减少 · 通俗基础读本</div>
+<h1>通俗教材</h1>
+<p>每章按 问题 → 小数字 → 原理 → 公式 → 手算 → 解读 → 思考题 的顺序讲解。</p></section>
+
+<section class="three"><h2>初次到访 — 本页三句话概括</h2><ol>
+<li><b>讲什么</b>：人手减少时，能用机器与AI补上多少，用生产函数这一工具来计算。</li>
+<li><b>为何重要</b>：西方的AI讨论担心失业，而韩国是真的缺少劳动者。问题的方向不同。</li>
+<li><b>工作中</b>：面对“引入AI后能不能裁人”的问题，学习用一个数字而非感觉来回答。</li></ol>
+<p class="free">不需要懂代码或公式。所有说明都先用面包100个、10名员工这样的小数字展示。英文缩写注解：CES = Constant Elasticity of Substitution（替代弹性恒定的生产函数），GDP = 国内生产总值。</p></section>
+
+<h1 id="s1">需要工作的人在减少——通俗基础读本</h1>
+
+<h2 id="s2">前言：如何阅读本书</h2>
+<p>这是为没有学过经济学的读者写的书。无论是看到公式就犹豫的人，还是能算出结果却卡在“这到底是什么意思”的人，都能读下去。</p>
+<p>本书用一条规则来讲解。</p>
+<blockquote><p>新术语按 <strong>为什么需要 → 用小数字看一看 → 给它命名</strong> 的顺序引入。不会用还没讲过的术语去解释别的术语。</p></blockquote>
+<p>所以“生产函数”“替代弹性”这类名字，会在先看到那个数字为何必要之后才出现。读到一半卡住也没关系，卡住的地方正是下一章要解答的问题。</p>
+
+<h3>本书使用的示例</h3>
+<p>全书始终使用一家面包工厂。10 名工人与 5 台机器做出 100 个面包。数字越小，越容易手算跟着走，所以这样设定。</p>
+<p>这些数字是为说明而设定的值，不是实际测量结果。用韩国真实数据来测量，是第 4 部的内容。</p>
+
+<div class="rest"><b>本书预先使用的符号</b>
+<p>每个符号在第一次出现的章节都会再次说明，这里集中列出。不必死记。</p>
+<table><thead><tr><th>符号</th><th>读法</th><th>含义</th></tr></thead><tbody>
+<tr><td>Y</td><td>Y</td><td>产出量（面包个数）</td></tr>
+<tr><td>L</td><td>L</td><td>劳动投入（工人人数）</td></tr>
+<tr><td>K</td><td>K</td><td>资本投入（机器台数）</td></tr>
+<tr><td>A</td><td>A</td><td>技术水平</td></tr>
+<tr><td>α</td><td>α</td><td>劳动在生产中所占的比重</td></tr>
+<tr><td>ρ</td><td>的</td><td>两者互相替代的难易程度</td></tr>
+<tr><td>σ</td><td>σ</td><td>替代的程度（由 ρ 算出）</td></tr>
+<tr><td>w</td><td>w</td><td>工资(一个人的价格)</td></tr>
+<tr><td>r</td><td>r</td><td>资本成本(一台机器的价格)</td></tr>
+</tbody></table></div>
+
+<hr>
+<span id="ch0" class="anc"></span>
+<h2 id="s3">第0章。工作的人在减少 <a class="alt" href="dialogue.html#ch0">以对话查看 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>在韩国,15至64岁的人口于2019年达到最多,此后持续减少。这一年龄段被称为<strong>生产年龄人口</strong>,意思是能够工作的年龄段。</p>
+<p>那么就产生了这样的疑问。</p>
+<blockquote><p>工作的人减少,生产是否也会随之减少?如果能用机器和AI来弥补,究竟能弥补多少?</p></blockquote>
+
+<h3>两种担忧的方向不同</h3>
+<p>谈到AI时,常听到的担忧是"AI会夺走工作"。但韩国现在正在发生的事情更接近相反的方向。</p>
+<table><thead><tr><th></th><th>担心的是</th><th>问的是</th></tr></thead><tbody>
+<tr><td>常见的AI讨论</td><td>人手会不会过剩</td><td>工作会被抢走多少</td></tr>
+<tr><td>韩国的情况</td><td>人手会不会不足</td><td>不足的部分能否补上</td></tr>
+</tbody></table>
+<p>同一种技术,问题却相反。因此很难直接套用外国的研究结果。必须用我们自己的数据重新测算。</p>
+
+<h3>本书的方法</h3>
+<p>如果只凭感觉说"能弥补"或"不能弥补",就没有结论。所以本书的目标是求出一个数字。</p>
+<ol>
+<li>列出一个式子：放入人和机器，得出产量（第1至4章）</li>
+<li>从式子中提取一个“互相替代的程度”数字（第5章）</li>
+<li>计算企业实际会用几个人（第6至10章）</li>
+<li>把老龄化、AI、移民放进式子（第11至15章）</li>
+<li>用韩国数据测量那个数字（第16至20章）</li>
+</ol>
+
+<div class="say"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>第一部分结束时，你就拿到了一个数字。凭这一个数字，“能不能减员”的问题就有了答案。我们慢慢来。</p></div></div>
+
+<h3>小结</h3>
+<ul>
+<li>韩国的生产年龄人口在2019年见顶后持续减少。</li>
+<li>西方的AI讨论担心的是人力过剩,韩国担心的是人力不足。</li>
+<li>本书沿着"究竟能弥补多少"这一问题,用一个数字求解。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>担心AI夺走工作与担心工作人手不足,能用同一种政策应对吗?——从第1章开始逐步作答。</p>
+<details class="ans"><summary>查看答案</summary><p>不能。人手过剩时，保住工作岗位更急；人手不足时，提高生产率更急。而且两种担忧可能在同一国家的不同行业同时出现。因此不能只看一个总体平均值，必须同时看清是哪个行业、哪个时期的数字。</p></details>
+
+<h1 id="s4">第一部分. 生产函数这一工具</h1>
+<blockquote><p>知识梳理：<strong>第0章 提出问题</strong> → 第一部分 选择工具 → 第二部分 求人数 → 第三部分 放入三个因素 → 第四部分 测量数字</p></blockquote>
+<figure class="scene"><img src="images/part1_bakery.webp" alt="实验室工作台上一排木质人偶，旁边是机器模型、箭头和装着面包的托盘。Haru拿起一个人偶，队列中出现虚线标示的空位；果蝇研究员指向机器；算盘宝在面包托盘旁拿着算盘。" width="1200" height="675" loading="lazy"></figure>
+
+<hr>
+<span id="ch1" class="anc"></span>
+<h2 id="s5">第1章。什么是生产函数 <a class="alt" href="dialogue.html#ch1">以对话查看 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>要说明人减少时生产会减少多少,首先必须写清楚"投入多少人和机器,会得到多少产出"。那么该如何写下来?</p>
+
+<h3>用小数字来看</h3>
+<p>有一座面包工厂,现状如下。</p>
+<table><thead><tr><th>投入的东西</th><th>数量</th></tr></thead><tbody>
+<tr><td>人</td><td>10名</td></tr>
+<tr><td>机器</td><td>5台</td></tr>
+</tbody></table>
+<p>因此每天生产100个面包。投入的东西称为<strong>投入</strong>,产出的东西称为<strong>产出</strong>。像人和机器这样每一项投入的东西,称为<strong>生产要素</strong>。</p>
+
+<h3>原理</h3>
+<p>改变投入,产出也会改变。如果把人减到9人,面包会少于100个;如果把机器增加到6台,面包会多于100个。</p>
+<p>把"改变后会怎样"用一个式子记录下来,就是<strong>生产函数</strong>。输入人数和机器台数,就能得到产量的式子。</p>
+
+<div class="eq">产量 = （由人数和机器台数决定的某个式子）
+<small>目前还没确定具体形式，第2至4章再定。</small></div>
+
+<h3>为什么需要这个式子</h3>
+<p>没有这个式子,就无法跳出这样的对话。</p>
+<ul>
+<li>"人少了用机器补就行。"</li>
+<li>"要是能这样,早就做了。"</li>
+</ul>
+<p>两者都没有依据。有了式子,就能用数字回答"减少1个人需要多少台机器"。这个答案是0.5台还是5台,政策会随之不同。</p>
+
+<h3>解释</h3>
+<p>生产函数并不是照搬工厂的真实样貌,而是只提取"投入这样改变,产出就这样改变"的关系。这里做了简化,原料费、工厂位置、工作氛围等暂时排除在外。</p>
+
+<h3>小结</h3>
+<ul>
+<li>放入的东西是投入,出来的东西是产出,每一项投入的东西是生产要素。</li>
+<li>生产函数是投入放进去、产出出来的式子。</li>
+<li>有了式子,才能用数字回答"减少1人需要多少台机器"。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>这个工厂如果人保持10名，机器从5台加到10台，面包会从100个变成200个吗？</p>
+<details class="ans"><summary>查看答案</summary><p>通常不会。机器翻倍，操作它的人仍是原来的那些，所以只增加一边往往不会等比增加产出。这种性质式子如何表达，第4章再看。</p></details>
+
+<hr>
+<span id="ch2" class="anc"></span>
+<h2 id="s6">第2章。人和机器能否互相替代 <a class="alt" href="dialogue.html#ch2">以对话查看 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>第1章已经说到需要一个式子。但要确定式子的形状,先要回答一个问题:人和机器是可以互相替代的关系吗?</p>
+
+<h3>用小数字来看</h3>
+<p>假设要保持生产100个面包不变,同时把人从10人减到9人。应该增加多少台机器?每个工厂的答案都不同。</p>
+<table><thead><tr><th>工厂</th><th>9名员工时需要的机器数</th><th>情况如何</th></tr></thead><tbody>
+<tr><td>甲工厂</td><td>5.2台</td><td>稍微多加点机器就能补上</td></tr>
+<tr><td>乙工厂</td><td>6.5台</td><td>需要大幅增加才能补上</td></tr>
+<tr><td>丙工厂</td><td>无法补上</td><td>无论增加多少机器，仍有必须由人完成的工作</td></tr>
+</tbody></table>
+<p>这些数字是为了说明而设定的值。重要的不是数值本身,而是<strong>每个工厂的答案都不同</strong>这一事实。</p>
+
+<h3>原理</h3>
+<p>生产100个面包的方法不止一种。多用人、少用机器,或者相反,都可以。把产量相同的这些组合连成一条线,就得到一条曲线。封面图中的曲线就是这条曲线。</p>
+<p>这条曲线弯曲的程度,正是本章的核心。</p>
+<ul>
+<li>曲线<strong>平直</strong>时：人稍减、机器稍增即可补上。替代容易。</li>
+<li>曲线<strong>急剧弯折</strong>时：人稍减，就要大量增加机器。替代困难。</li>
+</ul>
+
+<h3>为什么这个问题很重要</h3>
+<p>老龄化的应对政策在这里分岔。</p>
+<table><thead><tr><th>替代是否容易</th><th>人减少时</th><th>该做什么</th></tr></thead><tbody>
+<tr><td>如果容易</td><td>靠机器与AI投资能补上相当一部分</td><td>支持投资，促进自动化</td></tr>
+<tr><td>如果困难</td><td>仅靠投资补不上</td><td>同时要增加人手（移民、延长职业生涯）</td></tr>
+</tbody></table>
+<p>因此本书进一步追问:"弯曲的程度有多大?"并尝试用数字来衡量。</p>
+
+<h3>解释</h3>
+<p>这里需要注意:替代是否容易,是工厂的性质,而不是好坏之分。难以替代的工厂不一定是坏工厂,也可能意味着很多工作需要人的判断。</p>
+
+<h3>小结</h3>
+<ul>
+<li>产量相同的人与机器组合有多个,把它们连起来就成为曲线。</li>
+<li>曲线平缓时替代容易,曲线弯折时替代困难。</li>
+<li>两种情形不同,老龄化的应对政策也不同。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>医院的护理工作与仓库的搬运工作，哪一个更容易让人与机器互相替代？</p>
+<details class="ans"><summary>查看答案</summary><p>一般来说仓库更容易替代。搬东西用机器替换相对容易。护理工作掺杂着观察与判断病人状况，很难用机器替代。不过同样是护理，记录整理之类的工作又比较容易替代。所以不能只看行业，要以工作内容为单位来看，这一点第三部分会讲。</p></details>
+
+<hr>
+<span id="ch3" class="anc"></span>
+<h2 id="s7">第3章。柯布-道格拉斯预先固定了什么 <a class="alt" href="dialogue.html#ch3">以对话查看 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>第2章已经说到"曲线弯曲的程度有多大"是核心。那么在写式子时,如何把弯曲的程度包含进去?先来看经济学中最常用的式子。</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">为什么</span>为什么先看这个式子</h4>
+<p><b>情况</b> 要建立生产函数,形式有很多种。需要先决定看哪一种。</p>
+<p><b>最常用的</b> 柯布-道格拉斯这一式子在教科书和实务中用得最广,易于处理,计算也很简洁。</p>
+<p><b>局限</b> 但这个式子预先把第2章所说的"弯曲程度"固定为一个值,没有给数据留下回答的余地。</p>
+<p><b>因此</b> 先看清这个式子在哪里受限,就能明白下一章的式子为何必要。</p>
+</div>
+<div class="wbox q"><h4><span class="tag">式子</span>不太懂符号的河妈妈来替你问</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>式子里有五个字母,请一个一个讲给我听。</p></div></div>
+<p><b>用中学数学看</b> 这是指数法则。例如 2³ = 8,就是把底数乘指数次。指数是0.6这样的小数时,规则依然相同。</p>
+<table><thead><tr><th>符号</th><th>读法</th><th>含义</th></tr></thead><tbody>
+<tr><td>Y</td><td>Y</td><td>产量</td></tr>
+<tr><td>A</td><td>A</td><td>技术水平。同样投入能产出多少</td></tr>
+<tr><td>L</td><td>L</td><td>人数</td></tr>
+<tr><td>K</td><td>K</td><td>机器台数</td></tr>
+<tr><td>α</td><td>α</td><td>生产中人所占的比重。在0与1之间</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>α为0.6,意思是人这一侧占六成。我明白了。</p></div></div>
+</div>
+</div>
+
+<h3>式子</h3>
+<p>先用文字说明:把人数的0.6次方和机器台数的0.4次方相乘,再乘以技术水平,就是产量。</p>
+
+<div class="eq">Y = A · L<sup>α</sup> · K<sup>1−α</sup>
+<small>柯布-道格拉斯生产函数。α为0.6时，指数分别为0.6与0.4。</small></div>
+
+<h3>这个式子预先固定了什么</h3>
+<p>这个式子中没有调节第2章所说"弯曲程度"的位置。改变α会改变人与机器的比重,但弯曲程度不会变,始终固定为同一个值。</p>
+<p>这个固定值是什么,将在第5章与它的名字一起出现。现在只需记住"它被固定为一个值"这一事实。</p>
+<p>问题在于,第2章看到的甲、乙、丙工厂性质各不相同,而这个式子无法记录这些差异。这等于把半导体工厂和养老院放在同一性质下计算。</p>
+
+<div class="ai"><h4>AI判断角</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="算盘宝" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">算盘宝</div><p>我用柯布-道格拉斯算了一下,拟合得很好。就用这个吧。</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="果蝇" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">果蝇</div><p>吻合和设定正确不是一回事。你想测量的是“弯曲程度”，而这个式子在你测量之前就已经把它定死了。</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>只看程序给出的拟合度就会漏掉这一点。拿到结果时，先问一句：这个式子预先决定了什么？</p></div></div>
+</div>
+
+<h3>解释</h3>
+<p>柯布-道格拉斯并不是错误的式子。在不需要考虑弯曲程度的问题上,至今仍然适用。只是它不适合本书的问题,因为我们要测量的正是那个被固定的位置。</p>
+
+<h3>小结</h3>
+<ul>
+<li>柯布-道格拉斯生产函数可以改变人与机器的比重(α),但替代的程度被固定为一个值。</li>
+<li>因此无法体现不同行业、不同时期的不同性质。</li>
+<li>我们要测量的正是那个被固定的位置,所以需要另一种式子。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>在柯布-道格拉斯中把α从0.6改为0.7，会有什么变化？</p>
+<details class="ans"><summary>查看答案</summary><p>人所占比重变大，人数变化时产量会更敏感地反应。但“1名员工能被几台机器替代”这一性质本身不会改变。α只调节比重，不调节替代的容易程度。</p></details>
+
+<hr>
+<span id="ch4" class="anc"></span>
+<h2 id="s8">第4章。读懂CES函数 <a class="alt" href="dialogue.html#ch4">以对话查看 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>如果不把弯曲程度固定,就需要在式子里另外留出容纳这一程度的位置。那样的式子是什么样子?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">为什么</span>为什么用这个式子</h4>
+<p><b>情况</b> 第2章要测量的是"曲线弯曲到什么程度"。</p>
+<p><b>前一式子的局限</b> 柯布-道格拉斯把这个值固定为一个。无法记录不同行业的不同性质。</p>
+<p><b>解决办法</b> 用一个字母把弯曲程度放进式子里。这个字母取什么值,曲线形状就随之变化。该值由数据决定。</p>
+<p><b>名称</b> 这种式子称为CES生产函数。全称是Constant Elasticity of Substitution,即替代弹性恒定的生产函数。"恒定"指的是"无论产量增减,替代的程度都不变",并不是指"所有工厂都一样"。</p>
+</div>
+<div class="wbox q"><h4><span class="tag">式子</span>不太懂符号的河妈妈来替你问</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>指数前面有负号，这怎么读？</p></div></div>
+<p><b>用中学数学来看</b> 是负指数。例如 2<sup>−1</sup> = 1/2，指数带上负号就变成倒数。10<sup>−0.5</sup> 就是10的平方根分之一，即0.316。</p>
+<table><thead><tr><th>符号</th><th>读法</th><th>含义</th></tr></thead><tbody>
+<tr><td>L<sup>−ρ</sup></td><td>L的负ρ次方</td><td>人数的ρ次方的倒数</td></tr>
+<tr><td>ρ</td><td>的</td><td>替代难易程度，越大越难</td></tr>
+<tr><td>α</td><td>α</td><td>人所占的比重</td></tr>
+<tr><td>[ ]<sup>−1/ρ</sup></td><td>方括号内负一除以ρ次方</td><td>把括号内相加的值还原到原始单位的部分</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>log出现了三次,它们都是同一个log吧?是的,明白了。</p></div></div>
+</div>
+</div>
+
+<h3>式子</h3>
+<p>先用文字说明:把人数和机器台数各自取log次方再求倒数,按比重相乘后相加,再还原,乘以技术水平。</p>
+
+<div class="eq">Y = A · [ α · L<sup>−ρ</sup> + (1−α) · K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>CES生产函数。ρ处取什么值，曲线形状随之变化。</small></div>
+
+<h3>用数字试算一次</h3>
+<p>我们代入到面包工厂的实际数据中。取值如下。</p>
+<table><thead><tr><th>符号</th><th>取值</th><th>为什么取这个值</th></tr></thead><tbody>
+<tr><td>α</td><td>0.6</td><td>人这一侧的比重定为六成</td></tr>
+<tr><td>ρ</td><td>0.5</td><td>为说明而选的值</td></tr>
+<tr><td>A</td><td>13.588</td><td>选定为使人10人、机器5台时面包恰好为100个</td></tr>
+</tbody></table>
+
+<p>放入人10人、机器5台。</p>
+<ol>
+<li>10<sup>−0.5</sup> = 0.3162 → 乘以0.6得0.1897</li>
+<li>5<sup>−0.5</sup> = 0.4472 → 乘以0.4得0.1789</li>
+<li>两者相加得0.3686</li>
+<li>0.3686的−2次方（−1/0.5 = −2）得7.360</li>
+<li>乘以13.588得 <strong>100.0</strong></li>
+</ol>
+<p>产出100个面包。现在试着把人减少1人。</p>
+
+<table><thead><tr><th>人</th><th>机器</th><th>面包</th></tr></thead><tbody>
+<tr><td>10名</td><td>5台</td><td>100.0个</td></tr>
+<tr><td>9名</td><td>5台</td><td>94.7个</td></tr>
+<tr><td>8名</td><td>5台</td><td>88.9个</td></tr>
+<tr><td><b>9名</b></td><td><b>5.63台</b></td><td><b>100.0个</b> ← 增加机器补上</td></tr>
+</tbody></table>
+
+<p>减少1人后面包从100个降到94.7个。把机器从5台增加到5.63台,面包又恢复为100个。也就是说,1名工人相当于0.63台机器。</p>
+
+<details class="code"><summary>如果想自己验证计算(不懂也没关系)</summary>
+<pre>python src/00_verify_examples.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">在仓库中运行这条命令,就能得到上表的数字。正文中的数字都是用这个计算验证过的值。</p>
+</details>
+
+<h3>解释</h3>
+<p>我们得到了"1人=0.63台机器"的数字。但这个值是因为ρ取了0.5才得到的。如果ρ取其他值,就会得到不同的数字,而不是0.63。</p>
+<p>因此下一个问题是:ρ应该取什么样的实际数值?以及该如何解读这个数值?这将在第5章处理。</p>
+
+<div class="rest"><b>这里可以先停一下</b>
+<p>初次看到带负号指数的式子，大家都会看很久。这一阶段需要的不是背式子，而是抓住一点：<b>ρ这一个字母决定了曲线形状</b>。只带着这一点进入第5章就行。</p>
+</div>
+
+<h3>小结</h3>
+<ul>
+<li>CES生产函数把替代的程度以一个字母ρ保留在式子中。</li>
+<li>ρ的取值不同,产量相同的组合曲线的形状也会不同。</li>
+<li>在面包工厂的例子中,1名工人与0.63台机器可以互换。这个值是因为ρ取0.5才得到的。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>上表中，人从10名减到9名时面包减少5.3个（100.0→94.7）；从9名减到8名时减少5.8个（94.7→88.9）。为什么后面减得更多？</p>
+<details class="ans"><summary>查看答案</summary><p>因为人越少，每个人的分量越大。机器保持5台不变，人只减少，剩下的每个人要承担的份额就越来越大。所以同样减少1人，后面的冲击更大。生产函数正是包含了这一性质。</p></details>
+
+<hr>
+<span id="ch5" class="anc"></span>
+<h2 id="s9">第5章。替代弹性——一个数字说明了什么 <a class="alt" href="dialogue.html#ch5">以对话查看 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>第4章已经说到ρ决定曲线形状。但即使听到ρ=0.5这个值,也难以判断它是大还是小。该如何解读这个值?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">为什么</span>为什么还要再造一个数字</h4>
+<p><b>情况</b> 只看ρ=0.5这个值无法解读。0.5是"容易替代"还是"难以替代",无法直接看出。</p>
+<p><b>局限</b> ρ是为了便于列式而设的变量,并不是一眼能读出含义的形式。</p>
+<p><b>解决办法</b> 把ρ做一次变换,得到一个读起来就能明白含义的数字。使它的含义是<b>"要素价格比变动1%时,投入比例变动多少百分比"</b>。</p>
+<p><b>名称</b> 这个数字称为<b>替代弹性</b>,用σ(西格玛)表示。</p>
+</div>
+<div class="wbox q"><h4><span class="tag">式子</span>不太懂符号的河妈妈来替你问</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>要素价格比是什么？第一次听说。</p></div></div>
+<p><b>先用文字说明</b> 雇用一个人的价格是工资w,使用一台机器的价格是资本成本r。两者之比(w/r)就是要素价格比,意思是"一个人的价格是一台机器价格的多少倍"。</p>
+<table><thead><tr><th>符号</th><th>读法</th><th>含义</th></tr></thead><tbody>
+<tr><td>w</td><td>w</td><td>工资，即使用一名员工的成本</td></tr>
+<tr><td>r</td><td>r</td><td>资本成本，即使用一台机器的成本</td></tr>
+<tr><td>w/r</td><td>w除以r</td><td>要素价格比</td></tr>
+<tr><td>K/L</td><td>K除以L</td><td>投入比例，即每名员工配多少台机器</td></tr>
+<tr><td>σ</td><td>σ</td><td>替代弹性</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>人工变贵，就自然会增加机器。增加多少，就是σ。</p></div></div>
+</div>
+</div>
+
+<h3>式子</h3>
+<p>从ρ求σ的式子很简单。</p>
+
+<div class="eq">σ = 1 / (1 + ρ)
+<small>ρ = 0.5 时，σ = 1/1.5 = 0.667。</small></div>
+
+<h3>用数字试算一次</h3>
+<p>我们来验证σ是否确实表示"要素价格比上升1%,投入比例上升多少百分比"。把要素价格比从3提高到3.3,即上升10%。</p>
+
+<table><thead><tr><th>σ</th><th>初始投入比例</th><th>涨10%之后</th><th>变化</th></tr></thead><tbody>
+<tr><td>0.667</td><td>1.587</td><td>1.692</td><td>+6.6%</td></tr>
+<tr><td>1.0</td><td>2.000</td><td>2.200</td><td>+10.0%</td></tr>
+<tr><td>1.5</td><td>2.828</td><td>3.263</td><td>+15.4%</td></tr>
+</tbody></table>
+
+<p>要素价格比上升10%时,若σ为0.667,投入比例上升6.6%;若σ为1.5,则上升15.4%。这与10%乘以σ的值几乎相同。这样就能解读σ了。</p>
+
+<h3>三个区间的解读</h3>
+<table><thead><tr><th>σ</th><th>含义</th><th>人减少时</th></tr></thead><tbody>
+<tr><td>σ &gt; 1</td><td>替代容易（替代关系）</td><td>靠机器与AI投资能补上相当一部分</td></tr>
+<tr><td>σ = 1</td><td>与柯布-道格拉斯相同</td><td>与第3章式子的情况相同</td></tr>
+<tr><td>σ &lt; 1</td><td>替代困难（互补关系）</td><td>仅靠投资补不上</td></tr>
+</tbody></table>
+<p>第3章说柯布-道格拉斯把它固定为一个值,那个值正是σ。柯布-道格拉斯总是把σ设为1。CES则把这个位置空出来,由数据来回答。</p>
+
+<div class="ai"><h4>AI判断角</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="算盘宝" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">算盘宝</div><p>估计出来σ是1.2。大于1,所以即使减少人手,也能用机器补上。那就可以裁员了吧。</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="西娅" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">西娅</div><p>这个1.2是哪个时期、哪个行业的数字？</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="果蝇" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">果蝇</div><p>这是全部行业平均得到的一个值,各行业的差异都被合在一起了。你的公司处于平均水平还是偏离平均,这个数字是无法得知的。</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>拿到一个σ时，要同时问三件事：是哪个时期？范围有多大？用了多少观测值估计的？第三点为什么重要，第19章讲。</p></div></div>
+</div>
+
+<h3>解释</h3>
+<p>σ是把工厂的性质归纳为一个数字的值。这个数字大于1还是小于1,决定了老龄化应对的方向。</p>
+<p>不过这里有一个简化的地方。到目前为止,我们只讨论了人和机器两者。实际上,答案取决于什么样的人(年龄、从事的工作)、什么样的机器(普通设备还是AI)。第3部分会增加要素。</p>
+
+<h3>在工作中</h3>
+<p>当公司问"通过自动化投资能减少多少人手"时,答案归根结底就是在问σ。按工作单位估算σ,就能决定投资顺序。先将σ大的工作自动化,对σ小的工作则保留人手。</p>
+
+<h3>小结</h3>
+<ul>
+<li>替代弹性σ表示要素价格比变化1%时,投入比例变化的百分比。</li>
+<li>σ = 1/(1+ρ)求得。ρ = 0.5时,σ = 0.667。</li>
+<li>σ &gt; 1时容易替代，σ &lt; 1时难以替代。σ = 1时与柯布-道格拉斯相同。</li>
+<li>拿到一个σ时,还需要追问它是哪段时期、哪个范围、基于多少观测值。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>某行业估计出的σ为0.4。这个行业工资上涨时，企业会怎么做？</p>
+<details class="ans"><summary>查看答案</summary><p>σ为0.4，说明替代比较困难。工资涨10%，用机器替代的程度也只有4%左右。机器难以替换，成本上涨大部分只能自己承担。企业会提高产品价格、减少产量，或从其他地方节省成本。用机器替换人力的选择，帮助并不大。</p></details>
+
+<h1 id="s10">第二部分. 人数如何得出</h1>
+<blockquote><p>知识梳理：第0章 提出问题 → 第一部分 选择工具 → <strong>第二部分 求人数</strong> → 第三部分 放入三个因素 → 第四部分 测量数字</p></blockquote>
+<figure class="scene"><img src="images/part2_cost.webp" alt="白板上画着先下降后回升的U形曲线，最低点标着一个小圆点。博士用指示棒指着那个点。前面的天平一边放着三个人偶，另一边放着两台机器，都挂着空白的价签。西娅举起一个人偶，茉雅把机器放上去。" width="1200" height="675" loading="lazy"></figure>
+<p>在第1部分中我们只知道可行的组合。也就是说,生产100个面包的方法有多种。第2部分则求出工厂实际选择哪种组合。加入成本后,答案就唯一确定了。</p>
+
+<hr>
+<span id="ch6" class="anc"></span>
+<h2 id="s11">第6章。企业决定什么 <a class="alt" href="dialogue.html#ch6">以对话查看 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>第1部分已经看到,生产100个面包的组合有多个。那么工厂会选择其中哪一种组合呢?</p>
+
+<h3>用小数字来看</h3>
+<p>要比较就需要确定价格。假设雇用一人每月花20万韩元,使用一台机器每月花10万韩元。计算生产100个面包的各种组合的成本。</p>
+
+<table><thead><tr><th>人</th><th>机器</th><th>成本</th></tr></thead><tbody>
+<tr><td>19.0名</td><td>3台</td><td>409.8万韩元</td></tr>
+<tr><td>12.7名</td><td>4台</td><td>293.2万韩元</td></tr>
+<tr><td>10.0名</td><td>5台</td><td>250.0万韩元</td></tr>
+<tr><td>8.5名</td><td>6台</td><td>230.8万韩元</td></tr>
+<tr><td>7.6名</td><td>7台</td><td>222.3万韩元</td></tr>
+<tr><td><b>6.8名</b></td><td><b>8.3台</b></td><td><b>219.4万韩元</b> ← 最低</td></tr>
+<tr><td>6.5名</td><td>9台</td><td>220.1万韩元</td></tr>
+<tr><td>6.1名</td><td>10台</td><td>222.8万韩元</td></tr>
+</tbody></table>
+
+<p>成本先下降,然后又上升。在机器8.3台、人6.8人时最低。</p>
+
+<div class="rest"><b>回顾第1部分使用的组合</b>
+<p>看表格第三行,有人10人、机器5台。这正是第1部分一直使用的组合,成本为250.0万韩元。</p>
+<p>但最省的组合只需要219.4万韩元。<b>第1部分使用的组合虽然能生产100个面包,却不是最便宜的方法。</b>第1部分只看了"能否生产",没有看"花多少钱生产"。</p>
+</div>
+
+<h3>原理</h3>
+<p>工厂在生产同样的100个面包时,会选择成本最低的组合。这称为<strong>成本最小化</strong>。</p>
+<p>为什么只从降低成本的角度考虑?因为产量已经确定。既然决定卖出100个面包,收入就已经固定。收入固定时,降低成本就是增加利润的途径。</p>
+
+<h3>为什么成本先降后升</h3>
+<p>机器从3台增加到8台的过程中,少用昂贵的人(20万韩元),多用便宜的机器(10万韩元),所以成本下降。</p>
+<p>但机器超过8台后情况就变了。人已经减到7人以下,再减一人就需要大量增加机器。这就是第4章测验中看到的性质。因此成本又开始上升。</p>
+
+<h3>解释</h3>
+<p>看这张表,也许可以直接得出"那就用8.3台吧"的结论。但要制作这张表,就必须逐一计算所有组合。每当数值改变,都要重新制作表格;如果要素增加到四种(第3部分会这样),表格就无法应付了。</p>
+<p>因此需要的是用算式而非表格求解的方法。第7章将介绍这种方法。</p>
+
+<h3>小结</h3>
+<ul>
+<li>在产量相同的组合中选择成本最低的组合,就是成本最小化。</li>
+<li>在面包工厂的例子中,人6.8人、机器8.3台、成本219.4万韩元最低。</li>
+<li>第1部分使用的10人、5台能生产100个面包,但不是最便宜的组合。</li>
+<li>用表格比较的方法在要素增加后将无法使用,需要算式。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>如果机器价格从10万元降到5万元，最便宜的组合会向哪边移动？</p>
+<details class="ans"><summary>查看答案</summary><p>会向多用机器、少用人的方向移动。机器变便宜后，多用机器就更划算了。移动多少由第5章的σ决定：σ大则移动得多，σ小则只移动一点。</p></details>
+
+<hr>
+<span id="ch7" class="anc"></span>
+<h2 id="s12">第7章。有约束的最优化 <a class="alt" href="dialogue.html#ch7">以对话查看 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>前面说过要朝着降低成本的方向走。但如果只降低成本,人0人、机器0台就是最好的。因为成本为0元。当然面包也是0个。那么如何同时处理这两者?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">为什么</span>为什么要用这种方法</h4>
+<p><b>情况</b> 需要降低的(成本)和需要保证的(100个面包)是分开的。</p>
+<p><b>表格方法的局限</b> 像第6章那样可以逐一计算组合后比较,但每当数值改变都要重新制作,要素增至四种时组合会过多。</p>
+<p><b>解决办法</b> 把需要保证的条件放入式子中,变成一个降低成本的问题。这样不需要表格,直接就能求出答案。</p>
+<p><b>名称</b> 这种方法称为<b>拉格朗日乘数法</b>。放入式子时乘上的数字称为乘子,用λ(兰布达)表示。</p>
+</div>
+<div class="wbox q"><h4><span class="tag">式子</span>不太懂符号的河妈妈来替你问</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>拉姆达是什么数？好像既不是人也不是机器。</p></div></div>
+<p><b>先用文字说明</b> 多生产一个面包需要多花多少成本。先不知道这个值,列出式子,之后让它消失。</p>
+<table><thead><tr><th>符号</th><th>读法</th><th>含义</th></tr></thead><tbody>
+<tr><td>wL</td><td>w L</td><td>用于人的花费（工资 × 人数）</td></tr>
+<tr><td>rK</td><td>r K</td><td>用于机器的花费（资本成本 × 机器台数）</td></tr>
+<tr><td>λ</td><td>λ</td><td>再多做一个面包所需的额外成本</td></tr>
+<tr><td>ℒ</td><td>L</td><td>把成本和约束合并起来的式子</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>之后会消失,那太好了。这样就不需要知道兰布达的值了吧。</p></div></div>
+</div>
+</div>
+
+<h3>式子</h3>
+<p>先用文字说明:把花在人身上的钱和花在机器上的钱相加,再加上"缺少的面包个数 × λ"。</p>
+
+<div class="eq">ℒ = wL + rK + λ · [ 100 − (生产函数) ]
+<small>方括号内是"目标面包数 − 实际做出的面包数"。刚好相等时为0。</small></div>
+
+<p>当方括号内为0时,约束就满足了。此时生产了100个面包。求出使这个式子最小的人数和机器台数,就是第6章表格中寻找的答案。</p>
+
+<h3>原理——如何找到最小点</h3>
+<p>这里需要的是切线的斜率,即导数。</p>
+
+<div class="rest"><b>30秒复习 — 切线的斜率</b>
+<p>稍微改变某个值时结果变化多少，就叫斜率。斜率为正则上升，为负则下降。</p>
+<p>在最低点,斜率为0。多走一点会上升,少走一点也会上升,所以那个位置就是谷底。这就是第6章表格中成本先降后升的转折点。</p>
+</div>
+
+<p>因此这样做:找出人数稍作改变时ℒ不变的点,以及机器台数稍作改变时ℒ不变的点。同时满足两个条件的点就是答案。</p>
+<p>这两个条件称为<strong>一阶条件</strong>,会得到两个条件式。</p>
+
+<h3>解释</h3>
+<p>拉格朗日乘数法并不是"消除约束"的方法。它把约束放入式子中,使其可以当作无约束问题来求解。求解之后,约束依然保持满足。</p>
+
+<h3>小结</h3>
+<ul>
+<li>当需要降低的(成本)与需要保证的(产量)分开时使用的方法。</li>
+<li>将需要保证的条件乘以λ后放入式子中,构成一个式子ℒ。</li>
+<li>使ℒ最小的点是斜率为0的地方,会得到两个条件。</li>
+<li>λ是"多生产一个面包的额外成本",在下一章会消失。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>如果不加约束，只让成本尽可能小，答案是什么？</p>
+<details class="ans"><summary>查看答案</summary><p>人0人、机器0台。成本为0元,自然最少。当然面包也是0个,毫无用处。这就是需要约束的原因。必须放入"一定要生产100个面包",才会得到有意义的答案。</p></details>
+
+<hr>
+<span id="ch8" class="anc"></span>
+<h2 id="s13">第8章。求最优投入比例 <a class="alt" href="dialogue.html#ch8">以对话查看 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>第7章得到了两个条件。从这两个条件能推导出什么?</p>
+
+<h3>原理——将两个条件相除</h3>
+<p>两个条件的形式分别如下。左边是要素的价格,右边是乘以λ的某物。</p>
+
+<div class="eq">人这一侧:w = λ × (多加一个人所增加的面包)<br>
+机器这一侧:r = λ × (多加一台机器所增加的面包)
+<small>两个式子都含有λ。</small></div>
+
+<p>将两式相除,λ在上下同时约掉而消失。第7章说的"之后会消失"指的就是这一步。</p>
+
+<div class="eq">w / r = (多加一人增加的面包) / (多加一台机器增加的面包)
+<small>价格之比 = 效果之比。这就是最优点的条件。</small></div>
+
+<p>用文字说:若人的价格是机器的两倍,那么一个人必须能比一台机器多产出两倍的面包才值得雇用。否则就应减少人、增加机器。</p>
+
+<h3>式子</h3>
+<p>代入CES生产函数并整理后,右边会被整理成人数与机器台数之比的简洁形式。</p>
+
+<div class="eq">w / r = [ α / (1−α) ] · (K/L)<sup>1/σ</sup>
+<small>两边的量都是已知的或要求的值。</small></div>
+
+<p>要求的是K/L,因此反过来整理。</p>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup>
+<small>最优投入比例。每个人配多少台机器最划算。</small></div>
+
+<p>第5章把σ定义为"要素价格比变化1%时投入比例变化的百分比"。看这个式子就能直接明白原因:w/r位于σ次方的位置。</p>
+
+<h3>用数字试算一次</h3>
+<p>代入第6章的值:α = 0.6,σ = 0.667,人20万韩元,机器10万韩元。</p>
+<ol>
+<li>(1−α)/α = 0.4/0.6 = 0.6667</li>
+<li>w/r = 20/10 = 2</li>
+<li>两者相乘得 1.3333</li>
+<li>1.3333 的 0.667 次方是 <strong>1.2114</strong></li>
+</ol>
+<p>这意味着每人配1.21台机器最便宜。</p>
+
+<p>第6章表格中找到的最便宜组合是人6.83人、机器8.28台。计算一下比值。</p>
+
+<div class="eq">8.28 ÷ 6.83 = 1.2114
+<small>与用式子求出的值相同。不用制作表格就得到了答案。</small></div>
+
+<details class="code"><summary>如果想自己验证计算(不懂也没关系)</summary>
+<pre>python src/00_verify_examples.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">在仓库中运行这条命令,就能得到第6章表格和本章的1.2114。</p>
+</details>
+
+<h3>解释</h3>
+<p>原本需要制作表格逐一比较的工作,现在用一个式子直接求出。数值改变时,只需代入式子即可。</p>
+<p>但还没有结束。这个式子只给出了<strong>比例</strong>。我们知道每人配1.21台机器,但还不知道究竟有多少人。人6.83人、机器8.28台的比例是1.21,人68.3人、机器82.8台的比例也是1.21。</p>
+
+<h3>小结</h3>
+<ul>
+<li>将两个条件相除后λ消失,留下的是"价格之比等于效果之比"这一条件。</li>
+<li>总之,最优投入比例为K/L = [((1−α)/α)·(w/r)]<sup>σ</sup>。</li>
+<li>在面包工厂的例子中,得出1.2114,与第6章表格中找到的值相同。</li>
+<li>只得到了比例,还不知道人数。将在第9章求解。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>这个式子里如果σ为0会怎样？</p>
+<details class="ans"><summary>查看答案</summary><p>任何数的0次方都是1，所以K/L始终为1。也就是说，无论价格怎么变，投入比例都纹丝不动。这是人和机器只能按固定比例使用的情形。第2章的"打工厂"接近这种情况。</p></details>
+
+<hr>
+<span id="ch9" class="anc"></span>
+<h2 id="s14">第9章。完成劳动需求函数 <a class="alt" href="dialogue.html#ch9">以对话查看 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>第8章已经得到比例为1.21。那么人究竟有多少?</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">为什么</span>为什么还需要一个式子</h4>
+<p><b>情况</b> 满足比例1.21的组合有无数个。人6.83人和机器8.28台、人68.3人和机器82.8台,比例都相同。</p>
+<p><b>局限</b> 仅凭比例无法确定规模大小。</p>
+<p><b>解决办法</b> 还有一个尚未使用的条件。这是第7章放入式子的约束,即"生产100个面包"。把比例和这个约束结合起来,规模就唯一确定了。</p>
+<p><b>结果</b> 由此得到的式子称为<b>劳动需求函数</b>。输入产量、工资和资本成本,就能得到人数。</p>
+</div>
+<div class="wbox q"><h4><span class="tag">式子</span>不太懂符号的河妈妈来替你问</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>式子变长了。拆成几块来看会不会好一些？</p></div></div>
+<p><b>先用文字说明</b> 三部分的乘积:①生产多少 ②人有多贵 ③同时考虑人与机器价格的调整值。</p>
+<table><thead><tr><th>块</th><th>含义</th><th>越大</th></tr></thead><tbody>
+<tr><td>Y/A</td><td>产量除以技术</td><td>需要更多人</td></tr>
+<tr><td>w<sup>−σ</sup></td><td>工资越贵越小的值</td><td>少用人</td></tr>
+<tr><td>[ … ]<sup>σ/(1−σ)</sup></td><td>两者共同作用的调整值</td><td>决定总规模</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>三部分看起来好懂。工资在指数上带有负号,所以工资越高,人数越少。</p></div></div>
+</div>
+</div>
+
+<h3>式子</h3>
+<p>先用文字说明:用产量除以技术水平,乘以工资越贵越小的值,再乘以同时考虑两种要素价格的调整值。</p>
+
+<div class="eq">L = (Y/A) · α<sup>σ</sup> · w<sup>−σ</sup> · [ α<sup>σ</sup>·w<sup>1−σ</sup> + (1−α)<sup>σ</sup>·r<sup>1−σ</sup> ]<sup>σ/(1−σ)</sup>
+<small>条件劳动需求函数。"条件"是指产量已经预先设定。</small></div>
+
+<h3>用数字试算一次</h3>
+<p>输入100个面包、人20万韩元、机器10万韩元,得到<strong>6.83人</strong>。这与第6章用表格找到的值相同。</p>
+
+<table><thead><tr><th>求得的方法</th><th>人数</th></tr></thead><tbody>
+<tr><td>第6章——逐一计算各种组合再比较</td><td>6.83人</td></tr>
+<tr><td>第9章——把数值代入式子直接算</td><td>6.83人</td></tr>
+</tbody></table>
+
+<p>得到了相同的答案。今后即使数值改变,也不必重新制作表格。</p>
+
+<div class="rest"><b>原始资料的式子被修改</b>
+<p>本解说所依据的研究流程手册的2026年11月版中，这个式子写法不同：一个指数和一个系数有误，后面还多出了一个重复的项。</p>
+<p>本解说使用的是重新推导后修正的式子。已通过两种方法确认：①从拉格朗日重新求解，看能否得到同样的式子；②把第6章的表逐个计算，看与式子的值是否一致。详细内容记在手册的注N8中。</p>
+</div>
+
+<h3>解释</h3>
+<p>从式子可以看出,决定人数的因素有三个。</p>
+<ol>
+<li><b>生产多少</b> —— 产量Y增加,人数也增加。</li>
+<li><b>技术水平</b> — A 上升时，用同样的量让人力更少。</li>
+<li><b>价格关系</b> —— 工资w上升时减少人数,资本成本r上升时增加人数。</li>
+</ol>
+<p>老龄化、AI、移民会从这三者中的哪一个进入?第3部分将讨论。</p>
+
+<h3>小结</h3>
+<ul>
+<li>将比例与产量约束合并后,人数便唯一确定。</li>
+<li>这个式子就是劳动需求函数。输入产量、技术、工资和资本成本,即可得到人数。</li>
+<li>在面包工厂的例子中得到6.83人,与第6章用表格找到的值相同。</li>
+<li>原始资料中的式子有误,本解说采用更正后的式子。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>如果不生产100个面包而是200个，人数会是多少？</p>
+<details class="ans"><summary>查看答案</summary><p>13.66人，正好是两倍。因为式子最前面的Y直接乘在外面。产量翻倍，人和机器也都翻倍，比例仍是1.21。不过这是因为该生产函数假设"投入翻倍，产出翻倍"。现实工厂中规模变大后效率可能会变化。这里我们先从简单的情形来看。</p></details>
+
+<hr>
+<span id="ch10" class="anc"></span>
+<h2 id="s15">第10章。工资上涨1%时 <a class="alt" href="dialogue.html#ch10">查看对话 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>公式完成了，现在可以问：工资上涨1%时，人数会减少百分之几？</p>
+
+<h3>用小数字来看</h3>
+<p>把一个人的工资从20万韩元提高到20.2万韩元（上涨1%）。</p>
+
+<table><thead><tr><th></th><th>工资20万元</th><th>工资20.2万元</th><th>变化</th></tr></thead><tbody>
+<tr><td>人</td><td>6.831人</td><td>6.814人</td><td>−0.250%</td></tr>
+<tr><td>机器</td><td>8.28台</td><td>8.31台</td><td>+0.4%</td></tr>
+</tbody></table>
+
+<p>人减少，机器增加。方向和预期一致。但看数值，可能和想象的不同。</p>
+
+<h3>为什么不是0.667%</h3>
+<p>第5章说过 σ = 0.667。那么工资上涨1%时，人会减少0.667%。但实际上只减少了0.250%。</p>
+<p>原因如下。σ表示<strong>投入比例</strong>对价格变化的反应程度，而不是人数本身的反应程度。</p>
+<p>面包100个必须照样做出来。减少的人要用机器补上，而增加机器也要花钱。所以人数不能随比例大幅变动。</p>
+
+<h3>式子</h3>
+<p>变动幅度由下式决定。</p>
+
+<div class="eq">人数变化率 = −σ × （机器在总成本中所占的份额）
+<small>机器所占份额越大，减少人的余地就越大。</small></div>
+
+<h3>用数字试算一次</h3>
+<ol>
+<li>用于人的花费：20万元 × 6.831人 = 136.6万元</li>
+<li>用于机器的花费：10万元 × 8.28台 = 82.8万元</li>
+<li>总额219.4万元中机器的份额：82.8 ÷ 219.4 = <strong>0.377</strong></li>
+<li>−0.667 × 0.377 = <strong>−0.251%</strong></li>
+</ol>
+<p>与表中直接计算的 −0.250% 几乎相同。小数点第三位略有差异，是因为表格是实际变动1%的结果，而公式是基于极小变化的值。</p>
+
+<h3>这个公式说明什么</h3>
+<p>机器份额接近0，即几乎只用人的工厂，工资上涨时人数几乎不减少。因为没有可替换的途径。</p>
+<p>机器份额越大，减人并转向机器的空间就越大。</p>
+
+<div class="ai"><h4>AI判断角</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="算盘宝" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">算盘宝</div><p>σ 算出是0.667，那么最低工资上涨10%，就业会减少6.7%。计算结束。</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="茉雅" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">茉雅</div><p>刚才第10章不是说不是这样吗？应该要乘以机器份额。</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="果蝇" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">果蝇</div><p>除此之外还有一点。这个式子假设"面包100个照常生产"。工资上涨后物价也会涨，面包可能卖不出去。这一点不在式子里。</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>你们两个说的都对。这个式子是在产量固定的前提下得出的答案，所以叫"条件"。产量也一起变动的情形超出了本书的范围。拿到AI给出的数字时，一定要确认"是固定了什么之后算出来的"。</p></div></div>
+</div>
+
+<h3>在工作中</h3>
+<p>可以用来估计工资上涨时，自动化能应对多少。需要两个数字：该工作的 σ，以及设备在总成本中所占的份额。两者都小，说明用自动化应对的余地就小。</p>
+
+<h3>小结</h3>
+<ul>
+<li>工资上涨时，人减少，机器增加。</li>
+<li>人数变化率 = −σ × 机器份额。只有 σ 一个不够。</li>
+<li>在面包工厂的例子中，工资上涨1%会导致人减少0.25%。</li>
+<li>这个公式是在产量固定的前提下的答案。产量也一起变动的情况不在此讨论。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>一家公司总成本的90%是人工费，另一家公司是50%。在σ相同的情况下，工资上涨时哪一家的就业会减少得更多？</p>
+<details class="ans"><summary>查看答案</summary><p>人工费占50%的公司。机器份额达到50%，减少人并转向机器的余地就大。人工费占90%的公司机器份额只有10%，几乎没有可以替换的余地。人工费比重高的公司似乎对工资上涨更敏感，但只看减少就业的反应，结论是相反的。承担的成本负担更重，却也未必能减少人。</p></details>
+
+<h1 id="s16">第3部分. 加入老龄化、AI、移民</h1>
+<blockquote><p>概念梳理：第0章 提出问题 → 第1部分 选择工具 → 第2部分 求人数 → <strong>第3部分 加入三个因素</strong> → 第4部分 测量数字</p></blockquote>
+<figure class="scene"><img src="images/part3_split.webp" alt="工作台左边堆着人偶与机器混杂的一堆，右边摆着四个托盘，分别盛放赤手空拳的人、拿着工具的人、闪闪发光的芯片和沉重的机器。夏鲁举着一个人偶，头顶浮着问号；博士用手指点着托盘之间的分界线；果蝇研究员指着其中一个托盘。" width="1200" height="675" loading="lazy"></figure>
+<p>前两部中，“人”是一整块：10个人就是10个人，不区分年龄和工作内容。“机器”也是一整块，一般设备和AI混在一起。第三部将把这块拆开。与其说是新公式，不如说更多是在决定<strong>哪些东西归为一类</strong>。这个选择会改变结论。</p>
+
+<hr>
+<span id="ch11" class="anc"></span>
+<h2 id="s17">第11章。老龄化为何降低生产率 <a class="alt" href="dialogue.html#ch11">查看对话 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>第0章说过，能工作的人在减少。但老龄化还有另一面：留下来的人的年龄结构也在变化。这该怎么放进公式呢？</p>
+
+<h3>至今被忽略的部分</h3>
+<p>到第2部为止，L是人数。10个人就是10。但这种算法把每个人都看作一样。干了25年的人和昨天刚来的人，都算作1。</p>
+<p>实际上，每个人一小时能完成的工作量不同。要体现这种差异，就不能只数人头，而要按<strong>完成的工作量</strong>来计算。</p>
+
+<h3>用小数字来看</h3>
+<p>面包工厂有10个人。人数保持不变，只改变每个人完成的工作量。年轻人设为1.0，年长者设为0.85。</p>
+
+<table><thead><tr><th>老龄比例</th><th>算法</th><th>完成的工作量</th><th>面包</th></tr></thead><tbody>
+<tr><td>0%</td><td>10 × 1.0</td><td>10.00人份</td><td>100.0个</td></tr>
+<tr><td>20%</td><td>8 × 1.0 + 2 × 0.85</td><td>9.70人份</td><td>98.4个</td></tr>
+<tr><td>40%</td><td>6 × 1.0 + 4 × 0.85</td><td>9.40人份</td><td>96.8个</td></tr>
+<tr><td>60%</td><td>4 × 1.0 + 6 × 0.85</td><td>9.10人份</td><td>95.2个</td></tr>
+</tbody></table>
+
+<p>人数始终是10人。但面包从100个降到了95.2个。人没有减少，产量却下降了。</p>
+
+<div class="rest"><b>关于0.85这个数字</b>
+<p>这个值是为了说明而选的，不是实际测得的数值。实际是多少，需要用数据来测量，这项工作在第4部处理。</p>
+<p>而且这种算法说的是平均，而不是个人。在某些工作中，经验越多，完成的工作量越大，比如需要判断的工作或与人打交道的工作。平均下降，并不意味着每个年长员工都是这样。</p>
+</div>
+
+<h3>原理</h3>
+<p>这种按每人不同贡献计算的劳动称为<strong>有效劳动</strong>。它不是人头数，而是按完成的工作量计算的值。</p>
+<p>老龄化通过两条路径进入劳动需求函数。</p>
+<ol>
+<li><b>人数减少</b>——能工作的人本身变少了</li>
+<li><b>人数相同但有效劳动减少</b>——留下的人年龄层升高了</li>
+</ol>
+
+<h3>既有研究是如何区分的</h3>
+<p>Maestas、Mullen、Powell（2023）利用美国各州数据将这两者区分开。60岁以上人口增加10%时，人均产出下降5.5%，其中约三分之二来自路径②。这意味着<strong>留下的人的构成</strong>比人数起了更大作用。</p>
+<p>如果这个结果属实，那么仅靠移民补充人数，只是一半的应对。另一半需要提高有效劳动，即技术和教育。</p>
+
+<h3>解释</h3>
+<p>这里需要注意：不能读成"老年员工生产率低"。这个数字是平均值，而平均会抹平其中的差异。同样是60多岁，因工作内容不同差异也很大。</p>
+<p>而且有效劳动下降的幅度，可以因技术而改变。AI正好就在这个位置上。第12章会讲。</p>
+
+<h3>小结</h3>
+<ul>
+<li>把按完成的工作量而非人数计算的劳动，称为有效劳动。</li>
+<li>老龄化通过两条路径进入：减少人数的路径，以及减少相同人数的有效劳动的路径。</li>
+<li>既有研究中，第二条路径约占三分之二。</li>
+<li>这是在谈平均，而不是个人。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>如果通过移民再引进2个年轻人，把人头增加到12个，老龄化问题就能解决吗？</p>
+<details class="ans"><summary>查看答案</summary><p>只能解决一半。人头补上了，但原有10人的年龄上升趋势依然存在。如果那项研究是对的，人头这条路径只占总体的三分之一左右，其余部分必须走提高有效劳动的路线。而且把移民劳动与原有劳动看成同一种要素是否合适，本身就是一场争论。第14章会讨论。</p></details>
+
+<hr>
+<span id="ch12" class="anc"></span>
+<h2 id="s18">第12章。AI是替代还是互补 <a class="alt" href="dialogue.html#ch12">查看对话 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>到第2部为止，K是机器数量。其中既有传送带，也有AI。能把它们合并成一整块吗？</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">为什么</span>为什么要拆分机器</h4>
+<p><b>情境</b> 第二部的公式中，K增加时L总是减少，二者被设定为相互排斥的关系。</p>
+<p><b>局限</b> 但AI并非总是如此。在某些工作中它会取代人，在另一些工作中它会提高该人的产出。若把两者归为一类，这两种效应会被平均掉而消失。</p>
+<p><b>解决办法</b> 按工作拆开来看，分别计算被取代的一方和被增强的一方。</p>
+<p><b>基础研究</b> Autor、Levy、Murnane（2003）将工作分为有固定程序的和没有的两类，这是其出发点。</p>
+</div>
+<div class="wbox q"><h4><span class="tag">式子</span>不太懂符号的河妈妈来替你问</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>要素增加后符号也会变多吧？只看L和K我都有点晕了。</p></div></div>
+<p><b>先用文字说明</b> 给字母贴上标签。虽然都是L，但用下标区分属于哪一类工作。</p>
+<table><thead><tr><th>符号</th><th>读法</th><th>含义</th></tr></thead><tbody>
+<tr><td>L<sub>old</sub></td><td>L旧</td><td>有固定程序的工作的劳动</td></tr>
+<tr><td>L<sub>new</sub></td><td>L新</td><td>用了AI后产出会增加的工作的劳动</td></tr>
+<tr><td>AI</td><td>AI投入。从资本中单独分出来的部分</td><td>AI投入。从资本中单独分出来的部分</td></tr>
+<tr><td>K</td><td>K</td><td>除去AI的其余设备</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>L分成了两份，K也分成了两份。变成四个了。</p></div></div>
+</div>
+</div>
+
+<h3>同样是AI，为什么不同</h3>
+<p>我们来比较仓库工作和护理工作。这是第2章确认问题中出现过的对比。</p>
+
+<table><thead><tr><th>工作</th><th>AI做的事</th><th>对人的影响</th></tr></thead><tbody>
+<tr><td>盘点库存数量</td><td>代替人来数</td><td>原来做这件事的人被挤出去</td></tr>
+<tr><td>记录患者状态</td><td>帮忙记下来</td><td>省下的记录时间用来多看病人</td></tr>
+<tr><td>查找合同条款</td><td>帮忙找出来</td><td>省下的查找时间用来多做判断</td></tr>
+</tbody></table>
+
+<p>第一行是排挤的一类，第二、三行是增加的一类。同样是AI，因工作不同，方向相反。</p>
+
+<h3>为什么重要</h3>
+<p>合并成一整块，两种效果就相加，得到一个平均值。如果这个平均值接近0，就会得出"AI对就业没有影响"的结论。但内部可能是一方被排挤、另一方被增加。</p>
+<p>从政策角度看，这完全是两回事。没有影响，与被排挤的人和增加的人混在一起，需要做的事情不同。</p>
+
+<div class="ai"><h4>AI判断角</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="算盘宝" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">算盘宝</div><p>用全部就业数据算了一下，AI引入和就业几乎无关。说明没有影响。</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="西娅" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">西娅</div><p>那份数据是分工作来看的，还是合起来看的？</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="果蝇" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">果蝇</div><p>如果是合起来看的，那个0可能不是"什么都没发生"，而是"正负抵消了"。这两者完全是两回事。</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>得出0的时候最要小心。要先分清是没有影响而得0，还是两个相反方向的力相互抵消而得0。</p></div></div>
+</div>
+
+<h3>解释</h3>
+<p>把要素分成四类看起来更精确。但一分开，就产生新的问题：谁来决定哪种工作属于哪一类？而且分成四类的公式也未必会按我们希望的方式变动。第15章讨论。</p>
+
+<h3>小结</h3>
+<ul>
+<li>AI根据工作内容，有时排挤人，有时增加其完成的工作量。</li>
+<li>合并成一整块，两个方向混在一起，只剩一个平均值。</li>
+<li>因此把劳动分为两类、资本分为两类，共四类来看。</li>
+<li>如果整体数据显示效果为0，需要先确认是不是相互抵消了。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>某公司引入AI后，全体员工数没变。能说"AI对就业没有影响"吗？</p>
+<details class="ans"><summary>查看答案</summary><p>光凭这一点无法判断。同样是100人，内部构成可能已经变了。如果被挤出的一方减少了20人，而新增的一方增加了20人，总数不变，但20人确实丢了工作，另外20人是新进来的。应该看的是按工作分类的人数变化，而不是总人数。</p></details>
+
+<hr>
+<span id="ch13" class="anc"></span>
+<h2 id="s19">第13章。老龄化反而催生AI <a class="alt" href="dialogue.html#ch13">查看对话 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>到目前为止都是单向的看法：老龄化降低生产率，AI改变劳动。但如果把箭头反过来呢？老龄化是否在引来AI？</p>
+
+<h3>原理——用已学的内容就能解释</h3>
+<p>不需要新理论。第2部求出的公式直接给出答案。</p>
+<ol>
+<li>可工作的人减少 → 人变得稀缺 → <b>工资上涨</b></li>
+<li>第8章的公式：K/L = [((1−α)/α) · (w/r)]<sup>σ</sup></li>
+<li>w上涨使w/r上升，K/L上升 → <b>转向机器和AI</b></li>
+</ol>
+<p>于是老龄化成了自动化的<strong>原因</strong>。</p>
+
+<h3>用数字试算一次</h3>
+<p>加入人变稀缺、工资上涨的情况。机器价格保持10万韩元不变。</p>
+
+<table><thead><tr><th>工资</th><th>每个人配的机器</th><th>与原来相比</th></tr></thead><tbody>
+<tr><td>20万元</td><td>1.2114台</td><td>—</td></tr>
+<tr><td>22万元（+10%）</td><td>1.2909台</td><td>+6.6%</td></tr>
+<tr><td>24万元（+20%）</td><td>1.3680台</td><td>+12.9%</td></tr>
+<tr><td>26万元（+30%）</td><td>1.4430台</td><td>+19.1%</td></tr>
+</tbody></table>
+
+<p>工资越高，越倾向于机器。这不是因为工厂喜欢AI，而是因为人变贵了。</p>
+
+<h3>首先指出这一方向的研究</h3>
+<p>Acemoglu和Restrepo表明，老龄化越快的国家，越多引入工业机器人。人们常说"机器人抢走工作"，但实际上是劳动力短缺的国家先引入了机器人。</p>
+
+<h3>这使分析变得困难</h3>
+<p>这里产生了麻烦的问题。数据显示，老龄化快的地方自动化也多。那么哪一边是原因呢？</p>
+
+<table><thead><tr><th>读法</th><th>故事</th></tr></thead><tbody>
+<tr><td>老龄化 → 自动化</td><td>人手不够，所以引进了机器</td></tr>
+<tr><td>自动化 → 老龄化</td><td>机器进来了，年轻人就去了别的地方</td></tr>
+</tbody></table>
+
+<p>当两个方向同时存在时，仅凭数字无法区分。这称为<strong>反向因果</strong>问题。</p>
+
+<h3>如何区分</h3>
+<p>找一个只在单一方向上起作用的变化。例如，现在的老龄化率几乎由20年前的出生人数决定。20年前的出生人数无法被今天的AI投资改变，因为时间不能倒流影响。</p>
+<p>因此，若只用“20年前出生人数预测的老龄化”来考察它与自动化的关系，就只剩下一个箭头。这种用来切断反向因果的变量称为<strong>工具变量</strong>。</p>
+
+<div class="rest"><b>这里可以先停一下</b>
+<p>工具变量初看时不容易理解为什么可以这样用。现在只需要记住这个想法：<b>"找一个只影响原因一侧、对结果没有直接影响的变化来用"</b>。实际的使用方法第4部分还会再讲。</p>
+</div>
+
+<div class="ai"><h4>AI判断角</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="算盘宝" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">算盘宝</div><p>把老龄化率和机器人数量放在一起算了一下，相关系数很高。是老龄化导致机器人增加的。</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="茉雅" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">茉雅</div><p>那反过来说机器导致老龄化也可以吧？同样的数字啊。</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="果蝇" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">果蝇</div><p>可以这样解读。所以仅凭相关系数什么也确定不了。还有第三种可能：因为是富裕国家，所以老龄化快、机器人也多。</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>一起变动和一个导致另一个，是两回事。无论用什么AI或统计软件，相关系数都只会告诉你结果，但箭头的方向它不会告诉你。方向必须由研究者通过设计来确定。</p></div></div>
+</div>
+
+<h3>小结</h3>
+<ul>
+<li>人变稀缺，工资上涨，转向机器和AI。</li>
+<li>即老龄化可能是自动化的原因，而不是结果。</li>
+<li>两个方向同时存在时，仅凭数据无法区分。这就是反向因果问题。</li>
+<li>必须找一个只在单一方向上起作用的变化（工具变量）来使用。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>有资料显示"AI投资多的行业，就业增长率低"。能由此断定AI减少了就业吗？</p>
+<details class="ans"><summary>查看答案</summary><p>还不能。也可能是反方向。可能那个行业很难招到人，所以更多地投资AI；也可能那个行业原本就难以扩大就业。还有，如果是一个萎缩的行业，就业本来就减少，为了生存也可能加大了AI投资。要分清是哪种情况，必须找一个只影响AI投资、对就业没有直接影响的变化。</p></details>
+
+<hr>
+<span id="ch14" class="anc"></span>
+<h2 id="s20">第14章。是否应将移民视为同质劳动 <a class="alt" href="dialogue.html#ch14">查看对话 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>有人主张劳动力不足，应以移民补充。但要把它放进公式，需要先确定一件事：移民劳动应与本国劳动归为<strong>同一个L</strong>，还是用另一个字母区分？</p>
+<p>这是本书结论分歧最大的选择。</p>
+
+<h3>合并会怎样</h3>
+<p>我们用同一个L来合并。第2部的面包工厂有6.83名工人，在此加上2名移民劳动力。</p>
+
+<table><thead><tr><th></th><th>人</th><th>面包</th><th>多增加一个人所增加的面包</th></tr></thead><tbody>
+<tr><td>移民前</td><td>6.83人</td><td>100.0个</td><td>9.12个</td></tr>
+<tr><td>移民后</td><td>8.83人</td><td>116.9个</td><td><b>7.84个</b>（−14.0%）</td></tr>
+</tbody></table>
+
+<p>面包增加了，从100个增加到116.9个。但请看第四项：每增加一名工人多产出的面包，从9.12个下降到7.84个，减少了14%。</p>
+<p>回想第8章的条件，工资取决于“这个人多增加的产出”。该数值下降了14%，因此<strong>工资也随之下降。</strong>这是原有工人的工资。</p>
+<p>这就是Borjas（2003）所说的路径。同一技能群体中人数增加，该群体的工资就会下降。</p>
+
+<h3>分开会怎样</h3>
+<p>这次用不同的字母。这意味着本国劳动与移民劳动并不完全做同样的工作。</p>
+<p>这样一来，上述计算就不成立了。即使移民劳动增加，本国劳动所多产出的面包也不会因此减少那么多。因为它们处于不同的位置。反而如果相互补充，本国一方的工资甚至可能上涨。</p>
+<p>这就是Ottaviano和Peri（2012）所主张的观点。</p>
+
+<h3>同样的数据，不同的答案</h3>
+<table><thead><tr><th></th><th>Borjas 的观点</th><th>Ottaviano·Peri 的观点</th></tr></thead><tbody>
+<tr><td>把移民劳动</td><td>归为同一个L</td><td>用不同的字母区分</td></tr>
+<tr><td>依据</td><td>学历、经验相同就做同样的工作</td><td>语言、资格、人脉不同，所做的工作也不同</td></tr>
+<tr><td>对原有工资</td><td>下降</td><td>几乎不降或上涨</td></tr>
+<tr><td>政策上</td><td>谨慎</td><td>积极推动</td></tr>
+</tbody></table>
+
+<p>同一国家、同一数据，结论却不同。这不是因为数据不同，而是<strong>归类方式的选择不同</strong>。</p>
+
+<h3>解释</h3>
+<p>那么哪一种正确呢？本书不认为哪一方是对的。研究中要做的是：</p>
+<ol>
+<li><b>说明</b>采用了哪种归类</li>
+<li>用相反的方式也计算一遍</li>
+<li>记录结论是否改变</li>
+</ol>
+<p>如果结论会随合并方式而翻转，那这个事实本身就是重要的结果。隐瞒它、只给出一方，才是问题所在。</p>
+
+<div class="rest"><b>这一选择对韩国意味着什么</b>
+<p>韩国的移民经验较短，可供参考的数据很少。因此经常借用国外研究，而那些研究采用哪种归类，会决定借来的结论如何。</p>
+<p>"移民压低工资"的研究和"几乎没有影响"的研究同时被引用，往往是因为两者采用了不同的设定。</p>
+</div>
+
+<h3>小结</h3>
+<ul>
+<li>移民劳动与本国劳动是否用同一符号合并，决定了结论。</li>
+<li>合并则每增加一名工人多产出的面包减少，工资下降（Borjas）。</li>
+<li>分开则相互补充，工资几乎不下降或反而上升（Ottaviano·Peri）。</li>
+<li>研究中应写明是按哪种方式合并的，并用相反方式再计算。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>建筑工地外籍工人增加了，但本国工人的工资反而上涨了。这更接近哪种设定？</p>
+<details class="ans"><summary>查看答案</summary><p>更接近拆分的一方。可以理解为两者承担了不同的工作，相互支撑。例如外籍工人负责现场作业，本国工人转向监督、安全、设备方面，那么本国工人那边的工作价值就可能上升。不过也有其他解释：那段时间建筑景气好，整体工资上涨了。仅凭这一点很难下定论。</p></details>
+
+<hr>
+<span id="ch15" class="anc"></span>
+<h2 id="s21">第15章。把要素增加到四个会产生的问题 <a class="alt" href="dialogue.html#ch15">查看对话 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>第11章到第14章积累了一个结论：需要把要素分开。劳动分两类，资本分两类，共四类。那么在第4章的公式里增加两个位置就可以了吗？</p>
+
+<h3>试着增加</h3>
+<p>在第4章的公式中加入更多要素，就变成这样。</p>
+
+<div class="eq">Y = A · [ α<sub>1</sub>·L<sub>old</sub><sup>−ρ</sup> + α<sub>2</sub>·L<sub>new</sub><sup>−ρ</sup> + α<sub>3</sub>·AI<sup>−ρ</sup> + α<sub>4</sub>·K<sup>−ρ</sup> ]<sup>−1/ρ</sup>
+<small>位置增加了，但ρ仍只有一个。</small></div>
+
+<p>增加位置本身并不难。问题在于ρ。即使增加到四类，ρ仍然只有一个。</p>
+
+<h3>ρ只有一个意味着什么</h3>
+<p>第5章中我们说过，一个ρ决定一个σ。那么在这个公式中，<strong>所有要素对的σ都会相同。</strong></p>
+
+<table><thead><tr><th>哪一对</th><th>实际想要的值</th><th>这个式子给出的值</th></tr></thead><tbody>
+<tr><td>有固定程序的工作 ↔ AI</td><td>应当高（容易替代）</td><td>0.667</td></tr>
+<tr><td>AI互补的工作 ↔ AI</td><td>应当低（难以替代）</td><td>0.667</td></tr>
+<tr><td>一般设备 ↔ AI</td><td>居中</td><td>0.667</td></tr>
+</tbody></table>
+
+<p>第12章讲的内容就瓦解了。我们说"AI有的工作替代、有的工作互补"，但公式中却规定了所有工作被替代的程度都相同。</p>
+<p>虽然把要素增加到四类，但分成四类的理由本身消失了。</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">为什么</span>为什么要层层嵌套</h4>
+<p><b>情境</b> 每一对要素都需要不同的σ。</p>
+<p><b>局限</b> 一个公式只有一个ρ，因此也只有一个σ。</p>
+<p><b>解决办法</b> 把公式层层嵌套。内层公式使用一个ρ，外层公式使用另一个ρ，于是σ就有两个。</p>
+<p><b>名称</b> 这种层层嵌套的公式称为<b>嵌套CES</b>（nested CES）。</p>
+</div>
+<div class="wbox q"><h4><span class="tag">式子</span>不太懂符号的河妈妈来替你问</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>是在式子里面再套式子吗？该怎么读？</p></div></div>
+<p><b>用中学数学理解</b> 这是复合函数。即像f(g(x))那样，把括号内的结果再代入外层的式子。</p>
+<table><thead><tr><th>位置</th><th>混合的是什么</th><th>σ</th></tr></thead><tbody>
+<tr><td>内层</td><td>有固定程序的工作 ↔ AI</td><td>σ<sub>内</sub>（高）</td></tr>
+<tr><td>外层</td><td>内层组合 ↔ AI互补的工作 ↔ 设备</td><td>σ<sub>外</sub>（低）</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>先把变化较大的两者合并，再把这个合并结果在外层与其他要素混合，对吧。</p></div></div>
+</div>
+</div>
+
+<h3>式子</h3>
+<p>用语言先说明：先把有固定流程的工作与AI合并为一组，再把这组与其余要素混合。</p>
+
+<div class="eq">Y = F( G(L<sub>old</sub>, AI), L<sub>new</sub>, K )
+<small>G 是内层组合，F 是外层。各自拥有不同的σ。</small></div>
+
+<p>内层σ取大，有固定流程的工作就容易被AI替代。外层σ取小，该组合与其他工作就不容易互相替代。第12章想讲的内容，现在可以放进公式了。</p>
+
+<h3>并非没有代价</h3>
+<p>层层叠加后，能表达的内容增加了。但需要求的数值也增加了。</p>
+
+<table><thead><tr><th></th><th>二要素CES</th><th>嵌套CES</th></tr></thead><tbody>
+<tr><td>需要求的值</td><td>一个σ，一个α</td><td>两个σ，三个以上α</td></tr>
+<tr><td>需要的数据</td><td>Y, K, L, w, r</td><td>按工作分开的就业与工资</td></tr>
+<tr><td>需要决定的事项</td><td>无</td><td>哪个工作归入哪一组</td></tr>
+</tbody></table>
+
+<p>最后一点特别麻烦。哪些工作归入"有固定流程的一类"，数据不会告诉你，需要研究者来决定。而且这个选择会改变结果。这与第14章移民问题的结构相同。</p>
+
+<h3>本研究实际能做的事</h3>
+<p>坦白说明：要正确估计嵌套CES，需要按工作划分的数据，而仅凭韩国宏观数据是不够的。因此本研究采用以下方式。</p>
+<ol>
+<li>先用二要素CES把一个σ求准（第4部分）</li>
+<li>嵌套CES只在数据允许的范围内尝试</li>
+<li>做不到的部分如实写明不能做</li>
+</ol>
+<p>本书坚守的底线是：不把能做的事情说得比实际更大。</p>
+
+<h3>小结</h3>
+<ul>
+<li>即使把要素增加到四类，只要ρ只有一个，所有要素对的σ就都相同。</li>
+<li>那么"AI有的工作替代、有的工作互补"的说法，在公式中就消失了。</li>
+<li>层层叠加公式后，可以使用两个以上的σ。</li>
+<li>但需要求的值和所需数据都增加了，而且研究者必须决定把哪种工作放在哪里。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>如果把嵌套的 CES 中内层的分组从（需要程序的任务，AI）改为（AI，设备），会有什么不同？</p>
+<details class="ans"><summary>查看答案</summary><p>AI 不再被看作是替代劳动，而是作为设备的一种。这样一来，当 AI 增加时，首先被挤出的就是现有设备，而不是人。这是完全不同的故事，结果自然也会不同。分组方式本身就是假设，在这里也体现得很清楚。因此需要说明分组方式，并且在不同分组下也要进行计算。</p></details>
+
+<h1 id="s22">第4部分。数字从哪里获取</h1>
+<blockquote><p>概念梳理：第0章 提出问题 → 第1部分 选择工具 → 第2部分 求人数 → 第3部分 放入三个因素 → <strong>第4部分 测量数字</strong></p></blockquote>
+<figure class="scene"><img src="images/part4_data.webp" alt="墙上挂着三摞厚度不同的记录纸。算盘宝从最薄的一摞里抽出一张放进复印机，正在把同样的纸堆得很高。初级研究员指着那堆纸，露出怀疑的表情。西娅用手指数着原件的张数，博士抱着手臂看着。" width="1200" height="675" loading="lazy"></figure>
+<p>第3部之前的公式都已建立完毕。现在需要把实际数字放入字母的位置。第4部处理这项工作：从韩国银行取哪些数据，如何对齐周期不同的数据，以及看似数据很多、实际却很少的陷阱。</p>
+
+<hr>
+<span id="ch16" class="anc"></span>
+<h2 id="s23">第16章。应该测量什么 <a class="alt" href="dialogue.html#ch16">查看对话 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>第9章的劳动需求函数中包含多个字母：Y、A、L、K、w、r、α、σ。其中哪些从数据中获取，哪些需要计算求出？</p>
+
+<h3>分为两组</h3>
+<table><thead><tr><th>字母</th><th>含义</th><th>如何获得</th></tr></thead><tbody>
+<tr><td>Y</td><td>产量</td><td>从数据中获取</td></tr>
+<tr><td>L</td><td>劳动投入</td><td>从数据中获取</td></tr>
+<tr><td>K</td><td>资本投入</td><td>从数据中获取</td></tr>
+<tr><td>w</td><td>工资</td><td>从数据中获取</td></tr>
+<tr><td>r</td><td>资本成本</td><td><b>必须自己构造</b></td></tr>
+<tr><td>α</td><td>劳动份额</td><td>通过估计求得</td></tr>
+<tr><td>σ</td><td>替代弹性</td><td><b>通过估计求得 —— 本研究的目标</b></td></tr>
+<tr><td>A</td><td>技术水平</td><td>用剩余项求得</td></tr>
+</tbody></table>
+<p>上面四个可以直接取得。下面四个是需要处理的工作。其中r最为棘手。</p>
+
+<h3>用什么来计量劳动</h3>
+<p>先看L。第11章说过，应该按完成的工作量而非人数来计量。但数据中有两种不同的指标。</p>
+<ul>
+<li>就业人数 — 有多少人在工作</li>
+<li>工作时间 — 每人工作多少小时</li>
+</ul>
+<p>必须把两者相乘，才能得到完成的工作量。如果只用就业人数，工作时间减少的变化就完全被漏掉了。在工作时间缩短的时期（例如实行每周52小时制），差异很大。</p>
+
+<div class="eq">L = 就业人数 × 月平均工作时间
+<small>两者都可以从韩国银行获取。</small></div>
+
+<h3>建立资本成本r</h3>
+<p>r是"一年使用一台机器所需的成本"。但统计表中没有这一项，需要自己构建。</p>
+<p>仔细想，一年使用机器的成本包含三部分：</p>
+<ol>
+<li><b>所借资金的利息</b>——若借钱买机器，就要支付利息</li>
+<li><b>扣除价格上涨部分</b>——物价上涨时机器价格也会上涨，因而获得相应收益</li>
+<li><b>损耗</b>——机器每年都会老化</li>
+</ol>
+
+<div class="eq">r = 名义利率 − 预期通胀率 + 折旧率
+<small>通过加减这三项来构建。</small></div>
+
+<h3>用数字试算一次</h3>
+<p>假设名义利率5%，预期通胀率2%，折旧率8%。</p>
+<ol>
+<li>5% − 2% = 3%（实际利率）</li>
+<li>3% + 8% = <strong>11%</strong></li>
+</ol>
+
+<div class="rest"><b>只用利率会怎样</b>
+<p>若直接把利率5%代入r，会把实际11%的<b>约45%</b>错误地计算出来。</p>
+<p>这会导致要素价格比w/r出现偏差。工资为20万韩元时，正确计算得1.82，而只用利率则得4.00。<b>相差2.2倍</b>。</p>
+<p>第8章说过 K/L 对 w/r 的反应是 σ 次方。输入偏差 2.2 倍，结果也会偏差相应的倍数。如果随便构造 r，σ 的估计值就会整体出错。</p>
+</div>
+
+<h3>本研究发现的问题</h3>
+<p>在最初列出数据清单时，r被遗漏了。选定韩国银行的10个统计表后，发现Y、K、L、w都有，唯独没有r。</p>
+<p>没有r就无法算出要素价格比，没有要素价格比就无法求σ。也就是说，<strong>连基本CES都无法估计</strong>。于是把银行贷款利率作为第11个变量补充进来。</p>
+<p>这种情况很常见。公式中明明有的字母，在数据清单中却总会漏掉一个。</p>
+
+<h3>小结</h3>
+<ul>
+<li>Y、L、K、w从数据中获取，r自行构建，α、σ、A通过估计求出。</li>
+<li>劳动不能只用就业人数，必须乘以工作时间才是完成的工作量。</li>
+<li>资本成本 r = 名义利率 − 预期通胀率 + 折旧率。</li>
+<li>只用利率，要素价格比会偏差两倍以上，σ的估计值也会完全错误。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>如果把折旧率取 4% 而不是 8%，r 会变成多少？要素价格比又会怎样？</p>
+<details class="ans"><summary>查看答案</summary><p>r = 5% − 2% + 4% = 7%。要素价格比为 20 ÷ 7 = 2.86，比正确计算的 1.82 更大。机器看起来比实际便宜，数据就像在说“本应多用机器”。折旧率因资产类别不同而不同，所以需要说明用的是哪个值，并用其他值再算一次。</p></details>
+
+<hr>
+<span id="ch17" class="anc"></span>
+<h2 id="s24">第17章。从韩国银行获取数据 <a class="alt" href="dialogue.html#ch17">查看对话 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>需要测量什么已经确定了。那么这些数字在哪里呢？</p>
+
+<h3>从哪里获取</h3>
+<p>大部分都在韩国银行经济统计系统中。每个统计表都有编号，通过编号查找。</p>
+
+<table><thead><tr><th>本书中的字母</th><th>统计表</th><th>编号</th><th>周期</th></tr></thead><tbody>
+<tr><td>Y（产量）</td><td>按经济活动的 GDP（实际）</td><td>200Y106</td><td>月度</td></tr>
+<tr><td>K（资本）</td><td>按资产的净资本存量（实际）</td><td>291Y502</td><td>季度</td></tr>
+<tr><td>L（人数）</td><td>经济活动人口</td><td>901Y027</td><td>年度</td></tr>
+<tr><td>L（工作时间）</td><td>按产业·规模的工资及工作时间</td><td>901Y052</td><td>年度</td></tr>
+<tr><td>w（工资）</td><td>按产业·规模的工资及工作时间</td><td>901Y052</td><td>年度</td></tr>
+<tr><td>r 的材料</td><td>存款银行贷款利率</td><td>121Y006</td><td>年度</td></tr>
+<tr><td>老龄化率</td><td>推算人口·老年人口比率</td><td>901Y028</td><td>季度</td></tr>
+</tbody></table>
+
+<h3>获取时需要注意的四点</h3>
+
+<p><b>一、名称不同。</b>公式里写的是“劳动”，统计表里却是“经济活动人口”或“就业人数”。如果不列表写清楚哪个项目对应公式中的哪个字母，之后就容易混乱。</p>
+
+<p><b>第二，名义与实际混杂。</b>同样是GDP，有名义和实际之分，区别在于是否包含物价上涨的部分。要衡量产量必须用实际值，用名义值会把物价上涨误算为产量增长。</p>
+
+<p><b>第三，基准年份混杂。</b>实际数据以哪一年的价格为基准，数值就会不同。若2015年基准与2020年基准混在一起，序列中间就会断开。</p>
+
+<p><b>第四，有些数据公布较晚。</b>资本存量通常要晚约两年才公布。即使想取2026年的数据，2024年以后也可能是空的。此时需要缩短样本终点，或决定如何处理空缺区间。</p>
+
+<h3>同一编号，数值可能不同</h3>
+<p>最后还有一点：<strong>同一张统计表在不同日期下载，数值可能不同。</strong></p>
+<p>人口推计在有新调查结果时，会连同过去的数值一起修正发布。资本存量在基准变化时也会追溯修正。因此仅仅说"获取了901Y028"，并不能确定用的是哪一个数值。</p>
+<p>因此本研究每次获取数据时都会记录以下内容：</p>
+<ul>
+<li>获取日期</li>
+<li>基准年份</li>
+<li>文件指纹（用于确认是否为同一文件的数值）</li>
+<li>样本的起点和终点</li>
+</ul>
+<p>如果不记录，几个月后用同样的代码重新运行，即使结果不同，也无从得知原因。</p>
+
+<div class="ai"><h4>AI判断角</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="算盘宝" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">算盘宝</div><p>我下了数据跑了一遍。去年跑的结果和这次有些不同，不过差不多，就算了。</p></div></div>
+<div class="say"><img class="av" src="images/chars/moa_E04.webp" alt="茉雅" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">茉雅</div><p>如果代码没改，结果却不同，那难道不是数据变了吗？</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="果蝇" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">果蝇</div><p>如果没记录下载日期，就连哪一边变了都不知道。是数据被修订了，还是我当时选的项目不一样。</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>"差不多就行"是最危险的说法。如果说不清为什么变了，那么两个结果中哪一个都没有可信的依据。记录获取日期只需10秒钟。</p></div></div>
+</div>
+
+<h3>小结</h3>
+<ul>
+<li>所需的数据大多在韩国银行经济统计系统中，以统计表编号的形式存在。</li>
+<li>公式中的字母与统计表项目的名称不同，因此需要制作对应表。</li>
+<li>需要确认名义与实际、基准年份以及公布时滞。</li>
+<li>即使是同一编号，获取日期不同数值也可能不同，因此需要记录获取日期和基准年份。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>如果用名义 GDP 代替实际 GDP，会出什么问题？</p>
+<details class="ans"><summary>查看答案</summary><p>物价上涨的部分会被当成生产增长。实际上可能只是做了同样数量的面包，因为面包价格涨了，金额才变大。这样即使劳动没有增加，生产看起来也增加了，技术水平 A 就会被错误地算高。工资同样需要扣除物价上涨部分后再看。</p></details>
+
+<hr>
+<span id="ch18" class="anc"></span>
+<h2 id="s25">第18章。对齐频率不同的数据 <a class="alt" href="dialogue.html#ch18">查看对话 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>再看看第17章的表，周期各不相同。老龄化率每年一次，GDP每三个月一次，就业人数每月一次。如何把它们放进同一张表中？</p>
+
+<h3>用小数字来看</h3>
+<p>我们来看2010年1月到2026年3月。各数据的个数不同。</p>
+
+<table><thead><tr><th>数据</th><th>周期</th><th>观测值个数</th></tr></thead><tbody>
+<tr><td>老龄化率</td><td>季度</td><td>17 个</td></tr>
+<tr><td>实际 GDP</td><td>月度</td><td>65 个</td></tr>
+<tr><td>就业人数</td><td>年度</td><td>195 个</td></tr>
+</tbody></table>
+
+<p>17个、65个和195个数据不能并排放在同一张表中，必须对齐。</p>
+
+<h3>两种方法</h3>
+
+<p><b>方法1. 向较长的一方看齐（展开为月度）</b></p>
+<p>把一个年度数据复制到该年的12个月中。把一个季度数据复制到该季度的3个月中。这样都变成195行。</p>
+
+<table><thead><tr><th>年月</th><th>老龄化率（年度）</th><th>GDP（季度）</th><th>就业人数（月度）</th></tr></thead><tbody>
+<tr><td>2010-01</td><td>11.0</td><td>278</td><td>2,320</td></tr>
+<tr><td>2010-02</td><td>11.0</td><td>278</td><td>2,335</td></tr>
+<tr><td>2010-03</td><td>11.0</td><td>278</td><td>2,380</td></tr>
+<tr><td>2010-04</td><td>11.0</td><td>285</td><td>2,405</td></tr>
+</tbody></table>
+
+<p>左边两项的数值会重复。老龄化率整年都相同，GDP整个季度都相同。只有右边每月变化。</p>
+
+<p><b>方法2. 向较短的一方看齐（压缩为季度或年度）</b></p>
+<p>把月度数据每三个月求平均，汇总为季度数据。这样就是65行。行数减少了，但没有重复的数值。</p>
+
+<h3>哪一种更好</h3>
+<table><thead><tr><th></th><th>拉长到月度</th><th>缩短到季度</th></tr></thead><tbody>
+<tr><td>行数</td><td>195 个</td><td>65 个</td></tr>
+<tr><td>月度数据的波动</td><td>还保留着</td><td>被平均掉了</td></tr>
+<tr><td>重复的数值</td><td>多</td><td>没有</td></tr>
+<tr><td>标准误</td><td><b>会被假性地缩小</b></td><td>结果正常</td></tr>
+</tbody></table>
+
+<p>问题在最后一行。按月展开后行数变为195个，但老龄化率的实际信息仍然只有17个。只是把同一个数值重复填了十二次而已。</p>
+<p>然而统计软件并不知道这一点。输入195行，它就当作195个不同的观测值来计算。那么会发生什么呢？第19章来看。</p>
+
+<h3>本研究采用的方法</h3>
+<p>按月展开。但同时做两件事：</p>
+<ol>
+<li>采用修正标准误的方法（第19章）</li>
+<li>在每张结果表中<b>都要同时注明行数和实际观测数</b></li>
+</ol>
+<p>第二点很重要。只写"观测值195个"，读者会被误导。应写成"行数195，老龄化率的实际观测值17个"。</p>
+
+<h3>小结</h3>
+<ul>
+<li>要把年度、季度、月度数据放进同一张表，必须对齐周期。</li>
+<li>向长的一方对齐（按月展开），行数增加但数值重复。</li>
+<li>向短的一方对齐（汇总为季度），行数减少但没有重复。</li>
+<li>按月展开时，必须同时采用标准误修正，并注明实际观测值个数。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>把季度 GDP 拉长到月度时，除了在三个月里填同样的值，还有别的办法吗？</p>
+<details class="ans"><summary>查看答案</summary><p>还可以把中间值平滑地连接起来，比如在第一季度和第二季度之间平缓地连接。不过这样生成的中间值并不是观测到的值，而是构造出来的，信息并没有增加。而且因构造方式不同，值也会不同，这又是一个选择。本研究选择了简单地填同样的值，并且说明了这一点。</p></details>
+
+<hr>
+<span id="ch19" class="anc"></span>
+<h2 id="s26">第19章。为什么195行不等于195条信息 <a class="alt" href="dialogue.html#ch19">查看对话 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>第18章中我们把数据按月展开，做成了195行。放进统计软件，显示"观测值195个"。这样就可以相信了吗？</p>
+
+<div class="why2">
+<div class="wbox"><h4><span class="tag">为什么</span>为什么需要单独一章</h4>
+<p><b>情境</b> 数据量增加后，统计结果看起来更好。p值变小，于是就会贴上“统计上显著”的标签。</p>
+<p><b>问题</b> 这个“好转”并非真实。同一个值被复制了，但程序却把它当作新信息来计数。</p>
+<p><b>为什么危险</b> 不是得出错误的结果，而是<b>错了却看起来正确的结果</b>。这一边更危险，因为不容易被察觉。</p>
+<p><b>所以</b> 在测量数字之前，必须先把这个陷阱看清楚。</p>
+</div>
+<div class="wbox q"><h4><span class="tag">式子</span>不太懂符号的河妈妈来替你问</h4>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>标准误是什么？和误差不一样吗？</p></div></div>
+<p><b>先用语言说明</b> 这是估计值可能波动多大的幅度。重新收集数据、再次测量时，数值会略有变化，指的就是这个变化幅度。</p>
+<table><thead><tr><th>说明</th><th>含义</th></tr></thead><tbody>
+<tr><td>估计值</td><td>从数据中求得的值。例：σ = 0.9</td></tr>
+<tr><td>标准误</td><td>该值波动的幅度。例：0.1</td></tr>
+<tr><td>显著</td><td>即使考虑波动幅度，也可以说它不是 0</td></tr>
+</tbody></table>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="哈鲁" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">哈鲁</div><p>波动越小，就越能有把握地下结论。那如果波动被假性地缩小，就很糟糕了。</p></div></div>
+</div>
+</div>
+
+<h3>亲自动手试试</h3>
+<p>光说不够直观，因此我们制造两组毫无关系的数字来验证。</p>
+<ol>
+<li>生成两列彼此毫无关联的数字，各17个（相当于年度数据）</li>
+<li>计算一方是否能解释另一方 → 理应没有关系</li>
+<li>把同一数字复制十二次，变成 204 个（相当于拉长到月度）</li>
+<li>再算一次</li>
+<li>将此过程重复4,000次，取平均</li>
+</ol>
+
+<h3>结果</h3>
+<table><thead><tr><th></th><th>年度 17 个</th><th>月度 204 个</th></tr></thead><tbody>
+<tr><td>标准误（波动幅度）</td><td>0.2592</td><td><b>0.0706</b></td></tr>
+<tr><td>与原来相比</td><td>—</td><td>缩小了 3.67 倍</td></tr>
+<tr><td><b>明明没有关系却被错判为“有关系”的比例</b></td><td>6.7%</td><td><b>61.0%</b></td></tr>
+</tbody></table>
+
+<p>请看下面这一行。两个数字之间毫无关系。但在按月放大的数据中，<strong>十次里有六次</strong>被判定为“有关系”。原本应是二十次里约一次（5%）才算正常。</p>
+
+<div class="rest"><b>为什么是 3.67 倍</b>
+<p>拉长数据后，标准误大体会按个数的平方根反比缩小。拉长了 12 倍，所以缩小约 √12 = 3.46 倍。实际得到的是 3.67 倍。</p>
+<p>问题在于，这种缩小<b>并不是真的增加了信息</b>。只是把同样的值写了十二次，软件却把它当成十二个新观测值来计算。</p>
+</div>
+
+<details class="code"><summary>如果你想亲自运行（不懂也没关系）</summary>
+<pre>python src/00b_standard_error_demo.py</pre>
+<p style="margin:0 12px 12px;font-size:14px;color:var(--ink2)">运行仓库中的这条命令，就能得到上表的数字。随机种子已经固定，无论运行多少次，结果都一样。</p>
+</details>
+
+<h3>如何防范</h3>
+<p>有两种办法。</p>
+<ol>
+<li><b>校正标准误</b> — 考虑到相邻的值彼此相似，重新计算幅度。重复的值越多，它会自动把幅度放得越宽。</li>
+<li><b>缩短周期</b> — 直接改为按季度或按年对齐。行数会减少，但不会有虚假信息。</li>
+</ol>
+<p>无论选择哪种方法，都要在结果表中<strong>同时写明行数和实际观测数</strong>。</p>
+
+<div class="ai"><h4>AI判断角</h4>
+<div class="say"><img class="av" src="images/chars/jupanbot_E07.webp" alt="算盘宝" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">算盘宝</div><p>我跑了，p 值是 0.001。非常确定。观测值也有 195 个。</p></div></div>
+<div class="say"><img class="av" src="images/chars/sia_E04.webp" alt="西娅" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">西娅</div><p>那 195 个里面有多少个不同的值？</p></div></div>
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="果蝇" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">果蝇</div><p>如果是老龄化率，只有 17 个。其余 178 个都是复制品。那个 0.001 可能就是靠复制品得出的。</p></div></div>
+<div class="say"><img class="av" src="images/chars/doctor_E13.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>无论统计软件还是 AI，都不会告诉你“这一行是复制品”。它们只会按你给的数据计算。当 p 值小得出奇时，先别高兴，先确认观测值是否真的有那么多。</p></div></div>
+</div>
+
+<h3>解释</h3>
+<p>本章的教训不在某个统计技法本身，而是<strong>结果看起来很好时要起疑的习惯</strong>。</p>
+<p>增加数据，数字就会变得漂亮：p值变小，星号出现，看起来很适合写进论文。但这种漂亮究竟来自数据本身，还是来自处理数据的方式，必须另行确认。</p>
+
+<h3>小结</h3>
+<ul>
+<li>增加行数并不会增加信息，只是复制了同样的值。</li>
+<li>而统计软件把复制的数据当作新的观测值来计数，从而虚假地缩小了标准误。</li>
+<li>在模拟中，即使两者毫无关系，仍有61%被判定为“显著”。</li>
+<li>必须修正标准误或降低频率，并同时记录行数与实际观测数。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>某篇论文写着“观测值 2,400 个”。仅凭这个能判断数据是否充分吗？</p>
+<details class="ans"><summary>查看答案</summary><p>不能。把 20 个国家 10 年的年度数据拉长到月度，就是 20 × 10 × 12 = 2,400。实际信息只有 200 个。不能只看数字本身，要看用的是哪种周期的数据，以及如何对齐。同一地区被多次计数时，也会出现类似的问题。</p></details>
+
+<hr>
+<span id="ch20" class="anc"></span>
+<h2 id="s27">第20章。如何估计？ <a class="alt" href="dialogue.html#ch20">以对话形式阅读 →</a></h2>
+
+<h3>本章的问题</h3>
+<p>数据已经准备好了。接下来σ该怎么求？</p>
+
+<h3>最简单的方法</h3>
+<p>我们再看一下第8章推导出的公式。</p>
+
+<div class="eq">K / L = [ (1−α)/α · w/r ]<sup>σ</sup></div>
+
+<p>这个公式中，要求的σ位于指数上。位于指数上很麻烦，所以两边取对数。</p>
+
+<div class="rest"><b>30 秒复习 —— 取对数</b>
+<p>对数会把指数提到前面。3<sup>2</sup> 的对数是 2 ×（3 的对数）。乘法变成加法，指数变成乘法。</p>
+<p>所以当想取出隐藏在指数中的值时，就取对数。</p>
+</div>
+
+<div class="eq">ln(K/L) = 常数 + σ · ln(w/r)
+<small>σ 从指数下来，变成乘在前面的系数。</small></div>
+
+<h3>这个式子的含义</h3>
+<p>这是一条直线的方程。把 ln(w/r) 放在横轴、ln(K/L) 放在纵轴，<strong>斜率就是 σ</strong>。</p>
+<p>接下来要做的是：每个月把两个值画成点，画一条最贴合这些点的直线，然后读出它的斜率。这个斜率就是σ。</p>
+
+<table><thead><tr><th>位置</th><th>分别是什么</th></tr></thead><tbody>
+<tr><td>横轴</td><td>ln(w/r) —— 人的价格相对于机器的价格有多贵</td></tr>
+<tr><td>纵轴</td><td>ln(K/L) —— 每个人配了多少台机器</td></tr>
+<tr><td>斜率</td><td><b>σ —— 本研究要求的值</b></td></tr>
+<tr><td>截距</td><td>这里反过来用 α 求</td></tr>
+</tbody></table>
+
+<h3>照此做法行不通的三个理由</h3>
+
+<p><b>一、趋势插了进来。</b> 技术进步时，即使要素价格比不变，也会转向机器。如果这种变动也被算进 σ，σ就会被夸大。因此要再加入一个随时间变化的项。</p>
+
+<p><b>二、工资与就业相互决定。</b> 工资上涨可能减少用工，但用工短缺也可能推高工资。这与第13章的反向因果是同一个问题。必须找到只沿一个方向起作用的变化来使用。</p>
+
+<p><b>三、单位不同，数值会混在一起。</b> α与σ相互纠缠，按不同单位测量时，两者的划分会不同。这样一来，各个时期之间就无法比较。本研究要看2015年以后σ是否上升，如果无法比较，就麻烦了。</p>
+
+<h3>解决第三个问题的方法</h3>
+<p>可以以样本中间的点为基准，把所有数值都换算成相对于该点的数值再进行测量。这样α与σ就会分离，不同时期之间也就能够比较。</p>
+<p>如果不这样做，即使写下“2010年代前半σ为0.8，后半为1.1”，也无法把这两个数字并列比较，因为使用了不同的尺子。</p>
+
+<h3>本研究的推进顺序</h3>
+<ol>
+<li><b>先用简单的方法</b> — 用上面的直线方程求出 σ。标准误则用第19章的方法进行校正。</li>
+<li><b>以基准点重新计算</b> —— 为了让各时期可比较，重新求。</li>
+<li><b>处理反向因果</b> —— 使用第13章的工具变量。</li>
+<li><b>切分时期</b> —— 按 2015 年前后、2022 年前后分别求。</li>
+<li><b>轻轻摇晃看看</b> —— 只用人数衡量劳动、按季度对齐、去掉疫情期间，结果是否改变。</li>
+</ol>
+<p>第五步很关键。如果稍微改变设定，结论就翻转，那么这个结论来自设定而非数据。</p>
+
+<h3>目前进展到哪里</h3>
+<p>坦白地写明：写这本书的时候，<strong>数据还没有收集完毕。</strong>因此无法说出 σ 究竟是多少。</p>
+<p>本解说中出现的所有数字都是为说明而设定的值。100个面包、6.83人、σ = 0.667，全都如此。韩国实际的σ需要收集数据后测量才能知道。</p>
+<p>第五部是用来放置那些结果的地方，目前仍是空的。</p>
+
+<div class="rest"><b>为什么先留空再公开</b>
+<p>结果出来后一并公布也是可以的。但那样读者会同时拿到公式和结果，很难追踪结果是在什么假设下得出的。</p>
+<p>如果先把公式和假设写下来，之后出来的数字就能确认是在那个假设下得出的。同时也能防止看了结果再去改假设。</p>
+</div>
+
+<h3>小结</h3>
+<ul>
+<li>对第8章的公式取对数，就得到直线方程，斜率即σ。</li>
+<li>若直接使用，趋势、反向因果与单位问题都会介入。</li>
+<li>需要加入趋势项，使用工具变量，并选定基准点后重新测量。</li>
+<li>还要检验：改变设定后结论是否仍然成立。</li>
+<li>在撰写本书的时点，数据尚未全部收集，第五部仍是空的。</li>
+</ul>
+
+<h3>确认问题</h3>
+<p>我画了一条直线，斜率是 1.3。那直接写“韩国的 σ 是 1.3”可以吗？</p>
+<details class="ans"><summary>查看答案</summary><p>还为时尚早。至少要确认三件事。第一，是否修正了标准误。没修正的话，就无法相信 1.3 与 0 不同这一判断本身。第二，是否加入了趋势项。没加的话，技术进步的效果可能被算进了 σ。第三，改变设定后 1.3 附近是否仍然出现。如果改变劳动的定义后得到 0.7，那么 1.3 就不是来自数据，而是来自定义。</p></details>
+
+<h1 id="s28">走到这里的路</h1>
+<p>读到第四部，公式与数据终于相遇了。</p>
+<ol>
+<li>第0章 —— 韩国更担心劳动力不足。问题的方向与西方不同。</li>
+<li>第1章 —— 若不想凭感觉说话，就需要连接投入与产出的公式。</li>
+<li>第2章 —— 核心是“产出相同的组合曲线弯曲得有多厉害”。</li>
+<li>第3章 —— 最常用的柯布-道格拉斯把这个值固定为 1。</li>
+<li>第4章 —— CES 把这个位置留给了字母 ρ。</li>
+<li>第5章 —— 把 ρ 换成便于理解的形式，就是替代弹性 σ。</li>
+<li>第6章 —— 当值输入后，工厂会选择成本最低的组合。</li>
+<li>第7章 —— 把需要遵守的条件放进公式，变成一个问题。</li>
+<li>第8章 —— 把两个条件分开，就得到最优投入比例。</li>
+<li>第9章 —— 把比例与产量约束合在一起，就得到人数。</li>
+<li>第10章 —— 工资上涨时，人数减少的量等于 σ 乘以机器份额。</li>
+<li>第11章 —— 老龄化通过人数和有效劳动两条路径进入。</li>
+<li>第12章 —— AI 根据工作不同，有时取代，有时增加。</li>
+<li>第13章 —— 老龄化可能是自动化的原因。仅凭数据无法确定箭头方向。</li>
+<li>第14章 —— 是否把外籍劳动合并计算，会决定结论。</li>
+<li>第15章 —— 仅增加要素是不够的，需要把公式叠加起来。</li>
+<li>第16章 —— Y、L、K、w 从外部获取，r 自己构造，σ 进行估计。</li>
+<li>第17章 —— 用韩国银行统计表编号获取，同时记录下载日期。</li>
+<li>第18章 —— 把周期不同的数据对齐到同一张表。</li>
+<li>第19章 —— 增加行数并不增加信息。必须修正标准误。</li>
+<li>第20章 —— 取对数后变成直线，其斜率就是 σ。</li>
+</ol>
+
+<h3>第三、四部留下的东西</h3>
+<p>第三部分几乎没有新的公式。取而代之的是<strong>需要决定的事项</strong>增加了。</p>
+<table><thead><tr><th>需要决定的事项</th><th>哪一章</th><th>如果不确定会怎样</th></tr></thead><tbody>
+<tr><td>按人数计还是按工作量计</td><td>第11章</td><td>老龄化的效果只抓住了一半</td></tr>
+<tr><td>AI 与设备合并还是分开</td><td>第12章</td><td>替代效应与增加效应相互抵消</td></tr>
+<tr><td>老龄化与自动化的箭头方向</td><td>第13章</td><td>把相关误读为因果</td></tr>
+<tr><td>外籍劳动合并还是分开</td><td>第14章</td><td>工资效应的符号翻转</td></tr>
+<tr><td>把哪项工作放入哪组</td><td>第15章</td><td>无法建立叠加的公式</td></tr>
+</tbody></table>
+<p>这五件事数据都不会替你决定，由研究者定，而这些选择会改变结论。第四部又在此之上增加了数据方面的选择。</p>
+
+<table><thead><tr><th>需要决定的事项</th><th>哪一章</th><th>如果不确定会怎样</th></tr></thead><tbody>
+<tr><td>如何构造资本成本 r</td><td>第16章</td><td>要素价格比偏差超过两倍</td></tr>
+<tr><td>周期拉长到月度还是缩短到季度</td><td>第18章</td><td>标准误被假性缩小</td></tr>
+<tr><td>要不要修正标准误</td><td>第19章</td><td>没有关系的变量却显著</td></tr>
+<tr><td>要不要设定基准点</td><td>第20章</td><td>各时期之间无法比较</td></tr>
+</tbody></table>
+
+<h3>第五部将要收录的内容</h3>
+<p>第五部是用来收录估计结果的地方，目前仍是空的，因为数据尚未收集完毕。</p>
+<p>要放入的内容已经提前确定好了。</p>
+<ul>
+<li>σ 估计值及其标准误，行数与实际观测值个数</li>
+<li>各时期的 σ —— 2015 年前后、2022 年前后</li>
+<li>老龄化率与生产率、资本密集度的关系</li>
+<li>改变设定后结论是否仍然成立</li>
+</ul>
+<p>表中的项目名称也已预先写好，因此估计完成后只需填入数字即可。</p>
+
+<div class="say"><img class="av" src="images/chars/doctor_E16.webp" alt="博士" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">博士</div><p>以上就是在测量数字之前需要先定下的事情。共列出九项。看起来很多，但如果不先记下来就直接测量数字，之后就无法分辨结论来自数据还是来自假设。</p></div></div>
+
+<div class="say"><img class="av" src="images/chars/fruitfly_E09.webp" alt="果蝇" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">果蝇</div><p>还有，再读一遍第19章。结果看起来漂亮的时候最危险。</p></div></div>
+
+<div class="pager"><span><a href="practice/index.html">最后一章 · 实战练习室 →</a></span><span>第5部分在数据收集完成后再填写 · <a href="index.html#map">查看进度</a></span></div>
+
+</main></div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "textbook", "nodes": [{"id": "lab:concept/production-function", "type": "Concept", "label": {"ko": "생산함수", "en": "production function"}, "page": "textbook", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수."}}, {"id": "lab:concept/standard-error", "type": "Concept", "label": {"ko": "표준오차", "en": "standard error", "zh": "标准误"}, "page": "textbook", "anchor": "#s26", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다."}}, {"id": "lab:term/assumption", "type": "Term", "label": {"ko": "가정", "en": "assumption"}, "page": "textbook", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석을 위해 단순하게 정한 조건."}}, {"id": "lab:term/relationship", "type": "Concept", "label": {"ko": "관계", "en": "relationship", "zh": "关系"}, "page": "textbook", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "개체와 개체 사이의 연관. ERD에서 마름모."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "textbook", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/cost-of-capital", "type": "Concept", "label": {"ko": "자본비용", "en": "Cost of capital", "zh": "资本成本"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "zh": "斜率"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "zh": "状态"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "demand"}, "page": "textbook", "anchor": "#s14", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계."}}, {"id": "lab:concept/policy-table", "type": "Concept", "label": {"ko": "정책(받기·서기 표)", "en": "Policy table"}, "page": "textbook", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "상황 200개마다 받기·서기를 정한 표."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "textbook", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/depreciation", "type": "Concept", "label": {"ko": "감가상각", "en": "depreciation"}, "page": "textbook", "anchor": "#s23", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "textbook", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/optimization", "type": "Concept", "label": {"ko": "최적화(최솟값 찾기)", "en": "Optimization"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가장 좋은(여기서는 가장 낮은) 곳을 찾는 일."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "textbook", "anchor": "#s19", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/nominal-vs-real", "type": "Concept", "label": {"ko": "명목과 실질", "en": "nominal vs real"}, "page": "textbook", "anchor": "#s24", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양."}}, {"id": "lab:term/lagrange-multiplier", "type": "Concept", "label": {"ko": "라그랑주 승수", "en": "Lagrange multiplier"}, "page": "textbook", "anchor": "#s12", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["econ", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "제약을 1 늘릴 때 최적값의 변화. 비용최소화에서는 한계비용."}}, {"id": "lab:topic/production-function", "type": "Topic", "label": {"ko": "생산함수", "en": "Production function"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/sampling-distribution-mean", "type": "Topic", "label": {"ko": "표본평균의 분포", "en": "Sampling distribution of the mean"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/economic-models-assumptions", "type": "Topic", "label": {"ko": "모형과 가정", "en": "Economic models and assumptions"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cost-of-capital", "type": "Topic", "label": {"ko": "자본비용", "en": "Cost of capital", "zh": "资本成本"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "zh": "循环神经网络"}, "page": "textbook", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/demand-supply-curves", "type": "Topic", "label": {"ko": "수요·공급 곡선", "en": "Demand and supply curves"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/reward", "type": "Topic", "label": {"ko": "보상", "en": "Reward"}, "page": "textbook", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/depreciation", "type": "Topic", "label": {"ko": "감가상각", "en": "Depreciation"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "textbook", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/nominal-real", "type": "Topic", "label": {"ko": "명목과 실질", "en": "Nominal and real"}, "page": "textbook", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["econ"], "match": []}, {"id": "lab:topic/lagrange-multipliers", "type": "Topic", "label": {"ko": "라그랑주 승수", "en": "Lagrange multipliers"}, "page": "textbook", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/production-function", "p": "lab:broader", "o": "lab:topic/production-function", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/standard-error", "p": "lab:broader", "o": "lab:topic/sampling-distribution-mean", "anchor": "#s26", "confidence": "medium"}, {"s": "lab:term/assumption", "p": "lab:broader", "o": "lab:topic/economic-models-assumptions", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:term/relationship", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/cost-of-capital", "p": "lab:broader", "o": "lab:topic/cost-of-capital", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/demand-supply-curves", "anchor": "#s14", "confidence": "medium"}, {"s": "lab:concept/policy-table", "p": "lab:broader", "o": "lab:topic/reward", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/depreciation", "p": "lab:broader", "o": "lab:topic/depreciation", "anchor": "#s23", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/optimization", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s12", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s19", "confidence": "medium"}, {"s": "lab:concept/nominal-vs-real", "p": "lab:broader", "o": "lab:topic/nominal-real", "anchor": "#s24", "confidence": "medium"}, {"s": "lab:term/lagrange-multiplier", "p": "lab:broader", "o": "lab:topic/lagrange-multipliers", "anchor": "#s12", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"친절한 기본서 — 일할 사람이 줄어든다","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"일할 사람이 줄어든다","schema:about":[{"@id":"lab:concept/production-function"},{"@id":"lab:concept/standard-error"},{"@id":"lab:term/assumption"},{"@id":"lab:term/relationship"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/production-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"production function","@language":"en"}],"skos:definition":[{"@value":"투입 묶음으로 만들 수 있는 최대 산출을 나타낸 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/production-function"}],"skos:broader":[{"@id":"lab:topic/production-function"}]},{"@id":"lab:concept/standard-error","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준오차","@language":"ko"},{"@value":"standard error","@language":"en"}],"skos:definition":[{"@value":"같은 실험을 반복할 때 추정값이 흔들리는 정도. 표본이 4배가 되면 절반이 된다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s26","lab:broader":[{"@id":"lab:topic/sampling-distribution-mean"}],"skos:broader":[{"@id":"lab:topic/sampling-distribution-mean"}]},{"@id":"lab:term/assumption","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"가정","@language":"ko"},{"@value":"assumption","@language":"en"}],"skos:definition":[{"@value":"분석을 위해 단순하게 정한 조건.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/economic-models-assumptions"}],"skos:broader":[{"@id":"lab:topic/economic-models-assumptions"}]},{"@id":"lab:term/relationship","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"관계","@language":"ko"},{"@value":"relationship","@language":"en"}],"skos:definition":[{"@value":"개체와 개체 사이의 연관. ERD에서 마름모.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/cost-of-capital","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/cost-of-capital"}],"skos:broader":[{"@id":"lab:topic/cost-of-capital"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"demand","@language":"en"}],"skos:definition":[{"@value":"일정 기간 각 가격에서 살 의사와 능력이 있는 양의 관계.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s14","lab:broader":[{"@id":"lab:topic/demand-supply-curves"}],"skos:broader":[{"@id":"lab:topic/demand-supply-curves"}]},{"@id":"lab:concept/policy-table","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정책(받기·서기 표)","@language":"ko"},{"@value":"Policy table","@language":"en"}],"skos:definition":[{"@value":"상황 200개마다 받기·서기를 정한 표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/reward"}],"skos:broader":[{"@id":"lab:topic/reward"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/depreciation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"depreciation","@language":"en"}],"skos:definition":[{"@value":"유형자산의 원가를 쓰는 기간에 걸쳐 비용으로 나누는 절차.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s23","lab:broader":[{"@id":"lab:topic/depreciation"}],"skos:broader":[{"@id":"lab:topic/depreciation"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/optimization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최적화(최솟값 찾기)","@language":"ko"},{"@value":"Optimization","@language":"en"}],"skos:definition":[{"@value":"가장 좋은(여기서는 가장 낮은) 곳을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s19","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/nominal-vs-real","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"nominal vs real","@language":"en"}],"skos:definition":[{"@value":"명목 산출은 물가 × 실질 산출. 실질은 물가 변화를 뺀 양.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s24","lab:broader":[{"@id":"lab:topic/nominal-real"}],"skos:broader":[{"@id":"lab:topic/nominal-real"}]},{"@id":"lab:term/lagrange-multiplier","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라그랑주 승수","@language":"ko"},{"@value":"Lagrange multiplier","@language":"en"}],"skos:definition":[{"@value":"제약을 1 늘릴 때 최적값의 변화. 비용최소화에서는 한계비용.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"textbook","lab:anchor":"#s12","lab:broader":[{"@id":"lab:topic/lagrange-multipliers"}],"skos:broader":[{"@id":"lab:topic/lagrange-multipliers"}]},{"@id":"lab:topic/production-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생산함수","@language":"ko"},{"@value":"Production function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/sampling-distribution-mean","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"표본평균의 분포","@language":"ko"},{"@value":"Sampling distribution of the mean","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/economic-models-assumptions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"모형과 가정","@language":"ko"},{"@value":"Economic models and assumptions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/cost-of-capital","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자본비용","@language":"ko"},{"@value":"Cost of capital","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/demand-supply-curves","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"수요·공급 곡선","@language":"ko"},{"@value":"Demand and supply curves","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/reward","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"보상","@language":"ko"},{"@value":"Reward","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/depreciation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"감가상각","@language":"ko"},{"@value":"Depreciation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/nominal-real","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"명목과 실질","@language":"ko"},{"@value":"Nominal and real","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"},{"@id":"lab:topic/lagrange-multipliers","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"라그랑주 승수","@language":"ko"},{"@value":"Lagrange multipliers","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"textbook","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "通俗基础读本——需要工作的人在减少", "number": "04", "series": "劳动力在减少", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/production-function", "lab:concept/standard-error", "lab:term/assumption", "lab:term/relationship", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/aging_ai_labor_research/textbook.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 친절한 기본서 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "title_ko": "친절한 기본서 — 일할 사람이 줄어든다", "series_ko": "일할 사람이 줄어든다", "suggestedCitation_ko": "안상선 (2026). 친절한 기본서 — 일할 사람이 줄어든다. 일할 사람이 줄어든다, v1.1.", "language": ["zh"], "translationOf": "textbook.html"}</script>
+<!-- /lab-kg:body -->
+<footer>作者 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">介绍</a>）· (株)M-Robo 代表<br><small>角色插图：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<script>(()=>{let moved=false;addEventListener('wheel',()=>moved=true,{once:true});addEventListener('touchmove',()=>moved=true,{once:true});const go=()=>{if(moved||!location.hash)return;const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()};addEventListener('load',()=>{go();setTimeout(go,600)})})();</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body></html>
